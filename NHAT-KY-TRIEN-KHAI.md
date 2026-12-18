@@ -7,7 +7,7 @@
 - **Task đang làm:** Không có. P00-T04, P00-T05, P00-T06 bị chặn chờ công ty xác nhận và người dùng nêu đầu mối duyệt.
 - **Kết quả mới nhất:** Dữ liệu website cũ ngoài Git và bốn hồ sơ Phase 0 trong `docs/phase-0/`; script `check-phase-0` đạt; xem báo cáo kết thúc Phase 0 ở mục 4.
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
-- **Tiếp theo:** Người dùng duyệt báo cáo Phase 0, nêu đầu mối duyệt, gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md). Sau khi duyệt: Phase 1 (và Phase 2 song song) trong phiên mới.
+- **Tiếp theo:** Phase 0 đã được người dùng duyệt báo cáo (18/12/2026 14:32). Bắt đầu Phase 1 (và Phase 2 song song) trong phiên mới; song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Kiểm kê website cũ](docs/phase-0/kiem-ke-website-cu.md), [ma trận trang](docs/phase-0/ma-tran-trang.md), [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md), [dữ liệu website cũ](docs/phase-0/du-lieu-website-cu.md).
 - **Hoàn thành website:** 3/74 task.
 
@@ -770,6 +770,11 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 **Nội dung cần người dùng xem:** [kiểm kê](docs/phase-0/kiem-ke-website-cu.md) mục 1, [ma trận](docs/phase-0/ma-tran-trang.md), [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).  
 **Đính chính sau review cuối (18/12/2026 14:40):** trạng thái phase ghi lại là Bị chặn (trước ghi “Hoàn thành kỹ thuật — chờ nội dung/duyệt” trái đặc tả mục 4); bổ sung video và số ảnh mức D vào kiểm kê; DL-24 sửa 4 video thành 1; ma trận sửa 4/13 thành 3/13 trang có nguồn nháp; bằng chứng kiểm tra lại URL ghi đúng file.  
 **Bước tiếp theo:** Duyệt Phase 0 và nêu đầu mối duyệt (đủ điều kiện “Hoàn thành kỹ thuật — chờ nội dung/duyệt”); Phase 1 (cần DL-01, DL-02, DL-10 trước khi chốt thiết kế) và Phase 2 có thể bắt đầu, mỗi phase một phiên riêng.
+
+### 18/12/2026 14:32 (Asia/Bangkok, UTC+07:00) — Phase 0 — Người dùng duyệt báo cáo
+
+Người dùng duyệt báo cáo kết thúc Phase 0 (“Duyệt Phase 0”). Trạng thái phase giữ **Bị chặn** theo đặc tả mục 4: P00-T04,
+P00-T05 chờ công ty xác nhận; P00-T06 chờ tên đầu mối duyệt. Phase 1 chạy trong phiên riêng.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
