@@ -26,35 +26,12 @@ const TICKET_STATUSES = ["Sắp mở bán", "Đang mở đặt chỗ", "Hết v�
 const APPROVAL_AREAS = ["Nội dung", "Thiết kế", "Bản dịch tiếng Anh", "Thương hiệu và logo"];
 
 const COLS = {
-  matrix: [
-    "Mã",
-    "Trang",
-    "Loại",
-    "URL vi",
-    "URL en",
-    "Section chính",
-    "Ảnh cần",
-    "Nguồn nội dung",
-    "Người xác nhận",
-    "Trạng thái",
-  ],
-  pages: ["Mã nguồn", "Trang/bài cũ", "Ngày xuất bản", "Phân loại", "Dùng cho", "Ghi chú"],
-  images: ["Số", "Trang", "Mô tả", "Đánh giá", "Ghi chú"],
-  glossary: ["Nhóm", "Tiếng Việt", "Tiếng Anh đề xuất", "Trạng thái"],
-  facts: ["Mục", "Giá trị trên website cũ", "Nguồn", "Xác nhận", "Người, ngày xác nhận", "Ghi chú"],
   redirects: ["URL cũ", "Kết quả", "URL mới", "Ghi chú"],
   requests: ["Mã", "Dữ liệu cần", "Dùng cho", "Người phụ trách", "Hạn cần", "Trạng thái"],
   approvers: ["Hạng mục", "Người duyệt", "Trạng thái"],
 };
 
 const VALUES = {
-  loai: ["Cố định", "Động — mẫu", "Hệ thống"],
-  matrixStatus: ["Chờ dữ liệu", "Có nháp", "Chờ duyệt", "Đã duyệt"],
-  phanLoai: ["Giữ", "Viết lại", "Gộp", "Loại bỏ"],
-  danhGia: ["Dùng được", "Cần chỉnh", "Cần chụp lại", "Không dùng"],
-  nhom: ["Menu", "Không gian", "Loại sự kiện", "Trạng thái vé", "Khác"],
-  glossaryStatus: ["Đề xuất", "Đã duyệt"],
-  xacNhan: ["Đã xác nhận", "Chưa xác nhận", "Mâu thuẫn", "Thiếu"],
   ketQua: ["301", "410", "404"],
   requestStatus: ["Chưa gửi", "Đã gửi", "Đã nhận", "Không cần"],
 };
@@ -140,66 +117,38 @@ export function normalizeOldUrl(url) {
   return p || "/";
 }
 
-export function checkMatrix(md) {
+export function checkRouteCoverage(md) {
   const errors = [];
-  const rows = requireTable(md, COLS.matrix, "ma trận", errors);
-  for (const r of rows) {
-    oneOf(r, "Loại", VALUES.loai, errors);
-    oneOf(r, "Trạng thái", VALUES.matrixStatus, errors);
-    for (const c of ["Mã", "Trang", "Nguồn nội dung", "Người xác nhận"])
-      if (empty(r[c])) errors.push(`dòng ${r.line}: thiếu ${c}`);
+  const urls = [];
+  for (const t of parseTables(md)) {
+    const col = t.headers.indexOf("URL");
+    if (col < 0) continue;
+    for (const r of t.rows) urls.push((r.cells[col] || "").replace(/`/g, "").trim());
   }
-  const vi = new Set(rows.map((r) => r["URL vi"]));
-  const en = new Set(rows.map((r) => r["URL en"]));
+  if (!urls.length) return ["không có bảng nào có cột URL"];
   for (const route of ROUTES) {
-    const v = route === "/" ? "/vi/" : `/vi${route}`;
-    const e = route === "/" ? "/en/" : `/en${route}`;
-    if (!vi.has(v)) errors.push(`thiếu dòng có URL vi ${v}`);
-    if (!en.has(e)) errors.push(`thiếu dòng có URL en ${e}`);
+    const covered = route.endsWith("/{slug}")
+      ? urls.some((u) => u === route || u.startsWith(route.slice(0, -"{slug}".length)))
+      : urls.includes(route);
+    if (!covered) errors.push(`ma trận thiếu đường dẫn ${route}`);
   }
-  return errors;
-}
-
-export function checkInventory(md) {
-  const errors = [];
-  for (const r of requireTable(md, COLS.pages, "kiểm kê trang/bài", errors)) {
-    oneOf(r, "Phân loại", VALUES.phanLoai, errors);
-    if (!/^(\d{2}\/\d{2}\/\d{4}|Không rõ)$/.test(r["Ngày xuất bản"]))
-      errors.push(`dòng ${r.line}: Ngày xuất bản “${r["Ngày xuất bản"]}” phải là dd/mm/yyyy hoặc Không rõ`);
-  }
-  for (const r of rowsOf(findTables(md, COLS.images), COLS.images, errors))
-    oneOf(r, "Đánh giá", VALUES.danhGia, errors);
   return errors;
 }
 
 export function checkGlossary(md) {
   const errors = [];
-  const rows = requireTable(md, COLS.glossary, "thuật ngữ", errors);
-  for (const r of rows) {
-    oneOf(r, "Nhóm", VALUES.nhom, errors);
-    oneOf(r, "Trạng thái", VALUES.glossaryStatus, errors);
-    if (empty(r["Tiếng Anh đề xuất"])) errors.push(`dòng ${r.line}: thiếu tiếng Anh cho “${r["Tiếng Việt"]}”`);
-  }
-  const have = (group, vi) => rows.some((r) => r["Nhóm"] === group && r["Tiếng Việt"] === vi);
-  for (const m of MENU) if (!have("Menu", m)) errors.push(`thiếu mục menu “${m}”`);
-  for (const t of TICKET_STATUSES) if (!have("Trạng thái vé", t)) errors.push(`thiếu trạng thái vé “${t}”`);
-  for (const g of ["Menu", "Không gian", "Loại sự kiện", "Trạng thái vé"])
-    if (!rows.some((r) => r["Nhóm"] === g)) errors.push(`nhóm “${g}” chưa có dòng nào`);
+  const tables = parseTables(md).filter((t) => t.headers[0] === "Tiếng Việt" && /^Tiếng Anh/.test(t.headers[1] || ""));
+  if (!tables.length) return ["không có bảng thuật ngữ (cột đầu “Tiếng Việt”, cột hai “Tiếng Anh…”)"];
+  const en = new Map();
+  for (const t of tables)
+    for (const r of t.rows) {
+      if (empty(r.cells[1])) errors.push(`dòng ${r.line}: thiếu tiếng Anh cho “${r.cells[0]}”`);
+      en.set(r.cells[0], r.cells[1]);
+    }
+  for (const m of MENU) if (!en.has(m)) errors.push(`thiếu mục menu “${m}”`);
+  for (const t of TICKET_STATUSES) if (!en.has(t)) errors.push(`thiếu trạng thái vé “${t}”`);
   return errors;
 }
-
-export function checkFacts(md) {
-  const errors = [];
-  for (const r of requireTable(md, COLS.facts, "dữ kiện", errors)) {
-    if (empty(r["Mục"])) errors.push(`dòng ${r.line}: thiếu Mục`);
-    if (empty(r["Nguồn"])) errors.push(`dòng ${r.line}: thiếu Nguồn cho “${r["Mục"]}”`);
-    oneOf(r, "Xác nhận", VALUES.xacNhan, errors);
-    if (r["Xác nhận"] === "Đã xác nhận" && empty(r["Người, ngày xác nhận"]))
-      errors.push(`dòng ${r.line}: “${r["Mục"]}” ghi Đã xác nhận nhưng thiếu người, ngày xác nhận`);
-  }
-  return errors;
-}
-
 export function checkRedirects(md, oldUrls) {
   const errors = [];
   const seen = new Map();
@@ -249,13 +198,9 @@ export function scanPersonalData(text) {
 
 export const FILE_CHECKS = {
   "du-lieu-website-cu.md": () => [],
-  "kiem-ke-noi-dung.md": (md) => checkInventory(md),
-  "thuat-ngu-viet-anh.md": (md) => checkGlossary(md),
-  "thuong-hieu-lien-he.md": (md) => checkFacts(md),
-  "khong-gian-dich-vu-su-kien-ve.md": (md) => checkFacts(md),
-  "ma-tran-trang.md": (md) => checkMatrix(md),
-  "chuyen-url.md": (md, opts) => checkRedirects(md, opts.oldUrls),
-  "du-lieu-cho-cong-ty.md": (md) => checkRequests(md),
+  "kiem-ke-website-cu.md": (md) => checkGlossary(md),
+  "ma-tran-trang.md": (md) => checkRouteCoverage(md),
+  "chuyen-url-va-du-lieu-cho.md": (md, opts) => [...checkRedirects(md, opts.oldUrls), ...checkRequests(md)],
 };
 
 function main(argv) {
@@ -283,7 +228,8 @@ function main(argv) {
     }
     const md = fs.readFileSync(full, "utf8");
     const errors = [...FILE_CHECKS[file](md, opts), ...scanPersonalData(md)];
-    if (file === "chuyen-url.md" && !urlList) console.log(`${rel}: BỎ QUA đối chiếu url-cu (không có --url-list)`);
+    if (file === "chuyen-url-va-du-lieu-cho.md" && !urlList)
+      console.log(`${rel}: BỎ QUA đối chiếu url-cu (không có --url-list)`);
     if (errors.length) {
       failed++;
       for (const e of errors) console.log(`${rel}: ${e}`);
