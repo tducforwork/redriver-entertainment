@@ -3,30 +3,30 @@
 ## 1. Tổng quan mới nhất
 
 - **Cập nhật:** 18/12/2026 (Asia/Bangkok, UTC+07:00). Khởi tạo bộ theo dõi: kế hoạch website, kế hoạch 12 phase, nhật ký, hướng dẫn và script đối soát.
-- **Phase đang thực hiện:** Chưa bắt đầu phase nào.
-- **Task đang làm:** Không có.
+- **Phase đang thực hiện:** Phase 0 — Kiểm kê website cũ và chuẩn bị dữ liệu (bắt đầu 18/12/2026 13:44).
+- **Task đang làm:** Chưa có; đã viết đặc tả và kế hoạch thực hiện Phase 0, chờ người dùng xem.
 - **Kết quả mới nhất:** Bộ tài liệu khởi tạo theo khuôn dự án redriverco; 74 task, 12 phase.
 - **Vấn đề ảnh hưởng tiến độ:** Website cũ hết hạn chứng chỉ HTTPS (cào qua http). Chưa chốt tên thương hiệu và danh sách không gian (tiếng Anh đã chốt: có, theo CR-001). Website cũ không có tiếng Anh, toàn bộ bản tiếng Anh phải viết mới.
-- **Tiếp theo:** Phase 0, bắt đầu từ P00-T01 (cào dữ liệu website cũ bằng công cụ của redriverco).
+- **Tiếp theo:** Người dùng xem [đặc tả Phase 0](docs/superpowers/specs/2026-12-18-phase-0-kiem-ke-design.md) và [kế hoạch thực hiện](docs/superpowers/plans/2026-12-18-phase-0-kiem-ke.md), trả lời câu hỏi mở mục 6 đặc tả; sau đó Task 1 (script kiểm tra) rồi P00-T01.
 - **Nội dung cần người dùng xem:** [Kế hoạch website](KE-HOACH-WEBSITE-RED-RIVER-ENTERTAINMENT.md), [Kế hoạch triển khai](KE-HOACH-TRIEN-KHAI.md).
 - **Hoàn thành website:** 0/74 task.
 
 ### Bảng tổng hợp
 
-| Phase                                            | Trạng thái   | Task hoàn thành | Kết quả chính | Tồn đọng       |
-| ------------------------------------------------ | ------------ | --------------: | ------------- | -------------- |
-| 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Chưa bắt đầu |             0/6 | Chưa có       | Chưa thực hiện |
-| 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Chưa bắt đầu |             0/6 | Chưa có       | Chưa thực hiện |
-| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Chưa bắt đầu |             0/7 | Chưa có       | Chưa thực hiện |
-| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Chưa bắt đầu |             0/6 | Chưa có       | Chưa thực hiện |
-| 4 — Giao diện chung và trang mẫu Sự kiện         | Chưa bắt đầu |             0/6 | Chưa có       | Chưa thực hiện |
-| 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Chưa bắt đầu |             0/5 | Chưa có       | Chưa thực hiện |
-| 6 — Sự kiện, Tin tức và Thư viện ảnh             | Chưa bắt đầu |             0/6 | Chưa có       | Chưa thực hiện |
-| 7 — Liên hệ và form tư vấn                       | Chưa bắt đầu |             0/6 | Chưa có       | Chưa thực hiện |
-| 8 — Module đặt vé bản khung                      | Chưa bắt đầu |             0/7 | Chưa có       | Chưa thực hiện |
-| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Chưa bắt đầu |             0/6 | Chưa có       | Chưa thực hiện |
-| 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu |             0/6 | Chưa có       | Chưa thực hiện |
-| 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu |             0/7 | Chưa có       | Chưa thực hiện |
+| Phase                                            | Trạng thái   | Task hoàn thành | Kết quả chính                | Tồn đọng                          |
+| ------------------------------------------------ | ------------ | --------------: | ---------------------------- | --------------------------------- |
+| 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Đang làm     |             0/6 | Đặc tả và kế hoạch thực hiện | Chờ người dùng xem; chưa làm task |
+| 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Chưa bắt đầu |             0/6 | Chưa có                      | Chưa thực hiện                    |
+| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Chưa bắt đầu |             0/7 | Chưa có                      | Chưa thực hiện                    |
+| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Chưa bắt đầu |             0/6 | Chưa có                      | Chưa thực hiện                    |
+| 4 — Giao diện chung và trang mẫu Sự kiện         | Chưa bắt đầu |             0/6 | Chưa có                      | Chưa thực hiện                    |
+| 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Chưa bắt đầu |             0/5 | Chưa có                      | Chưa thực hiện                    |
+| 6 — Sự kiện, Tin tức và Thư viện ảnh             | Chưa bắt đầu |             0/6 | Chưa có                      | Chưa thực hiện                    |
+| 7 — Liên hệ và form tư vấn                       | Chưa bắt đầu |             0/6 | Chưa có                      | Chưa thực hiện                    |
+| 8 — Module đặt vé bản khung                      | Chưa bắt đầu |             0/7 | Chưa có                      | Chưa thực hiện                    |
+| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Chưa bắt đầu |             0/6 | Chưa có                      | Chưa thực hiện                    |
+| 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu |             0/6 | Chưa có                      | Chưa thực hiện                    |
+| 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu |             0/7 | Chưa có                      | Chưa thực hiện                    |
 
 ## 2. Quy tắc cập nhật và đối soát
 
@@ -80,8 +80,8 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 
 ### Phase 0 — Kiểm kê website cũ và chuẩn bị dữ liệu
 
-**Trạng thái:** Chưa bắt đầu.  
-**Bắt đầu:** Chưa có.  
+**Trạng thái:** Đang làm.  
+**Bắt đầu:** 18/12/2026 13:44 (Asia/Bangkok, UTC+07:00).  
 **Kết thúc:** Chưa có.  
 **Mục tiêu:** Có đủ dữ liệu website cũ, ma trận trang mới, danh sách dữ liệu công ty cần cung cấp.  
 **Phụ thuộc:** Không.  
@@ -706,6 +706,22 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 
 **Kiểm tra đã chạy:** `node scripts/check-tracking.mjs` và `npx prettier --check .` — kết quả ghi ở commit của thay đổi này.  
 **Tiếp theo:** P00-T01.
+
+### 18/12/2026 13:44 (Asia/Bangkok, UTC+07:00) — Phase 0 — Bắt đầu, viết đặc tả và kế hoạch thực hiện
+
+**Phân loại:** Chuẩn bị phase; chưa task nào hoàn thành.
+
+**Công việc thực hiện:**
+
+- Rà phụ thuộc Phase 0 (không có) và checklist P00-T01 → P00-T06; chuyển Phase 0 sang Đang làm.
+- Kiểm tra thực tế: công cụ `C:\asp\redriver-cong-cu-cao` đã cào RE ngày 03/12/2026 cho redriverco (13 trang, 3 URL lỗi, 3 URL bỏ qua, gồm trang đặt vé chưa lưu); `crawl.mjs` gắn cứng ba website nên không chạy riêng RE được.
+- Viết [đặc tả Phase 0](docs/superpowers/specs/2026-12-18-phase-0-kiem-ke-design.md): dùng lại bản 03/12 và cào bổ sung trang đặt vé/trang mới, 8 tài liệu `docs/phase-0/`, định dạng bảng cố định, quy tắc không bịa và không chép dữ liệu cá nhân, script `check-phase-0`, tiêu chí từng task.
+- Viết [kế hoạch thực hiện](docs/superpowers/plans/2026-12-18-phase-0-kiem-ke.md): 8 task (script kiểm tra, T01, T03, T04, T05, T02, T06, kết thúc phase).
+
+**Kiểm tra đã chạy:** `node scripts/check-tracking.mjs`, `npx prettier --check .` — kết quả ghi ở cuối phiên trong chat.  
+**Chưa chạy:** Chưa cào, chưa viết script; chờ người dùng xem đặc tả.  
+**Tồn đọng:** Câu hỏi mở mục 6 đặc tả (đầu mối duyệt; dùng lại bản cào 03/12 hay cào lại; thông tin công ty đã có).  
+**Tiếp theo:** Task 1 của kế hoạch thực hiện, rồi P00-T01.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
