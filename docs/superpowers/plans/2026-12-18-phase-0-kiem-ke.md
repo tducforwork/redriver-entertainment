@@ -353,3 +353,11 @@ Expected: cả ba đạt, lệnh thứ hai in `ĐẠT` cho 8 file.
       (Phase 1 và Phase 2 có thể bắt đầu).
 - [ ] **Step 4:** `node scripts/check-tracking.mjs` đạt; format; commit nhật ký.
 - [ ] **Step 5: Tóm tắt trong chat** theo thứ tự Đã làm → Đạt được → Đã kiểm tra → Còn thiếu → Xem tại → Tiếp theo.
+
+---
+
+## Điều chỉnh khi thực hiện (18/12/2026 14:20)
+
+Người dùng chọn giữ dữ liệu và ba hồ sơ do phiên khác lập (đặc tả mục 7). Task 2 (cào, sao chép), Task 3–6 (viết file
+riêng) không làm; thay bằng: đổi `check-phase-0` theo file thực tế (TDD), sinh `url-cu.txt` từ `manifest-RE.json`, viết
+`chuyen-url-va-du-lieu-cho.md` cho P00-T06, cập nhật nhật ký cho P00-T01 → T06 dựa trên hồ sơ có sẵn, rồi Task 8.

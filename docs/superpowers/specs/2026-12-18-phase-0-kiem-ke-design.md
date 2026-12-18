@@ -147,3 +147,15 @@ xác nhận; **Hoàn thành** khi T04, T05 được công ty xác nhận. Phase 
 1. **Đầu mối duyệt** nội dung, thiết kế, bản dịch tiếng Anh, thương hiệu: ai? (Bắt buộc cho tiêu chí kết thúc phase.)
 2. Đồng ý dùng lại bản cào 03/12 và chỉ cào bổ sung (mục 3.1), hay cào lại toàn bộ RE?
 3. Đã có thông tin công ty nào (tên thương hiệu, danh sách không gian) để ghi `Đã xác nhận` ngay không?
+
+## 7. Điều chỉnh 18/12/2026 14:20 (Asia/Bangkok, UTC+07:00)
+
+Trong lúc thực hiện, một phiên làm việc khác cùng thư mục đã lập dữ liệu và ba hồ sơ Phase 0 theo khuôn redriverco. Người
+dùng chọn **giữ kết quả đó và sửa kế hoạch** (“Giữ kết quả, sửa plan”). Mục 3.1–3.5 giữ làm lịch sử; thay đổi:
+
+| Đặc tả ban đầu                                                                | Thực tế áp dụng                                                                                                                                                                        |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Bản sao `2026-12-03-tu-redriverco\`, script cào bổ sung trong thư mục công cụ | `2026-12-03-day-du\` (trích phần RE, `manifest-RE.json`) và `2026-12-18-bo-sung\` (kiểm tra lại, trang Đặt vé, Đăng nhập bằng GET)                                                     |
+| 8 file: kiểm kê, thuật ngữ, thương hiệu, không gian riêng                     | `kiem-ke-website-cu.md` gộp P00-T03, T04, T05 (thuật ngữ ở mục 3.4); `ma-tran-trang.md`; `chuyen-url-va-du-lieu-cho.md` gộp T06                                                        |
+| Bảng dữ kiện có cột Xác nhận                                                  | Bảng “Đọc từ website cũ / hồ sơ redriverco / Cần công ty xác nhận”; đầu file ghi toàn bộ chưa được công ty xác nhận                                                                    |
+| `check-phase-0` kiểm 8 file theo cột mục 3.3                                  | Kiểm 4 file: phủ 13 đường dẫn ở cột URL của ma trận; thuật ngữ đủ 6 mục menu, 5 trạng thái vé; bảng chuyển URL, dữ liệu chờ, đầu mối duyệt theo mục 3.3; quét dữ liệu cá nhân mọi file |
