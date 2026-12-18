@@ -1,0 +1,33 @@
+# Mã sinh tự động, build và thư viện bên thứ ba — ngoài phạm vi format.
+**/bin/**
+**/obj/**
+node_modules/
+.superpowers/
+artifacts/
+publish/
+**/wwwroot/lib/**
+**/wwwroot/dist/**
+**/wwwroot/media/**
+**/wwwroot/assets/**
+**/wwwroot/App_Plugins/**
+umbraco/Data/**
+umbraco/Logs/**
+umbraco/models/**
+umbraco/TEMP/**
+*.min.js
+*.min.css
+
+# Razor do razorfmt xử lý; linter bổ sung nằm ở scripts/check-razor-format.mjs.
+*.cshtml
+*.ps1
+*.psm1
+*.sql
+.tools/
+**/appsettings-schema*.json
+**/packages.lock.json
+**/umbraco/Logs/**
+**/umbraco/Data/**
+**/umbraco-package-schema.json
+
+# File uSync sinh tự động khi lưu schema trong Backoffice (Phase 3).
+**/uSync/**

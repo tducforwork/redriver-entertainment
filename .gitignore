@@ -1,0 +1,65 @@
+# ---- .NET ----
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.userosscache
+*.suo
+*.cache
+*.dll
+*.pdb
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.shared.json
+!.vscode/settings.json
+.idea/
+*.sln.iml
+artifacts/
+publish/
+TestResults/
+*.received.*
+
+# ---- Bí mật: không bao giờ commit ----
+appsettings.Local.json
+appsettings.*.Local.json
+*.pfx
+*.p12
+.env
+.env.*
+secrets.json
+
+# ---- Umbraco: dữ liệu thời gian chạy ----
+umbraco/Data/
+umbraco/Logs/
+umbraco/mediacache/
+umbraco/models/
+umbraco/TEMP/
+umbraco/Deploy/
+!umbraco/Data/.gitkeep
+# Media do biên tập viên tải lên, không thuộc mã nguồn.
+src/RedRiver.Web/wwwroot/media/
+
+# ---- Frontend ----
+node_modules/
+.pnpm-store/
+*.tsbuildinfo
+src/RedRiver.Web/wwwroot/dist/
+# Sinh bởi scripts/build-assets.mjs.
+src/RedRiver.Web/wwwroot/assets/
+src/RedRiver.Web/wwwroot/App_Plugins/RedRiverConsult/
+
+# ---- Hệ điều hành ----
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Local tooling and runtime output
+.tools/
+**/appsettings-schema*.json
+**/umbraco/Logs/
+**/umbraco/Data/
+src/RedRiver.Web/Models/Generated/ood.flag

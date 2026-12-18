@@ -1,0 +1,14 @@
+{
+  "printWidth": 120,
+  "endOfLine": "lf",
+  "plugins": ["@prettier/plugin-xml"],
+  "overrides": [
+    {
+      "files": ["*.csproj", "*.props", "*.targets", "*.config", "*.resx"],
+      "options": {
+        "parser": "xml",
+        "xmlWhitespaceSensitivity": "preserve"
+      }
+    }
+  ]
+}

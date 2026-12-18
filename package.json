@@ -1,0 +1,16 @@
+{
+  "name": "redriver-entertainment-tooling",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Công cụ kiểm tra định dạng và đối soát tài liệu cho dự án website Red River Entertainment. Không phải package phát hành.",
+  "type": "module",
+  "scripts": {
+    "format:web": "prettier --write .",
+    "format:web:check": "prettier --check .",
+    "check:tracking": "node scripts/check-tracking.mjs"
+  },
+  "devDependencies": {
+    "@prettier/plugin-xml": "3.4.2",
+    "prettier": "3.6.2"
+  }
+}
