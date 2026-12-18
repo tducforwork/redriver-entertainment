@@ -140,3 +140,12 @@ test("scanPersonalData: '0912 345 678', '+84 912.345.678', 'a@gmail.com' → 3 l
   assert.equal(scanPersonalData("gọi 0912 345 678\nhoặc +84 912.345.678\nmail a@gmail.com\n").length, 3);
   assert.deepEqual(scanPersonalData("hotline 1900 1234, info@redriver.vn, ngày 20/02/2025\n"), []);
 });
+
+test("checkRedirects: ô bọc `code` vẫn được đọc", () => {
+  assert.deepEqual(
+    checkRedirects(REDIR_HEAD + "| `/intro/gioi-thieu.introduce` | 301 | `/vi/about` | — |\n", [
+      "http://redriver-entertainment.com.vn/intro/gioi-thieu.introduce",
+    ]),
+    [],
+  );
+});

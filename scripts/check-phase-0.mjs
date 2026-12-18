@@ -39,6 +39,7 @@ const VALUES = {
 const MOBILE = /(?:\+84|\b0)[\s.]?[35789](?:[\s.]?\d){8}\b/g;
 const FREE_MAIL = /[\w.+-]+@(?:gmail\.com|yahoo\.[a-z.]+|hotmail\.com|outlook\.com)/gi;
 
+const unCode = (v) => v.replace(/^`(.*)`$/, "$1");
 const empty = (v) => v === undefined || v.trim() === "" || v.trim() === "—";
 
 function splitRow(line) {
@@ -88,7 +89,7 @@ function rowsOf(tables, cols, errors) {
         errors.push(`dòng ${r.line}: có ${r.cells.length} ô, cần ${cols.length}`);
         continue;
       }
-      out.push({ line: r.line, ...Object.fromEntries(cols.map((c, i) => [c, r.cells[i]])) });
+      out.push({ line: r.line, ...Object.fromEntries(cols.map((c, i) => [c, unCode(r.cells[i])])) });
     }
   return out;
 }
