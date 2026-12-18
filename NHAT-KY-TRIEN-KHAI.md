@@ -2,8 +2,8 @@
 
 ## 1. Tổng quan mới nhất
 
-- **Cập nhật:** 18/12/2026 14:22 (Asia/Bangkok, UTC+07:00). Phase 0 xong phần kỹ thuật, chờ người dùng duyệt và công ty cung cấp dữ liệu.
-- **Phase đang thực hiện:** Phase 0 — Hoàn thành kỹ thuật, chờ nội dung/duyệt (dừng, chờ người dùng duyệt trước Phase 1).
+- **Cập nhật:** 18/12/2026 14:40 (Asia/Bangkok, UTC+07:00). Phase 0 xong phần kỹ thuật, sửa theo review cuối; bị chặn chờ đầu mối duyệt và dữ liệu công ty.
+- **Phase đang thực hiện:** Phase 0 — Bị chặn: phần kỹ thuật xong, chờ người dùng nêu đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05). Dừng, chờ người dùng duyệt trước Phase 1.
 - **Task đang làm:** Không có. P00-T04, P00-T05, P00-T06 bị chặn chờ công ty xác nhận và người dùng nêu đầu mối duyệt.
 - **Kết quả mới nhất:** Dữ liệu website cũ ngoài Git và bốn hồ sơ Phase 0 trong `docs/phase-0/`; script `check-phase-0` đạt; xem báo cáo kết thúc Phase 0 ở mục 4.
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
@@ -13,20 +13,20 @@
 
 ### Bảng tổng hợp
 
-| Phase                                            | Trạng thái                               | Task hoàn thành | Kết quả chính                                              | Tồn đọng                                    |
-| ------------------------------------------------ | ---------------------------------------- | --------------: | ---------------------------------------------------------- | ------------------------------------------- |
-| 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ | T04, T05 chờ công ty; T06 chờ đầu mối duyệt |
-| 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Chưa bắt đầu                             |             0/6 | Chưa có                                                    | Chưa thực hiện                              |
-| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Chưa bắt đầu                             |             0/7 | Chưa có                                                    | Chưa thực hiện                              |
-| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Chưa bắt đầu                             |             0/6 | Chưa có                                                    | Chưa thực hiện                              |
-| 4 — Giao diện chung và trang mẫu Sự kiện         | Chưa bắt đầu                             |             0/6 | Chưa có                                                    | Chưa thực hiện                              |
-| 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Chưa bắt đầu                             |             0/5 | Chưa có                                                    | Chưa thực hiện                              |
-| 6 — Sự kiện, Tin tức và Thư viện ảnh             | Chưa bắt đầu                             |             0/6 | Chưa có                                                    | Chưa thực hiện                              |
-| 7 — Liên hệ và form tư vấn                       | Chưa bắt đầu                             |             0/6 | Chưa có                                                    | Chưa thực hiện                              |
-| 8 — Module đặt vé bản khung                      | Chưa bắt đầu                             |             0/7 | Chưa có                                                    | Chưa thực hiện                              |
-| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Chưa bắt đầu                             |             0/6 | Chưa có                                                    | Chưa thực hiện                              |
-| 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu                             |             0/6 | Chưa có                                                    | Chưa thực hiện                              |
-| 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu                             |             0/7 | Chưa có                                                    | Chưa thực hiện                              |
+| Phase                                            | Trạng thái   | Task hoàn thành | Kết quả chính                                              | Tồn đọng                                    |
+| ------------------------------------------------ | ------------ | --------------: | ---------------------------------------------------------- | ------------------------------------------- |
+| 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Bị chặn      |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ | T04, T05 chờ công ty; T06 chờ đầu mối duyệt |
+| 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Chưa bắt đầu |             0/6 | Chưa có                                                    | Chưa thực hiện                              |
+| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Chưa bắt đầu |             0/7 | Chưa có                                                    | Chưa thực hiện                              |
+| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Chưa bắt đầu |             0/6 | Chưa có                                                    | Chưa thực hiện                              |
+| 4 — Giao diện chung và trang mẫu Sự kiện         | Chưa bắt đầu |             0/6 | Chưa có                                                    | Chưa thực hiện                              |
+| 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Chưa bắt đầu |             0/5 | Chưa có                                                    | Chưa thực hiện                              |
+| 6 — Sự kiện, Tin tức và Thư viện ảnh             | Chưa bắt đầu |             0/6 | Chưa có                                                    | Chưa thực hiện                              |
+| 7 — Liên hệ và form tư vấn                       | Chưa bắt đầu |             0/6 | Chưa có                                                    | Chưa thực hiện                              |
+| 8 — Module đặt vé bản khung                      | Chưa bắt đầu |             0/7 | Chưa có                                                    | Chưa thực hiện                              |
+| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Chưa bắt đầu |             0/6 | Chưa có                                                    | Chưa thực hiện                              |
+| 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu |             0/6 | Chưa có                                                    | Chưa thực hiện                              |
+| 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu |             0/7 | Chưa có                                                    | Chưa thực hiện                              |
 
 ## 2. Quy tắc cập nhật và đối soát
 
@@ -80,7 +80,7 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 
 ### Phase 0 — Kiểm kê website cũ và chuẩn bị dữ liệu
 
-**Trạng thái:** Hoàn thành kỹ thuật — chờ nội dung/duyệt.  
+**Trạng thái:** Bị chặn.  
 **Bắt đầu:** 18/12/2026 13:44 (Asia/Bangkok, UTC+07:00).  
 **Kết thúc:** Kỹ thuật 18/12/2026 14:22 (Asia/Bangkok, UTC+07:00); chờ duyệt.  
 **Mục tiêu:** Có đủ dữ liệu website cũ, ma trận trang mới, danh sách dữ liệu công ty cần cung cấp.  
@@ -91,7 +91,7 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
   - Công việc: Dùng công cụ `C:\asp\redriver-cong-cu-cao` cào `redriver-entertainment.com.vn` qua http (HTTPS hết hạn): HTML, chữ, ảnh,
   - Trạng thái: Hoàn thành.
   - Kết quả: Dữ liệu ngoài Git ở `C:\asp\redriver-entertainment-du-lieu-cu` (trích phần RE của bản cào 03/12/2026: 13 trang, 3 URL lỗi, 3 URL bỏ qua, 59 ảnh; bổ sung 18/12: kiểm tra lại URL, HTML trang Đặt vé và Đăng nhập bằng GET; `url-cu.txt` 19 URL). Chỉ dẫn [du-lieu-website-cu.md](docs/phase-0/du-lieu-website-cu.md).
-  - Bằng chứng: `kiem-tra-lai-18-12.txt` (13 URL 200, 3 lỗi như 03/12, 8 bài); `node scripts/check-phase-0.mjs --url-list …\url-cu.txt` ĐẠT 18/12 14:20; quét dữ liệu cá nhân 0 kết quả.
+  - Bằng chứng: `kiem-tra-lai-18-12.txt` (13 URL của 03/12 vẫn 200, 3 URL lỗi cũ vẫn lỗi, 8 bài; thêm `/intro/dat-ve.ticket`, `/login` 200 và `/page/dat-ve.ticket` 500); `node scripts/check-phase-0.mjs --url-list …\url-cu.txt` ĐẠT 18/12 14:20; quét dữ liệu cá nhân 0 kết quả.
   - Tồn đọng: Không cào lại toàn bộ (website không đổi); cào lại phần RE nếu website cũ đổi trước Phase 9.
 - [x] **P00-T02 — Lập ma trận trang mới**
   - Công việc: Liệt kê trang cố định, trang động (sự kiện, bài viết, album), URL, section, ảnh, nguồn nội dung, người xác nhận, trạng thái.
@@ -102,7 +102,7 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 - [x] **P00-T03 — Kiểm kê nội dung, ảnh và video website cũ**
   - Công việc: Phân loại giữ, viết lại, gộp, loại bỏ; ghi ngày xuất bản bài cũ; đánh giá ảnh dùng được/cần chỉnh/cần chụp lại; lập bảng thuật ngữ Việt–Anh (tên menu, không gian, loại sự kiện, trạng thái vé).
   - Trạng thái: Hoàn thành.
-  - Kết quả: [Kiểm kê](docs/phase-0/kiem-ke-website-cu.md) mục 1–3: 14 phát hiện, phân loại 19 URL cũ (8 bài mẫu cùng ngày nhập 20/02/2025, đề xuất loại), ảnh theo mức A/B/C/D (59 file, 15 mức A), bản EN có sẵn bên redriverco, bảng thuật ngữ Việt–Anh 36 mục.
+  - Kết quả: [Kiểm kê](docs/phase-0/kiem-ke-website-cu.md) mục 1–3: 14 phát hiện, phân loại 19 URL cũ (8 bài mẫu cùng ngày nhập 20/02/2025, đề xuất loại), ảnh theo mức A/B/C/D (59 file, 15 mức A, liệt kê số từng mức), 1 video YouTube (chỉ ID), bản EN có sẵn bên redriverco, bảng thuật ngữ Việt–Anh 36 mục.
   - Bằng chứng: `check-phase-0` ĐẠT: thuật ngữ đủ 6 mục menu, 5 trạng thái vé, cột tiếng Anh không trống; đọc lại không thấy tên người.
   - Tồn đọng: Thuật ngữ là đề xuất, chờ người hiệu đính (DL-26); quyền dùng ảnh chờ DL-23.
 - [ ] **P00-T04 — Chuẩn hóa dữ liệu thương hiệu và liên hệ**
@@ -740,7 +740,7 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 
 - Thời gian bắt đầu: 18/12/2026 13:44 (Asia/Bangkok, UTC+07:00).
 - Thời gian kết thúc: kỹ thuật 18/12/2026 14:22 (Asia/Bangkok, UTC+07:00); chờ duyệt.
-- Trạng thái: Hoàn thành kỹ thuật — chờ nội dung/duyệt.
+- Trạng thái: Bị chặn — phần kỹ thuật xong; theo đặc tả mục 4, phase chỉ sang “Hoàn thành kỹ thuật — chờ nội dung/duyệt” khi P00-T06 có tên đầu mối duyệt.
 
 **Công việc đã hoàn thành:** P00-T01, P00-T02, P00-T03. P00-T04, P00-T05, P00-T06 đã lập đủ bảng, bị chặn chờ xác nhận.
 
@@ -768,7 +768,8 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 
 **Thay đổi so với kế hoạch:** Không đổi baseline (74 task). Cách làm đổi theo đặc tả mục 7: giữ dữ liệu và hồ sơ của phiên khác, gộp file (kiểm kê gộp T03–T05; chuyển URL và dữ liệu chờ gộp T06).  
 **Nội dung cần người dùng xem:** [kiểm kê](docs/phase-0/kiem-ke-website-cu.md) mục 1, [ma trận](docs/phase-0/ma-tran-trang.md), [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).  
-**Bước tiếp theo:** Duyệt Phase 0; Phase 1 (cần DL-01, DL-02, DL-10 trước khi chốt thiết kế) và Phase 2 có thể bắt đầu, mỗi phase một phiên riêng.
+**Đính chính sau review cuối (18/12/2026 14:40):** trạng thái phase ghi lại là Bị chặn (trước ghi “Hoàn thành kỹ thuật — chờ nội dung/duyệt” trái đặc tả mục 4); bổ sung video và số ảnh mức D vào kiểm kê; DL-24 sửa 4 video thành 1; ma trận sửa 4/13 thành 3/13 trang có nguồn nháp; bằng chứng kiểm tra lại URL ghi đúng file.  
+**Bước tiếp theo:** Duyệt Phase 0 và nêu đầu mối duyệt (đủ điều kiện “Hoàn thành kỹ thuật — chờ nội dung/duyệt”); Phase 1 (cần DL-01, DL-02, DL-10 trước khi chốt thiết kế) và Phase 2 có thể bắt đầu, mỗi phase một phiên riêng.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 

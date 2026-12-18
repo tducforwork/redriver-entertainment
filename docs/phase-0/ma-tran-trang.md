@@ -56,7 +56,7 @@ Slug trang không gian là đề xuất; chốt cùng danh sách không gian (P0
 ## 5. Tổng hợp
 
 - 13 trang cố định × 2 ngôn ngữ; 3 loại trang động; 5 trang hệ thống/chức năng.
-- 4/13 trang cố định có nguồn nháp một phần; 5 trang chờ công ty; 3 trang sinh tự động; 2 trang soạn mới. Không trang nào
+- 3/13 trang cố định có nguồn nháp một phần; 5 trang chờ công ty; 3 trang sinh tự động; 2 trang soạn mới. Không trang nào
   có nguồn tiếng Anh trên website cũ.
 - Trang chặn ra mắt nếu thiếu dữ liệu công ty: Hội trường lớn (sức chứa), Liên hệ (địa chỉ, hotline, email), Chính sách
   bảo mật và Điều khoản (pháp lý). Các trang còn lại dựng được với section tự ẩn khi trống.

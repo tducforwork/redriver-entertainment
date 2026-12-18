@@ -67,7 +67,7 @@ trận trang](ma-tran-trang.md) mục 2 (TR) hoặc task. Không công bố dữ
 | DL-21 | Chính sách bảo mật (gồm dữ liệu đặt vé) và điều khoản sử dụng, người duyệt pháp lý                                | P09-T03; TR 12, 13                | Chưa giao       | Trước Phase 9  | Chưa gửi   |
 | DL-22 | Danh sách đối tác được công bố và quyền dùng logo (23 logo trên website cũ không dùng)                            | Trang chủ, Giới thiệu             | Chưa giao       | Trước Phase 9  | Chưa gửi   |
 | DL-23 | Quyền dùng ảnh website cũ (#82–#110) và lịch chụp ảnh mới: Phòng VIP, Quầy bar, thiết bị, sảnh, lối vào           | P09-T02; TR 4–7, 11               | Chưa giao       | Trước Phase 9  | Chưa gửi   |
-| DL-24 | File gốc 4 video YouTube trên trang chủ cũ (chỉ có ID, chưa tải)                                                  | Trang chủ                         | Chưa giao       | Trước Phase 9  | Chưa gửi   |
+| DL-24 | File gốc video YouTube `trg6feWwnxA` trên trang chủ cũ (1 video, dùng chung với redriverco; chỉ có ID, chưa tải)  | Trang chủ                         | Chưa giao       | Trước Phase 9  | Chưa gửi   |
 | DL-25 | Xác nhận bỏ 8 bài cũ, hoặc dữ kiện thật để viết lại                                                               | P09-T01; bảng chuyển URL          | Chưa giao       | Trước Phase 9  | Chưa gửi   |
 | DL-26 | Người dịch/hiệu đính tiếng Anh; duyệt bảng thuật ngữ (kiểm kê mục 3.4)                                            | P00-T03; P09-T01                  | Chưa giao       | Trước Phase 3  | Chưa gửi   |
 | DL-27 | Người vận hành: quản trị, người duyệt, biên tập, người nhận tư vấn, quản lý vé, xem đơn vé                        | P03-T05; P07-T05; P08-T06         | Chưa giao       | Trước Phase 3  | Chưa gửi   |

@@ -24,7 +24,7 @@ sửa đường dẫn ở file này.
 
 **Vì sao không cào lại toàn bộ:** công cụ cào của redriverco đã cào website này ngày 03/12/2026 cùng hai website khác,
 có bước che dữ liệu cá nhân và phân loại ảnh thủ công. Kiểm tra lại ngày 18/12/2026 cho thấy website không đổi về cấu trúc:
-cùng 13 URL trả 200, cùng 3 URL lỗi, cùng 8 bài viết (mục 5). Cào lại sẽ cho cùng nội dung nhưng mất phần phân loại đã
+13 URL của bản 03/12 vẫn trả 200, 3 URL lỗi cũ vẫn lỗi, cùng 8 bài viết; các URL bản 03/12 bỏ qua cho kết quả `/intro/dat-ve.ticket` và `/login` trả 200, `/page/dat-ve.ticket` trả 500 (mục 5). Cào lại sẽ cho cùng nội dung nhưng mất phần phân loại đã
 làm. Nếu website cũ thay đổi trước khi chuyển dữ liệu (Phase 9), cào lại phần `RE` và ghi đính chính ở file này.
 
 ## 3. Thứ tự đọc để đỡ tốn dung lượng

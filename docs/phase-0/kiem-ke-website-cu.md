@@ -90,6 +90,10 @@ có đồng ý.
 **Ảnh mức C** (#99, #102, #109): lounge/quầy bar chưa rõ nguồn, nghi ảnh kho.  
 **Ảnh mức D**: ảnh kho, ảnh có logo kênh khác, ảnh vé concert, toàn bộ logo đối tác và ảnh nền giao diện — không dùng.
 
+Số ảnh mức D (35): #86, #87, #91, #96, #98, #108, #110 (ảnh nội dung); #136, #140–#166 (giao diện, logo đối tác, logo bên thứ ba).
+
+**Video:** trang chủ RE có 1 video YouTube `trg6feWwnxA` trong mã trang (không phải khung nhúng thấy được), dùng chung với redriverco.com; chỉ ghi ID, chưa tải. Đánh giá: không dùng cho đến khi có file gốc và quyền dùng ([DL-24](chuyen-url-va-du-lieu-cho.md)). Ba ID YouTube khác trong dữ liệu redriverco không xuất hiện trên website RE.
+
 Ảnh mảng sự kiện trên redriverco.com: #4 (mức A, bàn tiệc ngọt), #30 (mức A, sân khấu sự kiện), #5, #8 (mức B, đám cưới
 có người), #7, #23 (mức C).
 
