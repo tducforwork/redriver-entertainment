@@ -7,7 +7,9 @@
   "scripts": {
     "format:web": "prettier --write .",
     "format:web:check": "prettier --check .",
-    "check:tracking": "node scripts/check-tracking.mjs"
+    "check:tracking": "node scripts/check-tracking.mjs",
+    "check:phase-0": "node scripts/check-phase-0.mjs",
+    "test:phase-0": "node --test scripts/check-phase-0.test.mjs"
   },
   "devDependencies": {
     "@prettier/plugin-xml": "3.4.2",
