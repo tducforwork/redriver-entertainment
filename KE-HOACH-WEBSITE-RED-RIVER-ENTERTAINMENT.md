@@ -1,7 +1,7 @@
 # Kế hoạch xây dựng website Red River Entertainment
 
 **Stack:** Umbraco CMS — C# — ASP.NET Core MVC — Razor Views — EF Core — SQL Server — Windows Server/IIS  
-**Ngôn ngữ:** Tiếng Việt; cấu trúc sẵn sàng bật tiếng Anh.  
+**Ngôn ngữ:** Tiếng Việt và tiếng Anh; mặc định tiếng Việt (như redriverco).  
 **Phạm vi:** Website giới thiệu mảng sự kiện, tin tức, sự kiện, form tư vấn và module đặt vé ở mức khung (base).  
 **Dự án anh em:** Website tập đoàn redriverco (thư mục `C:\asp\redriver-website`) — nguồn kế thừa phong cách, header, layout,
 form tư vấn, quy trình và công cụ.
@@ -131,29 +131,33 @@ Trang quản lý đặt vé `/quan-ly-ve` là khu quản trị, không nằm tro
 
 ### 2.2. Ngôn ngữ và đường dẫn
 
-- Tiếng Việt, đặt ở gốc tên miền, không có tiền tố ngôn ngữ.
-- Cấu trúc nội dung và nhãn giao diện (Dictionary) làm sẵn để bật tiếng Anh sau này ở `/en` mà không đổi URL tiếng Việt.
-- Slug cố định bằng tiếng Anh, thống nhất với redriverco.
+Như redriverco mục 2.2:
 
-| Trang                | Đường dẫn                |
-| -------------------- | ------------------------ |
-| Trang chủ            | `/`                      |
-| Giới thiệu           | `/about`                 |
-| Không gian & Dịch vụ | `/spaces`                |
-| Trang không gian     | `/spaces/{slug}`         |
-| Sự kiện              | `/events`                |
-| Chi tiết sự kiện     | `/events/{slug}`         |
-| Tin tức              | `/news`                  |
-| Bài viết             | `/news/{slug}`           |
-| Thư viện ảnh         | `/gallery`               |
-| Album                | `/gallery/{slug}`        |
-| Liên hệ              | `/contact`               |
-| Chính sách bảo mật   | `/privacy`               |
-| Điều khoản sử dụng   | `/terms`                 |
-| Quản lý đặt vé       | `/quan-ly-ve` (quản trị) |
+- Hai ngôn ngữ đầy đủ: tiếng Việt và tiếng Anh; tiếng Việt mặc định.
+- Tiền tố URL `/vi` và `/en`; truy cập tên miền gốc chuyển về `/vi`.
+- Đổi ngôn ngữ mở đúng trang, sự kiện, bài viết và giữ bộ lọc tương ứng.
+- Slug cố định bằng tiếng Anh, giống nhau ở hai ngôn ngữ, thống nhất với redriverco.
+- Nhãn giao diện, nút, thông báo, email và trang hệ thống có đủ hai ngôn ngữ (Dictionary).
 
-**Mặc định tạm:** chỉ tiếng Việt. Nếu công ty cần tiếng Anh ngay, chuyển sang mô hình `/vi`, `/en` như redriverco và ghi
-thay đổi phạm vi trong nhật ký.
+| Trang (sau tiền tố)  | Đường dẫn         |
+| -------------------- | ----------------- |
+| Trang chủ            | `/`               |
+| Giới thiệu           | `/about`          |
+| Không gian & Dịch vụ | `/spaces`         |
+| Trang không gian     | `/spaces/{slug}`  |
+| Sự kiện              | `/events`         |
+| Chi tiết sự kiện     | `/events/{slug}`  |
+| Tin tức              | `/news`           |
+| Bài viết             | `/news/{slug}`    |
+| Thư viện ảnh         | `/gallery`        |
+| Album                | `/gallery/{slug}` |
+| Liên hệ              | `/contact`        |
+| Chính sách bảo mật   | `/privacy`        |
+| Điều khoản sử dụng   | `/terms`          |
+
+Khu quản lý đặt vé `/quan-ly-ve` nằm ngoài tiền tố ngôn ngữ, giao diện tiếng Việt, dành cho nhân viên.
+
+Quyết định 18/12/2026: website có tiếng Anh ngay từ bản đầu (thay cho mặc định tạm “chỉ tiếng Việt” trước đó).
 
 <a id="header"></a>
 
@@ -164,11 +168,12 @@ duyệt). Chỉ thay nội dung:
 
 **Desktop**
 
-- Logo bên trái, nhấn về Trang chủ.
-- Menu chính ở giữa, in hoa cỡ nhỏ, giãn chữ: **Giới thiệu · Không gian & Dịch vụ · Sự kiện · Tin tức · Thư viện ảnh**.
+- Logo bên trái, nhấn về Trang chủ của ngôn ngữ hiện tại.
+- Menu chính ở giữa, in hoa cỡ nhỏ, giãn chữ: **Giới thiệu · Không gian & Dịch vụ · Sự kiện · Tin tức · Thư viện ảnh**
+  (EN: About · Spaces & Services · Events · News · Gallery — chốt tên tiếng Anh ở P00-T03).
 - Nút “Liên hệ” bên phải.
-- Dải phụ mảnh phía trên, trôi đi khi cuộn: hotline đã xác nhận, liên kết “Red River Corporation” về redriverco. Vị trí bộ
-  chọn `VI / EN` giữ trong markup, ẩn cho đến khi bật tiếng Anh.
+- Dải phụ mảnh phía trên, trôi đi khi cuộn: hotline đã xác nhận, liên kết “Red River Corporation” về redriverco (đúng ngôn
+  ngữ đang xem) và bộ chọn `VI / EN` như redriverco.
 - “Không gian & Dịch vụ” mở bảng menu rộng toàn màn hình như redriverco: cột tên nhóm có nút vào trang tổng quan, danh sách
   trang không gian, ảnh lớn đổi theo mục đang trỏ hoặc focus; phần trang phía sau làm tối.
 - “Sự kiện” là liên kết thường (không mở bảng menu) ở bản đầu.
@@ -179,7 +184,7 @@ duyệt). Chỉ thay nội dung:
 
 **Mobile**
 
-- Logo và nút mở menu; không có dải phụ. Hotline nằm trong menu.
+- Logo và nút mở menu; không có dải phụ. Hotline và bộ chọn `VI / EN` nằm trong menu.
 - Menu dạng bảng phủ, nhóm “Không gian & Dịch vụ” mở/thu được.
 - Khóa cuộn nền khi menu mở; đóng bằng nút đóng hoặc Escape, trả focus về nút mở; vùng nhấn tối thiểu 44px.
 
@@ -320,7 +325,7 @@ Khối “Vé” trong trang sự kiện, theo trạng thái:
 3. Tạo đơn có mã (ví dụ `RRE-24A7KQ`), trạng thái “Mới”.
 4. Hiển thị trang xác nhận với mã đơn, tổng tiền và hướng dẫn thanh toán do công ty cấu hình (ví dụ chuyển khoản, nhân viên
    gọi lại).
-5. Gửi email xác nhận cho khách và email thông báo cho người phụ trách.
+5. Gửi email xác nhận cho khách theo ngôn ngữ khách đã đặt, và email thông báo tiếng Việt cho người phụ trách.
 6. Nhân viên xử lý tiếp trong trang quản lý: liên hệ, xác nhận thanh toán, hủy.
 
 Không thanh toán trực tuyến, không chọn ghế trên sơ đồ, không vé QR ở bản khung. Không tái sử dụng ví Heovang của website cũ
@@ -372,6 +377,7 @@ Trang chủ, Sự kiện và Liên hệ.
 | Frontend      | HTML, CSS, TypeScript, build bằng esbuild như redriverco          |
 | Database      | Microsoft SQL Server — một database cho Umbraco và các bảng riêng |
 | Nội dung      | Umbraco Backoffice, Media Library, uSync                          |
+| Hai ngôn ngữ  | Umbraco Language Variants và Dictionary, như redriverco           |
 | Form tư vấn   | Tái dùng module tư vấn của redriverco (controller, bảng, email)   |
 | Đặt vé        | ASP.NET Core MVC + EF Core, project riêng trong solution          |
 | Gửi thông báo | SMTP, hàng đợi email có thử lại                                   |
@@ -437,6 +443,13 @@ vé có giao dịch và lịch sử thay đổi.
 Dùng Compositions cho SEO, banner mở đầu, liên hệ cuối trang; Block List với Element Types giới hạn. Không có trình dựng
 trang tự do.
 
+**Hai ngôn ngữ** (như redriverco mục 4.5):
+
+- Một content node có biến thể Việt–Anh; tiêu đề, mô tả, nội dung, chú thích, SEO thay đổi theo ngôn ngữ.
+- Ngày giờ, địa điểm, chế độ vé, ảnh poster và quan hệ dữ liệu dùng chung giữa hai ngôn ngữ.
+- Cấu hình `/vi`, `/en` bằng culture và hostname; Dictionary cho nhãn giao diện, nút, thông báo.
+- Hai ngôn ngữ đặt là bắt buộc, Umbraco kiểm tra đủ trước lần xuất bản đầu; sau đó mỗi biến thể lưu nháp riêng.
+
 ### 4.5. Cây nội dung
 
 ```text
@@ -467,13 +480,13 @@ Biên tập viên không xem được dữ liệu đơn vé.
 
 **Bảng dữ liệu** (EF Core, migration riêng, schema SQL `ticketing`):
 
-| Bảng            | Trường chính                                                                                                                            |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `TicketEvents`  | Id, ContentKey (GUID node Umbraco), Trạng thái bán, Mở bán từ, Đóng bán lúc, Tối đa vé mỗi đơn, Hướng dẫn thanh toán                    |
-| `TicketTiers`   | Id, TicketEventId, Tên, Mô tả, Giá (VND, số nguyên), Số lượng, Thứ tự, Đang dùng                                                        |
-| `Bookings`      | Id, Mã đơn, TicketEventId, Họ tên, Điện thoại, Email, Ghi chú, Tổng tiền, Trạng thái, Nguồn, Mã chống gửi trùng, Thời điểm tạo/cập nhật |
-| `BookingItems`  | Id, BookingId, TicketTierId, Số lượng, Đơn giá tại thời điểm đặt                                                                        |
-| `BookingEvents` | Lịch sử: BookingId, Trạng thái cũ/mới, Người thao tác, Ghi chú, Thời điểm                                                               |
+| Bảng            | Trường chính                                                                                                                                              |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `TicketEvents`  | Id, ContentKey (GUID node Umbraco), Trạng thái bán, Mở bán từ, Đóng bán lúc, Tối đa vé mỗi đơn, Hướng dẫn thanh toán VI/EN                                |
+| `TicketTiers`   | Id, TicketEventId, Tên VI/EN, Mô tả VI/EN, Giá (VND, số nguyên), Số lượng, Thứ tự, Đang dùng                                                              |
+| `Bookings`      | Id, Mã đơn, TicketEventId, Họ tên, Điện thoại, Email, Ghi chú, Tổng tiền, Trạng thái, Ngôn ngữ (vi/en), Nguồn, Mã chống gửi trùng, Thời điểm tạo/cập nhật |
+| `BookingItems`  | Id, BookingId, TicketTierId, Số lượng, Đơn giá tại thời điểm đặt                                                                                          |
+| `BookingEvents` | Lịch sử: BookingId, Trạng thái cũ/mới, Người thao tác, Ghi chú, Thời điểm                                                                                 |
 
 Trạng thái đơn: Mới → Đã liên hệ → Đã thanh toán; hoặc Đã hủy. Có cột dự phòng phương thức và mã tham chiếu thanh toán để
 mở rộng.
@@ -491,7 +504,7 @@ mở rộng.
 **Endpoint công khai**
 
 - `GET` trang sự kiện: Razor đọc hạng vé và vé còn qua service.
-- `POST /events/{slug}/booking`: tạo đơn, chuyển đến trang xác nhận.
+- `POST /{vi|en}/events/{slug}/booking`: tạo đơn, ghi ngôn ngữ, chuyển đến trang xác nhận cùng ngôn ngữ.
 - Trang xác nhận chỉ hiện chi tiết đơn khi có mã đơn kèm token ngẫu nhiên trong URL; không liệt kê đơn theo mã đoán được.
 
 **Khu quản lý `/quan-ly-ve`** (MVC Area, Razor, giao diện đơn giản dùng CSS nền của dự án):
@@ -518,12 +531,13 @@ Mới/Đang xử lý/Đã hoàn tất/Spam). Người nhận email cấu hình t
 ### 4.9. Ảnh, tìm kiếm, SEO và chuyển URL cũ
 
 - Media Library: thư mục theo sự kiện, không gian, album, tin tức; mỗi ảnh có chú thích, văn bản thay thế, điểm lấy nét.
-- Examine cho tìm kiếm tin tức, hỗ trợ tiếng Việt có dấu và không dấu.
-- SEO như redriverco mục 4.9; dữ liệu có cấu trúc gồm Organization, BreadcrumbList, Article và **Event** (có `offers` khi
-  đang bán vé).
-- Chuyển hướng 301 từ URL cũ: `/intro/gioi-thieu.introduce` → `/about`, `/intro/dich-vu.services` → `/spaces`,
-  `/intro/tin-tuc.news` → `/news`, `/intro/dat-ve.ticket` → `/events`, `/intro/lien-he.contact_company` → `/contact`;
-  `/login` trả 410; bài cũ còn giá trị chuyển sang `/news/{slug}`. Danh sách đầy đủ lập ở Phase 0.
+- Examine cho tìm kiếm tin tức, tách theo ngôn ngữ, hỗ trợ tiếng Việt có dấu và không dấu.
+- SEO như redriverco mục 4.9: canonical, `hreflang` vi/en, sitemap hai ngôn ngữ, robots; dữ liệu có cấu trúc gồm
+  Organization, BreadcrumbList, Article và **Event** (có `offers` khi đang bán vé).
+- Chuyển hướng 301 từ URL cũ (website cũ chỉ có tiếng Việt): `/intro/gioi-thieu.introduce` → `/vi/about`,
+  `/intro/dich-vu.services` → `/vi/spaces`, `/intro/tin-tuc.news` → `/vi/news`, `/intro/dat-ve.ticket` → `/vi/events`,
+  `/intro/lien-he.contact_company` → `/vi/contact`; `/login` trả 410; bài cũ còn giá trị chuyển sang `/vi/news/{slug}`.
+  Danh sách đầy đủ lập ở Phase 0.
 
 ### 4.10. Hiệu năng, triển khai và vận hành
 
@@ -574,8 +588,10 @@ Vì kế thừa nhiều từ redriverco, Phase 1, 2 và 4 chủ yếu là sao ch
 | Vận hành           | Người quản trị, người duyệt, người nhận tư vấn, người quản lý vé                    |
 | Hạ tầng            | Tên miền, chứng chỉ HTTPS, Windows Server/IIS, SQL Server, SMTP                     |
 | Chính sách         | Bảo mật (gồm dữ liệu đặt vé), điều khoản, chính sách hủy/đổi vé                     |
+| Tiếng Anh          | Người dịch/hiệu đính bản tiếng Anh, bảng thuật ngữ, tên tiếng Anh của không gian    |
 
-Không tự bịa sức chứa, số liệu, nghệ sĩ, giá vé hoặc đối tác để lấp chỗ trống.
+Không tự bịa sức chứa, số liệu, nghệ sĩ, giá vé hoặc đối tác để lấp chỗ trống. Website cũ không có tiếng Anh, nên toàn bộ
+nội dung tiếng Anh phải viết mới: biên tập tiếng Việt trước, rồi dịch và hiệu đính tiếng Anh.
 
 ### 5.4. Tiêu chuẩn hoàn thành
 
@@ -583,7 +599,8 @@ Website được nghiệm thu khi:
 
 - Mọi file tạo/sửa đã format theo mục 4.11, kiểm tra định dạng đạt.
 - Header, footer và hệ thống giao diện nhất quán với redriverco; biến thể nền tối được duyệt.
-- Đủ trang và chức năng ở mục 2–3 bằng tiếng Việt; nhân viên cập nhật được qua Backoffice mà không sửa mã.
+- Đủ trang và chức năng ở mục 2–3 bằng hai ngôn ngữ, chuyển ngôn ngữ đúng trang; nhân viên cập nhật được qua Backoffice
+  mà không sửa mã.
 - Sự kiện tự chuyển “Đã tổ chức”; đếm ngược không hiện khi đã qua.
 - Đặt chỗ không bán vượt số lượng khi đặt đồng thời; đơn được lưu, gửi email và xử lý được ở `/quan-ly-ve`.
 - Yêu cầu tư vấn được lưu, thông báo và theo dõi.
@@ -593,4 +610,5 @@ Website được nghiệm thu khi:
 
 **Các mặc định đã chốt (18/12/2026):** Umbraco + MVC trong một ứng dụng; module đặt vé là project riêng dùng EF Core; header
 giống redriverco, menu riêng; kế thừa hệ thống thiết kế redriverco và thêm biến thể nền tối; giữ khung 12 phase như
-redriverco. **Mặc định tạm, chờ chốt:** chỉ tiếng Việt; tên thương hiệu; danh sách không gian.
+redriverco; tiếng Việt mặc định và tiếng Anh đầy đủ, URL `/vi`, `/en` (chốt 18/12/2026). **Mặc định tạm, chờ chốt:** tên
+thương hiệu; danh sách không gian.

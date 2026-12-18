@@ -6,7 +6,7 @@
 - **Phase đang thực hiện:** Chưa bắt đầu phase nào.
 - **Task đang làm:** Không có.
 - **Kết quả mới nhất:** Bộ tài liệu khởi tạo theo khuôn dự án redriverco; 74 task, 12 phase.
-- **Vấn đề ảnh hưởng tiến độ:** Website cũ hết hạn chứng chỉ HTTPS (cào qua http). Chưa chốt tên thương hiệu, tiếng Anh và danh sách không gian.
+- **Vấn đề ảnh hưởng tiến độ:** Website cũ hết hạn chứng chỉ HTTPS (cào qua http). Chưa chốt tên thương hiệu và danh sách không gian (tiếng Anh đã chốt: có, theo CR-001). Website cũ không có tiếng Anh, toàn bộ bản tiếng Anh phải viết mới.
 - **Tiếp theo:** Phase 0, bắt đầu từ P00-T01 (cào dữ liệu website cũ bằng công cụ của redriverco).
 - **Nội dung cần người dùng xem:** [Kế hoạch website](KE-HOACH-WEBSITE-RED-RIVER-ENTERTAINMENT.md), [Kế hoạch triển khai](KE-HOACH-TRIEN-KHAI.md).
 - **Hoàn thành website:** 0/74 task.
@@ -100,7 +100,7 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
   - Bằng chứng: Chưa có.
   - Tồn đọng: Chưa thực hiện.
 - [ ] **P00-T03 — Kiểm kê nội dung, ảnh và video website cũ**
-  - Công việc: Phân loại giữ, viết lại, gộp, loại bỏ; ghi ngày xuất bản bài cũ; đánh giá ảnh dùng được/cần chỉnh/cần chụp lại.
+  - Công việc: Phân loại giữ, viết lại, gộp, loại bỏ; ghi ngày xuất bản bài cũ; đánh giá ảnh dùng được/cần chỉnh/cần chụp lại; lập bảng thuật ngữ Việt–Anh (tên menu, không gian, loại sự kiện, trạng thái vé).
   - Trạng thái: Chưa làm.
   - Kết quả: Chưa có.
   - Bằng chứng: Chưa có.
@@ -256,7 +256,7 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
   - Bằng chứng: Chưa có.
   - Tồn đọng: Chưa thực hiện.
 - [ ] **P03-T04 — Cấu hình ngôn ngữ**
-  - Công việc: Tiếng Việt mặc định ở gốc tên miền; Dictionary cho nhãn giao diện; ghi cách bật `/en` khi cần.
+  - Công việc: Việt–Anh như redriverco: `/vi`, `/en`, gốc tên miền chuyển về `/vi`, hai ngôn ngữ bắt buộc trước lần xuất bản đầu; Dictionary cho nhãn giao diện, nút, thông báo.
   - Trạng thái: Chưa làm.
   - Kết quả: Chưa có.
   - Bằng chứng: Chưa có.
@@ -310,7 +310,7 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
   - Bằng chứng: Chưa có.
   - Tồn đọng: Chưa thực hiện.
 - [ ] **P04-T05 — Kiểm tra luồng xuất bản**
-  - Công việc: Sửa trong Backoffice phản ánh đúng trên trang; bản nháp không lộ.
+  - Công việc: Sửa trong Backoffice phản ánh đúng trên trang ở cả hai ngôn ngữ; bộ chọn VI/EN mở đúng trang; bản nháp không lộ.
   - Trạng thái: Chưa làm.
   - Kết quả: Chưa có.
   - Bằng chứng: Chưa có.
@@ -496,7 +496,7 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
   - Bằng chứng: Chưa có.
   - Tồn đọng: Chưa thực hiện.
 - [ ] **P08-T05 — Email xác nhận và thông báo**
-  - Công việc: Email cho khách và người phụ trách qua hàng đợi dùng chung; mẫu email có mã đơn, chi tiết và hướng dẫn thanh toán.
+  - Công việc: Email cho khách theo ngôn ngữ đặt (VI/EN) và cho người phụ trách (VI) qua hàng đợi dùng chung; mẫu email có mã đơn, chi tiết và hướng dẫn thanh toán.
   - Trạng thái: Chưa làm.
   - Kết quả: Chưa có.
   - Bằng chứng: Chưa có.
@@ -526,7 +526,7 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 **Tiêu chí:** [Xem kế hoạch Phase 9](KE-HOACH-TRIEN-KHAI.md#phase-9).
 
 - [ ] **P09-T01 — Nhập nội dung**
-  - Công việc: Trang cố định, không gian, sự kiện, bài cũ còn giá trị (giữ ngày xuất bản), album.
+  - Công việc: Trang cố định, không gian, sự kiện, bài cũ còn giá trị (giữ ngày xuất bản), album; tiếng Việt trước, sau đó bản dịch tiếng Anh đã hiệu đính.
   - Trạng thái: Chưa làm.
   - Kết quả: Chưa có.
   - Bằng chứng: Chưa có.
@@ -692,6 +692,21 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 **Chưa chạy:** Build/test website vì chưa có mã nguồn.  
 **Tiếp theo:** P00-T01.
 
+### 18/12/2026 11:48:12 (Asia/Bangkok, UTC+07:00) — CR-001 — Thêm tiếng Anh từ bản đầu
+
+**Phân loại:** Thay đổi phạm vi theo yêu cầu người dùng trong chat; không phải task hoàn thành.
+
+**Công việc thực hiện:**
+
+- Người dùng chốt website có cả tiếng Anh. Thay mặc định tạm “chỉ tiếng Việt” ở INIT-001 (mục trên giữ nguyên làm lịch sử).
+- Cập nhật kế hoạch website: mục 2.2 (`/vi`, `/en`, gốc chuyển về `/vi`), 2.3 (bộ chọn VI/EN hiện trên header), 3.5 (email theo ngôn ngữ), 4.1, 4.4 (Language Variants), 4.7 (hạng vé, hướng dẫn thanh toán VI/EN; đơn lưu ngôn ngữ; endpoint có tiền tố ngôn ngữ), 4.9 (`hreflang`, 301 về `/vi/…`), 5.3, 5.4 và mặc định đã chốt.
+- Cập nhật kế hoạch phase, không đổi mã task: P00-T03, P03-T04, P04-T05, P08-T05, P09-T01, phạm vi mục 1 và tiêu chí Phase 1; checklist tương ứng trong nhật ký.
+
+**Ảnh hưởng:** Baseline giữ 74 task, 12 phase. Khối lượng nội dung tăng: website cũ không có tiếng Anh, toàn bộ bản tiếng Anh viết mới; cần người dịch/hiệu đính.
+
+**Kiểm tra đã chạy:** `node scripts/check-tracking.mjs` và `npx prettier --check .` — kết quả ghi ở commit của thay đổi này.  
+**Tiếp theo:** P00-T01.
+
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
 ### Mẫu phiên làm việc
@@ -734,6 +749,7 @@ Task: [mã và tên].
 
 ## 6. Lịch sử thay đổi phạm vi và kết luận
 
-| Thời điểm                            | Thay đổi          | Ảnh hưởng baseline              | Lý do/nguồn                                  |
-| ------------------------------------ | ----------------- | ------------------------------- | -------------------------------------------- |
-| 18/12/2026 (Asia/Bangkok, UTC+07:00) | Khởi tạo theo dõi | 74 task, 12 phase; 0 hoàn thành | Người dùng yêu cầu làm theo khuôn redriverco |
+| Thời điểm                                     | Thay đổi                                                                             | Ảnh hưởng baseline              | Lý do/nguồn                                  |
+| --------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------- | -------------------------------------------- |
+| 18/12/2026 (Asia/Bangkok, UTC+07:00)          | Khởi tạo theo dõi                                                                    | 74 task, 12 phase; 0 hoàn thành | Người dùng yêu cầu làm theo khuôn redriverco |
+| 18/12/2026 11:48:12 (Asia/Bangkok, UTC+07:00) | Thêm tiếng Anh từ bản đầu (CR-001): URL `/vi`, `/en`, nội dung và email hai ngôn ngữ | Không đổi baseline 74 task      | Yêu cầu người dùng trong chat 18/12/2026     |

@@ -6,8 +6,8 @@
 
 ## 1. Phạm vi và nguyên tắc
 
-- Website giới thiệu mảng sự kiện: Giới thiệu, Không gian & Dịch vụ, Sự kiện, Tin tức, Thư viện ảnh, Liên hệ; tiếng Việt,
-  cấu trúc sẵn sàng bật tiếng Anh.
+- Website giới thiệu mảng sự kiện: Giới thiệu, Không gian & Dịch vụ, Sự kiện, Tin tức, Thư viện ảnh, Liên hệ; Việt–Anh,
+  mặc định tiếng Việt.
 - Umbraco 17 LTS và .NET cùng bản redriverco, Razor, CSS/TypeScript, SQL Server, Examine, Media Library, SMTP,
   Windows/IIS/HTTPS. Module đặt vé viết ASP.NET Core MVC + EF Core trong project riêng, chạy cùng ứng dụng.
 - Đặt vé chỉ làm bản khung: hạng vé, form giữ chỗ, email, khu `/quan-ly-ve`. Không sơ đồ ghế, thanh toán trực tuyến, vé
@@ -56,7 +56,7 @@ Liệt kê trang cố định, trang động (sự kiện, bài viết, album), 
 
 #### P00-T03 — Kiểm kê nội dung, ảnh và video website cũ
 
-Phân loại giữ, viết lại, gộp, loại bỏ; ghi ngày xuất bản bài cũ; đánh giá ảnh dùng được/cần chỉnh/cần chụp lại.
+Phân loại giữ, viết lại, gộp, loại bỏ; ghi ngày xuất bản bài cũ; đánh giá ảnh dùng được/cần chỉnh/cần chụp lại; lập bảng thuật ngữ Việt–Anh (tên menu, không gian, loại sự kiện, trạng thái vé).
 
 #### P00-T04 — Chuẩn hóa dữ liệu thương hiệu và liên hệ
 
@@ -120,7 +120,7 @@ Crop, điểm lấy nét, focus, hover, loading/rỗng/lỗi; chuẩn bị bản
 
 - Header, footer, chữ và lưới nhận ra ngay là cùng hệ thống với redriverco.
 - Biến thể nền tối đạt tương phản WCAG AA.
-- Có mobile và các trạng thái thiếu dữ liệu/lỗi; ghi rõ nội dung còn chờ duyệt.
+- Có mobile và các trạng thái thiếu dữ liệu/lỗi; chữ tiếng Anh dài không vỡ bố cục; ghi rõ nội dung còn chờ duyệt.
 
 <a id="phase-2"></a>
 
@@ -185,7 +185,7 @@ Theo mục 4.5; node dữ liệu không sinh trang; chặn tạo sai loại con.
 
 #### P03-T04 — Cấu hình ngôn ngữ
 
-Tiếng Việt mặc định ở gốc tên miền; Dictionary cho nhãn giao diện; ghi cách bật `/en` khi cần.
+Việt–Anh như redriverco: `/vi`, `/en`, gốc tên miền chuyển về `/vi`, hai ngôn ngữ bắt buộc trước lần xuất bản đầu; Dictionary cho nhãn giao diện, nút, thông báo.
 
 #### P03-T05 — Thiết lập quyền và quy trình duyệt
 
@@ -227,7 +227,7 @@ Thẻ sự kiện, nhãn trạng thái vé, đồng hồ đếm ngược, thẻ 
 
 #### P04-T05 — Kiểm tra luồng xuất bản
 
-Sửa trong Backoffice phản ánh đúng trên trang; bản nháp không lộ.
+Sửa trong Backoffice phản ánh đúng trên trang ở cả hai ngôn ngữ; bộ chọn VI/EN mở đúng trang; bản nháp không lộ.
 
 #### P04-T06 — Kiểm tra giao diện mẫu
 
@@ -377,7 +377,7 @@ Khối vé theo trạng thái, form giữ chỗ, tạm tính, trang xác nhận 
 
 #### P08-T05 — Email xác nhận và thông báo
 
-Email cho khách và người phụ trách qua hàng đợi dùng chung; mẫu email có mã đơn, chi tiết và hướng dẫn thanh toán.
+Email cho khách theo ngôn ngữ đặt (VI/EN) và cho người phụ trách (VI) qua hàng đợi dùng chung; mẫu email có mã đơn, chi tiết và hướng dẫn thanh toán.
 
 #### P08-T06 — Xây khu quản lý `/quan-ly-ve`
 
@@ -406,7 +406,7 @@ liệu đơn không lộ qua URL đoán được.
 
 #### P09-T01 — Nhập nội dung
 
-Trang cố định, không gian, sự kiện, bài cũ còn giá trị (giữ ngày xuất bản), album.
+Trang cố định, không gian, sự kiện, bài cũ còn giá trị (giữ ngày xuất bản), album; tiếng Việt trước, sau đó bản dịch tiếng Anh đã hiệu đính.
 
 #### P09-T02 — Hoàn thiện Media
 
