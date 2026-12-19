@@ -191,10 +191,10 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
   - Tồn đọng: Không có.
 - [ ] **P02-T02 — Khởi tạo solution Umbraco và project Ticketing**
   - Công việc: Tạo `RedRiver.Entertainment.sln` với Web, Core, Ticketing và test; quản lý phiên bản package tập trung như redriverco.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Solution có Web, Core, Ticketing và hai project test; package quản lý tập trung.
+  - Bằng chứng: Build Release 0 cảnh báo; `dotnet test` 6/6.
+  - Tồn đọng: Chưa chạy thử website (Task 3).
 - [ ] **P02-T03 — Cấu hình SQL Server**
   - Công việc: Database development riêng; connection string ngoài mã nguồn; script cấp database như redriverco.
   - Trạng thái: Chưa làm.
@@ -203,10 +203,10 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
   - Tồn đọng: Chưa thực hiện.
 - [ ] **P02-T04 — Tách cấu hình các môi trường**
   - Công việc: Development, Staging, Production; cấu hình nhạy cảm không vào Git.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: `appsettings` chung, Development, Staging, Production; không có bí mật trong Git.
+  - Bằng chứng: Build Release đạt.
+  - Tồn đọng: Chưa chạy thử website (Task 3).
 - [ ] **P02-T05 — Thiết lập format toàn dự án**
   - Công việc: Sao chép và chạy `.editorconfig`, Prettier, format Razor/PowerShell/SQL, lệnh `format` và `format:check`.
   - Trạng thái: Chưa làm.

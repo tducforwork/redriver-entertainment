@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Đặt vé (mục 4.7 kế hoạch website). Không tham chiếu CMS (test DependencyTests); EF Core thêm ở Phase 8. -->
+</Project>
