@@ -82,3 +82,21 @@
   border-radius: 999px;
   font-size: var(--rr-size-caption);
 }
+
+/* Lưới logo đối tác được phép công bố. */
+.partner-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rr-space-5) var(--rr-column-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.partner-grid img {
+  display: block;
+  max-width: 10rem;
+  max-height: 4rem;
+  object-fit: contain;
+}

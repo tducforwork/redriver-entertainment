@@ -68,6 +68,9 @@ else {
     Assert-Page ($parts.Content -match 'date-block__month">Th01') '/_thanh-phan khong dung nhan tieng Viet.'
     $partsEn = Get-Page '/_thanh-phan?lang=en'
     Assert-Page ($partsEn.Content -match 'date-block__month">Jan') '/_thanh-phan?lang=en khong dung nhan tieng Anh.'
+    Assert-Page ($parts.Content -match 'data-label="[^"]+"') 'Hop xem anh thieu ten.'
+    Assert-Page ($parts.Content -notmatch '(·|&#xB7;)\s*</p>') 'The su kien thua dau cham giua.'
+    Assert-Page ($partsEn.Content -match 'class="event-card__meta">[^<]*(Jan|January)') 'The su kien sai ngon ngu.'
     foreach ($language in 'vi', 'en') {
         $pages = @{}
         foreach ($slug in 'concert', 'website', 'external', 'past', 'bare') {

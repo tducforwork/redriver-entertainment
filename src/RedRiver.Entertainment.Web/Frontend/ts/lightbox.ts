@@ -9,6 +9,7 @@ export function initGalleries(): void {
 function setUp(gallery: HTMLElement, items: HTMLAnchorElement[]): void {
   const dialog = document.createElement("dialog");
   dialog.className = "lightbox";
+  dialog.setAttribute("aria-label", gallery.dataset.label ?? "");
   const button = (label: string) => {
     const element = document.createElement("button");
     element.type = "button";
