@@ -59,5 +59,14 @@ else {
         Assert-Page ($missing.Content -match 'class="bar"' -and $missing.Content -match '>404</p>') "Trang 404 $language thieu header hoac noi dung."
         Assert-Page ($missing.Content -match "class=`"btn`" href=`"/$language/`"") "Trang 404 $language thieu nut ve trang chu."
     }
+    $parts = Get-Page '/_thanh-phan'
+    Assert-Page ($parts.StatusCode -eq 200) '/_thanh-phan khong tra 200 o Development.'
+    foreach ($kind in 'past', 'free', 'soon', 'open') {
+        Assert-Page ($parts.Content -match "ticket-badge--$kind") "Thieu nhan ve $kind."
+    }
+    Assert-Page ($parts.Content -match 'data-gallery' -and $parts.Content -match 'data-youtube' -and $parts.Content -match 'data-countdown-start') 'Thieu luoi anh, video hoac dem nguoc.'
+    Assert-Page ($parts.Content -match 'date-block__month">Th01') '/_thanh-phan khong dung nhan tieng Viet.'
+    $partsEn = Get-Page '/_thanh-phan?lang=en'
+    Assert-Page ($partsEn.Content -match 'date-block__month">Jan') '/_thanh-phan?lang=en khong dung nhan tieng Anh.'
     Write-Host 'PASS: trang cong khai co layout, mot h1, bo chon ngon ngu.'
 }

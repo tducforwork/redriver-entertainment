@@ -33,3 +33,16 @@ public sealed record BannerView(string Title, ImageView? Image, SiteContext Site
         return new BannerView(title, ImageView.From(image, 1600), site);
     }
 }
+
+public sealed record EventCardView(
+    string Title,
+    string Url,
+    DateTimeOffset Start,
+    string Venue,
+    Core.Events.TicketBadge Badge,
+    ImageView? Image);
+
+public sealed record NewsCardView(string Title, string Url, DateTime Date, string Summary, ImageView? Image);
+
+/// <summary>Một ô trong lưới ảnh: ảnh mở lightbox, hoặc video YouTube chỉ tải khi nhấn.</summary>
+public sealed record GalleryItemView(ImageView? Image, string Caption, string? VideoUrl);

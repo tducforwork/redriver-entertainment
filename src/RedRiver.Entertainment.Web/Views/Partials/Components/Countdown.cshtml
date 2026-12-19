@@ -1,0 +1,23 @@
+@inherits UmbracoViewPage<DateTimeOffset>
+@{
+    string label = Umbraco.GetDictionaryValue("Countdown.Label") ?? string.Empty;
+    string start = Model.ToString("yyyy-MM-dd'T'HH:mm:sszzz", System.Globalization.CultureInfo.InvariantCulture);
+}
+<ul
+    class="countdown"
+    data-countdown-start="@start"
+    hidden
+    aria-label="@label">
+    <li class="countdown__unit">
+        <span class="countdown__value" data-countdown-days>--</span>
+        <span class="countdown__label">@Umbraco.GetDictionaryValue("Countdown.Days")</span>
+    </li>
+    <li class="countdown__unit">
+        <span class="countdown__value" data-countdown-hours>--</span>
+        <span class="countdown__label">@Umbraco.GetDictionaryValue("Countdown.Hours")</span>
+    </li>
+    <li class="countdown__unit">
+        <span class="countdown__value" data-countdown-minutes>--</span>
+        <span class="countdown__label">@Umbraco.GetDictionaryValue("Countdown.Minutes")</span>
+    </li>
+</ul>

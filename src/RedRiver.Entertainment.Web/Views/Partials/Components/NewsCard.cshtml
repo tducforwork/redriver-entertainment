@@ -1,0 +1,21 @@
+@inherits UmbracoViewPage<NewsCardView>
+<a class="card card--link news-card" href="@Model.Url">
+    @if (Model.Image is not null)
+    {
+        <figure class="media" style="--ratio: 3 / 2">
+            <img
+                src="@Model.Image.Url"
+                width="@Model.Image.Width"
+                height="@Model.Image.Height"
+                alt="@Model.Image.Alt"
+                loading="lazy" />
+        </figure>
+    }
+    @if (Model.Image is null)
+    {
+        <figure class="media media--empty" style="--ratio: 3 / 2"></figure>
+    }
+    <p class="meta">@Model.Date.ToString("dd'/'MM'/'yyyy", System.Globalization.CultureInfo.InvariantCulture)</p>
+    <h3 class="news-card__title">@Model.Title</h3>
+    <p>@Model.Summary</p>
+</a>

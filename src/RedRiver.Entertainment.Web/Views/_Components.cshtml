@@ -1,0 +1,44 @@
+@inherits UmbracoViewPage<IPublishedContent>
+@{
+    Layout = "layout.cshtml";
+    DateTimeOffset start = new(2030, 1, 16, 20, 0, 0, TimeSpan.FromHours(7));
+    ImageView sample = new("/assets/brand/redriver-logo-stacked.png", 448, 320, "MẪU");
+    IReadOnlyList<GalleryItemView> gallery =
+    [
+    new(sample, "MẪU ảnh 1", null),
+    new(sample, "MẪU ảnh 2", null),
+    new(null, "MẪU video", "https://youtu.be/dQw4w9WgXcQ"),
+    ];
+}
+<section class="section is-dark">
+    <div class="wrap">
+        <h1>MẪU — thành phần giao diện</h1>
+        @foreach (TicketBadge badge in Enum.GetValues<TicketBadge>())
+        {
+            <partial name="Partials/Components/TicketBadge" model="badge" />
+        }
+        <partial name="Partials/Components/Countdown" model="start" />
+    </div>
+</section>
+<section class="section">
+    <div class="wrap">
+        <ul class="event-grid">
+            <li>
+                <partial
+                    name="Partials/Components/EventCard"
+                    model='new EventCardView("MẪU sự kiện", "#", start, "MẪU Hội trường", TicketBadge.Soon, sample)' />
+            </li>
+            <li>
+                <partial
+                    name="Partials/Components/EventCard"
+                    model='new EventCardView("MẪU thiếu ảnh", "#", start, "MẪU Hội trường", TicketBadge.Past, null)' />
+            </li>
+            <li>
+                <partial
+                    name="Partials/Components/NewsCard"
+                    model='new NewsCardView("MẪU bài viết", "#", start.DateTime, "MẪU mô tả ngắn.", sample)' />
+            </li>
+        </ul>
+        <partial name="Partials/Components/GalleryGrid" model="gallery" />
+    </div>
+</section>
