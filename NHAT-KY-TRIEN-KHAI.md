@@ -215,10 +215,10 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
   - Tồn đọng: Không có.
 - [ ] **P02-T06 — Thiết lập build, kiểm tra và CI**
   - Công việc: Build assets esbuild, `npm run check`, test, workflow GitHub như redriverco.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: esbuild assets, `npm run check`, `build.ps1`, workflow `.github/workflows/build.yml`.
+  - Bằng chứng: `./build.ps1` đạt tất cả bước trên máy (19/12/2026); test script 65/65, test .NET 6/6.
+  - Tồn đọng: Chưa chạy CI trên GitHub (chờ người dùng đồng ý đẩy nhánh).
 - [ ] **P02-T07 — Xác minh chạy từ checkout sạch**
   - Công việc: Clone mới, chạy setup, build, test, mở website và Backoffice; viết `docs/van-hanh/dung-local.md`.
   - Trạng thái: Chưa làm.

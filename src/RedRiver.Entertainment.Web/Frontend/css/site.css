@@ -1,0 +1,10 @@
+/* Nền tối thiểu của Phase 2; token và component từ bộ mẫu Phase 1 được thêm ở Phase 4. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}

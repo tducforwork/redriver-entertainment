@@ -18,7 +18,11 @@
     "format": "pwsh -NoProfile -File scripts/format.ps1",
     "format:check": "pwsh -NoProfile -File scripts/format.ps1 -Check",
     "lint:razor": "node scripts/check-razor-format.mjs",
-    "test:scripts": "node --test scripts/*.test.mjs"
+    "test:scripts": "node --test scripts/*.test.mjs",
+    "build:assets": "node scripts/build-assets.mjs",
+    "build:assets:prod": "node scripts/build-assets.mjs --minify",
+    "check:ts": "tsc -p src/RedRiver.Entertainment.Web/Frontend/tsconfig.json",
+    "check": "npm run format:check && npm run lint:razor && npm run test:scripts && npm run check:tracking && npm run check:phase-0 && npm run check:design && npm run check:ts && npm run check:ts:prototype"
   },
   "devDependencies": {
     "@prettier/plugin-xml": "3.4.2",
