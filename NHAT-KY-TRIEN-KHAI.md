@@ -3,13 +3,13 @@
 ## 1. Tổng quan mới nhất
 
 - **Cập nhật:** 19/12/2026 (Asia/Bangkok, UTC+07:00). Xong mã và tài liệu Phase 2, chờ CI.
-- **Phase đang thực hiện:** Phase 2 (bắt đầu 19/12/2026 09:36). Phase 1 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
-- **Task đang làm:** P02-T06 chờ lượt CI trên GitHub.
+- **Phase đang thực hiện:** Không có. Phase 1, 2 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
+- **Task đang làm:** Không có.
 - **Kết quả mới nhất:** Nền Umbraco chạy được từ clone sạch; xem [hướng dẫn dựng local](docs/van-hanh/dung-local.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
-- **Tiếp theo:** Người dùng đồng ý đẩy nhánh `phase-2` để chạy CI; sau đó đóng P02-T06 và Phase 2. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
+- **Tiếp theo:** Đưa nhánh `phase-2` vào `main`, rồi Phase 3 ở phiên riêng. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
-- **Hoàn thành website:** 15/74 task.
+- **Hoàn thành website:** 16/74 task.
 
 ### Bảng tổng hợp
 
@@ -17,7 +17,7 @@
 | ------------------------------------------------ | ------------ | --------------: | ----------------------------------------------------------- | ------------------------------------------- |
 | 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Bị chặn      |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ  | T04, T05 chờ công ty; T06 chờ đầu mối duyệt |
 | 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành   |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt | Logo, ảnh, nội dung thật chờ công ty        |
-| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Đang làm     |             6/7 | Solution, script, format, build, hướng dẫn local            | T06 chờ CI                                  |
+| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Hoàn thành   |             7/7 | Solution, script, format, build, CI, hướng dẫn local        | Không có                                    |
 | 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
 | 4 — Giao diện chung và trang mẫu Sự kiện         | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
 | 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Chưa bắt đầu |             0/5 | Chưa có                                                     | Chưa thực hiện                              |
@@ -176,9 +176,9 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 
 ### Phase 2 — Khởi tạo Umbraco và chuẩn hóa môi trường
 
-**Trạng thái:** Đang làm.  
+**Trạng thái:** Hoàn thành.  
 **Bắt đầu:** 19/12/2026 09:36 (Asia/Bangkok, UTC+07:00).  
-**Kết thúc:** Chưa có.  
+**Kết thúc:** 19/12/2026 09:56 (Asia/Bangkok, UTC+07:00).  
 **Mục tiêu:** Có solution chạy được từ checkout sạch, cùng chuẩn công cụ với redriverco.  
 **Phụ thuộc:** Phase 0; có thể thực hiện khi Phase 1 đang tiến hành.  
 **Tiêu chí:** [Xem kế hoạch Phase 2](KE-HOACH-TRIEN-KHAI.md#phase-2). [Spec](docs/superpowers/specs/2026-12-19-phase-2-nen-tang-design.md), [plan](docs/superpowers/plans/2026-12-19-phase-2-nen-tang.md).
@@ -213,12 +213,12 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
   - Kết quả: `.editorconfig`, Prettier, `format`/`format:check` cho C#, Razor, CSS/TS/JSON/Markdown, XML, SQL, PowerShell; lint Razor.
   - Bằng chứng: `npm run format:check` exit 0, `npm run test:scripts` 63/63, `check:design`, `check:phase-0` đạt (19/12/2026).
   - Tồn đọng: Không có.
-- [ ] **P02-T06 — Thiết lập build, kiểm tra và CI**
+- [x] **P02-T06 — Thiết lập build, kiểm tra và CI**
   - Công việc: Build assets esbuild, `npm run check`, test, workflow GitHub như redriverco.
-  - Trạng thái: Đang làm.
+  - Trạng thái: Hoàn thành.
   - Kết quả: esbuild assets, `npm run check`, `build.ps1`, workflow `.github/workflows/build.yml`.
-  - Bằng chứng: `./build.ps1` đạt tất cả bước trên máy (19/12/2026); test script 65/65, test .NET 6/6.
-  - Tồn đọng: Chưa chạy CI trên GitHub (chờ người dùng đồng ý đẩy nhánh).
+  - Bằng chứng: [Lượt CI xanh](https://github.com/tducforwork/redriver-entertainment/actions/runs/50434352788) trên commit `7db5e89` ngày 19/12/2026; `./build.ps1` đạt trên máy.
+  - Tồn đọng: CI chạy hai lần khi nhánh có PR (Minor, hoãn).
 - [x] **P02-T07 — Xác minh chạy từ checkout sạch**
   - Công việc: Clone mới, chạy setup, build, test, mở website và Backoffice; viết `docs/van-hanh/dung-local.md`.
   - Trạng thái: Hoàn thành.
@@ -899,6 +899,40 @@ Người dùng chọn chạy Native (“Chạy Native đi”). Chép nền từ 
   Test `scripts/appsettings.test.mjs` đỏ rồi xanh; đăng nhập và đổi token trả HTTP 200 với tên cookie mới.
 - Hoãn (Minor): secrets.json rỗng hoặc lồng nhau; thiếu thông báo rõ khi không đọc được named pipe hoặc thiếu
   `-CreateAdmin`; hai luật chọn SDK; BOM trong sln/csproj; CI chạy hai lần khi có PR; URL tập đoàn trong dữ liệu test.
+
+### 19/12/2026 09:56 (Asia/Bangkok, UTC+07:00) — Phase 2 — CI đạt, đóng phase
+
+Người dùng đồng ý đẩy nhánh (“Đẩy lên đi”). [Lượt CI](https://github.com/tducforwork/redriver-entertainment/actions/runs/50434352788) đạt mọi bước. P02-T06 và Phase 2 chuyển Hoàn thành; mục “chờ CI” trong báo cáo kỹ thuật ở trên đã xong.
+
+#### Báo cáo kết thúc Phase 2 — Khởi tạo Umbraco và chuẩn hóa môi trường
+
+- Thời gian bắt đầu: 19/12/2026 09:36 (Asia/Bangkok, UTC+07:00).
+- Thời gian kết thúc: 19/12/2026 09:56 (Asia/Bangkok, UTC+07:00).
+- Trạng thái: Hoàn thành.
+
+**Công việc đã hoàn thành:** P02-T01, T02, T03, T04, T05, T06, T07.
+
+**Kết quả đạt được:** solution chạy được từ clone sạch, đăng nhập được Backoffice; công cụ format, `build.ps1`, CI,
+[hướng dẫn dựng local](docs/van-hanh/dung-local.md). Website chưa có trang nào.
+
+| Nội dung kiểm tra     | Cách kiểm tra                         | Kết quả       | Bằng chứng                                                                                |
+| --------------------- | ------------------------------------- | ------------- | ----------------------------------------------------------------------------------------- |
+| Clone sạch            | setup, database trống, build, chạy    | Đạt           | Mục P02-T07                                                                               |
+| Format, check, test   | `./build.ps1`                         | Đạt           | [Lượt CI](https://github.com/tducforwork/redriver-entertainment/actions/runs/50434352788) |
+| Website và Backoffice | `verify-development.ps1`, trình duyệt | Đạt           | Mục P02-T03, T07                                                                          |
+| Staging, Production   | Chạy thử                              | Chưa kiểm tra | Phase 11                                                                                  |
+| Máy chưa cài gì       | Dựng từ đầu                           | Chưa kiểm tra | CI dùng runner Windows mới                                                                |
+
+**Đối chiếu tiêu chí hoàn thành:** checkout sạch setup/build/test/run đạt; format và check đạt trên toàn bộ file đang
+quản lý.
+
+| Task chưa hoàn thành | Phần thiếu | Lý do    | Xử lý tiếp |
+| -------------------- | ---------- | -------- | ---------- |
+| Không có             | Không có   | Không có | Không có   |
+
+**Thay đổi so với kế hoạch:** thêm tên cookie Backoffice riêng (`RRENT_UCONTEXT`, hậu tố `-rrent`) sau review.
+**Nội dung cần người dùng xem:** [hướng dẫn dựng local](docs/van-hanh/dung-local.md).
+**Bước tiếp theo:** đưa nhánh `phase-2` vào `main`; Phase 3 ở phiên riêng.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
