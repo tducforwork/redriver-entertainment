@@ -9,8 +9,25 @@ public static partial class ContactLinks
     {
         char separator = contactUrl.Contains('?', StringComparison.Ordinal) ? '&' : '?';
         string url = $"{contactUrl}{separator}need={Uri.EscapeDataString(need)}";
-        return topic is { Length: <= 80 } && Slug().IsMatch(topic) ? $"{url}&topic={topic}" : url;
+        return IsTopic(topic) ? $"{url}&topic={topic}" : url;
     }
+
+    /// <summary>Mã `need` theo giá trị Data Type “RRE Nhu cầu”; trống hoặc lạ là thông tin chung.</summary>
+    public static string NeedCode(string? choice) => choice switch
+    {
+        "Thuê hội trường" => "hall",
+        "Thuê phòng VIP" => "vip",
+        "Tổ chức sự kiện trọn gói" => "full-service",
+        "Hợp tác biểu diễn/nghệ sĩ" => "artist",
+        "Đặt vé/hỗ trợ đơn" => "ticket-support",
+        _ => "general",
+    };
+
+    /// <summary>Chủ đề đầu tiên đúng dạng đường dẫn: ô nhập trong CMS, rồi đường dẫn của trang.</summary>
+    public static string? Topic(string? chosen, string? fallback) =>
+        new[] { chosen?.Trim(), fallback }.FirstOrDefault(IsTopic);
+
+    private static bool IsTopic(string? topic) => topic is { Length: <= 80 } && Slug().IsMatch(topic);
 
     [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*$")]
     private static partial Regex Slug();

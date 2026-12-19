@@ -117,4 +117,26 @@ public static class EventRules
             .Where(item => start(item) is { } from && (end(item) ?? from) > now)
             .OrderBy(item => start(item))
             .Take(take)];
+
+    /// <summary>Sự kiện được đánh dấu nổi bật, chưa kết thúc, gần nhất; null khi không có.</summary>
+    public static T? Featured<T>(
+        IEnumerable<T> events,
+        Func<T, bool> featured,
+        Func<T, DateTimeOffset?> start,
+        Func<T, DateTimeOffset?> end,
+        DateTimeOffset now)
+        where T : class =>
+        Upcoming(events.Where(featured), start, end, now, 1).FirstOrDefault();
+
+    /// <summary>Sự kiện đã kết thúc, mới nhất trước.</summary>
+    public static IReadOnlyList<T> Held<T>(
+        IEnumerable<T> events,
+        Func<T, DateTimeOffset?> start,
+        Func<T, DateTimeOffset?> end,
+        DateTimeOffset now,
+        int take = 3) =>
+        [.. events
+            .Where(item => start(item) is { } from && (end(item) ?? from) <= now)
+            .OrderByDescending(item => start(item))
+            .Take(take)];
 }
