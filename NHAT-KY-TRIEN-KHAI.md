@@ -3,13 +3,13 @@
 ## 1. Tổng quan mới nhất
 
 - **Cập nhật:** 19/12/2026 (Asia/Bangkok, UTC+07:00). Viết spec và plan Phase 2.
-- **Phase đang thực hiện:** Không có. Phase 1 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
-- **Task đang làm:** Không có. P00-T04, P00-T05, P00-T06 bị chặn chờ công ty xác nhận và người dùng nêu đầu mối duyệt.
+- **Phase đang thực hiện:** Phase 2 (bắt đầu 19/12/2026 09:36). Phase 1 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
+- **Task đang làm:** P02-T01 đến P02-T07 theo plan. P00-T04, P00-T05, P00-T06 bị chặn chờ công ty xác nhận và người dùng nêu đầu mối duyệt.
 - **Kết quả mới nhất:** [Bộ duyệt Phase 1](docs/phase-1/README.md): bộ mẫu 16 màn hình VI/EN, wireframe, hành trình, design system, đặc tả responsive; xem báo cáo kết thúc Phase 1 ở mục 4.
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
 - **Tiếp theo:** Người dùng xem [plan Phase 2](docs/superpowers/plans/2026-12-19-phase-2-nen-tang.md) và chọn cách chạy. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
-- **Hoàn thành website:** 9/74 task.
+- **Hoàn thành website:** 10/74 task.
 
 ### Bảng tổng hợp
 
@@ -17,7 +17,7 @@
 | ------------------------------------------------ | ------------ | --------------: | ----------------------------------------------------------- | ------------------------------------------- |
 | 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Bị chặn      |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ  | T04, T05 chờ công ty; T06 chờ đầu mối duyệt |
 | 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành   |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt | Logo, ảnh, nội dung thật chờ công ty        |
-| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Chưa bắt đầu |             0/7 | Chưa có                                                     | Chưa thực hiện                              |
+| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Đang làm     |             1/7 | Chưa có                                                     | Chưa thực hiện                              |
 | 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
 | 4 — Giao diện chung và trang mẫu Sự kiện         | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
 | 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Chưa bắt đầu |             0/5 | Chưa có                                                     | Chưa thực hiện                              |
@@ -176,19 +176,19 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 
 ### Phase 2 — Khởi tạo Umbraco và chuẩn hóa môi trường
 
-**Trạng thái:** Chưa bắt đầu.  
-**Bắt đầu:** Chưa có.  
+**Trạng thái:** Đang làm.  
+**Bắt đầu:** 19/12/2026 09:36 (Asia/Bangkok, UTC+07:00).  
 **Kết thúc:** Chưa có.  
 **Mục tiêu:** Có solution chạy được từ checkout sạch, cùng chuẩn công cụ với redriverco.  
 **Phụ thuộc:** Phase 0; có thể thực hiện khi Phase 1 đang tiến hành.  
-**Tiêu chí:** [Xem kế hoạch Phase 2](KE-HOACH-TRIEN-KHAI.md#phase-2).
+**Tiêu chí:** [Xem kế hoạch Phase 2](KE-HOACH-TRIEN-KHAI.md#phase-2). [Spec](docs/superpowers/specs/2026-12-19-phase-2-nen-tang-design.md), [plan](docs/superpowers/plans/2026-12-19-phase-2-nen-tang.md).
 
-- [ ] **P02-T01 — Kiểm tra và cấu hình SDK**
+- [x] **P02-T01 — Kiểm tra và cấu hình SDK**
   - Công việc: Khóa .NET SDK và Node theo redriverco (`global.json`, `dotnet-tools.json`, `engines`).
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Hoàn thành.
+  - Kết quả: `global.json` (SDK 10.0.404), `dotnet-tools.json`, `Directory.*.props`, `scripts/Initialize-Environment.ps1`; `engines` Node đã có sẵn.
+  - Bằng chứng: `dotnet --version` = 10.0.404; `dotnet test` 5/5 ngày 19/12/2026.
+  - Tồn đọng: Không có.
 - [ ] **P02-T02 — Khởi tạo solution Umbraco và project Ticketing**
   - Công việc: Tạo `RedRiver.Entertainment.sln` với Web, Core, Ticketing và test; quản lý phiên bản package tập trung như redriverco.
   - Trạng thái: Chưa làm.
@@ -870,6 +870,10 @@ Người dùng duyệt Phase 1 trong chat (“Duyệt Phase 1”). P01-T04, P01-
 - Phát hiện: SDK cài chung chỉ có .NET 11 (10.0.404 nằm trong thư mục người dùng); `sqlcmd` là go-sqlcmd.
 
 **Tiếp theo:** người dùng xem plan và chọn cách chạy; sau đó làm P02-T01.
+
+### 19/12/2026 09:36 (Asia/Bangkok, UTC+07:00) — Phase 2 — Bắt đầu triển khai
+
+Người dùng chọn chạy Native (“Chạy Native đi”). Chép nền từ redriverco commit `d8fdd6e`.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 

@@ -39,16 +39,15 @@ umbraco/TEMP/
 umbraco/Deploy/
 !umbraco/Data/.gitkeep
 # Media do biên tập viên tải lên, không thuộc mã nguồn.
-src/RedRiver.Web/wwwroot/media/
+src/RedRiver.Entertainment.Web/wwwroot/media/
 
 # ---- Frontend ----
 node_modules/
 .pnpm-store/
 *.tsbuildinfo
-src/RedRiver.Web/wwwroot/dist/
+src/RedRiver.Entertainment.Web/wwwroot/dist/
 # Sinh bởi scripts/build-assets.mjs.
-src/RedRiver.Web/wwwroot/assets/
-src/RedRiver.Web/wwwroot/App_Plugins/RedRiverConsult/
+src/RedRiver.Entertainment.Web/wwwroot/assets/
 
 # ---- Hệ điều hành ----
 Thumbs.db
@@ -62,4 +61,5 @@ $RECYCLE.BIN/
 **/appsettings-schema*.json
 **/umbraco/Logs/
 **/umbraco/Data/
-src/RedRiver.Web/Models/Generated/ood.flag
+src/RedRiver.Entertainment.Web/Models/Generated/ood.flag
+**/umbraco-package-schema.json
