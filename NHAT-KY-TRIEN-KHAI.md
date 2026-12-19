@@ -2,12 +2,12 @@
 
 ## 1. Tổng quan mới nhất
 
-- **Cập nhật:** 19/12/2026 (Asia/Bangkok, UTC+07:00). Phase 3 hoàn thành, người dùng đã duyệt.
-- **Phase đang thực hiện:** Chưa có. Phase 1, 2, 3 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
+- **Cập nhật:** 19/12/2026 (Asia/Bangkok, UTC+07:00). Bắt đầu Phase 4.
+- **Phase đang thực hiện:** Phase 4 (0/6). Phase 1, 2, 3 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
 - **Task đang làm:** Chưa có.
 - **Kết quả mới nhất:** Cấu trúc CMS hai ngôn ngữ, bốn nhóm quyền, database trống dựng lại được; xem [biên bản](docs/phase-3/bien-ban-kiem-tra.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
-- **Tiếp theo:** gộp pull request 1 vào `main`, bắt đầu Phase 4. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
+- **Tiếp theo:** chốt thiết kế Phase 4 cho người dùng duyệt. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Hoàn thành website:** 22/74 task.
 
@@ -19,7 +19,7 @@
 | 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành   |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt | Logo, ảnh, nội dung thật chờ công ty        |
 | 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Hoàn thành   |             7/7 | Solution, script, format, build, CI, hướng dẫn local        | Không có                                    |
 | 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Hoàn thành   |             6/6 | Cấu trúc CMS, ngôn ngữ, quyền, uSync                        | Không có                                    |
-| 4 — Giao diện chung và trang mẫu Sự kiện         | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
+| 4 — Giao diện chung và trang mẫu Sự kiện         | Đang làm     |             0/6 | Chưa có                                                     | Đang chốt thiết kế                          |
 | 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Chưa bắt đầu |             0/5 | Chưa có                                                     | Chưa thực hiện                              |
 | 6 — Sự kiện, Tin tức và Thư viện ảnh             | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
 | 7 — Liên hệ và form tư vấn                       | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
@@ -278,8 +278,8 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 
 ### Phase 4 — Giao diện chung và trang mẫu Sự kiện
 
-**Trạng thái:** Chưa bắt đầu.  
-**Bắt đầu:** Chưa có.  
+**Trạng thái:** Đang làm.  
+**Bắt đầu:** 19/12/2026 (Asia/Bangkok, UTC+07:00).  
 **Kết thúc:** Chưa có.  
 **Mục tiêu:** Layout chung giống redriverco và một trang mẫu hoàn chỉnh từ CMS.  
 **Phụ thuộc:** Phase 1, 2 và 3.  
@@ -1009,6 +1009,11 @@ chung, cây trang mẫu, [quy trình schema](docs/van-hanh/quy-trinh-schema.md).
 **Thay đổi so với kế hoạch:** câu hỏi thường gặp thành khối trong trang; nhóm “Tiếp nhận tư vấn” tạo ở Phase 7.  
 **Nội dung cần người dùng xem:** [biên bản kiểm tra](docs/phase-3/bien-ban-kiem-tra.md).  
 **Bước tiếp theo:** gộp `phase-3` vào `main`; Phase 4.
+
+### 19/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 4 — Bắt đầu
+
+Người dùng yêu cầu làm Phase 4 trong phiên này và duyệt đóng Phase 3. Pull request 1 đã gộp vào `main`; tạo nhánh
+`phase-4`. Đang khảo sát và chốt thiết kế; chưa bắt đầu task P04.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
