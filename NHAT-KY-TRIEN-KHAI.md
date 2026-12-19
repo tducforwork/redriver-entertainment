@@ -1015,6 +1015,9 @@ chung, cây trang mẫu, [quy trình schema](docs/van-hanh/quy-trinh-schema.md).
 Người dùng yêu cầu làm Phase 4 trong phiên này và duyệt đóng Phase 3. Pull request 1 đã gộp vào `main`; tạo nhánh
 `phase-4`. Đang khảo sát và chốt thiết kế; chưa bắt đầu task P04.
 
+Người dùng chọn cách A (“Đồng ý cách A”). Viết
+[spec](docs/superpowers/specs/2026-12-19-phase-4-giao-dien-chung-design.md), chờ duyệt.
+
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
 ### Mẫu phiên làm việc
