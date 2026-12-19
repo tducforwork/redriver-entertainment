@@ -1114,6 +1114,9 @@ Người dùng yêu cầu làm Phase 6. Tạo nhánh `phase-6` từ `phase-5` (p
 duyệt thiết kế tóm tắt (“Duyệt, viết spec”); viết
 [spec](docs/superpowers/specs/2026-12-19-phase-6-noi-dung-dong-design.md), chờ duyệt. Chưa bắt đầu task P06.
 
+Người dùng duyệt spec (“Duyệt, viết plan”); viết
+[plan](docs/superpowers/plans/2026-12-19-phase-6-noi-dung-dong.md) 6 task, chờ chọn cách chạy.
+
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
 ### Mẫu phiên làm việc

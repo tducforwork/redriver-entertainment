@@ -1,6 +1,6 @@
 # Thiết kế Phase 6 — Sự kiện, Tin tức và Thư viện ảnh
 
-**Ngày:** 19/12/2026. **Trạng thái:** chờ người dùng duyệt spec (thiết kế tóm tắt đã duyệt 19/12/2026). **Task:**
+**Ngày:** 19/12/2026. **Trạng thái:** người dùng duyệt 19/12/2026. **Task:**
 P06-T01 đến P06-T06.
 **Căn cứ:** [kế hoạch website](../../../KE-HOACH-WEBSITE-RED-RIVER-ENTERTAINMENT.md) mục 2.2, 3.4, 3.6, 3.7 và 4.9,
 [kế hoạch Phase 6](../../../KE-HOACH-TRIEN-KHAI.md#phase-6),
