@@ -1,8 +1,83 @@
-@inherits UmbracoViewPage<IPublishedContent>
+@inherits UmbracoViewPage<SpacesPage>
 @inject SiteContextFactory SiteFactory
 @{
     Layout = "layout.cshtml";
-    BannerView banner = BannerView.For(Model, SiteFactory.Create(Model));
+    string enquire = Umbraco.GetDictionaryValue("Button.EnquireNow") ?? string.Empty;
+    SpacesPageView view = SpacesPageViewFactory.Create(Model, SiteFactory.Create(Model), enquire, enquire);
 }
-@* Nội dung trang dựng ở Phase 5–7; hiện chỉ có banner để menu dùng được. *@
-<partial name="Partials/Components/PageBanner" model="banner" />
+<partial name="Partials/Components/PageBanner" model="view.Banner" />
+@if (view.Lead is not null || view.Spaces.Count > 0)
+{
+    <section class="section">
+        <div class="wrap">
+            @if (view.Lead is not null)
+            {
+                <p class="lead">@view.Lead</p>
+            }
+            <ul class="sector-cards">
+                @foreach (LinkTileView space in view.Spaces)
+                {
+                    <li>
+                        <a class="card card--link" href="@space.Url">
+                            @if (space.Image is not null)
+                            {
+                                <figure class="media" style="--ratio: 3 / 2">
+                                    <img
+                                        src="@space.Image.Url"
+                                        width="@space.Image.Width"
+                                        height="@space.Image.Height"
+                                        alt=""
+                                        loading="lazy" />
+                                </figure>
+                            }
+                            @if (space.Image is null)
+                            {
+                                <figure class="media media--empty" style="--ratio: 3 / 2"></figure>
+                            }
+                            <h3>@space.Title</h3>
+                            @if (space.Text is not null)
+                            {
+                                <p>@space.Text</p>
+                            }
+                            <span class="link sector-cards__more">
+                                @Umbraco.GetDictionaryValue("Button.ViewSpace")
+                            </span>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </section>
+}
+@if (view.Services.Count > 0)
+{
+    <section class="section section--warm" aria-labelledby="dich-vu-di-kem">
+        <div class="wrap">
+            <div class="section__head">
+                <h2 id="dich-vu-di-kem">@Umbraco.GetDictionaryValue("Space.Services")</h2>
+            </div>
+            <ul class="service-list">
+                @foreach (ServiceView service in view.Services)
+                {
+                    <li>
+                        @if (service.Image is not null)
+                        {
+                            <figure class="media" style="--ratio: 3 / 2">
+                                <img src="@service.Image.Url" alt="" loading="lazy" />
+                            </figure>
+                        }
+                        <h3>@service.Title</h3>
+                        @if (service.Text is not null)
+                        {
+                            <p>@service.Text</p>
+                        }
+                    </li>
+                }
+            </ul>
+        </div>
+    </section>
+}
+@if (view.Cta is not null)
+{
+    <partial name="Partials/Components/CtaBand" model="view.Cta" />
+}

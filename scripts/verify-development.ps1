@@ -98,5 +98,12 @@ else {
         foreach ($id in $sections) { Assert-Page ($bar.Content -notmatch "id=`"$id`"") "$language bar hien phan rong $id." }
         Assert-Page ($bar.Content -match 'need=general&(amp;|#x26;)topic=bar') "$language bar sai lien he."
     }
+    foreach ($language in 'vi', 'en') {
+        $spaces = [regex]::Match((Get-Page "/$language/spaces/").Content, '(?s)<main.*</main>').Value
+        foreach ($slug in 'grand-hall', 'vip-rooms', 'bar', 'equipment') {
+            Assert-Page ($spaces -match "href=`"/$language/spaces/$slug/`"") "$language tong quan thieu $slug."
+        }
+        Assert-Page ($spaces -match 'id="dich-vu-di-kem"' -and $spaces -match 'class="cta-band"') "$language tong quan thieu dich vu hoac lien he."
+    }
     Write-Host 'PASS: trang cong khai co layout, mot h1, bo chon ngon ngu.'
 }
