@@ -1,6 +1,6 @@
 # Thiết kế Phase 3 — Mô hình nội dung, ngôn ngữ và quản trị
 
-**Ngày:** 19/12/2026. **Trạng thái:** chờ người dùng duyệt. **Task:** P03-T01 đến P03-T06.
+**Ngày:** 19/12/2026. **Trạng thái:** người dùng đã duyệt 19/12/2026. **Task:** P03-T01 đến P03-T06.
 **Căn cứ:** [kế hoạch website](../../../KE-HOACH-WEBSITE-RED-RIVER-ENTERTAINMENT.md) mục 2–4,
 [kế hoạch Phase 3](../../../KE-HOACH-TRIEN-KHAI.md#phase-3), bộ mẫu Phase 1, Phase 3 của redriverco (commit `d8fdd6e`).
 

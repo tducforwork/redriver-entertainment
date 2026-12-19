@@ -941,6 +941,8 @@ của redriverco để kế thừa. Đang chốt thiết kế; chưa bắt đầ
 
 Người dùng chọn cách tạo cấu trúc bằng script và uSync (“Đồng ý cách 1”). Viết
 [spec](docs/superpowers/specs/2026-12-19-phase-3-mo-hinh-noi-dung-design.md), chờ duyệt.
+Người dùng duyệt (“Duyệt, viết kế hoạch”); viết
+[plan](docs/superpowers/plans/2026-12-19-phase-3-mo-hinh-noi-dung.md) 8 task, chờ chọn cách chạy.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
