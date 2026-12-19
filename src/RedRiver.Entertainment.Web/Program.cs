@@ -34,6 +34,9 @@ if (DeploymentPolicy.PreventIndexing(app.Environment.EnvironmentName))
 
 app.MapHealthChecks("/health/live");
 
+// Tên miền gốc chuyển về trang chủ tiếng Việt (mục 2.2); giữ chuỗi truy vấn.
+app.MapGet("/", (HttpRequest request) => Results.Redirect($"/vi/{request.QueryString}"));
+
 app.UseUmbraco()
     .WithMiddleware(u =>
     {

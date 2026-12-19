@@ -10,6 +10,8 @@ if ($health.StatusCode -ne 200 -or $health.Content -ne 'Healthy') { throw 'Healt
 if ($health.Headers['X-Robots-Tag'] -notcontains 'noindex, nofollow') { throw 'Development indexing guard missing.' }
 $robots = Invoke-WebRequest "$BaseUrl/robots.txt" -TimeoutSec 20
 if ($robots.Content -notmatch 'Disallow: /') { throw 'Development robots policy missing.' }
+$root = Invoke-WebRequest "$BaseUrl/?a=1" -MaximumRedirection 0 -SkipHttpErrorCheck -ErrorAction SilentlyContinue -TimeoutSec 20
+if ($root.StatusCode -ne 302 -or "$($root.Headers['Location'])" -ne '/vi/?a=1') { throw 'Root redirect to /vi/ failed.' }
 $page = Invoke-WebRequest "$BaseUrl/umbraco" -TimeoutSec 20
 if ($page.StatusCode -ne 200) { throw 'Backoffice page failed.' }
 
