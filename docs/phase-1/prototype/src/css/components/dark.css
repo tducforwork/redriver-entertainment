@@ -1,0 +1,73 @@
+/* Biến thể nền tối của Red River Entertainment (kế hoạch website mục 1.3).
+   Component đọc biến ngữ cảnh thay vì token cố định, nên cùng một CSS chạy được trên nền sáng và trong vùng .is-dark.
+   Dùng cho: hero Trang chủ, khối sự kiện nổi bật, "Sự kiện đã tổ chức", banner Chi tiết sự kiện, Thư viện ảnh. */
+
+:root {
+  --surface: var(--rr-surface);
+  --surface-raised: var(--rr-surface-warm);
+  --text: var(--rr-text);
+  --text-muted: var(--rr-text-muted);
+  --accent: var(--rr-red-strong);
+  --line: var(--rr-line);
+  --focus: var(--rr-text);
+  --success: var(--rr-success);
+  --warning: var(--rr-pending-text);
+  --placeholder: var(--rr-surface-sunken);
+}
+
+.is-dark {
+  --surface: var(--rr-dark-surface);
+  --surface-raised: var(--rr-dark-surface-raised);
+  --text: var(--rr-dark-text);
+  --text-muted: var(--rr-dark-text-muted);
+  --accent: var(--rr-dark-accent);
+  --line: var(--rr-dark-line);
+  --focus: var(--rr-dark-focus);
+  --success: var(--rr-dark-success);
+  --warning: var(--rr-dark-warning);
+  --placeholder: var(--rr-dark-surface-raised);
+
+  background: var(--surface);
+  color: var(--text);
+}
+
+.is-dark :where(a:not(.btn, .tile, .event-card, .gallery__item)) {
+  color: var(--accent);
+}
+
+.is-dark :where(a:not(.btn, .tile, .event-card, .gallery__item):hover) {
+  color: var(--text);
+}
+
+.is-dark :focus-visible {
+  outline-color: var(--focus);
+  box-shadow: 0 0 0 5px var(--surface);
+}
+
+.is-dark :is(.muted, .caption, .meta) {
+  color: var(--text-muted);
+}
+
+/* Nút phụ trên nền tối: viền và chữ sáng. Nút chính giữ đỏ redriverco (chữ trắng 6,31:1). */
+.is-dark .btn--secondary {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.is-dark .btn--secondary:hover {
+  background: var(--text);
+  color: var(--surface);
+}
+
+.is-dark .media {
+  background: var(--placeholder);
+}
+
+.is-dark .home-heading {
+  color: var(--text);
+}
+
+/* Section tối nối tiếp nhau không cần khoảng trắng sáng ở giữa. */
+.section.is-dark + .section.is-dark {
+  padding-top: 0;
+}

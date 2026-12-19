@@ -1,0 +1,31 @@
+/* Chỉ dùng trong bộ mẫu Phase 1: nhãn dữ liệu thử, nhãn chờ xác nhận, ghi chú cho người duyệt.
+   Không chuyển sang website thật ở Phase 4. */
+
+.pending,
+.sample {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--rr-radius);
+  background: var(--rr-pending-surface);
+  color: var(--rr-pending-text);
+  font: 600 0.75rem / 1.5 var(--rr-font-body);
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+
+.sample {
+  background: var(--rr-surface-sunken);
+  color: var(--rr-text-muted);
+}
+
+.review-note {
+  max-width: var(--rr-measure);
+  margin-block: var(--rr-space-4);
+  padding: var(--rr-space-3) var(--rr-space-4);
+  border-left: var(--rr-accent-rule) solid var(--rr-pending-text);
+  background: var(--rr-pending-surface);
+  color: var(--rr-pending-text);
+  font-size: var(--rr-size-caption);
+}

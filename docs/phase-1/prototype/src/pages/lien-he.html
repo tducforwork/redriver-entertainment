@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>M07 Liên hệ — bản mẫu Red River Entertainment</title>
+    <link rel="stylesheet" href="assets/site.css" />
+    <script src="assets/site.js" defer></script>
+    <script src="assets/prototype.js" defer></script>
+  </head>
+  <body>
+    <!-- include: header current=contact -->
+    <main id="main" tabindex="-1">
+      <!-- Markup theo contactPage.cshtml, ContactInfo, ContactForm, ContactField của redriverco. -->
+      <section class="section section--warm contact-page">
+        <div class="wrap">
+          <nav class="crumbs" aria-label="Đường dẫn" data-vi-aria-label="Đường dẫn" data-en-aria-label="Breadcrumb">
+            <ol>
+              <li><a href="trang-chu.html" data-vi="Trang chủ" data-en="Home">Trang chủ</a></li>
+              <li aria-current="page" data-vi="Liên hệ" data-en="Contact">Liên hệ</li>
+            </ol>
+          </nav>
+          <header class="contact-page__head">
+            <h1 data-vi="Liên hệ" data-en="Contact us">Liên hệ</h1>
+            <p
+              class="lead"
+              data-vi="Thuê hội trường, tổ chức sự kiện trọn gói, hợp tác biểu diễn hay hỗ trợ đơn vé: để lại thông tin, chúng tôi liên hệ lại trong giờ làm việc."
+              data-en="Hall hire, full-service events, artist partnerships or booking support: leave your details and we will get back to you in office hours."
+            >
+              Thuê hội trường, tổ chức sự kiện trọn gói, hợp tác biểu diễn hay hỗ trợ đơn vé: để lại thông tin, chúng
+              tôi liên hệ lại trong giờ làm việc.
+            </p>
+          </header>
+          <div class="split split--4-8 split--top">
+            <div class="contact-info">
+              <h2 data-vi="Thông tin liên hệ" data-en="Contact details">Thông tin liên hệ</h2>
+              <dl>
+                <div>
+                  <dt data-vi="Hotline" data-en="Hotline">Hotline</dt>
+                  <dd>
+                    <span class="pending" data-vi="Chờ xác nhận (DL-05)" data-en="Awaiting confirmation (DL-05)"
+                      >Chờ xác nhận (DL-05)</span
+                    >
+                  </dd>
+                </div>
+                <div>
+                  <dt data-vi="Email" data-en="Email">Email</dt>
+                  <dd>
+                    <span class="pending" data-vi="Chờ xác nhận (DL-06)" data-en="Awaiting confirmation (DL-06)"
+                      >Chờ xác nhận (DL-06)</span
+                    >
+                  </dd>
+                </div>
+                <div>
+                  <dt data-vi="Địa điểm" data-en="Venue">Địa điểm</dt>
+                  <dd>
+                    <span class="pending" data-vi="Chờ xác nhận (DL-04)" data-en="Awaiting confirmation (DL-04)"
+                      >Chờ xác nhận (DL-04)</span
+                    >
+                  </dd>
+                </div>
+                <div>
+                  <dt data-vi="Giờ tiếp nhận" data-en="Office hours">Giờ tiếp nhận</dt>
+                  <dd>
+                    <span class="pending" data-vi="Chờ xác nhận (DL-07)" data-en="Awaiting confirmation (DL-07)"
+                      >Chờ xác nhận (DL-07)</span
+                    >
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="contact-form">
+              <h2 data-vi="Gửi yêu cầu tư vấn" data-en="Send an enquiry">Gửi yêu cầu tư vấn</h2>
+              <p class="muted" data-vi="Trường có dấu * là bắt buộc." data-en="Fields marked * are required.">
+                Trường có dấu * là bắt buộc.
+              </p>
+              <div class="contact-status" tabindex="-1" role="alert" data-show-state="form-errors" hidden>
+                <p data-vi="Vui lòng sửa 5 lỗi trước khi gửi:" data-en="Please fix 5 errors before sending:">
+                  Vui lòng sửa 5 lỗi trước khi gửi:
+                </p>
+                <ul>
+                  <li><a href="#lh-ten" data-vi="Nhập họ và tên" data-en="Enter your full name">Nhập họ và tên</a></li>
+                  <li>
+                    <a href="#lh-email" data-vi="Nhập email đúng định dạng" data-en="Enter a valid email address"
+                      >Nhập email đúng định dạng</a
+                    >
+                  </li>
+                  <li><a href="#lh-nhu-cau" data-vi="Chọn nhu cầu" data-en="Choose what you need">Chọn nhu cầu</a></li>
+                  <li>
+                    <a href="#lh-noi-dung" data-vi="Nhập nội dung cần tư vấn" data-en="Tell us what you need"
+                      >Nhập nội dung cần tư vấn</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#lh-dong-y" data-vi="Đồng ý để chúng tôi liên hệ" data-en="Agree to be contacted"
+                      >Đồng ý để chúng tôi liên hệ</a
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div
+                class="contact-status contact-status--ok"
+                tabindex="-1"
+                role="alert"
+                data-show-state="form-sent"
+                hidden
+              >
+                <p
+                  data-vi="Đã nhận yêu cầu của bạn. Chúng tôi sẽ liên hệ lại trong giờ làm việc."
+                  data-en="We have received your enquiry and will get back to you in office hours."
+                >
+                  Đã nhận yêu cầu của bạn. Chúng tôi sẽ liên hệ lại trong giờ làm việc.
+                </p>
+              </div>
+              <form class="contact-fields" action="lien-he.html" novalidate data-simulate data-hide-state="form-sent">
+                <div class="contact-extra" aria-hidden="true">
+                  <label for="lh-extra">Extra</label>
+                  <input id="lh-extra" name="rrExtra" tabindex="-1" autocomplete="off" />
+                </div>
+                <div class="contact-field">
+                  <label for="lh-ten" data-vi="Họ và tên *" data-en="Full name *">Họ và tên *</label>
+                  <input
+                    class="field"
+                    id="lh-ten"
+                    name="name"
+                    type="text"
+                    maxlength="100"
+                    autocomplete="name"
+                    required
+                    data-invalid-state="form-errors"
+                    aria-describedby="lh-ten-loi"
+                  />
+                  <p
+                    class="contact-error"
+                    id="lh-ten-loi"
+                    data-show-state="form-errors"
+                    hidden
+                    data-vi="Nhập họ và tên."
+                    data-en="Enter your full name."
+                  >
+                    Nhập họ và tên.
+                  </p>
+                </div>
+                <div class="contact-field">
+                  <label for="lh-to-chuc" data-vi="Công ty, tổ chức" data-en="Company or organisation"
+                    >Công ty, tổ chức</label
+                  >
+                  <input
+                    class="field"
+                    id="lh-to-chuc"
+                    name="organisation"
+                    type="text"
+                    maxlength="150"
+                    autocomplete="organization"
+                  />
+                </div>
+                <div class="contact-field">
+                  <label for="lh-email" data-vi="Email *" data-en="Email *">Email *</label>
+                  <input
+                    class="field"
+                    id="lh-email"
+                    name="email"
+                    type="email"
+                    maxlength="254"
+                    autocomplete="email"
+                    required
+                    data-invalid-state="form-errors"
+                    aria-describedby="lh-email-loi"
+                  />
+                  <p
+                    class="contact-error"
+                    id="lh-email-loi"
+                    data-show-state="form-errors"
+                    hidden
+                    data-vi="Nhập email đúng định dạng, ví dụ ten@congty.vn."
+                    data-en="Enter a valid email address, for example name@company.com."
+                  >
+                    Nhập email đúng định dạng, ví dụ ten@congty.vn.
+                  </p>
+                </div>
+                <div class="contact-field">
+                  <label for="lh-dien-thoai" data-vi="Điện thoại" data-en="Phone">Điện thoại</label>
+                  <input class="field" id="lh-dien-thoai" name="phone" type="tel" maxlength="20" autocomplete="tel" />
+                </div>
+                <div class="contact-field contact-field--wide">
+                  <label for="lh-nhu-cau" data-vi="Nhu cầu *" data-en="What do you need? *">Nhu cầu *</label>
+                  <select
+                    class="field"
+                    id="lh-nhu-cau"
+                    name="need"
+                    required
+                    data-need
+                    data-invalid-state="form-errors"
+                    aria-describedby="lh-nhu-cau-loi"
+                  >
+                    <option value="" data-vi="Chọn nhu cầu" data-en="Choose one">Chọn nhu cầu</option>
+                    <option value="hall" data-vi="Thuê hội trường" data-en="Hall hire">Thuê hội trường</option>
+                    <option value="vip" data-vi="Thuê phòng VIP" data-en="VIP room hire">Thuê phòng VIP</option>
+                    <option value="full-service" data-vi="Tổ chức sự kiện trọn gói" data-en="Full-service event">
+                      Tổ chức sự kiện trọn gói
+                    </option>
+                    <option
+                      value="artist"
+                      data-vi="Hợp tác biểu diễn, nghệ sĩ"
+                      data-en="Artist and performance partnerships"
+                    >
+                      Hợp tác biểu diễn, nghệ sĩ
+                    </option>
+                    <option value="ticket-support" data-vi="Đặt vé, hỗ trợ đơn" data-en="Tickets and booking support">
+                      Đặt vé, hỗ trợ đơn
+                    </option>
+                    <option value="general" data-vi="Thông tin chung" data-en="General enquiry">Thông tin chung</option>
+                  </select>
+                  <p
+                    class="contact-error"
+                    id="lh-nhu-cau-loi"
+                    data-show-state="form-errors"
+                    hidden
+                    data-vi="Chọn nhu cầu."
+                    data-en="Choose what you need."
+                  >
+                    Chọn nhu cầu.
+                  </p>
+                </div>
+                <div class="contact-field contact-field--wide">
+                  <label for="lh-chu-de" data-vi="Chủ đề" data-en="Subject">Chủ đề</label>
+                  <input class="field" id="lh-chu-de" name="topic" type="text" maxlength="150" data-topic />
+                </div>
+                <div class="contact-field">
+                  <label for="lh-ngay" data-vi="Ngày dự kiến" data-en="Preferred date">Ngày dự kiến</label>
+                  <input class="field" id="lh-ngay" name="date" type="date" />
+                </div>
+                <div class="contact-field">
+                  <label for="lh-so-khach" data-vi="Số khách dự kiến" data-en="Expected guests">Số khách dự kiến</label>
+                  <input
+                    class="field"
+                    id="lh-so-khach"
+                    name="guests"
+                    type="number"
+                    inputmode="numeric"
+                    min="1"
+                    max="5000"
+                  />
+                </div>
+                <div class="contact-field contact-field--wide">
+                  <label for="lh-noi-dung" data-vi="Nội dung *" data-en="Message *">Nội dung *</label>
+                  <textarea
+                    class="field"
+                    id="lh-noi-dung"
+                    name="message"
+                    rows="6"
+                    maxlength="2000"
+                    required
+                    data-invalid-state="form-errors"
+                    aria-describedby="lh-noi-dung-loi"
+                  ></textarea>
+                  <p
+                    class="contact-error"
+                    id="lh-noi-dung-loi"
+                    data-show-state="form-errors"
+                    hidden
+                    data-vi="Nhập nội dung cần tư vấn."
+                    data-en="Tell us what you need."
+                  >
+                    Nhập nội dung cần tư vấn.
+                  </p>
+                </div>
+                <div class="contact-field contact-field--wide">
+                  <label class="contact-consent">
+                    <input
+                      type="checkbox"
+                      id="lh-dong-y"
+                      name="consent"
+                      value="true"
+                      required
+                      data-invalid-state="form-errors"
+                      aria-describedby="lh-dong-y-loi"
+                    />
+                    <span
+                      data-vi="Tôi đồng ý để Red River Entertainment dùng thông tin này để liên hệ tư vấn."
+                      data-en="I agree that Red River Entertainment may use these details to contact me."
+                      >Tôi đồng ý để Red River Entertainment dùng thông tin này để liên hệ tư vấn.</span
+                    >
+                  </label>
+                  <p>
+                    <a href="chinh-sach.html" data-vi="Chính sách bảo mật" data-en="Privacy policy"
+                      >Chính sách bảo mật</a
+                    >
+                  </p>
+                  <p
+                    class="contact-error"
+                    id="lh-dong-y-loi"
+                    data-show-state="form-errors"
+                    hidden
+                    data-vi="Bạn cần đồng ý để gửi yêu cầu."
+                    data-en="You need to agree before sending."
+                  >
+                    Bạn cần đồng ý để gửi yêu cầu.
+                  </p>
+                </div>
+                <div class="contact-field contact-field--wide">
+                  <button class="btn contact-submit" type="submit" data-vi="Gửi yêu cầu" data-en="Send enquiry">
+                    Gửi yêu cầu
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Địa điểm và bản đồ: bản đồ chỉ tải khi người dùng nhấn (kế hoạch website 3.8). -->
+      <section class="section" id="dia-diem" aria-labelledby="dia-diem-tieu-de">
+        <div class="wrap">
+          <div class="section__head">
+            <h2 id="dia-diem-tieu-de" data-vi="Địa điểm" data-en="Venue">Địa điểm</h2>
+          </div>
+          <p>
+            <span class="pending" data-vi="Địa chỉ chờ xác nhận (DL-04)" data-en="Address awaiting confirmation (DL-04)"
+              >Địa chỉ chờ xác nhận (DL-04)</span
+            >
+          </p>
+          <button
+            class="btn btn--secondary"
+            type="button"
+            data-map-load
+            aria-controls="ban-do"
+            data-vi="Hiện bản đồ"
+            data-en="Show map"
+          >
+            Hiện bản đồ
+          </button>
+          <div class="contact-map__frame media media--empty" id="ban-do" tabindex="-1" hidden style="--ratio: 16 / 7">
+            <p
+              class="media__need"
+              data-vi="Bản đồ Google tải ở đây sau khi nhấn. Bộ mẫu không tải bản đồ thật."
+              data-en="The Google map loads here after the click. The prototype does not load the real map."
+            >
+              Bản đồ Google tải ở đây sau khi nhấn. Bộ mẫu không tải bản đồ thật.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- include: footer -->
+  </body>
+</html>

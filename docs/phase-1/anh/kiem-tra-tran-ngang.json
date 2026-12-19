@@ -1,0 +1,11 @@
+{
+  "ngay": "2026-12-19",
+  "cach_do": "Chrome headless qua DevTools, preview 127.0.0.1:5182. Mỗi trường hợp mở trang đúng độ rộng khung nhìn; đạt khi documentElement.scrollWidth <= innerWidth, có đúng một H1 hiển thị và html[lang] khớp ngôn ngữ.",
+  "do_rong": [360, 390, 768, 1024, 1440, 1920],
+  "ngon_ngu": ["vi", "en"],
+  "pham_vi": "16 màn hình M01–M16; trạng thái đầu của mỗi màn hình ở cả 6 độ rộng, các trạng thái còn lại ở 360 và 1440 (danh sách trạng thái lấy từ prototype/index.html).",
+  "tong_truong_hop": 320,
+  "dat": 320,
+  "khong_dat": [],
+  "ngoai_pham_vi": "320px: header tràn 10px (đã ghi ở Task 4; mốc nhỏ nhất của dự án là 360px)."
+}

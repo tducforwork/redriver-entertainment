@@ -1,0 +1,285 @@
+<!-- Sinh bởi scripts/build-prototype.mjs từ src/pages/trang-thai.html; sửa file nguồn. -->
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>M15 Trang trạng thái — bản mẫu Red River Entertainment</title>
+    <link rel="stylesheet" href="assets/site.css" />
+    <script src="assets/site.js" defer></script>
+    <script src="assets/prototype.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main" data-vi="Bỏ qua để đến nội dung" data-en="Skip to content">Bỏ qua để đến nội dung</a>
+<div class="strip">
+  <div class="wrap strip__row">
+    <span class="strip__note" data-vi="Hotline: chờ xác nhận" data-en="Hotline: awaiting confirmation"
+      >Hotline: chờ xác nhận</span
+    >
+    <a
+      href="https://redriverco.com/vi/"
+      data-vi-href="https://redriverco.com/vi/"
+      data-en-href="https://redriverco.com/en/"
+      >Red River Corporation</a
+    >
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <a href="?lang=vi" lang="vi" hreflang="vi">VI</a>
+      <a href="?lang=en" lang="en" hreflang="en">EN</a>
+    </div>
+  </div>
+</div>
+<header class="bar">
+  <div class="bar__row">
+    <a class="logo logo--ent" href="trang-chu.html">
+      <img src="assets/brand/redriver-logo-horizontal.png" width="752" height="163" alt="Red River" />
+      <span class="logo__sub">Entertainment</span>
+    </a>
+    <nav class="nav" aria-label="Menu chính" data-vi-aria-label="Menu chính" data-en-aria-label="Main menu">
+      <a href="gioi-thieu.html" data-nav="about" data-vi="Giới thiệu" data-en="About">Giới thiệu</a>
+      <button
+        class="nav__trigger"
+        type="button"
+        data-mega
+        data-nav="spaces"
+        aria-expanded="false"
+        aria-controls="mega-spaces"
+        data-vi="Không gian &amp; Dịch vụ"
+        data-en="Spaces &amp; Services"
+      >
+        Không gian &amp; Dịch vụ
+      </button>
+      <div class="mega" id="mega-spaces" hidden>
+        <div class="mega__grid">
+          <div class="mega__intro">
+            <h2 data-vi="Không gian &amp; Dịch vụ" data-en="Spaces &amp; Services">Không gian &amp; Dịch vụ</h2>
+            <a class="btn" href="khong-gian.html" data-vi="Xem tất cả" data-en="See all">Xem tất cả</a>
+          </div>
+          <ul>
+            <li>
+              <a
+                href="khong-gian-chi-tiet.html"
+                data-preview="assets/img/hoi-truong-den-chum.jpg"
+                data-vi="Hội trường lớn"
+                data-en="Grand Hall"
+                >Hội trường lớn</a
+              >
+            </li>
+            <li>
+              <a href="khong-gian-chi-tiet.html?space=vip" data-preview="" data-vi="Phòng VIP" data-en="VIP Rooms"
+                >Phòng VIP</a
+              >
+            </li>
+            <li>
+              <a href="khong-gian-chi-tiet.html?space=bar" data-preview="" data-vi="Quầy bar" data-en="Bar">Quầy bar</a>
+            </li>
+            <li>
+              <a
+                href="khong-gian-chi-tiet.html?space=equipment"
+                data-preview="assets/img/san-khau-den.jpg"
+                data-vi="Thiết bị &amp; nhạc cụ"
+                data-en="Equipment &amp; Instruments"
+                >Thiết bị &amp; nhạc cụ</a
+              >
+            </li>
+          </ul>
+          <div class="mega__feature">
+            <img src="assets/img/hoi-truong-den-chum.jpg" alt="" width="768" height="576" loading="lazy" />
+            <strong>Hội trường lớn</strong>
+          </div>
+        </div>
+      </div>
+      <a href="su-kien.html" data-nav="events" data-vi="Sự kiện" data-en="Events">Sự kiện</a>
+      <a href="tin-tuc.html" data-nav="news" data-vi="Tin tức" data-en="News">Tin tức</a>
+      <a href="thu-vien.html" data-nav="gallery" data-vi="Thư viện ảnh" data-en="Gallery">Thư viện ảnh</a>
+    </nav>
+    <a class="btn bar__cta" href="lien-he.html" data-nav="contact" data-vi="Liên hệ" data-en="Contact">Liên hệ</a>
+    <button class="menu-button menu-button--js" type="button" aria-haspopup="dialog" data-vi="Menu" data-en="Menu">
+      Menu
+    </button>
+    <a class="menu-button menu-button--fallback" href="#footer-nav">Menu</a>
+  </div>
+</header>
+<div class="veil" hidden></div>
+<dialog class="drawer" aria-label="Menu" data-vi-aria-label="Menu" data-en-aria-label="Menu">
+  <div class="drawer__top">
+    <span class="logo logo--stacked logo--ent">
+      <img src="assets/brand/redriver-logo-stacked.png" width="448" height="320" alt="Red River" />
+      <span class="logo__sub">Entertainment</span>
+    </span>
+    <button class="menu-button" type="button" data-close data-vi="Đóng" data-en="Close">Đóng</button>
+  </div>
+  <nav aria-label="Menu chính" data-vi-aria-label="Menu chính" data-en-aria-label="Main menu">
+    <a href="gioi-thieu.html" data-nav="about" data-vi="Giới thiệu" data-en="About">Giới thiệu</a>
+    <details data-nav="spaces">
+      <summary data-vi="Không gian &amp; Dịch vụ" data-en="Spaces &amp; Services">Không gian &amp; Dịch vụ</summary>
+      <a href="khong-gian.html" data-vi="Xem tất cả" data-en="See all">Xem tất cả</a>
+      <a href="khong-gian-chi-tiet.html" data-vi="Hội trường lớn" data-en="Grand Hall">Hội trường lớn</a>
+      <a href="khong-gian-chi-tiet.html?space=vip" data-vi="Phòng VIP" data-en="VIP Rooms">Phòng VIP</a>
+      <a href="khong-gian-chi-tiet.html?space=bar" data-vi="Quầy bar" data-en="Bar">Quầy bar</a>
+      <a
+        href="khong-gian-chi-tiet.html?space=equipment"
+        data-vi="Thiết bị &amp; nhạc cụ"
+        data-en="Equipment &amp; Instruments"
+        >Thiết bị &amp; nhạc cụ</a
+      >
+    </details>
+    <a href="su-kien.html" data-nav="events" data-vi="Sự kiện" data-en="Events">Sự kiện</a>
+    <a href="tin-tuc.html" data-nav="news" data-vi="Tin tức" data-en="News">Tin tức</a>
+    <a href="thu-vien.html" data-nav="gallery" data-vi="Thư viện ảnh" data-en="Gallery">Thư viện ảnh</a>
+  </nav>
+  <a class="btn" href="lien-he.html" data-vi="Liên hệ" data-en="Contact">Liên hệ</a>
+  <p class="caption" data-vi="Hotline: chờ xác nhận" data-en="Hotline: awaiting confirmation">Hotline: chờ xác nhận</p>
+  <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+    <a href="?lang=vi" lang="vi" hreflang="vi">VI</a>
+    <a href="?lang=en" lang="en" hreflang="en">EN</a>
+  </div>
+</dialog>
+    <main id="main" tabindex="-1">
+      <!-- 404: có liên kết về Trang chủ, Sự kiện, Liên hệ (kế hoạch website 3.9). -->
+      <section class="section">
+        <div class="wrap">
+          <p class="caption muted">404</p>
+          <h1 data-vi="Không tìm thấy trang" data-en="Page not found">Không tìm thấy trang</h1>
+          <p
+            class="lead"
+            data-vi="Trang bạn tìm đã đổi địa chỉ hoặc không còn. Thử một trong các liên kết dưới đây."
+            data-en="The page has moved or no longer exists. Try one of these links."
+          >
+            Trang bạn tìm đã đổi địa chỉ hoặc không còn. Thử một trong các liên kết dưới đây.
+          </p>
+          <div class="actions">
+            <a class="btn" href="trang-chu.html" data-vi="Trang chủ" data-en="Home">Trang chủ</a>
+            <a class="btn btn--secondary" href="su-kien.html" data-vi="Sự kiện" data-en="Events">Sự kiện</a>
+            <a class="btn btn--secondary" href="lien-he.html" data-vi="Liên hệ" data-en="Contact us">Liên hệ</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Các trạng thái dùng chung, đặt cạnh nhau để duyệt. -->
+      <section class="section section--warm" aria-labelledby="trang-thai-chung">
+        <div class="wrap">
+          <div class="section__head">
+            <h2 id="trang-thai-chung" data-vi="Trạng thái dùng chung" data-en="Shared states">Trạng thái dùng chung</h2>
+          </div>
+          <div class="grid grid--3">
+            <div>
+              <h3 data-vi="Đang tải" data-en="Loading">Đang tải</h3>
+              <div
+                class="skeleton"
+                role="status"
+                aria-label="Đang tải"
+                data-vi-aria-label="Đang tải"
+                data-en-aria-label="Loading"
+              >
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <div>
+              <h3 data-vi="Rỗng" data-en="Empty">Rỗng</h3>
+              <div class="empty-state">
+                <p data-vi="Chưa có nội dung ở mục này." data-en="Nothing here yet.">Chưa có nội dung ở mục này.</p>
+                <a class="link" href="trang-chu.html" data-vi="Về Trang chủ" data-en="Back to Home">Về Trang chủ</a>
+              </div>
+            </div>
+            <div>
+              <h3 data-vi="Lỗi" data-en="Error">Lỗi</h3>
+              <div class="contact-status" role="alert">
+                <p
+                  data-vi="Có lỗi khi tải nội dung. Thử lại sau ít phút hoặc liên hệ hotline."
+                  data-en="Something went wrong. Please try again in a few minutes or call our hotline."
+                >
+                  Có lỗi khi tải nội dung. Thử lại sau ít phút hoặc liên hệ hotline.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <span class="logo logo--stacked logo--ent">
+          <img src="assets/brand/redriver-logo-stacked.png" width="448" height="320" alt="Red River" />
+          <span class="logo__sub">Entertainment</span>
+        </span>
+        <p
+          data-vi="Tổ chức sự kiện và cho thuê không gian biểu diễn. Mô tả chờ duyệt."
+          data-en="Events and performance venue hire. Description awaiting approval."
+        >
+          Tổ chức sự kiện và cho thuê không gian biểu diễn. Mô tả chờ duyệt.
+        </p>
+        <p data-vi="Tên pháp lý: chờ xác nhận (DL-03)" data-en="Legal name: awaiting confirmation (DL-03)">
+          Tên pháp lý: chờ xác nhận (DL-03)
+        </p>
+        <p>
+          <a
+            href="https://redriverco.com/vi/"
+            data-vi-href="https://redriverco.com/vi/"
+            data-en-href="https://redriverco.com/en/"
+            data-vi="Thuộc hệ sinh thái Red River"
+            data-en="Part of the Red River group"
+            >Thuộc hệ sinh thái Red River</a
+          >
+        </p>
+      </div>
+      <nav id="footer-nav" class="footer__nav" aria-label="Liên kết chân trang">
+        <div>
+          <h2 data-vi="Không gian &amp; Dịch vụ" data-en="Spaces &amp; Services">Không gian &amp; Dịch vụ</h2>
+          <ul>
+            <li><a href="khong-gian.html" data-vi="Xem tất cả" data-en="See all">Xem tất cả</a></li>
+            <li>
+              <a href="khong-gian-chi-tiet.html" data-vi="Hội trường lớn" data-en="Grand Hall">Hội trường lớn</a>
+            </li>
+            <li><a href="khong-gian-chi-tiet.html?space=vip" data-vi="Phòng VIP" data-en="VIP Rooms">Phòng VIP</a></li>
+            <li><a href="khong-gian-chi-tiet.html?space=bar" data-vi="Quầy bar" data-en="Bar">Quầy bar</a></li>
+            <li>
+              <a
+                href="khong-gian-chi-tiet.html?space=equipment"
+                data-vi="Thiết bị &amp; nhạc cụ"
+                data-en="Equipment &amp; Instruments"
+                >Thiết bị &amp; nhạc cụ</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2 data-vi="Khám phá" data-en="Explore">Khám phá</h2>
+          <ul>
+            <li><a href="trang-chu.html" data-vi="Trang chủ" data-en="Home">Trang chủ</a></li>
+            <li><a href="gioi-thieu.html" data-vi="Giới thiệu" data-en="About">Giới thiệu</a></li>
+            <li><a href="su-kien.html" data-vi="Sự kiện" data-en="Events">Sự kiện</a></li>
+            <li><a href="tin-tuc.html" data-vi="Tin tức" data-en="News">Tin tức</a></li>
+            <li><a href="thu-vien.html" data-vi="Thư viện ảnh" data-en="Gallery">Thư viện ảnh</a></li>
+            <li><a href="lien-he.html" data-vi="Liên hệ" data-en="Contact">Liên hệ</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div>
+        <h2 data-vi="Liên hệ" data-en="Contact">Liên hệ</h2>
+        <ul>
+          <li data-vi="Địa điểm: chờ xác nhận (DL-04)" data-en="Venue address: awaiting confirmation (DL-04)">
+            Địa điểm: chờ xác nhận (DL-04)
+          </li>
+          <li data-vi="Hotline: chờ xác nhận (DL-05)" data-en="Hotline: awaiting confirmation (DL-05)">
+            Hotline: chờ xác nhận (DL-05)
+          </li>
+          <li data-vi="Email: chờ xác nhận (DL-06)" data-en="Email: awaiting confirmation (DL-06)">
+            Email: chờ xác nhận (DL-06)
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__end">
+      <span>© <span data-year>2026</span> Red River Entertainment</span>
+      <span class="footer__policies">
+        <a href="chinh-sach.html" data-vi="Chính sách bảo mật" data-en="Privacy policy">Chính sách bảo mật</a>
+        <a href="chinh-sach.html?state=terms" data-vi="Điều khoản sử dụng" data-en="Terms of use">Điều khoản sử dụng</a>
+      </span>
+    </div>
+  </div>
+</footer>
+  </body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>M10 Tin tức — bản mẫu Red River Entertainment</title>
+    <link rel="stylesheet" href="assets/site.css" />
+    <script src="assets/site.js" defer></script>
+    <script src="assets/prototype.js" defer></script>
+  </head>
+  <body>
+    <!-- include: header current=news -->
+    <main id="main" tabindex="-1">
+      <!-- Markup theo newsListPage, NewsFilter, NewsCard, Pager của redriverco. -->
+      <section class="section news-page">
+        <div class="wrap">
+          <nav class="crumbs" aria-label="Đường dẫn" data-vi-aria-label="Đường dẫn" data-en-aria-label="Breadcrumb">
+            <ol>
+              <li><a href="trang-chu.html" data-vi="Trang chủ" data-en="Home">Trang chủ</a></li>
+              <li aria-current="page" data-vi="Tin tức" data-en="News">Tin tức</li>
+            </ol>
+          </nav>
+          <h1 data-vi="Tin tức" data-en="News">Tin tức</h1>
+          <p
+            class="lead"
+            data-vi="Hoạt động, sự kiện đã tổ chức và kinh nghiệm tổ chức sự kiện."
+            data-en="What we have been up to, past events and event planning tips."
+          >
+            Hoạt động, sự kiện đã tổ chức và kinh nghiệm tổ chức sự kiện.
+          </p>
+
+          <a class="news-featured" href="bai-viet.html" data-hide-state="filtered no-results">
+            <div>
+              <figure class="media" style="--ratio: 3 / 2">
+                <img src="assets/img/hoi-truong-tiec.jpg" width="1600" height="1067" alt="" />
+              </figure>
+            </div>
+            <div class="news-featured__text">
+              <p class="news-featured__label" data-vi="Nổi bật" data-en="Featured">Nổi bật</p>
+              <h2
+                data-vi="Bài viết mẫu: chuẩn bị tiệc cuối năm cho 300 khách"
+                data-en="Sample article: planning a year-end party for 300 guests"
+              >
+                Bài viết mẫu: chuẩn bị tiệc cuối năm cho 300 khách
+              </h2>
+              <p class="meta" data-vi="Kiến thức tổ chức sự kiện · 02/12/2026" data-en="Event planning · 2 Dec 2026">
+                Kiến thức tổ chức sự kiện · 02/12/2026
+              </p>
+              <p data-vi="Mô tả ngắn của bài, dữ liệu thử bố cục." data-en="Short summary, layout test data.">
+                Mô tả ngắn của bài, dữ liệu thử bố cục.
+              </p>
+            </div>
+          </a>
+
+          <div class="news-filter">
+            <ul class="news-filter__tabs">
+              <li>
+                <a href="tin-tuc.html" data-hide-state="filtered" aria-current="true" data-vi="Tất cả" data-en="All"
+                  >Tất cả</a
+                >
+                <a href="tin-tuc.html" data-show-state="filtered" hidden data-vi="Tất cả" data-en="All">Tất cả</a>
+              </li>
+              <li>
+                <a href="tin-tuc.html?state=filtered" data-hide-state="filtered" data-vi="Hoạt động" data-en="News"
+                  >Hoạt động</a
+                >
+                <a
+                  href="tin-tuc.html?state=filtered"
+                  data-show-state="filtered"
+                  hidden
+                  aria-current="true"
+                  data-vi="Hoạt động"
+                  data-en="News"
+                  >Hoạt động</a
+                >
+              </li>
+              <li>
+                <a href="tin-tuc.html?state=filtered" data-vi="Sự kiện đã tổ chức" data-en="Past events"
+                  >Sự kiện đã tổ chức</a
+                >
+              </li>
+              <li>
+                <a href="tin-tuc.html?state=filtered" data-vi="Kiến thức tổ chức sự kiện" data-en="Event planning"
+                  >Kiến thức tổ chức sự kiện</a
+                >
+              </li>
+            </ul>
+            <form class="news-filter__form" method="get" action="tin-tuc.html" role="search">
+              <input type="hidden" name="state" value="no-results" />
+              <label class="visually-hidden" for="news-q" data-vi="Tìm bài viết" data-en="Search articles"
+                >Tìm bài viết</label
+              >
+              <input
+                class="field"
+                id="news-q"
+                type="search"
+                name="q"
+                maxlength="100"
+                placeholder="Tìm bài viết"
+                data-vi-placeholder="Tìm bài viết"
+                data-en-placeholder="Search articles"
+              />
+              <button class="btn" type="submit" data-vi="Tìm" data-en="Search">Tìm</button>
+            </form>
+          </div>
+
+          <div class="news-empty" data-show-state="no-results" hidden>
+            <p data-vi="Không tìm thấy bài viết phù hợp." data-en="No articles match your search.">
+              Không tìm thấy bài viết phù hợp.
+            </p>
+            <p><a href="tin-tuc.html" data-vi="Xóa bộ lọc" data-en="Clear filters">Xóa bộ lọc</a></p>
+          </div>
+
+          <div class="grid grid--3 news-grid" data-hide-state="no-results">
+            <a class="card card--link news-card" href="bai-viet.html">
+              <figure class="media" style="--ratio: 3 / 2">
+                <img src="assets/img/san-khau-den.jpg" width="1600" height="1067" alt="" loading="lazy" />
+              </figure>
+              <p class="meta" data-vi="Hoạt động · 28/11/2026" data-en="News · 28 Nov 2026">Hoạt động · 28/11/2026</p>
+              <h2 class="news-card__title" data-vi="Tin mẫu về hoạt động" data-en="Sample news item">
+                Tin mẫu về hoạt động
+              </h2>
+              <p data-vi="Mô tả ngắn, dữ liệu thử bố cục." data-en="Short summary, layout test data.">
+                Mô tả ngắn, dữ liệu thử bố cục.
+              </p>
+            </a>
+            <a class="card card--link news-card" href="bai-viet.html?state=no-toc">
+              <figure class="media" style="--ratio: 3 / 2">
+                <img src="assets/img/ban-tiec.jpg" width="1600" height="1067" alt="" loading="lazy" />
+              </figure>
+              <p class="meta" data-vi="Hoạt động · 15/11/2026" data-en="News · 15 Nov 2026">Hoạt động · 15/11/2026</p>
+              <h2
+                class="news-card__title"
+                data-vi="Bài ngắn mẫu, không có mục lục"
+                data-en="Short sample article, no contents"
+              >
+                Bài ngắn mẫu, không có mục lục
+              </h2>
+            </a>
+            <a class="card card--link news-card" href="bai-viet.html" data-hide-state="filtered">
+              <figure class="media media--empty" style="--ratio: 3 / 2"></figure>
+              <p class="meta" data-vi="Sự kiện đã tổ chức · 21/10/2026" data-en="Past events · 21 Oct 2026">
+                Sự kiện đã tổ chức · 21/10/2026
+              </p>
+              <h2
+                class="news-card__title"
+                data-vi="Bài mẫu thiếu ảnh đại diện"
+                data-en="Sample article without a cover photo"
+              >
+                Bài mẫu thiếu ảnh đại diện
+              </h2>
+            </a>
+            <a class="card card--link news-card" href="bai-viet.html" data-hide-state="filtered">
+              <figure class="media" style="--ratio: 3 / 2">
+                <img src="assets/img/san-khau-3.jpg" width="1600" height="1067" alt="" loading="lazy" />
+              </figure>
+              <p class="meta" data-vi="Kiến thức tổ chức sự kiện · 03/10/2026" data-en="Event planning · 3 Oct 2026">
+                Kiến thức tổ chức sự kiện · 03/10/2026
+              </p>
+              <h2
+                class="news-card__title"
+                data-vi="Tiêu đề bài viết mẫu dài để thử xuống dòng trên thẻ tin tức ở màn hình hẹp"
+                data-en="A long sample article title to test wrapping on the news card at narrow widths"
+              >
+                Tiêu đề bài viết mẫu dài để thử xuống dòng trên thẻ tin tức ở màn hình hẹp
+              </h2>
+            </a>
+          </div>
+
+          <nav
+            class="pager"
+            aria-label="Phân trang"
+            data-vi-aria-label="Phân trang"
+            data-en-aria-label="Pages"
+            data-hide-state="no-results filtered"
+          >
+            <p class="pager__position" data-vi="Trang 1/3" data-en="Page 1 of 3">Trang 1/3</p>
+            <ol class="pager__numbers">
+              <li><a href="tin-tuc.html" aria-current="page">1</a></li>
+              <li><a href="tin-tuc.html?page=2">2</a></li>
+              <li><a href="tin-tuc.html?page=3">3</a></li>
+            </ol>
+            <a class="pager__step" href="tin-tuc.html?page=2" rel="next" data-vi="Trang sau" data-en="Next"
+              >Trang sau</a
+            >
+          </nav>
+        </div>
+      </section>
+    </main>
+    <!-- include: footer -->
+  </body>
+</html>

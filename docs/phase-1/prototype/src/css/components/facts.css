@@ -1,0 +1,53 @@
+/* ---------- Danh sách mô tả và hàng ---------- */
+
+.facts {
+  margin: 0;
+  border-top: 1px solid var(--rr-line);
+}
+
+.facts > div {
+  display: grid;
+  gap: var(--rr-space-1) var(--rr-space-5);
+  padding-block: var(--rr-space-4);
+  border-bottom: 1px solid var(--rr-line);
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+@media (min-width: 48rem) {
+  .facts > div {
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+}
+
+.pagenav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rr-space-2);
+  margin: var(--rr-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pagenav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--rr-touch);
+  padding-inline: var(--rr-space-3);
+  border: 1px solid var(--rr-line-control);
+  border-radius: var(--rr-radius);
+  color: var(--rr-text);
+  font-size: var(--rr-size-caption);
+}
+
+.pagenav a[aria-current="page"] {
+  border-color: var(--rr-text);
+  background: var(--rr-text);
+  color: var(--rr-surface);
+}

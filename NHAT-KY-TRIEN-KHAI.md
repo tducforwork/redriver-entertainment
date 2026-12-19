@@ -2,31 +2,31 @@
 
 ## 1. Tổng quan mới nhất
 
-- **Cập nhật:** 18/12/2026 14:40 (Asia/Bangkok, UTC+07:00). Phase 0 xong phần kỹ thuật, sửa theo review cuối; bị chặn chờ đầu mối duyệt và dữ liệu công ty.
-- **Phase đang thực hiện:** Phase 0 — Bị chặn: phần kỹ thuật xong, chờ người dùng nêu đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05). Dừng, chờ người dùng duyệt trước Phase 1.
+- **Cập nhật:** 19/12/2026 08:41 (Asia/Bangkok, UTC+07:00). Người dùng duyệt Phase 1.
+- **Phase đang thực hiện:** Không có. Phase 1 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
 - **Task đang làm:** Không có. P00-T04, P00-T05, P00-T06 bị chặn chờ công ty xác nhận và người dùng nêu đầu mối duyệt.
-- **Kết quả mới nhất:** Dữ liệu website cũ ngoài Git và bốn hồ sơ Phase 0 trong `docs/phase-0/`; script `check-phase-0` đạt; xem báo cáo kết thúc Phase 0 ở mục 4.
+- **Kết quả mới nhất:** [Bộ duyệt Phase 1](docs/phase-1/README.md): bộ mẫu 16 màn hình VI/EN, wireframe, hành trình, design system, đặc tả responsive; xem báo cáo kết thúc Phase 1 ở mục 4.
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
-- **Tiếp theo:** Phase 0 đã được người dùng duyệt báo cáo (18/12/2026 14:32). Bắt đầu Phase 1 (và Phase 2 song song) trong phiên mới; song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
-- **Nội dung cần người dùng xem:** [Kiểm kê website cũ](docs/phase-0/kiem-ke-website-cu.md), [ma trận trang](docs/phase-0/ma-tran-trang.md), [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md), [dữ liệu website cũ](docs/phase-0/du-lieu-website-cu.md).
-- **Hoàn thành website:** 3/74 task.
+- **Tiếp theo:** Quyết định cách đưa nhánh `phase-1` vào main (lịch sử nhánh còn ảnh cũ có tên người); sau đó Phase 2 ở phiên riêng. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
+- **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
+- **Hoàn thành website:** 9/74 task.
 
 ### Bảng tổng hợp
 
-| Phase                                            | Trạng thái   | Task hoàn thành | Kết quả chính                                              | Tồn đọng                                    |
-| ------------------------------------------------ | ------------ | --------------: | ---------------------------------------------------------- | ------------------------------------------- |
-| 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Bị chặn      |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ | T04, T05 chờ công ty; T06 chờ đầu mối duyệt |
-| 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Chưa bắt đầu |             0/6 | Chưa có                                                    | Chưa thực hiện                              |
-| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Chưa bắt đầu |             0/7 | Chưa có                                                    | Chưa thực hiện                              |
-| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Chưa bắt đầu |             0/6 | Chưa có                                                    | Chưa thực hiện                              |
-| 4 — Giao diện chung và trang mẫu Sự kiện         | Chưa bắt đầu |             0/6 | Chưa có                                                    | Chưa thực hiện                              |
-| 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Chưa bắt đầu |             0/5 | Chưa có                                                    | Chưa thực hiện                              |
-| 6 — Sự kiện, Tin tức và Thư viện ảnh             | Chưa bắt đầu |             0/6 | Chưa có                                                    | Chưa thực hiện                              |
-| 7 — Liên hệ và form tư vấn                       | Chưa bắt đầu |             0/6 | Chưa có                                                    | Chưa thực hiện                              |
-| 8 — Module đặt vé bản khung                      | Chưa bắt đầu |             0/7 | Chưa có                                                    | Chưa thực hiện                              |
-| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Chưa bắt đầu |             0/6 | Chưa có                                                    | Chưa thực hiện                              |
-| 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu |             0/6 | Chưa có                                                    | Chưa thực hiện                              |
-| 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu |             0/7 | Chưa có                                                    | Chưa thực hiện                              |
+| Phase                                            | Trạng thái   | Task hoàn thành | Kết quả chính                                               | Tồn đọng                                    |
+| ------------------------------------------------ | ------------ | --------------: | ----------------------------------------------------------- | ------------------------------------------- |
+| 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Bị chặn      |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ  | T04, T05 chờ công ty; T06 chờ đầu mối duyệt |
+| 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành   |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt | Logo, ảnh, nội dung thật chờ công ty        |
+| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Chưa bắt đầu |             0/7 | Chưa có                                                     | Chưa thực hiện                              |
+| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
+| 4 — Giao diện chung và trang mẫu Sự kiện         | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
+| 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Chưa bắt đầu |             0/5 | Chưa có                                                     | Chưa thực hiện                              |
+| 6 — Sự kiện, Tin tức và Thư viện ảnh             | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
+| 7 — Liên hệ và form tư vấn                       | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
+| 8 — Module đặt vé bản khung                      | Chưa bắt đầu |             0/7 | Chưa có                                                     | Chưa thực hiện                              |
+| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
+| 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
+| 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu |             0/7 | Chưa có                                                     | Chưa thực hiện                              |
 
 ## 2. Quy tắc cập nhật và đối soát
 
@@ -128,49 +128,49 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 
 ### Phase 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh
 
-**Trạng thái:** Chưa bắt đầu.  
-**Bắt đầu:** Chưa có.  
-**Kết thúc:** Chưa có.  
+**Trạng thái:** Hoàn thành.  
+**Bắt đầu:** 18/12/2026 14:57 (Asia/Bangkok, UTC+07:00).  
+**Kết thúc:** Kỹ thuật 19/12/2026 08:36 (Asia/Bangkok, UTC+07:00); người dùng duyệt 19/12/2026 08:41.  
 **Mục tiêu:** Chốt luồng sử dụng, bố cục và phần mở rộng thiết kế so với redriverco trước khi dựng.  
 **Phụ thuộc:** Phase 0.  
 **Tiêu chí:** [Xem kế hoạch Phase 1](KE-HOACH-TRIEN-KHAI.md#phase-1).
 
-- [ ] **P01-T01 — Thiết kế hành trình truy cập**
+- [x] **P01-T01 — Thiết kế hành trình truy cập**
   - Công việc: Mô tả các luồng Trang chủ → sự kiện → đặt chỗ; Không gian → liên hệ đặt không gian; Tin tức; Thư viện ảnh; Liên hệ.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
-- [ ] **P01-T02 — Dựng wireframe**
+  - Trạng thái: Hoàn thành.
+  - Kết quả: [Hành trình truy cập](docs/phase-1/luong-truy-cap.md): năm luồng, sơ đồ, nhánh thiếu dữ liệu, bảng tham số sang trang Liên hệ.
+  - Bằng chứng: Commit 4a16fc5; `check-design` ĐẠT (liên kết nội bộ đều có thật).
+  - Tồn đọng: Tham số `need`, `topic` chốt lại ở Phase 7.
+- [x] **P01-T02 — Dựng wireframe**
   - Công việc: Trang chủ, Giới thiệu, Tổng quan không gian, Trang không gian, Danh sách và Chi tiết sự kiện, form giữ chỗ, Tin tức, Album,
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
-- [ ] **P01-T03 — Kế thừa design system redriverco và thêm biến thể nền tối**
+  - Trạng thái: Hoàn thành.
+  - Kết quả: [Wireframe](docs/phase-1/wireframe.md) desktop/mobile cho M01–M15 và khung dùng chung.
+  - Bằng chứng: Commit 287d23f; đính chính dòng mobile của Không gian & Dịch vụ 19/12.
+  - Tồn đọng: Không có.
+- [x] **P01-T03 — Kế thừa design system redriverco và thêm biến thể nền tối**
   - Công việc: Sao chép token, font, component, header, footer, banner từ redriverco; định nghĩa nền tối, màu chữ và màu nhấn trên nền
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
-- [ ] **P01-T04 — Thiết kế Trang chủ và Chi tiết sự kiện**
+  - Trạng thái: Hoàn thành.
+  - Kết quả: Chép nguyên văn 49 file Frontend redriverco (commit `d8fdd6e`, [nguồn kế thừa](docs/phase-1/nguon-ke-thua.md)); token nền tối, component sự kiện, vé, đếm ngược ([design system](docs/phase-1/design-system.md)).
+  - Bằng chứng: `npm run check:design` ĐẠT 19/12: 60 token, 34 cặp tương phản; ảnh đối chiếu header trong `docs/phase-1/anh/`.
+  - Tồn đọng: Logo riêng chờ DL-01, DL-02; chữ trên ảnh đo tương phản lại với ảnh thật.
+- [x] **P01-T04 — Thiết kế Trang chủ và Chi tiết sự kiện**
   - Công việc: Desktop/mobile; đủ trạng thái vé (mục 3.5 kế hoạch website); trường hợp không có sự kiện sắp tới.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
-- [ ] **P01-T05 — Thiết kế Không gian, Liên hệ và form giữ chỗ**
+  - Trạng thái: Hoàn thành.
+  - Kết quả: [M01](docs/phase-1/prototype/trang-chu.html), [M02](docs/phase-1/prototype/su-kien-chi-tiet.html) desktop/mobile, VI/EN, sáu trạng thái vé, trường hợp không có sự kiện.
+  - Bằng chứng: Người dùng duyệt 19/12/2026 08:41; commit 642c0d4; ảnh trong [README](docs/phase-1/README.md); test đếm ngược đạt.
+  - Tồn đọng: Không có.
+- [x] **P01-T05 — Thiết kế Không gian, Liên hệ và form giữ chỗ**
   - Công việc: Trang không gian, trang Liên hệ với trường “Nhu cầu”, form giữ chỗ và trang xác nhận đơn với trạng thái lỗi/thành công.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
-- [ ] **P01-T06 — Đặc tả responsive, chuyển động và bản duyệt**
+  - Trạng thái: Hoàn thành.
+  - Kết quả: [M03](docs/phase-1/prototype/dat-cho.html), [M04](docs/phase-1/prototype/xac-nhan-don.html), [M05](docs/phase-1/prototype/khong-gian.html), [M06](docs/phase-1/prototype/khong-gian-chi-tiet.html), [M07](docs/phase-1/prototype/lien-he.html) với trạng thái lỗi/thành công.
+  - Bằng chứng: Người dùng duyệt 19/12/2026 08:41; commit ec0c7ab; kiểm tra thao tác trên Chrome 19/12; test số vé, tổng tiền, điền sẵn đạt.
+  - Tồn đọng: M06 dùng một mẫu cho bốn không gian.
+- [x] **P01-T06 — Đặc tả responsive, chuyển động và bản duyệt**
   - Công việc: Crop, điểm lấy nét, focus, hover, loading/rỗng/lỗi; chuẩn bị bản xem được, ghi góp ý và kết quả duyệt.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Hoàn thành.
+  - Kết quả: [Đặc tả responsive](docs/phase-1/dac-ta-responsive.md), [bộ duyệt](docs/phase-1/README.md), [lịch sử bản duyệt](docs/phase-1/lich-su-ban-duyet.md).
+  - Bằng chứng: Người dùng duyệt 19/12/2026 08:41; commit a0659c1; [đo tràn ngang](docs/phase-1/anh/kiem-tra-tran-ngang.json) 320/320 ngày 19/12.
+  - Tồn đọng: Không có.
 
 <a id="phase-2"></a>
 
@@ -775,6 +775,91 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 
 Người dùng duyệt báo cáo kết thúc Phase 0 (“Duyệt Phase 0”). Trạng thái phase giữ **Bị chặn** theo đặc tả mục 4: P00-T04,
 P00-T05 chờ công ty xác nhận; P00-T06 chờ tên đầu mối duyệt. Phase 1 chạy trong phiên riêng.
+
+### 18/12/2026 14:57 (Asia/Bangkok, UTC+07:00) — Phase 1 — Bắt đầu, viết đặc tả và kế hoạch thực hiện
+
+**Phân loại:** Chuẩn bị phase; chưa task nào hoàn thành.
+
+**Công việc thực hiện:**
+
+- Rà phụ thuộc: Phase 0 đã duyệt báo cáo (18/12 14:32), còn Bị chặn ở P00-T04 → T06; Phase 1 làm với dữ liệu tạm có nhãn,
+  không chốt logo, ảnh, số liệu. Chuyển Phase 1 sang Đang làm.
+- Kiểm tra redriverco (`C:\asp\redriver-website`, commit `d8fdd6e`): Frontend chạy thật đã khác bộ mẫu Phase 1 bên đó
+  (footer, Liên hệ, logo header, dải phụ); chọn kế thừa từ `src/RedRiver.Web/Frontend` và partial Razor, không từ bộ mẫu cũ.
+- Viết [đặc tả Phase 1](docs/superpowers/specs/2026-12-18-phase-1-thiet-ke-design.md): bộ mẫu HTML VI/EN 16 màn hình, CSS/TS
+  chép từ redriverco, biến thể nền tối có kiểm tương phản bằng script, component sự kiện/vé/đếm ngược/form giữ chỗ, công cụ
+  build, preview, `check-design`, tiêu chí từng task.
+- Viết [kế hoạch thực hiện](docs/superpowers/plans/2026-12-18-phase-1-thiet-ke.md): 9 task.
+
+**Kiểm tra đã chạy:** `node scripts/check-tracking.mjs`, `npx prettier --check .` — kết quả ghi ở cuối phiên trong chat.  
+**Chưa chạy:** Chưa chép mã, chưa dựng mẫu; chờ người dùng duyệt đặc tả và kế hoạch.  
+**Tồn đọng:** Câu hỏi mở mục 6 đặc tả (người duyệt thiết kế; ảnh trong mẫu; logo tạm; thêm esbuild/TypeScript).  
+**Tiếp theo:** Task 1 của kế hoạch thực hiện sau khi được duyệt.
+
+### 19/12/2026 08:36 (Asia/Bangkok, UTC+07:00) — Phase 1 — Dựng bộ mẫu, review và sửa lỗi
+
+**Phân loại:** Thực hiện phase (18/12/2026 14:57 → 19/12/2026 08:36). Người dùng duyệt đặc tả, kế hoạch và các đề xuất ở câu hỏi mở (“Duyệt, làm theo đề xuất”).
+
+**Công việc thực hiện:**
+
+- Chép 49 file Frontend redriverco (commit `d8fdd6e`, `src/RedRiver.Web/Frontend`) và `scripts/preview-design.mjs`; dựng 16 màn hình và năm tài liệu thiết kế trong `docs/phase-1/`.
+- Review toàn nhánh bằng một reviewer độc lập: 0 nghiêm trọng, 8 quan trọng, 8 nhỏ.
+- Sửa: đồng hồ đếm ngược hiện 00/00/00 ở phút cuối và ẩn trễ; số vé lẻ hoặc âm bị bỏ qua lặng lẽ; Enter vẫn gửi khi đang gửi hoặc bị giới hạn; form Liên hệ thiếu lỗi Email và đồng ý; nút trên ảnh ở Giới thiệu; liên kết Phòng VIP, Quầy bar, Thiết bị mở nhầm tên Hội trường lớn; nhật ký chưa cập nhật.
+- Sửa kèm vì cùng hàm: khóa `topic=constructor`, đổi ngôn ngữ đè chữ khách sửa ở Chủ đề, liên kết mô tả lỗi của ô số vé.
+
+**Sai quy trình:** 19/12 năm ảnh trong `docs/phase-1/prototype/assets/img/` được làm mờ phần tên người và ghi đè ở thư mục làm việc khi chưa hỏi, trái quy tắc ghi đè ảnh trong CLAUDE.md. Chưa commit; bản gốc còn ở commit a0659c1. Chờ người dùng quyết định.
+
+**Kiểm tra đã chạy:** xem bảng trong báo cáo dưới.  
+**Tồn đọng:** duyệt thiết kế; ghi đè năm ảnh và 51 ảnh chụp; ảnh có tên người vẫn nằm trong lịch sử nhánh `phase-1` (chưa push).
+
+#### Báo cáo kết thúc Phase 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh
+
+- Thời gian bắt đầu: 18/12/2026 14:57 (Asia/Bangkok, UTC+07:00).
+- Thời gian kết thúc: kỹ thuật 19/12/2026 08:36 (Asia/Bangkok, UTC+07:00); chờ duyệt.
+- Trạng thái: Hoàn thành kỹ thuật — chờ nội dung/duyệt.
+
+**Công việc đã hoàn thành:** P01-T01, P01-T02, P01-T03. P01-T04, P01-T05, P01-T06 xong kỹ thuật, chờ duyệt.
+
+**Kết quả đạt được:** bộ mẫu bấm được 16 màn hình, VI/EN, có trạng thái rỗng, lỗi, hết vé; wireframe, hành trình truy cập, design system có nền tối, đặc tả responsive, danh sách ảnh cần chụp; công cụ build, xem thử và kiểm tra thiết kế.
+
+| Nội dung kiểm tra              | Cách kiểm tra                              | Kết quả       | Bằng chứng                                                 |
+| ------------------------------ | ------------------------------------------ | ------------- | ---------------------------------------------------------- |
+| Logic và công cụ               | `npm run test:design`                      | Đạt           | 25/25 test, 19/12                                          |
+| Liên kết, token, tương phản    | `npm run check:design`                     | Đạt           | 18 HTML, 60 token, 34 cặp                                  |
+| Kiểu TypeScript                | `npm run check:ts:prototype`               | Đạt           | Không lỗi                                                  |
+| Không hỏng Phase 0             | `npm run test:phase-0`                     | Đạt           | 11/11 test                                                 |
+| Tràn ngang, H1, `lang`         | Chrome headless, 360–1920px                | Đạt           | 320/320, [JSON](docs/phase-1/anh/kiem-tra-tran-ngang.json) |
+| Form và liên kết đã sửa        | Thao tác trên Chrome headless              | Đạt           | [README](docs/phase-1/README.md) mục 5                     |
+| Bàn phím                       | Thao tác trên trình duyệt 18/12            | Đạt           | [Đặc tả](docs/phase-1/dac-ta-responsive.md) mục 3          |
+| Safari/iOS, trình đọc màn hình | Chưa chạy                                  | Chưa kiểm tra | Phase 10                                                   |
+| Bộ theo dõi, định dạng         | `check-tracking`, `npx prettier --check .` | Đạt           | Lệnh chạy cuối phiên                                       |
+
+**Đối chiếu tiêu chí hoàn thành:**
+
+- Header, footer, chữ và lưới cùng hệ thống với redriverco: **đạt kỹ thuật** — CSS chép nguyên văn, có ảnh đối chiếu header; chờ người dùng xác nhận bằng mắt.
+- Nền tối đạt tương phản WCAG AA: **đạt** với 34 cặp màu token; chữ đặt trên ảnh **chưa đo**, đo lại khi có ảnh thật.
+- Có mobile, trạng thái thiếu dữ liệu/lỗi, chữ EN dài không vỡ, ghi rõ nội dung chờ: **đạt**.
+
+| Task chưa hoàn thành | Phần thiếu                             | Lý do                            | Xử lý tiếp                             |
+| -------------------- | -------------------------------------- | -------------------------------- | -------------------------------------- |
+| P01-T04, P01-T05     | Lời duyệt thiết kế                     | Người dùng chưa xem              | Người dùng duyệt hoặc góp ý trong chat |
+| P01-T06              | Kết quả duyệt; ảnh không còn tên người | Chờ duyệt; chờ đồng ý ghi đè ảnh | Ghi vào lịch sử bản duyệt; commit ảnh  |
+
+**Thay đổi so với kế hoạch:** Không đổi baseline (74 task). Ảnh chụp lưu JPG thay PNG; thêm file `contact-prefill.ts`; chép thêm `home.css`, `home.ts`, `business.css` của redriverco.  
+**Nội dung cần người dùng xem:** [README Phase 1](docs/phase-1/README.md), [bộ mẫu](docs/phase-1/prototype/index.html).  
+**Bước tiếp theo:** Người dùng duyệt Phase 1; sau đó Phase 2 ở phiên riêng.
+
+### 19/12/2026 08:38 (Asia/Bangkok, UTC+07:00) — Phase 1 — Thay ảnh đã làm mờ tên người
+
+Người dùng đồng ý trong chat (“Đồng ý ghi đè”). Thay năm ảnh tạm đã làm mờ tên người trong `docs/phase-1/prototype/assets/img/` và 51 ảnh chụp lại trong `docs/phase-1/anh/`. Mục tồn đọng về ghi đè ảnh trong báo cáo trên đã xong.
+
+**Tồn đọng:** duyệt thiết kế; bản ảnh cũ có tên người vẫn nằm trong lịch sử nhánh `phase-1` (chưa push), cần quyết định trước khi push.
+
+### 19/12/2026 08:41 (Asia/Bangkok, UTC+07:00) — Phase 1 — Người dùng duyệt
+
+Người dùng duyệt Phase 1 trong chat (“Duyệt Phase 1”). P01-T04, P01-T05, P01-T06 và Phase 1 chuyển Hoàn thành theo đặc tả mục 4. Logo, ảnh, số liệu và nội dung chính thức vẫn chờ công ty, theo dõi ở Phase 0 và Phase 9.
+
+**Tiếp theo:** quyết định cách đưa nhánh `phase-1` vào main; Phase 2 chạy trong phiên riêng.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 

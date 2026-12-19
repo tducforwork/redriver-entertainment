@@ -1,0 +1,35 @@
+/* Đồng hồ đếm ngược trong hero/banner. Số lớn, nhãn nhỏ; ẩn sẵn, countdown.ts bật khi sự kiện còn ở tương lai. */
+.countdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rr-space-5);
+  width: fit-content;
+  margin: var(--rr-space-5) 0 var(--rr-space-4);
+  padding: var(--rr-space-4) 0 0;
+  border-top: 2px solid var(--rr-brand-red);
+  list-style: none;
+}
+
+.countdown__unit {
+  display: grid;
+  min-width: 3.5rem;
+}
+
+.countdown__value {
+  font-family: var(--rr-font-display);
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  font-weight: var(--rr-weight-display);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown__label {
+  margin-top: 0.25rem;
+  font-size: var(--rr-size-caption);
+  opacity: 0.85;
+}
+
+.hero .countdown {
+  justify-content: center;
+  margin-inline: auto;
+}

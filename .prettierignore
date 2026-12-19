@@ -31,3 +31,10 @@ umbraco/TEMP/**
 
 # File uSync sinh tự động khi lưu schema trong Backoffice (Phase 3).
 **/uSync/**
+
+# Đầu ra build bộ mẫu Phase 1 (scripts/build-prototype.mjs).
+docs/phase-1/prototype/assets/site.*
+docs/phase-1/prototype/assets/prototype.js
+# Trang mẫu sinh từ src/pages bằng build-prototype; format file nguồn.
+docs/phase-1/prototype/*.html
+!docs/phase-1/prototype/index.html

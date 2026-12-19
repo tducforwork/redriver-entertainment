@@ -1,0 +1,400 @@
+<!-- Sinh bởi scripts/build-prototype.mjs từ src/pages/tin-tuc.html; sửa file nguồn. -->
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>M10 Tin tức — bản mẫu Red River Entertainment</title>
+    <link rel="stylesheet" href="assets/site.css" />
+    <script src="assets/site.js" defer></script>
+    <script src="assets/prototype.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main" data-vi="Bỏ qua để đến nội dung" data-en="Skip to content">Bỏ qua để đến nội dung</a>
+<div class="strip">
+  <div class="wrap strip__row">
+    <span class="strip__note" data-vi="Hotline: chờ xác nhận" data-en="Hotline: awaiting confirmation"
+      >Hotline: chờ xác nhận</span
+    >
+    <a
+      href="https://redriverco.com/vi/"
+      data-vi-href="https://redriverco.com/vi/"
+      data-en-href="https://redriverco.com/en/"
+      >Red River Corporation</a
+    >
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <a href="?lang=vi" lang="vi" hreflang="vi">VI</a>
+      <a href="?lang=en" lang="en" hreflang="en">EN</a>
+    </div>
+  </div>
+</div>
+<header class="bar">
+  <div class="bar__row">
+    <a class="logo logo--ent" href="trang-chu.html">
+      <img src="assets/brand/redriver-logo-horizontal.png" width="752" height="163" alt="Red River" />
+      <span class="logo__sub">Entertainment</span>
+    </a>
+    <nav class="nav" aria-label="Menu chính" data-vi-aria-label="Menu chính" data-en-aria-label="Main menu">
+      <a href="gioi-thieu.html" data-nav="about" data-vi="Giới thiệu" data-en="About">Giới thiệu</a>
+      <button
+        class="nav__trigger"
+        type="button"
+        data-mega
+        data-nav="spaces"
+        aria-expanded="false"
+        aria-controls="mega-spaces"
+        data-vi="Không gian &amp; Dịch vụ"
+        data-en="Spaces &amp; Services"
+      >
+        Không gian &amp; Dịch vụ
+      </button>
+      <div class="mega" id="mega-spaces" hidden>
+        <div class="mega__grid">
+          <div class="mega__intro">
+            <h2 data-vi="Không gian &amp; Dịch vụ" data-en="Spaces &amp; Services">Không gian &amp; Dịch vụ</h2>
+            <a class="btn" href="khong-gian.html" data-vi="Xem tất cả" data-en="See all">Xem tất cả</a>
+          </div>
+          <ul>
+            <li>
+              <a
+                href="khong-gian-chi-tiet.html"
+                data-preview="assets/img/hoi-truong-den-chum.jpg"
+                data-vi="Hội trường lớn"
+                data-en="Grand Hall"
+                >Hội trường lớn</a
+              >
+            </li>
+            <li>
+              <a href="khong-gian-chi-tiet.html?space=vip" data-preview="" data-vi="Phòng VIP" data-en="VIP Rooms"
+                >Phòng VIP</a
+              >
+            </li>
+            <li>
+              <a href="khong-gian-chi-tiet.html?space=bar" data-preview="" data-vi="Quầy bar" data-en="Bar">Quầy bar</a>
+            </li>
+            <li>
+              <a
+                href="khong-gian-chi-tiet.html?space=equipment"
+                data-preview="assets/img/san-khau-den.jpg"
+                data-vi="Thiết bị &amp; nhạc cụ"
+                data-en="Equipment &amp; Instruments"
+                >Thiết bị &amp; nhạc cụ</a
+              >
+            </li>
+          </ul>
+          <div class="mega__feature">
+            <img src="assets/img/hoi-truong-den-chum.jpg" alt="" width="768" height="576" loading="lazy" />
+            <strong>Hội trường lớn</strong>
+          </div>
+        </div>
+      </div>
+      <a href="su-kien.html" data-nav="events" data-vi="Sự kiện" data-en="Events">Sự kiện</a>
+      <a href="tin-tuc.html" aria-current="page" data-nav="news" data-vi="Tin tức" data-en="News">Tin tức</a>
+      <a href="thu-vien.html" data-nav="gallery" data-vi="Thư viện ảnh" data-en="Gallery">Thư viện ảnh</a>
+    </nav>
+    <a class="btn bar__cta" href="lien-he.html" data-nav="contact" data-vi="Liên hệ" data-en="Contact">Liên hệ</a>
+    <button class="menu-button menu-button--js" type="button" aria-haspopup="dialog" data-vi="Menu" data-en="Menu">
+      Menu
+    </button>
+    <a class="menu-button menu-button--fallback" href="#footer-nav">Menu</a>
+  </div>
+</header>
+<div class="veil" hidden></div>
+<dialog class="drawer" aria-label="Menu" data-vi-aria-label="Menu" data-en-aria-label="Menu">
+  <div class="drawer__top">
+    <span class="logo logo--stacked logo--ent">
+      <img src="assets/brand/redriver-logo-stacked.png" width="448" height="320" alt="Red River" />
+      <span class="logo__sub">Entertainment</span>
+    </span>
+    <button class="menu-button" type="button" data-close data-vi="Đóng" data-en="Close">Đóng</button>
+  </div>
+  <nav aria-label="Menu chính" data-vi-aria-label="Menu chính" data-en-aria-label="Main menu">
+    <a href="gioi-thieu.html" data-nav="about" data-vi="Giới thiệu" data-en="About">Giới thiệu</a>
+    <details data-nav="spaces">
+      <summary data-vi="Không gian &amp; Dịch vụ" data-en="Spaces &amp; Services">Không gian &amp; Dịch vụ</summary>
+      <a href="khong-gian.html" data-vi="Xem tất cả" data-en="See all">Xem tất cả</a>
+      <a href="khong-gian-chi-tiet.html" data-vi="Hội trường lớn" data-en="Grand Hall">Hội trường lớn</a>
+      <a href="khong-gian-chi-tiet.html?space=vip" data-vi="Phòng VIP" data-en="VIP Rooms">Phòng VIP</a>
+      <a href="khong-gian-chi-tiet.html?space=bar" data-vi="Quầy bar" data-en="Bar">Quầy bar</a>
+      <a
+        href="khong-gian-chi-tiet.html?space=equipment"
+        data-vi="Thiết bị &amp; nhạc cụ"
+        data-en="Equipment &amp; Instruments"
+        >Thiết bị &amp; nhạc cụ</a
+      >
+    </details>
+    <a href="su-kien.html" data-nav="events" data-vi="Sự kiện" data-en="Events">Sự kiện</a>
+    <a href="tin-tuc.html" aria-current="page" data-nav="news" data-vi="Tin tức" data-en="News">Tin tức</a>
+    <a href="thu-vien.html" data-nav="gallery" data-vi="Thư viện ảnh" data-en="Gallery">Thư viện ảnh</a>
+  </nav>
+  <a class="btn" href="lien-he.html" data-vi="Liên hệ" data-en="Contact">Liên hệ</a>
+  <p class="caption" data-vi="Hotline: chờ xác nhận" data-en="Hotline: awaiting confirmation">Hotline: chờ xác nhận</p>
+  <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+    <a href="?lang=vi" lang="vi" hreflang="vi">VI</a>
+    <a href="?lang=en" lang="en" hreflang="en">EN</a>
+  </div>
+</dialog>
+    <main id="main" tabindex="-1">
+      <!-- Markup theo newsListPage, NewsFilter, NewsCard, Pager của redriverco. -->
+      <section class="section news-page">
+        <div class="wrap">
+          <nav class="crumbs" aria-label="Đường dẫn" data-vi-aria-label="Đường dẫn" data-en-aria-label="Breadcrumb">
+            <ol>
+              <li><a href="trang-chu.html" data-vi="Trang chủ" data-en="Home">Trang chủ</a></li>
+              <li aria-current="page" data-vi="Tin tức" data-en="News">Tin tức</li>
+            </ol>
+          </nav>
+          <h1 data-vi="Tin tức" data-en="News">Tin tức</h1>
+          <p
+            class="lead"
+            data-vi="Hoạt động, sự kiện đã tổ chức và kinh nghiệm tổ chức sự kiện."
+            data-en="What we have been up to, past events and event planning tips."
+          >
+            Hoạt động, sự kiện đã tổ chức và kinh nghiệm tổ chức sự kiện.
+          </p>
+
+          <a class="news-featured" href="bai-viet.html" data-hide-state="filtered no-results">
+            <div>
+              <figure class="media" style="--ratio: 3 / 2">
+                <img src="assets/img/hoi-truong-tiec.jpg" width="1600" height="1067" alt="" />
+              </figure>
+            </div>
+            <div class="news-featured__text">
+              <p class="news-featured__label" data-vi="Nổi bật" data-en="Featured">Nổi bật</p>
+              <h2
+                data-vi="Bài viết mẫu: chuẩn bị tiệc cuối năm cho 300 khách"
+                data-en="Sample article: planning a year-end party for 300 guests"
+              >
+                Bài viết mẫu: chuẩn bị tiệc cuối năm cho 300 khách
+              </h2>
+              <p class="meta" data-vi="Kiến thức tổ chức sự kiện · 02/12/2026" data-en="Event planning · 2 Dec 2026">
+                Kiến thức tổ chức sự kiện · 02/12/2026
+              </p>
+              <p data-vi="Mô tả ngắn của bài, dữ liệu thử bố cục." data-en="Short summary, layout test data.">
+                Mô tả ngắn của bài, dữ liệu thử bố cục.
+              </p>
+            </div>
+          </a>
+
+          <div class="news-filter">
+            <ul class="news-filter__tabs">
+              <li>
+                <a href="tin-tuc.html" data-hide-state="filtered" aria-current="true" data-vi="Tất cả" data-en="All"
+                  >Tất cả</a
+                >
+                <a href="tin-tuc.html" data-show-state="filtered" hidden data-vi="Tất cả" data-en="All">Tất cả</a>
+              </li>
+              <li>
+                <a href="tin-tuc.html?state=filtered" data-hide-state="filtered" data-vi="Hoạt động" data-en="News"
+                  >Hoạt động</a
+                >
+                <a
+                  href="tin-tuc.html?state=filtered"
+                  data-show-state="filtered"
+                  hidden
+                  aria-current="true"
+                  data-vi="Hoạt động"
+                  data-en="News"
+                  >Hoạt động</a
+                >
+              </li>
+              <li>
+                <a href="tin-tuc.html?state=filtered" data-vi="Sự kiện đã tổ chức" data-en="Past events"
+                  >Sự kiện đã tổ chức</a
+                >
+              </li>
+              <li>
+                <a href="tin-tuc.html?state=filtered" data-vi="Kiến thức tổ chức sự kiện" data-en="Event planning"
+                  >Kiến thức tổ chức sự kiện</a
+                >
+              </li>
+            </ul>
+            <form class="news-filter__form" method="get" action="tin-tuc.html" role="search">
+              <input type="hidden" name="state" value="no-results" />
+              <label class="visually-hidden" for="news-q" data-vi="Tìm bài viết" data-en="Search articles"
+                >Tìm bài viết</label
+              >
+              <input
+                class="field"
+                id="news-q"
+                type="search"
+                name="q"
+                maxlength="100"
+                placeholder="Tìm bài viết"
+                data-vi-placeholder="Tìm bài viết"
+                data-en-placeholder="Search articles"
+              />
+              <button class="btn" type="submit" data-vi="Tìm" data-en="Search">Tìm</button>
+            </form>
+          </div>
+
+          <div class="news-empty" data-show-state="no-results" hidden>
+            <p data-vi="Không tìm thấy bài viết phù hợp." data-en="No articles match your search.">
+              Không tìm thấy bài viết phù hợp.
+            </p>
+            <p><a href="tin-tuc.html" data-vi="Xóa bộ lọc" data-en="Clear filters">Xóa bộ lọc</a></p>
+          </div>
+
+          <div class="grid grid--3 news-grid" data-hide-state="no-results">
+            <a class="card card--link news-card" href="bai-viet.html">
+              <figure class="media" style="--ratio: 3 / 2">
+                <img src="assets/img/san-khau-den.jpg" width="1600" height="1067" alt="" loading="lazy" />
+              </figure>
+              <p class="meta" data-vi="Hoạt động · 28/11/2026" data-en="News · 28 Nov 2026">Hoạt động · 28/11/2026</p>
+              <h2 class="news-card__title" data-vi="Tin mẫu về hoạt động" data-en="Sample news item">
+                Tin mẫu về hoạt động
+              </h2>
+              <p data-vi="Mô tả ngắn, dữ liệu thử bố cục." data-en="Short summary, layout test data.">
+                Mô tả ngắn, dữ liệu thử bố cục.
+              </p>
+            </a>
+            <a class="card card--link news-card" href="bai-viet.html?state=no-toc">
+              <figure class="media" style="--ratio: 3 / 2">
+                <img src="assets/img/ban-tiec.jpg" width="1600" height="1067" alt="" loading="lazy" />
+              </figure>
+              <p class="meta" data-vi="Hoạt động · 15/11/2026" data-en="News · 15 Nov 2026">Hoạt động · 15/11/2026</p>
+              <h2
+                class="news-card__title"
+                data-vi="Bài ngắn mẫu, không có mục lục"
+                data-en="Short sample article, no contents"
+              >
+                Bài ngắn mẫu, không có mục lục
+              </h2>
+            </a>
+            <a class="card card--link news-card" href="bai-viet.html" data-hide-state="filtered">
+              <figure class="media media--empty" style="--ratio: 3 / 2"></figure>
+              <p class="meta" data-vi="Sự kiện đã tổ chức · 21/10/2026" data-en="Past events · 21 Oct 2026">
+                Sự kiện đã tổ chức · 21/10/2026
+              </p>
+              <h2
+                class="news-card__title"
+                data-vi="Bài mẫu thiếu ảnh đại diện"
+                data-en="Sample article without a cover photo"
+              >
+                Bài mẫu thiếu ảnh đại diện
+              </h2>
+            </a>
+            <a class="card card--link news-card" href="bai-viet.html" data-hide-state="filtered">
+              <figure class="media" style="--ratio: 3 / 2">
+                <img src="assets/img/san-khau-3.jpg" width="1600" height="1067" alt="" loading="lazy" />
+              </figure>
+              <p class="meta" data-vi="Kiến thức tổ chức sự kiện · 03/10/2026" data-en="Event planning · 3 Oct 2026">
+                Kiến thức tổ chức sự kiện · 03/10/2026
+              </p>
+              <h2
+                class="news-card__title"
+                data-vi="Tiêu đề bài viết mẫu dài để thử xuống dòng trên thẻ tin tức ở màn hình hẹp"
+                data-en="A long sample article title to test wrapping on the news card at narrow widths"
+              >
+                Tiêu đề bài viết mẫu dài để thử xuống dòng trên thẻ tin tức ở màn hình hẹp
+              </h2>
+            </a>
+          </div>
+
+          <nav
+            class="pager"
+            aria-label="Phân trang"
+            data-vi-aria-label="Phân trang"
+            data-en-aria-label="Pages"
+            data-hide-state="no-results filtered"
+          >
+            <p class="pager__position" data-vi="Trang 1/3" data-en="Page 1 of 3">Trang 1/3</p>
+            <ol class="pager__numbers">
+              <li><a href="tin-tuc.html" aria-current="page">1</a></li>
+              <li><a href="tin-tuc.html?page=2">2</a></li>
+              <li><a href="tin-tuc.html?page=3">3</a></li>
+            </ol>
+            <a class="pager__step" href="tin-tuc.html?page=2" rel="next" data-vi="Trang sau" data-en="Next"
+              >Trang sau</a
+            >
+          </nav>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <span class="logo logo--stacked logo--ent">
+          <img src="assets/brand/redriver-logo-stacked.png" width="448" height="320" alt="Red River" />
+          <span class="logo__sub">Entertainment</span>
+        </span>
+        <p
+          data-vi="Tổ chức sự kiện và cho thuê không gian biểu diễn. Mô tả chờ duyệt."
+          data-en="Events and performance venue hire. Description awaiting approval."
+        >
+          Tổ chức sự kiện và cho thuê không gian biểu diễn. Mô tả chờ duyệt.
+        </p>
+        <p data-vi="Tên pháp lý: chờ xác nhận (DL-03)" data-en="Legal name: awaiting confirmation (DL-03)">
+          Tên pháp lý: chờ xác nhận (DL-03)
+        </p>
+        <p>
+          <a
+            href="https://redriverco.com/vi/"
+            data-vi-href="https://redriverco.com/vi/"
+            data-en-href="https://redriverco.com/en/"
+            data-vi="Thuộc hệ sinh thái Red River"
+            data-en="Part of the Red River group"
+            >Thuộc hệ sinh thái Red River</a
+          >
+        </p>
+      </div>
+      <nav id="footer-nav" class="footer__nav" aria-label="Liên kết chân trang">
+        <div>
+          <h2 data-vi="Không gian &amp; Dịch vụ" data-en="Spaces &amp; Services">Không gian &amp; Dịch vụ</h2>
+          <ul>
+            <li><a href="khong-gian.html" data-vi="Xem tất cả" data-en="See all">Xem tất cả</a></li>
+            <li>
+              <a href="khong-gian-chi-tiet.html" data-vi="Hội trường lớn" data-en="Grand Hall">Hội trường lớn</a>
+            </li>
+            <li><a href="khong-gian-chi-tiet.html?space=vip" data-vi="Phòng VIP" data-en="VIP Rooms">Phòng VIP</a></li>
+            <li><a href="khong-gian-chi-tiet.html?space=bar" data-vi="Quầy bar" data-en="Bar">Quầy bar</a></li>
+            <li>
+              <a
+                href="khong-gian-chi-tiet.html?space=equipment"
+                data-vi="Thiết bị &amp; nhạc cụ"
+                data-en="Equipment &amp; Instruments"
+                >Thiết bị &amp; nhạc cụ</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2 data-vi="Khám phá" data-en="Explore">Khám phá</h2>
+          <ul>
+            <li><a href="trang-chu.html" data-vi="Trang chủ" data-en="Home">Trang chủ</a></li>
+            <li><a href="gioi-thieu.html" data-vi="Giới thiệu" data-en="About">Giới thiệu</a></li>
+            <li><a href="su-kien.html" data-vi="Sự kiện" data-en="Events">Sự kiện</a></li>
+            <li><a href="tin-tuc.html" data-vi="Tin tức" data-en="News">Tin tức</a></li>
+            <li><a href="thu-vien.html" data-vi="Thư viện ảnh" data-en="Gallery">Thư viện ảnh</a></li>
+            <li><a href="lien-he.html" data-vi="Liên hệ" data-en="Contact">Liên hệ</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div>
+        <h2 data-vi="Liên hệ" data-en="Contact">Liên hệ</h2>
+        <ul>
+          <li data-vi="Địa điểm: chờ xác nhận (DL-04)" data-en="Venue address: awaiting confirmation (DL-04)">
+            Địa điểm: chờ xác nhận (DL-04)
+          </li>
+          <li data-vi="Hotline: chờ xác nhận (DL-05)" data-en="Hotline: awaiting confirmation (DL-05)">
+            Hotline: chờ xác nhận (DL-05)
+          </li>
+          <li data-vi="Email: chờ xác nhận (DL-06)" data-en="Email: awaiting confirmation (DL-06)">
+            Email: chờ xác nhận (DL-06)
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__end">
+      <span>© <span data-year>2026</span> Red River Entertainment</span>
+      <span class="footer__policies">
+        <a href="chinh-sach.html" data-vi="Chính sách bảo mật" data-en="Privacy policy">Chính sách bảo mật</a>
+        <a href="chinh-sach.html?state=terms" data-vi="Điều khoản sử dụng" data-en="Terms of use">Điều khoản sử dụng</a>
+      </span>
+    </div>
+  </div>
+</footer>
+  </body>
+</html>

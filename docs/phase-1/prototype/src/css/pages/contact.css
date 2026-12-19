@@ -1,0 +1,289 @@
+/* Liên hệ: thông tin chung cạnh form, danh sách địa điểm, bản đồ tải khi bấm; trang chính sách. */
+.contact-page,
+.policy-page {
+  padding-top: var(--rr-space-5);
+}
+
+.contact-page__head {
+  max-width: var(--rr-measure);
+  margin-bottom: var(--rr-space-6);
+}
+
+.contact-single {
+  max-width: var(--rr-measure);
+}
+
+.contact-single > * + * {
+  margin-top: var(--rr-space-7);
+}
+
+.contact-info dl {
+  margin: 0;
+  border-top: var(--rr-rule) solid var(--rr-line);
+}
+
+.contact-info dl > div {
+  padding-block: var(--rr-space-3);
+  border-bottom: var(--rr-rule) solid var(--rr-line);
+}
+
+.contact-info dt {
+  font-weight: 600;
+}
+
+.contact-info dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-form,
+.contact-info {
+  min-width: 0;
+}
+
+.contact-fields {
+  display: grid;
+  gap: var(--rr-space-4) var(--rr-column-gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.contact-field {
+  display: grid;
+  gap: var(--rr-space-2);
+  align-content: start;
+  min-width: 0;
+}
+
+.contact-field > p {
+  margin: 0;
+}
+
+.contact-form label,
+.contact-map label {
+  font-weight: 600;
+}
+
+.contact-form textarea.field {
+  resize: vertical;
+}
+
+.contact-form .field[aria-invalid="true"] {
+  border-color: var(--rr-error);
+  border-width: 2px;
+}
+
+.contact-error {
+  color: var(--rr-error);
+  font-size: var(--rr-size-caption);
+}
+
+.contact-error:empty {
+  display: none;
+}
+
+.contact-form .contact-consent {
+  display: flex;
+  gap: var(--rr-space-3);
+  align-items: flex-start;
+  min-height: var(--rr-touch);
+  font-weight: 400;
+}
+
+.contact-consent input {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin-top: 0.15rem;
+  accent-color: var(--rr-red-strong);
+}
+
+.contact-submit {
+  justify-self: start;
+}
+
+.contact-submit:disabled {
+  cursor: progress;
+  opacity: 0.8;
+}
+
+.contact-submit.is-busy::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: contact-spin 0.8s linear infinite;
+}
+
+@keyframes contact-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.contact-status {
+  margin-bottom: var(--rr-space-5);
+  padding: var(--rr-space-4);
+  border: var(--rr-rule) solid currentColor;
+  border-left-width: var(--rr-accent-rule);
+  color: var(--rr-error);
+}
+
+.contact-status[hidden],
+.contact-hotline[hidden],
+.contact-status ul:empty {
+  display: none;
+}
+
+.contact-status > * {
+  margin: 0;
+}
+
+.contact-status ul:not(:empty) {
+  margin-top: var(--rr-space-2);
+}
+
+.contact-status a {
+  color: inherit;
+}
+
+.contact-status--ok {
+  color: var(--rr-success);
+}
+
+/* Trường bẫy cho máy gửi tự động: ngoài màn hình, ẩn với trình đọc màn hình, không vào thứ tự Tab. */
+.contact-extra {
+  position: absolute;
+  left: -100vw;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (min-width: 48rem) {
+  .contact-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-field--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.contact-places {
+  margin: 0 0 var(--rr-space-7);
+  padding: 0;
+  list-style: none;
+}
+
+.contact-places > li {
+  min-width: 0;
+  padding: var(--rr-space-5);
+  border: var(--rr-rule) solid var(--rr-line);
+  border-top: var(--rr-accent-rule) solid var(--rr-brand-red);
+  background: var(--rr-surface);
+  overflow-wrap: anywhere;
+  transition:
+    transform var(--rr-motion-base) var(--rr-easing),
+    box-shadow var(--rr-motion-base) var(--rr-easing);
+}
+
+.contact-places > li:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--rr-shadow-overlay);
+}
+
+.contact-places h3 {
+  margin-bottom: var(--rr-space-3);
+}
+
+.contact-places p {
+  margin-block: var(--rr-space-2);
+}
+
+.contact-map {
+  display: grid;
+  gap: var(--rr-space-3);
+}
+
+.contact-map__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rr-space-3);
+  align-items: center;
+}
+
+.contact-map__bar[hidden] {
+  display: none;
+}
+
+.contact-map select {
+  flex: 1 1 16rem;
+  max-width: var(--rr-measure);
+}
+
+.contact-map__frame {
+  display: block;
+  width: 100%;
+  height: 28rem;
+  border: 0;
+  background: var(--rr-surface-sunken);
+  box-shadow: 0 0 0 var(--rr-rule) var(--rr-line);
+}
+
+/* Trang Liên hệ: đầu trang có vạch đỏ, thông tin là thẻ than, form là thẻ trắng nổi trên nền ấm. */
+.contact-page {
+  padding-bottom: var(--rr-space-8);
+}
+
+.contact-page__head h1::after {
+  display: block;
+  width: 4rem;
+  height: var(--rr-accent-rule);
+  margin-top: var(--rr-space-4);
+  background: var(--rr-brand-red);
+  content: "";
+}
+
+.contact-page .contact-info {
+  padding: var(--rr-space-6);
+  background: var(--rr-text);
+  color: #fff;
+}
+
+.contact-page .contact-info h2 {
+  color: #fff;
+}
+
+.contact-page .contact-info dl,
+.contact-page .contact-info dl > div {
+  border-color: rgb(255 255 255 / 22%);
+}
+
+.contact-page .contact-info dt {
+  color: rgb(255 255 255 / 70%);
+  font-size: var(--rr-size-caption);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contact-page .contact-info dd {
+  margin-top: var(--rr-space-1);
+  font-size: var(--rr-size-lead);
+}
+
+.contact-page .contact-info a {
+  color: #fff;
+  text-decoration-color: var(--rr-brand-red);
+  text-underline-offset: 0.25em;
+}
+
+.contact-page .contact-form {
+  padding: var(--rr-space-6);
+  border: var(--rr-rule) solid var(--rr-line);
+  border-top: var(--rr-accent-rule) solid var(--rr-brand-red);
+  background: var(--rr-surface);
+  box-shadow: 0 12px 32px rgb(32 35 32 / 8%);
+}

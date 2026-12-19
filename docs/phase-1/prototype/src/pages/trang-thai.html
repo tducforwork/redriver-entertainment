@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>M15 Trang trạng thái — bản mẫu Red River Entertainment</title>
+    <link rel="stylesheet" href="assets/site.css" />
+    <script src="assets/site.js" defer></script>
+    <script src="assets/prototype.js" defer></script>
+  </head>
+  <body>
+    <!-- include: header -->
+    <main id="main" tabindex="-1">
+      <!-- 404: có liên kết về Trang chủ, Sự kiện, Liên hệ (kế hoạch website 3.9). -->
+      <section class="section">
+        <div class="wrap">
+          <p class="caption muted">404</p>
+          <h1 data-vi="Không tìm thấy trang" data-en="Page not found">Không tìm thấy trang</h1>
+          <p
+            class="lead"
+            data-vi="Trang bạn tìm đã đổi địa chỉ hoặc không còn. Thử một trong các liên kết dưới đây."
+            data-en="The page has moved or no longer exists. Try one of these links."
+          >
+            Trang bạn tìm đã đổi địa chỉ hoặc không còn. Thử một trong các liên kết dưới đây.
+          </p>
+          <div class="actions">
+            <a class="btn" href="trang-chu.html" data-vi="Trang chủ" data-en="Home">Trang chủ</a>
+            <a class="btn btn--secondary" href="su-kien.html" data-vi="Sự kiện" data-en="Events">Sự kiện</a>
+            <a class="btn btn--secondary" href="lien-he.html" data-vi="Liên hệ" data-en="Contact us">Liên hệ</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Các trạng thái dùng chung, đặt cạnh nhau để duyệt. -->
+      <section class="section section--warm" aria-labelledby="trang-thai-chung">
+        <div class="wrap">
+          <div class="section__head">
+            <h2 id="trang-thai-chung" data-vi="Trạng thái dùng chung" data-en="Shared states">Trạng thái dùng chung</h2>
+          </div>
+          <div class="grid grid--3">
+            <div>
+              <h3 data-vi="Đang tải" data-en="Loading">Đang tải</h3>
+              <div
+                class="skeleton"
+                role="status"
+                aria-label="Đang tải"
+                data-vi-aria-label="Đang tải"
+                data-en-aria-label="Loading"
+              >
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <div>
+              <h3 data-vi="Rỗng" data-en="Empty">Rỗng</h3>
+              <div class="empty-state">
+                <p data-vi="Chưa có nội dung ở mục này." data-en="Nothing here yet.">Chưa có nội dung ở mục này.</p>
+                <a class="link" href="trang-chu.html" data-vi="Về Trang chủ" data-en="Back to Home">Về Trang chủ</a>
+              </div>
+            </div>
+            <div>
+              <h3 data-vi="Lỗi" data-en="Error">Lỗi</h3>
+              <div class="contact-status" role="alert">
+                <p
+                  data-vi="Có lỗi khi tải nội dung. Thử lại sau ít phút hoặc liên hệ hotline."
+                  data-en="Something went wrong. Please try again in a few minutes or call our hotline."
+                >
+                  Có lỗi khi tải nội dung. Thử lại sau ít phút hoặc liên hệ hotline.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- include: footer -->
+  </body>
+</html>

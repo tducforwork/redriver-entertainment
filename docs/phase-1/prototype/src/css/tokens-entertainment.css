@@ -1,0 +1,13 @@
+/* Token bổ sung của Red River Entertainment: biến thể nền tối.
+   Nguồn: docs/phase-1/tokens/design-tokens.json (nhóm dark). check:design buộc file này khớp JSON và đạt tương phản. */
+:root {
+  --rr-dark-surface: #161816;
+  --rr-dark-surface-raised: #202320;
+  --rr-dark-text: #ffffff;
+  --rr-dark-text-muted: #a8aca8;
+  --rr-dark-line: #3a3d3a;
+  --rr-dark-accent: #ff6b73;
+  --rr-dark-focus: #ffffff;
+  --rr-dark-success: #6fcf97;
+  --rr-dark-warning: #f2c14e;
+}

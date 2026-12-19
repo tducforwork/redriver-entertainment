@@ -1,0 +1,339 @@
+/* Trang Tin tức: bài nổi bật, bộ lọc, lưới thẻ 3 / 2 / 1 cột và phân trang. */
+.news-page {
+  padding-top: var(--rr-space-5);
+}
+
+.news-page .crumbs {
+  margin-bottom: var(--rr-space-4);
+}
+
+.news-featured {
+  display: grid;
+  gap: var(--rr-space-4) var(--rr-column-gap);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  margin-top: var(--rr-space-6);
+  color: var(--rr-text);
+  text-decoration: none;
+}
+
+.news-featured > * {
+  min-width: 0;
+}
+
+.news-featured:hover,
+.news-featured:focus-visible {
+  color: var(--rr-text);
+}
+
+.news-featured:hover h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.news-featured__label {
+  margin-bottom: var(--rr-space-2);
+  color: var(--rr-red-strong);
+  font-size: var(--rr-size-caption);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.news-featured .meta {
+  margin: 0 0 var(--rr-space-3);
+}
+
+.news-filter {
+  display: grid;
+  gap: var(--rr-space-4);
+  margin-block: var(--rr-space-7) var(--rr-space-6);
+  padding-block: var(--rr-space-4);
+  border-block: var(--rr-rule) solid var(--rr-line);
+}
+
+.news-filter__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--rr-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-filter__tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--rr-touch);
+  border-bottom: var(--rr-accent-rule) solid transparent;
+  color: var(--rr-text);
+  text-decoration: none;
+}
+
+.news-filter__tabs a:hover {
+  border-bottom-color: var(--rr-line-control);
+}
+
+.news-filter__tabs a[aria-current="true"] {
+  border-bottom-color: var(--rr-brand-red);
+  font-weight: 600;
+}
+
+.news-filter__form {
+  display: grid;
+  gap: var(--rr-space-3);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.field {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--rr-touch);
+  padding: var(--rr-space-2) var(--rr-space-3);
+  border: var(--rr-rule) solid var(--rr-line-control);
+  border-radius: var(--rr-radius);
+  background: var(--rr-surface);
+  color: var(--rr-text);
+  font: 1rem/1.35 var(--rr-font-body);
+}
+
+.news-empty {
+  padding-block: var(--rr-space-6);
+}
+
+.card.news-card .news-card__title {
+  margin: var(--rr-space-2) 0;
+  font-size: calc(var(--rr-size-h3) * var(--rr-display-scale));
+}
+
+.news-card:hover .news-card__title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--rr-space-3);
+  margin-top: var(--rr-space-7);
+}
+
+.pager a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--rr-touch);
+  min-height: var(--rr-touch);
+  padding-inline: var(--rr-space-3);
+  border: var(--rr-rule) solid var(--rr-line-control);
+  border-radius: var(--rr-radius);
+  color: var(--rr-text);
+  text-decoration: none;
+}
+
+.pager a:hover {
+  border-color: var(--rr-text);
+  color: var(--rr-text);
+}
+
+.pager a[aria-current="page"] {
+  border-color: var(--rr-text);
+  background: var(--rr-text);
+  color: var(--rr-surface);
+}
+
+.pager__position {
+  margin: 0;
+}
+
+.pager__numbers {
+  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--rr-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .news-filter__form {
+    display: flex;
+  }
+
+  .news-filter__form select {
+    flex: 0 1 14rem;
+  }
+
+  .news-filter__form input[type="search"] {
+    flex: 1 1 12rem;
+  }
+
+  .news-filter__form .btn {
+    flex: none;
+  }
+
+  .pager__position {
+    display: none;
+  }
+
+  .pager__numbers {
+    display: flex;
+  }
+}
+
+@media (min-width: 64rem) {
+  .news-featured {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .news-filter {
+    grid-template-columns: auto minmax(0, 40rem);
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* ---------- Trang bài viết: một cột chữ tối đa 720px ---------- */
+
+.article-page {
+  padding-top: var(--rr-space-5);
+}
+
+.article-page .article {
+  max-width: var(--rr-measure);
+}
+
+.article-page .article > * {
+  min-width: 0;
+}
+
+.article-page .crumbs {
+  margin-bottom: var(--rr-space-4);
+}
+
+.article__category {
+  margin-bottom: var(--rr-space-2);
+  color: var(--rr-red-strong);
+  font-size: var(--rr-size-caption);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.article header .meta {
+  margin: 0 0 var(--rr-space-5);
+}
+
+.article__cover {
+  margin-bottom: var(--rr-space-6);
+}
+
+.article__cover .media {
+  margin: 0;
+}
+
+.toc {
+  margin-bottom: var(--rr-space-6);
+  padding: var(--rr-space-4) var(--rr-space-5);
+  background: var(--rr-surface-warm);
+  border-left: var(--rr-accent-rule) solid var(--rr-brand-red);
+}
+
+.toc__title {
+  margin-bottom: var(--rr-space-2);
+  font-weight: 600;
+}
+
+.toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc a {
+  display: inline-block;
+  padding-block: var(--rr-space-2);
+  color: var(--rr-text);
+}
+
+.toc__level-3 {
+  padding-left: var(--rr-space-5);
+}
+
+.article .prose h2 {
+  margin-top: var(--rr-space-7);
+  font-size: calc(var(--rr-size-h3) * 1.2);
+}
+
+.article .prose h3 {
+  margin-top: var(--rr-space-6);
+}
+
+.article .prose blockquote {
+  margin: var(--rr-space-5) 0;
+  padding-left: var(--rr-space-5);
+  border-left: var(--rr-accent-rule) solid var(--rr-line-control);
+  color: var(--rr-text-muted);
+}
+
+.article .prose figure {
+  margin: var(--rr-space-6) 0;
+}
+
+.article .prose figure p {
+  margin: 0;
+}
+
+.article .prose img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--rr-radius);
+}
+
+.article .prose figcaption {
+  margin-top: var(--rr-space-2);
+  color: var(--rr-text-muted);
+  font-size: var(--rr-size-caption);
+}
+
+/* Ô soạn thêm một đoạn rỗng sau ảnh; không để nó cộng thêm khoảng trống. */
+.article .prose figure + p:empty {
+  display: none;
+}
+
+.copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rr-space-3);
+  margin-top: var(--rr-space-6);
+}
+
+.article__sectors ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--rr-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article__sectors a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--rr-touch);
+}
+
+.article__sectors .related__title,
+.article__related .related__title {
+  font-size: calc(var(--rr-size-h3) * var(--rr-display-scale));
+}
+
+.article__related .related__title {
+  margin: 0 0 var(--rr-space-5);
+}

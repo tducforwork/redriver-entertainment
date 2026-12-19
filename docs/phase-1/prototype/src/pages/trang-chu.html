@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>M01 Trang chủ — bản mẫu Red River Entertainment</title>
+    <link rel="stylesheet" href="assets/site.css" />
+    <script src="assets/site.js" defer></script>
+    <script src="assets/prototype.js" defer></script>
+  </head>
+  <body class="home">
+    <!-- include: header -->
+    <main id="main" tabindex="-1">
+      <!-- Section 1: mở đầu nền tối, sự kiện nổi bật và đếm ngược (kế hoạch website 3.1). -->
+      <div class="first">
+        <section class="hero is-dark">
+          <div class="hero__media" data-slides="1">
+            <div class="hero__slide is-active">
+              <figure class="media" style="--ratio: 1.5">
+                <img src="assets/img/san-khau-den.jpg" width="1600" height="1067" alt="" fetchpriority="high" />
+              </figure>
+            </div>
+          </div>
+          <div class="hero__text">
+            <h1>Red River Entertainment</h1>
+            <p
+              class="hero__message"
+              data-vi="Tổ chức sự kiện, biểu diễn và cho thuê không gian giữa Hà Nội. Câu định vị chờ duyệt."
+              data-en="Events, live shows and venue hire in central Hanoi. Positioning line awaiting approval."
+            >
+              Tổ chức sự kiện, biểu diễn và cho thuê không gian giữa Hà Nội. Câu định vị chờ duyệt.
+            </p>
+            <div class="hero__event" data-hide-state="no-events">
+              <p class="hero__event-label" data-vi="Sự kiện sắp diễn ra" data-en="Coming up">Sự kiện sắp diễn ra</p>
+              <p
+                class="hero__event-name"
+                data-vi="Đêm nhạc mẫu: ballad Việt và jazz đương đại"
+                data-en="Sample Concert: An Evening of Vietnamese Ballads and Contemporary Jazz"
+              >
+                Đêm nhạc mẫu: ballad Việt và jazz đương đại
+              </p>
+              <p
+                class="hero__event-date"
+                data-vi="20:00 thứ Bảy 16/01/2027 · Hội trường lớn"
+                data-en="8:00 PM Saturday 16 Jan 2027 · Grand Hall"
+              >
+                20:00 thứ Bảy 16/01/2027 · Hội trường lớn
+              </p>
+              <ul
+                class="countdown"
+                data-countdown-start="2027-01-16T20:00:00+07:00"
+                hidden
+                aria-label="Thời gian còn lại"
+                data-vi-aria-label="Thời gian còn lại"
+                data-en-aria-label="Time remaining"
+              >
+                <li class="countdown__unit">
+                  <span class="countdown__value" data-countdown-days>--</span>
+                  <span class="countdown__label" data-vi="ngày" data-en="days">ngày</span>
+                </li>
+                <li class="countdown__unit">
+                  <span class="countdown__value" data-countdown-hours>--</span>
+                  <span class="countdown__label" data-vi="giờ" data-en="hours">giờ</span>
+                </li>
+                <li class="countdown__unit">
+                  <span class="countdown__value" data-countdown-minutes>--</span>
+                  <span class="countdown__label" data-vi="phút" data-en="minutes">phút</span>
+                </li>
+              </ul>
+              <div class="actions">
+                <a
+                  class="btn"
+                  href="su-kien-chi-tiet.html"
+                  data-vi="Xem sự kiện và đặt vé"
+                  data-en="Event details and booking"
+                  >Xem sự kiện và đặt vé</a
+                >
+              </div>
+            </div>
+            <div class="actions" data-show-state="no-events" hidden>
+              <a class="btn" href="su-kien.html" data-vi="Xem các sự kiện" data-en="See all events">Xem các sự kiện</a>
+              <a
+                class="btn btn--on-photo"
+                href="lien-he.html"
+                data-vi="Liên hệ tổ chức sự kiện"
+                data-en="Plan an event with us"
+                >Liên hệ tổ chức sự kiện</a
+              >
+            </div>
+          </div>
+        </section>
+        <nav class="ledger" aria-label="Lối tắt" data-vi-aria-label="Lối tắt" data-en-aria-label="Shortcuts">
+          <ul>
+            <li><a href="su-kien.html" data-vi="Sự kiện" data-en="Events">Sự kiện</a></li>
+            <li><a href="khong-gian-chi-tiet.html" data-vi="Hội trường lớn" data-en="Grand Hall">Hội trường lớn</a></li>
+            <li><a href="khong-gian-chi-tiet.html?space=vip" data-vi="Phòng VIP" data-en="VIP Rooms">Phòng VIP</a></li>
+            <li><a href="khong-gian-chi-tiet.html?space=bar" data-vi="Quầy bar" data-en="Bar">Quầy bar</a></li>
+            <li>
+              <a
+                href="khong-gian-chi-tiet.html?space=equipment"
+                data-vi="Thiết bị &amp; nhạc cụ"
+                data-en="Equipment &amp; Instruments"
+                >Thiết bị &amp; nhạc cụ</a
+              >
+            </li>
+            <li><a href="thu-vien.html" data-vi="Thư viện ảnh" data-en="Gallery">Thư viện ảnh</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <p class="wrap review-note">
+        <span
+          data-vi="Mẫu M01. Sự kiện, ngày và tên là Dữ liệu thử bố cục; ảnh tạm chờ quyền dùng (DL-23). Trạng thái “Không có sự kiện sắp tới” ẩn section 2 và đổi nút ở phần mở đầu."
+          data-en="Sample M01. Events, dates and names are layout test data; photos are temporary pending rights (DL-23). The “No upcoming events” state hides section 2 and changes the hero buttons."
+          >Mẫu M01. Sự kiện, ngày và tên là Dữ liệu thử bố cục; ảnh tạm chờ quyền dùng (DL-23). Trạng thái “Không có sự
+          kiện sắp tới” ẩn section 2 và đổi nút ở phần mở đầu.</span
+        >
+      </p>
+
+      <!-- Section 2: tối đa ba sự kiện sắp diễn ra; ẩn cả section khi không có. -->
+      <section class="home-section" aria-labelledby="sap-dien-ra" data-hide-state="no-events">
+        <h2 class="wrap home-heading" id="sap-dien-ra" data-vi="Sự kiện sắp diễn ra" data-en="Upcoming events">
+          Sự kiện sắp diễn ra
+        </h2>
+        <ul class="wrap box event-grid">
+          <li>
+            <a class="event-card" href="su-kien-chi-tiet.html">
+              <div class="event-card__media">
+                <span class="date-block"
+                  ><span class="date-block__day">16</span
+                  ><span class="date-block__month" data-vi="Th01" data-en="Jan">Th01</span></span
+                >
+                <figure class="media" style="--ratio: 3 / 2">
+                  <img src="assets/img/san-khau-bieu-dien.jpg" width="1600" height="1067" alt="" loading="lazy" />
+                </figure>
+              </div>
+              <div class="event-card__body">
+                <span class="ticket-badge ticket-badge--open" data-vi="Đang mở đặt chỗ" data-en="Booking open"
+                  >Đang mở đặt chỗ</span
+                >
+                <h3
+                  class="event-card__title"
+                  data-vi="Đêm nhạc mẫu: ballad Việt và jazz đương đại"
+                  data-en="Sample Concert: An Evening of Vietnamese Ballads and Contemporary Jazz"
+                >
+                  Đêm nhạc mẫu: ballad Việt và jazz đương đại
+                </h3>
+                <p class="event-card__meta">
+                  <span data-vi="20:00 · Thứ Bảy" data-en="8:00 PM · Saturday">20:00 · Thứ Bảy</span>
+                  <span data-vi="Hội trường lớn" data-en="Grand Hall">Hội trường lớn</span>
+                </p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="event-card" href="su-kien-chi-tiet.html?state=soon">
+              <div class="event-card__media">
+                <span class="date-block date-block--range"
+                  ><span class="date-block__day">20–22</span
+                  ><span class="date-block__month" data-vi="Th02" data-en="Feb">Th02</span></span
+                >
+                <figure class="media" style="--ratio: 3 / 2">
+                  <img src="assets/img/san-khau-3.jpg" width="1600" height="1067" alt="" loading="lazy" />
+                </figure>
+              </div>
+              <div class="event-card__body">
+                <span class="ticket-badge ticket-badge--soon" data-vi="Sắp mở bán" data-en="On sale soon"
+                  >Sắp mở bán</span
+                >
+                <h3 class="event-card__title" data-vi="Chuỗi đêm diễn mẫu" data-en="Sample show series">
+                  Chuỗi đêm diễn mẫu
+                </h3>
+                <p class="event-card__meta">
+                  <span data-vi="Ba đêm, 19:30" data-en="Three nights, 7:30 PM">Ba đêm, 19:30</span>
+                  <span data-vi="Hội trường lớn" data-en="Grand Hall">Hội trường lớn</span>
+                </p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="event-card" href="su-kien-chi-tiet.html?state=none">
+              <div class="event-card__media">
+                <span class="date-block"
+                  ><span class="date-block__day">27</span
+                  ><span class="date-block__month" data-vi="Th02" data-en="Feb">Th02</span></span
+                >
+                <figure class="media media--empty" style="--ratio: 3 / 2">
+                  <figcaption
+                    class="media__need"
+                    data-vi="Cần ảnh: quầy bar có khách, ngang 3:2"
+                    data-en="Photo needed: bar with guests, landscape 3:2"
+                  >
+                    Cần ảnh: quầy bar có khách, ngang 3:2
+                  </figcaption>
+                </figure>
+              </div>
+              <div class="event-card__body">
+                <span class="ticket-badge ticket-badge--free" data-vi="Không bán vé" data-en="Free entry / No ticketing"
+                  >Không bán vé</span
+                >
+                <h3 class="event-card__title" data-vi="Buổi giao lưu mẫu" data-en="Sample meet-and-greet">
+                  Buổi giao lưu mẫu
+                </h3>
+                <p class="event-card__meta">
+                  <span data-vi="15:00 · Thứ Bảy" data-en="3:00 PM · Saturday">15:00 · Thứ Bảy</span>
+                  <span data-vi="Quầy bar" data-en="Bar">Quầy bar</span>
+                </p>
+              </div>
+            </a>
+          </li>
+        </ul>
+        <p class="wrap more"><a href="su-kien.html" data-vi="Tất cả sự kiện" data-en="All events">Tất cả sự kiện</a></p>
+      </section>
+
+      <!-- Section 3: giới thiệu ngắn; con số chỉ dùng khi đã xác nhận. -->
+      <section class="home-intro" aria-labelledby="gioi-thieu-ngan">
+        <div class="wrap box split split--5-7">
+          <figure class="media" style="--ratio: 4 / 3">
+            <img src="assets/img/hoi-truong-den-chum.jpg" width="1600" height="1067" alt="" loading="lazy" />
+          </figure>
+          <div>
+            <h2 id="gioi-thieu-ngan" data-vi="Nơi những đêm diễn bắt đầu" data-en="Where great nights begin">
+              Nơi những đêm diễn bắt đầu
+            </h2>
+            <p
+              class="lead"
+              data-vi="Red River Entertainment thuộc hệ sinh thái Red River, có hội trường lớn, phòng VIP, quầy bar và đội ngũ tổ chức sự kiện. Đoạn định vị chờ công ty duyệt."
+              data-en="Red River Entertainment is part of the Red River group, with a grand hall, VIP rooms, a bar and an events team. Positioning copy awaiting approval."
+            >
+              Red River Entertainment thuộc hệ sinh thái Red River, có hội trường lớn, phòng VIP, quầy bar và đội ngũ tổ
+              chức sự kiện. Đoạn định vị chờ công ty duyệt.
+            </p>
+            <p>
+              <span data-vi="Sức chứa hội trường:" data-en="Hall capacity:">Sức chứa hội trường:</span>
+              <span class="pending" data-vi="Chờ xác nhận (DL-11)" data-en="Awaiting confirmation (DL-11)"
+                >Chờ xác nhận (DL-11)</span
+              >
+            </p>
+            <a class="link" href="gioi-thieu.html" data-vi="Về chúng tôi" data-en="About us">Về chúng tôi</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: lưới ô không gian, tên luôn hiện, mô tả hiện khi hover/focus như ô lĩnh vực redriverco. -->
+      <section class="home-section" aria-labelledby="khong-gian-dich-vu">
+        <h2
+          class="wrap home-heading"
+          id="khong-gian-dich-vu"
+          data-vi="Không gian &amp; Dịch vụ"
+          data-en="Spaces &amp; Services"
+        >
+          Không gian &amp; Dịch vụ
+        </h2>
+        <ul class="wrap box mosaic mosaic--four">
+          <li>
+            <a class="tile" href="khong-gian-chi-tiet.html">
+              <figure class="media" style="--ratio: 0.75">
+                <img src="assets/img/hoi-truong-2.jpg" width="1500" height="1000" alt="" loading="lazy" />
+              </figure>
+              <span class="tile__body">
+                <span class="tile__name" data-vi="Hội trường lớn" data-en="Grand Hall">Hội trường lớn</span>
+                <span class="tile__more"
+                  ><span
+                    ><span
+                      class="tile__text"
+                      data-vi="Sân khấu, âm thanh ánh sáng cho concert và tiệc lớn."
+                      data-en="Stage, sound and lighting for concerts and large parties."
+                      >Sân khấu, âm thanh ánh sáng cho concert và tiệc lớn.</span
+                    ><span class="tile__go" data-vi="Xem không gian" data-en="View space">Xem không gian</span></span
+                  ></span
+                >
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="tile" href="khong-gian-chi-tiet.html?space=vip">
+              <figure class="media" style="--ratio: 0.75">
+                <img src="assets/img/ban-tiec.jpg" width="1600" height="1067" alt="" loading="lazy" />
+              </figure>
+              <span class="tile__body">
+                <span class="tile__name" data-vi="Phòng VIP" data-en="VIP Rooms">Phòng VIP</span>
+                <span class="tile__more"
+                  ><span
+                    ><span
+                      class="tile__text"
+                      data-vi="Không gian riêng cho tiệc nhỏ và tiếp khách."
+                      data-en="Private rooms for small parties and hosting."
+                      >Không gian riêng cho tiệc nhỏ và tiếp khách.</span
+                    ><span class="tile__go" data-vi="Xem không gian" data-en="View space">Xem không gian</span></span
+                  ></span
+                >
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="tile" href="khong-gian-chi-tiet.html?space=bar">
+              <figure class="media media--empty" style="--ratio: 0.75"></figure>
+              <span class="tile__body">
+                <span class="tile__name" data-vi="Quầy bar" data-en="Bar">Quầy bar</span>
+                <span class="tile__more"
+                  ><span
+                    ><span
+                      class="tile__text"
+                      data-vi="Cần ảnh quầy bar (DL-23). Mô tả chờ DL-13."
+                      data-en="Bar photo needed (DL-23). Description pending DL-13."
+                      >Cần ảnh quầy bar (DL-23). Mô tả chờ DL-13.</span
+                    ><span class="tile__go" data-vi="Xem không gian" data-en="View space">Xem không gian</span></span
+                  ></span
+                >
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="tile" href="khong-gian-chi-tiet.html?space=equipment">
+              <figure class="media" style="--ratio: 0.75">
+                <img src="assets/img/san-khau-2.jpg" width="1600" height="1067" alt="" loading="lazy" />
+              </figure>
+              <span class="tile__body">
+                <span class="tile__name" data-vi="Thiết bị &amp; nhạc cụ" data-en="Equipment &amp; Instruments"
+                  >Thiết bị &amp; nhạc cụ</span
+                >
+                <span class="tile__more"
+                  ><span
+                    ><span
+                      class="tile__text"
+                      data-vi="Âm thanh, ánh sáng, màn LED, nhạc cụ cho thuê kèm."
+                      data-en="Sound, lighting, LED screens and instruments to hire."
+                      >Âm thanh, ánh sáng, màn LED, nhạc cụ cho thuê kèm.</span
+                    ><span class="tile__go" data-vi="Xem không gian" data-en="View space">Xem không gian</span></span
+                  ></span
+                >
+              </span>
+            </a>
+          </li>
+        </ul>
+        <p class="wrap more">
+          <a href="khong-gian.html" data-vi="Tất cả không gian và dịch vụ" data-en="All spaces and services"
+            >Tất cả không gian và dịch vụ</a
+          >
+        </p>
+      </section>
+
+      <!-- Section 5: sự kiện đã tổ chức, một ô lớn hai ô nhỏ, nền tối. -->
+      <section
+        class="home-section is-dark"
+        aria-labelledby="da-to-chuc"
+        style="margin-top: clamp(3rem, 1.5rem + 3.5vw, 5rem)"
+      >
+        <h2 class="wrap home-heading" id="da-to-chuc" data-vi="Sự kiện đã tổ chức" data-en="Past events">
+          Sự kiện đã tổ chức
+        </h2>
+        <ul class="wrap box mosaic mosaic--feature">
+          <li>
+            <a class="tile" href="album.html">
+              <figure class="media" style="--ratio: 1.5">
+                <img src="assets/img/hoi-truong-tiec.jpg" width="1600" height="1067" alt="" loading="lazy" />
+              </figure>
+              <span class="tile__body">
+                <span class="tile__name" data-vi="Tiệc doanh nghiệp mẫu" data-en="Sample corporate gala"
+                  >Tiệc doanh nghiệp mẫu</span
+                >
+                <span class="tile__more"
+                  ><span
+                    ><span
+                      class="tile__text"
+                      data-vi="Tháng 10/2026 · Hội trường lớn"
+                      data-en="October 2026 · Grand Hall"
+                      >Tháng 10/2026 · Hội trường lớn</span
+                    ><span class="tile__go" data-vi="Xem album" data-en="View album">Xem album</span></span
+                  ></span
+                >
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="tile" href="bai-viet.html">
+              <figure class="media" style="--ratio: 1.5">
+                <img src="assets/img/ban-tiec-2.jpg" width="1600" height="1067" alt="" loading="lazy" />
+              </figure>
+              <span class="tile__body">
+                <span class="tile__name" data-vi="Tiệc cưới mẫu" data-en="Sample wedding">Tiệc cưới mẫu</span>
+                <span class="tile__more"
+                  ><span
+                    ><span class="tile__go" data-vi="Đọc bài viết" data-en="Read the story">Đọc bài viết</span></span
+                  ></span
+                >
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="tile" href="album.html">
+              <figure class="media" style="--ratio: 1.5">
+                <img src="assets/img/san-khau-den.jpg" width="1600" height="1067" alt="" loading="lazy" />
+              </figure>
+              <span class="tile__body">
+                <span class="tile__name" data-vi="Đêm nhạc mẫu đã diễn" data-en="Past sample concert"
+                  >Đêm nhạc mẫu đã diễn</span
+                >
+                <span class="tile__more"
+                  ><span><span class="tile__go" data-vi="Xem album" data-en="View album">Xem album</span></span></span
+                >
+              </span>
+            </a>
+          </li>
+        </ul>
+        <p class="wrap more">
+          <a href="su-kien.html?state=past" data-vi="Tất cả sự kiện đã tổ chức" data-en="All past events"
+            >Tất cả sự kiện đã tổ chức</a
+          >
+        </p>
+      </section>
+
+      <!-- Section 6: Đối tác — ẩn khi chưa có logo được phép công bố (DL-22). Bộ mẫu chỉ hiện ghi chú. -->
+      <p class="wrap review-note">
+        <span
+          data-vi="Section 6 “Đối tác” ẩn: chưa có danh sách và quyền dùng logo (DL-22). 23 logo trên website cũ không dùng."
+          data-en="Section 6 “Partners” hidden: no approved list or logo rights yet (DL-22). The 23 logos on the old site are not used."
+          >Section 6 “Đối tác” ẩn: chưa có danh sách và quyền dùng logo (DL-22). 23 logo trên website cũ không
+          dùng.</span
+        >
+      </p>
+
+      <!-- Section 7: ba tin mới, chỉ tiêu đề, ảnh, ngày, mô tả ngắn. -->
+      <section class="home-section" aria-labelledby="tin-moi">
+        <h2 class="wrap home-heading" id="tin-moi" data-vi="Tin tức mới" data-en="Latest news">Tin tức mới</h2>
+        <ul class="wrap box news">
+          <li>
+            <a class="news__item" href="bai-viet.html">
+              <span class="news__media"
+                ><figure class="media" style="--ratio: 1.5">
+                  <img src="assets/img/hoi-truong-2.jpg" width="1500" height="1000" alt="" loading="lazy" /></figure
+              ></span>
+              <span class="news__body">
+                <span
+                  class="news__title"
+                  data-vi="Bài mẫu: chuẩn bị hội trường cho đêm nhạc"
+                  data-en="Sample story: preparing the hall for a concert night"
+                  >Bài mẫu: chuẩn bị hội trường cho đêm nhạc</span
+                >
+                <span class="news__meta" data-vi="Hoạt động · 10/12/2026" data-en="News · 10 Dec 2026"
+                  >Hoạt động · 10/12/2026</span
+                >
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="news__item" href="bai-viet.html">
+              <span class="news__media"
+                ><figure class="media" style="--ratio: 1.5">
+                  <img src="assets/img/ban-tiec.jpg" width="1600" height="1067" alt="" loading="lazy" /></figure
+              ></span>
+              <span class="news__body">
+                <span
+                  class="news__title"
+                  data-vi="Bài mẫu: năm điều cần chốt trước khi đặt tiệc"
+                  data-en="Sample story: five things to settle before booking a party"
+                  >Bài mẫu: năm điều cần chốt trước khi đặt tiệc</span
+                >
+                <span
+                  class="news__meta"
+                  data-vi="Kiến thức tổ chức sự kiện · 02/12/2026"
+                  data-en="Event planning tips · 2 Dec 2026"
+                  >Kiến thức tổ chức sự kiện · 02/12/2026</span
+                >
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="news__item" href="bai-viet.html?state=no-toc">
+              <span class="news__media"
+                ><figure class="media" style="--ratio: 1.5">
+                  <img src="assets/img/hoi-truong-tiec.jpg" width="1600" height="1067" alt="" loading="lazy" /></figure
+              ></span>
+              <span class="news__body">
+                <span
+                  class="news__title"
+                  data-vi="Bài mẫu: nhìn lại tiệc cuối năm"
+                  data-en="Sample story: year-end gala recap"
+                  >Bài mẫu: nhìn lại tiệc cuối năm</span
+                >
+                <span class="news__meta" data-vi="Sự kiện đã tổ chức · 20/11/2026" data-en="Past events · 20 Nov 2026"
+                  >Sự kiện đã tổ chức · 20/11/2026</span
+                >
+              </span>
+            </a>
+          </li>
+        </ul>
+        <p class="wrap more"><a href="tin-tuc.html" data-vi="Tất cả tin tức" data-en="All news">Tất cả tin tức</a></p>
+      </section>
+
+      <!-- Section 8: liên hệ, ảnh tràn chiều rộng. -->
+      <section class="cta-band" data-reveal>
+        <figure class="media" style="--ratio: 2.4">
+          <img src="assets/img/hoi-truong-den-chum.jpg" width="1600" height="1067" alt="" loading="lazy" />
+        </figure>
+        <div class="wrap">
+          <h2 data-vi="Tổ chức sự kiện của bạn tại Red River" data-en="Host your event at Red River">
+            Tổ chức sự kiện của bạn tại Red River
+          </h2>
+          <p
+            data-vi="Thuê hội trường, phòng VIP hoặc giao trọn gói cho đội ngũ của chúng tôi."
+            data-en="Hire the hall or a VIP room, or hand the whole event to our team."
+          >
+            Thuê hội trường, phòng VIP hoặc giao trọn gói cho đội ngũ của chúng tôi.
+          </p>
+          <div class="actions">
+            <a class="btn" href="lien-he.html" data-vi="Liên hệ tư vấn" data-en="Enquire now">Liên hệ tư vấn</a>
+            <a class="btn btn--on-photo" href="khong-gian.html" data-vi="Xem không gian" data-en="View spaces"
+              >Xem không gian</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- include: footer -->
+  </body>
+</html>

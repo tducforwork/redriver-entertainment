@@ -1,0 +1,516 @@
+{
+  "meta": {
+    "name": "Red River Entertainment design tokens",
+    "version": "0.1.0",
+    "status": "Kế thừa nguyên token redriverco (docs/phase-1/tokens/design-tokens.json bên đó, commit d8fdd6e); thêm nhóm dark cho biến thể nền tối và contrastPairs kiểm bằng scripts/check-design.mjs.",
+    "source": "C:\\asp\\redriver-website\\docs\\phase-1\\tokens\\design-tokens.json @ d8fdd6e",
+    "css": ["../prototype/src/css/tokens.css", "../prototype/src/css/tokens-entertainment.css"]
+  },
+  "color": {
+    "surface": {
+      "value": "#FFFFFF",
+      "css": "--rr-surface",
+      "use": "Nền chính"
+    },
+    "surface-warm": {
+      "value": "#F7F6F3",
+      "css": "--rr-surface-warm",
+      "use": "Nền xen kẽ"
+    },
+    "surface-sunken": {
+      "value": "#ECEAE4",
+      "css": "--rr-surface-sunken",
+      "use": "Khung ảnh chờ, skeleton"
+    },
+    "text": {
+      "value": "#202320",
+      "css": "--rr-text",
+      "use": "Chữ chính, nền footer"
+    },
+    "text-muted": {
+      "value": "#626662",
+      "css": "--rr-text-muted",
+      "use": "Chữ phụ"
+    },
+    "line": {
+      "value": "#D9D7D1",
+      "css": "--rr-line",
+      "use": "Đường phân cách trang trí"
+    },
+    "line-control": {
+      "value": "#8A8E8A",
+      "css": "--rr-line-control",
+      "use": "Viền ô nhập và điều khiển"
+    },
+    "brand-red": {
+      "value": "#E51A28",
+      "css": "--rr-brand-red",
+      "use": "Đường nhấn, mục đang xem; không dùng cho chữ nhỏ"
+    },
+    "red-strong": {
+      "value": "#BE1622",
+      "css": "--rr-red-strong",
+      "use": "Nền nút chính, chữ liên kết đỏ"
+    },
+    "red-deep": {
+      "value": "#95111B",
+      "css": "--rr-red-deep",
+      "use": "Hover và nhấn giữ"
+    },
+    "error": {
+      "value": "#B3261E",
+      "css": "--rr-error",
+      "use": "Lỗi, luôn kèm chữ mô tả"
+    },
+    "success": {
+      "value": "#1F6B45",
+      "css": "--rr-success",
+      "use": "Thành công, luôn kèm chữ mô tả"
+    },
+    "pending-text": {
+      "value": "#7A4E00",
+      "css": "--rr-pending-text",
+      "use": "Nhãn chờ xác nhận (chỉ bản duyệt)"
+    },
+    "pending-surface": {
+      "value": "#FFF4D6",
+      "css": "--rr-pending-surface",
+      "use": "Nền nhãn chờ xác nhận"
+    }
+  },
+  "font": {
+    "display": {
+      "value": "\"Saira Semi Condensed\", \"Segoe UI\", sans-serif",
+      "css": "--rr-font-display",
+      "weights": [600],
+      "italic": false
+    },
+    "body": {
+      "value": "\"Plus Jakarta Sans\", \"Segoe UI\", sans-serif",
+      "css": "--rr-font-body",
+      "weights": [400, 500, 600, 700]
+    },
+    "displayWeight": {
+      "value": "600",
+      "css": "--rr-weight-display",
+      "use": "Độ đậm tiêu đề"
+    },
+    "displayScale": {
+      "value": "1",
+      "css": "--rr-display-scale",
+      "use": "Nhân vào cỡ tiêu đề"
+    }
+  },
+  "fontSize": {
+    "caption": {
+      "value": "0.875rem",
+      "css": "--rr-size-caption"
+    },
+    "body": {
+      "value": "clamp(1rem, 0.955rem + 0.19vw, 1.125rem)",
+      "css": "--rr-size-body"
+    },
+    "lead": {
+      "value": "clamp(1.125rem, 1.04rem + 0.37vw, 1.375rem)",
+      "css": "--rr-size-lead"
+    },
+    "h3": {
+      "value": "clamp(1.25rem, 1.17rem + 0.37vw, 1.5rem)",
+      "css": "--rr-size-h3"
+    },
+    "h2": {
+      "value": "clamp(1.625rem, 1.33rem + 1.31vw, 2.5rem)",
+      "css": "--rr-size-h2"
+    },
+    "h1": {
+      "value": "clamp(2.125rem, 1.62rem + 2.25vw, 3.625rem)",
+      "css": "--rr-size-h1"
+    },
+    "hero": {
+      "value": "clamp(3rem, 1.8rem + 5.3vw, 6rem)",
+      "css": "--rr-size-hero"
+    }
+  },
+  "lineHeight": {
+    "body": {
+      "value": "1.65",
+      "css": "--rr-leading-body"
+    },
+    "heading": {
+      "value": "1.25",
+      "css": "--rr-leading-heading"
+    }
+  },
+  "space": {
+    "1": {
+      "value": "0.25rem",
+      "css": "--rr-space-1"
+    },
+    "2": {
+      "value": "0.5rem",
+      "css": "--rr-space-2"
+    },
+    "3": {
+      "value": "0.75rem",
+      "css": "--rr-space-3"
+    },
+    "4": {
+      "value": "1rem",
+      "css": "--rr-space-4"
+    },
+    "5": {
+      "value": "1.5rem",
+      "css": "--rr-space-5"
+    },
+    "6": {
+      "value": "2rem",
+      "css": "--rr-space-6"
+    },
+    "7": {
+      "value": "3rem",
+      "css": "--rr-space-7"
+    },
+    "8": {
+      "value": "4rem",
+      "css": "--rr-space-8"
+    },
+    "section": {
+      "value": "clamp(3rem, 0.8rem + 7.6vw, 7rem)",
+      "css": "--rr-space-section"
+    }
+  },
+  "layout": {
+    "container": {
+      "value": "80rem",
+      "css": "--rr-container"
+    },
+    "measure": {
+      "value": "45rem",
+      "css": "--rr-measure"
+    },
+    "gutter": {
+      "value": "clamp(1rem, 4vw, 2rem)",
+      "css": "--rr-gutter"
+    },
+    "columnGap": {
+      "value": "clamp(1rem, 2vw, 2rem)",
+      "css": "--rr-column-gap"
+    },
+    "touchTarget": {
+      "value": "2.75rem",
+      "css": "--rr-touch"
+    }
+  },
+  "breakpoint": {
+    "tablet": {
+      "value": "48rem",
+      "use": "768px, lưới 8 cột"
+    },
+    "desktop": {
+      "value": "64rem",
+      "use": "1024px, lưới 12 cột"
+    },
+    "navigation": {
+      "value": "75rem",
+      "use": "1200px, menu ngang"
+    }
+  },
+  "shape": {
+    "radius": {
+      "value": "4px",
+      "css": "--rr-radius"
+    },
+    "rule": {
+      "value": "1px",
+      "css": "--rr-rule"
+    },
+    "accentRule": {
+      "value": "3px",
+      "css": "--rr-accent-rule"
+    },
+    "focusWidth": {
+      "value": "3px",
+      "css": "--rr-focus-width"
+    },
+    "shadowOverlay": {
+      "value": "0 16px 48px rgb(32 35 32 / 22%)",
+      "css": "--rr-shadow-overlay"
+    }
+  },
+  "motion": {
+    "fast": {
+      "value": "200ms",
+      "css": "--rr-motion-fast"
+    },
+    "base": {
+      "value": "300ms",
+      "css": "--rr-motion-base"
+    },
+    "slow": {
+      "value": "400ms",
+      "css": "--rr-motion-slow"
+    },
+    "easing": {
+      "value": "cubic-bezier(0.2, 0.6, 0.2, 1)",
+      "css": "--rr-easing"
+    },
+    "shift": {
+      "value": "12px",
+      "css": "--rr-motion-shift",
+      "use": "Khoảng dịch khi hiện; giữ nguyên cả khi bật giảm chuyển động"
+    }
+  },
+  "dark": {
+    "dark-surface": {
+      "value": "#161816",
+      "css": "--rr-dark-surface",
+      "use": "Nền vùng tối: hero, sự kiện nổi bật, đã tổ chức, banner sự kiện, thư viện ảnh"
+    },
+    "dark-surface-raised": {
+      "value": "#202320",
+      "css": "--rr-dark-surface-raised",
+      "use": "Thẻ, khối nổi trên nền tối; khung ảnh chờ trên nền tối"
+    },
+    "dark-text": {
+      "value": "#FFFFFF",
+      "css": "--rr-dark-text",
+      "use": "Chữ chính trên nền tối"
+    },
+    "dark-text-muted": {
+      "value": "#A8ACA8",
+      "css": "--rr-dark-text-muted",
+      "use": "Chữ phụ, meta trên nền tối"
+    },
+    "dark-line": {
+      "value": "#3A3D3A",
+      "css": "--rr-dark-line",
+      "use": "Đường phân cách trang trí trên nền tối, không mang thông tin"
+    },
+    "dark-accent": {
+      "value": "#FF6B73",
+      "css": "--rr-dark-accent",
+      "use": "Chữ liên kết đỏ, nhãn Hết vé trên nền tối; không dùng làm nền chữ trắng"
+    },
+    "dark-focus": {
+      "value": "#FFFFFF",
+      "css": "--rr-dark-focus",
+      "use": "Vòng focus trên nền tối"
+    },
+    "dark-success": {
+      "value": "#6FCF97",
+      "css": "--rr-dark-success",
+      "use": "Nhãn Đang mở đặt chỗ trên nền tối"
+    },
+    "dark-warning": {
+      "value": "#F2C14E",
+      "css": "--rr-dark-warning",
+      "use": "Nhãn Sắp mở bán trên nền tối"
+    }
+  },
+  "contrastPairs": [
+    {
+      "fg": "text",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Chữ chính"
+    },
+    {
+      "fg": "text",
+      "bg": "surface-warm",
+      "min": 4.5,
+      "use": "Chữ chính, nền xen kẽ"
+    },
+    {
+      "fg": "text-muted",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Chữ phụ"
+    },
+    {
+      "fg": "text-muted",
+      "bg": "surface-warm",
+      "min": 4.5,
+      "use": "Chữ phụ, nền xen kẽ"
+    },
+    {
+      "fg": "text-muted",
+      "bg": "surface-sunken",
+      "min": 4.5,
+      "use": "Mô tả khung ảnh chờ"
+    },
+    {
+      "fg": "red-strong",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Liên kết, nút chính"
+    },
+    {
+      "fg": "red-strong",
+      "bg": "surface-warm",
+      "min": 4.5,
+      "use": "Liên kết trên nền xen kẽ"
+    },
+    {
+      "fg": "surface",
+      "bg": "red-strong",
+      "min": 4.5,
+      "use": "Chữ trắng trên nút chính"
+    },
+    {
+      "fg": "red-deep",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Hover"
+    },
+    {
+      "fg": "brand-red",
+      "bg": "surface",
+      "min": 3,
+      "use": "Đường nhấn"
+    },
+    {
+      "fg": "error",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Lỗi"
+    },
+    {
+      "fg": "success",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Thành công"
+    },
+    {
+      "fg": "line-control",
+      "bg": "surface",
+      "min": 3,
+      "use": "Viền điều khiển"
+    },
+    {
+      "fg": "pending-text",
+      "bg": "pending-surface",
+      "min": 4.5,
+      "use": "Nhãn Chờ xác nhận"
+    },
+    {
+      "fg": "success",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Nhãn Đang mở đặt chỗ (sáng)"
+    },
+    {
+      "fg": "pending-text",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Nhãn Sắp mở bán (sáng)"
+    },
+    {
+      "fg": "red-strong",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Nhãn Hết vé (sáng)"
+    },
+    {
+      "fg": "text-muted",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Nhãn Đã diễn ra (sáng)"
+    },
+    {
+      "fg": "text",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Nhãn Không bán vé (sáng)"
+    },
+    {
+      "fg": "dark-text",
+      "bg": "dark-surface",
+      "min": 4.5,
+      "use": "Chữ chính trên nền tối"
+    },
+    {
+      "fg": "dark-text-muted",
+      "bg": "dark-surface",
+      "min": 4.5,
+      "use": "Chữ phụ trên nền tối"
+    },
+    {
+      "fg": "dark-accent",
+      "bg": "dark-surface",
+      "min": 4.5,
+      "use": "Liên kết, nhãn Hết vé trên nền tối"
+    },
+    {
+      "fg": "dark-success",
+      "bg": "dark-surface",
+      "min": 4.5,
+      "use": "Nhãn Đang mở đặt chỗ (tối)"
+    },
+    {
+      "fg": "dark-warning",
+      "bg": "dark-surface",
+      "min": 4.5,
+      "use": "Nhãn Sắp mở bán (tối)"
+    },
+    {
+      "fg": "dark-focus",
+      "bg": "dark-surface",
+      "min": 3,
+      "use": "Vòng focus trên nền tối"
+    },
+    {
+      "fg": "brand-red",
+      "bg": "dark-surface",
+      "min": 3,
+      "use": "Đường nhấn trên nền tối"
+    },
+    {
+      "fg": "dark-text",
+      "bg": "dark-surface-raised",
+      "min": 4.5,
+      "use": "Chữ chính trên nền tối"
+    },
+    {
+      "fg": "dark-text-muted",
+      "bg": "dark-surface-raised",
+      "min": 4.5,
+      "use": "Chữ phụ trên nền tối"
+    },
+    {
+      "fg": "dark-accent",
+      "bg": "dark-surface-raised",
+      "min": 4.5,
+      "use": "Liên kết, nhãn Hết vé trên nền tối"
+    },
+    {
+      "fg": "dark-success",
+      "bg": "dark-surface-raised",
+      "min": 4.5,
+      "use": "Nhãn Đang mở đặt chỗ (tối)"
+    },
+    {
+      "fg": "dark-warning",
+      "bg": "dark-surface-raised",
+      "min": 4.5,
+      "use": "Nhãn Sắp mở bán (tối)"
+    },
+    {
+      "fg": "dark-focus",
+      "bg": "dark-surface-raised",
+      "min": 3,
+      "use": "Vòng focus trên nền tối"
+    },
+    {
+      "fg": "brand-red",
+      "bg": "dark-surface-raised",
+      "min": 3,
+      "use": "Đường nhấn trên nền tối"
+    },
+    {
+      "fg": "surface",
+      "bg": "red-strong",
+      "min": 4.5,
+      "use": "Nút chính trên nền tối (giữ nút redriverco)"
+    }
+  ]
+}

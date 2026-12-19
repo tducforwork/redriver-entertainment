@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Red River Entertainment: bản duyệt thiết kế Phase 1</title>
+    <!-- Bộ xem chép từ redriverco docs/phase-1/prototype/index.html (commit d8fdd6e); thêm chọn trạng thái ?state=. -->
+    <style>
+      body {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        background: #ecebe7;
+        color: #202320;
+        font:
+          15px/1.5 "Segoe UI",
+          sans-serif;
+      }
+
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 20px;
+        padding: 10px 16px;
+        background: #fff;
+        border-bottom: 1px solid #d9d7d1;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 16px;
+      }
+
+      label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      select,
+      a.open {
+        min-height: 36px;
+        font: inherit;
+      }
+
+      a.open {
+        display: inline-flex;
+        align-items: center;
+        color: #951a20;
+      }
+
+      .stage {
+        flex: 1;
+        overflow: auto;
+        padding: 16px;
+      }
+
+      .frame {
+        margin: 0 auto;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 4px 24px rgb(0 0 0 / 14%);
+      }
+
+      iframe {
+        display: block;
+        border: 0;
+        transform-origin: 0 0;
+      }
+
+      p {
+        margin: 0;
+        padding: 6px 16px;
+        font-size: 13px;
+        background: #fff4d6;
+        color: #5c3b00;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Red River Entertainment: bản duyệt thiết kế Phase 1</h1>
+      <label>
+        Màn hình
+        <select id="screen"></select>
+      </label>
+      <label>
+        Trạng thái
+        <select id="state"></select>
+      </label>
+      <label>
+        Chiều rộng
+        <select id="width">
+          <option value="360">Mobile 360</option>
+          <option value="390">Mobile 390</option>
+          <option value="768">Tablet 768</option>
+          <option value="1024">Màn hình 1024</option>
+          <option value="1440" selected>Desktop 1440</option>
+          <option value="1920">Desktop 1920</option>
+        </select>
+      </label>
+      <label>
+        Ngôn ngữ
+        <select id="lang">
+          <option value="vi">Tiếng Việt</option>
+          <option value="en">English (bản nháp)</option>
+        </select>
+      </label>
+      <a class="open" id="open" href="trang-chu.html" target="_blank">Mở riêng trang này</a>
+    </header>
+    <p>
+      Bản mẫu để duyệt bố cục và giao diện, không phải website. Tên “Red River Entertainment” là tên làm việc (DL-01);
+      logo tạm là logo Red River kèm chữ (DL-02); ảnh tạm chờ quyền dùng (DL-23); sự kiện, hạng vé, giá là dữ liệu thử;
+      tiếng Anh là bản nháp chưa hiệu đính.
+    </p>
+    <div class="stage" id="stage">
+      <div class="frame" id="frame"><iframe id="view" title="Bản xem trước"></iframe></div>
+    </div>
+    <script>
+      // Danh sách màn hình khớp SCREENS trong scripts/check-design.mjs và bảng 3.5 của đặc tả Phase 1.
+      const SCREENS = [
+        {
+          file: "trang-chu.html",
+          label: "M01 Trang chủ",
+          states: [
+            ["default", "Có sự kiện nổi bật"],
+            ["no-events", "Không có sự kiện sắp tới"],
+          ],
+        },
+        {
+          file: "su-kien-chi-tiet.html",
+          label: "M02 Chi tiết sự kiện",
+          states: [
+            ["open", "Đang mở đặt chỗ"],
+            ["soon", "Sắp mở bán"],
+            ["soldout", "Hết vé"],
+            ["external", "Đặt vé ở nơi khác"],
+            ["none", "Không bán vé"],
+            ["past", "Đã diễn ra, có album"],
+          ],
+        },
+        {
+          file: "dat-cho.html",
+          label: "M03 Form giữ chỗ",
+          states: [
+            ["default", "Form rỗng"],
+            ["form-errors", "Lỗi trường"],
+            ["form-over-max", "Vượt 10 vé/đơn"],
+            ["form-tier-soldout", "Hạng vừa hết"],
+            ["form-sending", "Đang gửi"],
+            ["form-save-error", "Lỗi lưu"],
+            ["form-rate-limit", "Giới hạn tần suất"],
+          ],
+        },
+        {
+          file: "xac-nhan-don.html",
+          label: "M04 Xác nhận đơn",
+          states: [
+            ["default", "Thành công"],
+            ["invalid", "Liên kết không hợp lệ"],
+          ],
+        },
+        { file: "khong-gian.html", label: "M05 Không gian & Dịch vụ", states: [] },
+        {
+          file: "khong-gian-chi-tiet.html",
+          label: "M06 Trang không gian",
+          states: [
+            ["default", "Đủ dữ liệu"],
+            ["no-specs", "Thiếu thông số"],
+            ["no-events", "Không có sự kiện đã tổ chức"],
+            ["no-faq", "Không có FAQ"],
+            ["space=vip", "Mở từ liên kết Phòng VIP"],
+            ["space=equipment", "Mở từ liên kết Thiết bị & nhạc cụ"],
+          ],
+        },
+        {
+          file: "lien-he.html",
+          label: "M07 Liên hệ",
+          states: [
+            ["default", "Mặc định"],
+            ["need=hall&topic=hoi-truong-lon", "Điền sẵn từ không gian"],
+            ["need=ticket-support&topic=dem-nhac-mau", "Điền sẵn từ sự kiện (hết vé)"],
+            ["form-errors", "Lỗi trường"],
+            ["form-sent", "Đã gửi"],
+          ],
+        },
+        {
+          file: "su-kien.html",
+          label: "M08 Danh sách sự kiện",
+          states: [
+            ["default", "Sắp diễn ra"],
+            ["past", "Đã tổ chức"],
+            ["empty", "Rỗng"],
+          ],
+        },
+        {
+          file: "gioi-thieu.html",
+          label: "M09 Giới thiệu",
+          states: [
+            ["default", "Đủ dữ liệu"],
+            ["no-stats", "Thiếu số liệu"],
+            ["no-partners", "Thiếu đối tác"],
+          ],
+        },
+        {
+          file: "tin-tuc.html",
+          label: "M10 Tin tức",
+          states: [
+            ["default", "Danh sách"],
+            ["filtered", "Đang lọc"],
+            ["no-results", "Tìm không thấy"],
+          ],
+        },
+        {
+          file: "bai-viet.html",
+          label: "M11 Bài viết",
+          states: [
+            ["default", "Có mục lục"],
+            ["no-toc", "Không mục lục"],
+          ],
+        },
+        {
+          file: "thu-vien.html",
+          label: "M12 Thư viện ảnh",
+          states: [
+            ["default", "Danh sách album"],
+            ["empty", "Rỗng"],
+          ],
+        },
+        {
+          file: "album.html",
+          label: "M13 Album",
+          states: [
+            ["default", "Có ảnh"],
+            ["empty", "Album rỗng"],
+          ],
+        },
+        {
+          file: "chinh-sach.html",
+          label: "M14 Chính sách",
+          states: [
+            ["default", "Chính sách bảo mật"],
+            ["terms", "Điều khoản sử dụng"],
+          ],
+        },
+        { file: "trang-thai.html", label: "M15 Trạng thái hệ thống", states: [] },
+        { file: "components.html", label: "M16 Thư viện component", states: [] },
+      ];
+
+      (() => {
+        const el = (id) => document.getElementById(id);
+        for (const screen of SCREENS) el("screen").add(new Option(screen.label, screen.file));
+        const initial = new URLSearchParams(location.search);
+
+        function fillStates() {
+          const screen = SCREENS.find((item) => item.file === el("screen").value);
+          el("state").replaceChildren(...screen.states.map(([value, label]) => new Option(label, value)));
+          el("state").disabled = screen.states.length === 0;
+          if (!screen.states.length) el("state").add(new Option("—", ""));
+        }
+
+        ["screen", "width", "lang"].forEach((id) => {
+          const value = initial.get(id);
+          if ([...el(id).options].some((option) => option.value === value)) el(id).value = value;
+        });
+        fillStates();
+        const state = initial.get("state");
+        if ([...el("state").options].some((option) => option.value === state)) el("state").value = state;
+
+        // Khung giữ đúng chiều rộng thiết bị rồi thu nhỏ cho vừa cửa sổ, nên media query chạy đúng.
+        function fit() {
+          const width = Number(el("width").value);
+          const space = el("stage").clientWidth - 32;
+          const height = el("stage").clientHeight - 32;
+          const scale = Math.min(1, space / width);
+          el("view").style.width = `${width}px`;
+          el("view").style.height = `${height / scale}px`;
+          el("view").style.transform = `scale(${scale})`;
+          el("frame").style.width = `${width * scale}px`;
+          el("frame").style.height = `${height}px`;
+        }
+
+        function load() {
+          const query = new URLSearchParams();
+          if (el("lang").value === "en") query.set("lang", "en");
+          const state = el("state").value;
+          // Trạng thái dạng "need=...&topic=..." là tham số thật của trang (M07 điền sẵn), không phải ?state=.
+          if (state.includes("=")) new URLSearchParams(state).forEach((value, key) => query.set(key, value));
+          else if (state && state !== "default") query.set("state", state);
+          const search = query.toString();
+          const url = `${el("screen").value}${search ? `?${search}` : ""}`;
+          el("view").src = url;
+          el("open").href = url;
+          const address = new URLSearchParams({
+            screen: el("screen").value,
+            width: el("width").value,
+            lang: el("lang").value,
+          });
+          if (el("state").value) address.set("state", el("state").value);
+          history.replaceState(null, "", `?${address}`);
+          fit();
+        }
+
+        el("screen").addEventListener("change", () => {
+          fillStates();
+          load();
+        });
+        ["state", "lang"].forEach((id) => el(id).addEventListener("change", load));
+        el("width").addEventListener("change", fit);
+        window.addEventListener("resize", fit);
+        load();
+      })();
+    </script>
+  </body>
+</html>

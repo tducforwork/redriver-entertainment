@@ -1,0 +1,82 @@
+/* Chi tiết sự kiện (kế hoạch website 3.4): banner tối có poster, nhãn vé, đếm ngược; thân hai cột với khối vé dính bên phải. */
+.event-hero {
+  min-height: clamp(30rem, 72svh, 44rem);
+}
+
+.event-hero .page-hero__text {
+  display: grid;
+  gap: var(--rr-space-3);
+  justify-items: start;
+}
+
+.event-hero h1 {
+  max-width: 24ch;
+}
+
+.event-hero__when {
+  margin: 0;
+  font-size: var(--rr-size-lead);
+}
+
+.event-hero .ticket-badge {
+  background: rgb(10 11 10 / 60%);
+}
+
+.event-hero .countdown {
+  margin-bottom: 0;
+}
+
+.event-page .section__head {
+  margin-bottom: var(--rr-space-5);
+}
+
+.artist-grid {
+  display: grid;
+  gap: var(--rr-space-6) var(--rr-column-gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .artist-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.artist-grid h3 {
+  margin: var(--rr-space-3) 0 var(--rr-space-1);
+  font-size: var(--rr-size-body);
+}
+
+.artist-grid p {
+  margin: 0;
+  color: var(--rr-text-muted);
+  font-size: var(--rr-size-caption);
+}
+
+.event-aside {
+  padding: var(--rr-space-5);
+  border-top: var(--rr-accent-rule) solid var(--rr-brand-red);
+  background: var(--rr-surface-warm);
+  scroll-margin-top: 6rem;
+}
+
+.event-aside .ticket-tiers {
+  border-top-color: var(--rr-line-control);
+}
+
+.event-body > * + * {
+  margin-top: var(--rr-space-7);
+}
+
+@media (min-width: 64rem) {
+  .event-body > * + * {
+    margin-top: 0;
+  }
+}
+
+.event-main > section + section {
+  margin-top: var(--rr-space-8);
+}

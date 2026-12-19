@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>M08 Danh sách sự kiện — bản mẫu Red River Entertainment</title>
+    <link rel="stylesheet" href="assets/site.css" />
+    <script src="assets/site.js" defer></script>
+    <script src="assets/prototype.js" defer></script>
+  </head>
+  <body class="has-hero">
+    <!-- include: header current=events -->
+    <main id="main" tabindex="-1">
+      <section class="page-hero page-hero--compact">
+        <div class="page-hero__media">
+          <figure class="media" style="--ratio: 1.5">
+            <img src="assets/img/san-khau-den.jpg" width="1600" height="1067" alt="" />
+          </figure>
+        </div>
+        <div class="wrap page-hero__text">
+          <nav class="crumbs" aria-label="Đường dẫn" data-vi-aria-label="Đường dẫn" data-en-aria-label="Breadcrumb">
+            <ol>
+              <li><a href="trang-chu.html" data-vi="Trang chủ" data-en="Home">Trang chủ</a></li>
+              <li aria-current="page" data-vi="Sự kiện" data-en="Events">Sự kiện</li>
+            </ol>
+          </nav>
+          <h1 data-vi="Sự kiện" data-en="Events">Sự kiện</h1>
+        </div>
+      </section>
+
+      <section class="section events-page">
+        <div class="wrap">
+          <p class="review-note">
+            <span
+              data-vi="Mẫu M08, mức Bố cục. Tab và bộ lọc lưu trong URL (?tab=, ?type=), phân trang 9 thẻ; bộ lọc loại chỉ hiện khi có từ hai loại. Sự kiện là Dữ liệu thử bố cục."
+              data-en="Sample M08, layout level. Tabs and filters are kept in the URL (?tab=, ?type=), 9 cards per page; the type filter only shows with two or more types. Events are layout test data."
+              >Mẫu M08, mức Bố cục. Tab và bộ lọc lưu trong URL (?tab=, ?type=), phân trang 9 thẻ; bộ lọc loại chỉ hiện
+              khi có từ hai loại. Sự kiện là Dữ liệu thử bố cục.</span
+            >
+          </p>
+          <nav
+            class="event-tabs"
+            aria-label="Lọc sự kiện"
+            data-vi-aria-label="Lọc sự kiện"
+            data-en-aria-label="Filter events"
+          >
+            <ul class="event-tabs__list">
+              <li>
+                <a
+                  href="su-kien.html"
+                  data-hide-state="past"
+                  aria-current="page"
+                  data-vi="Sắp diễn ra"
+                  data-en="Upcoming"
+                  >Sắp diễn ra</a
+                >
+                <a href="su-kien.html" data-show-state="past" hidden data-vi="Sắp diễn ra" data-en="Upcoming"
+                  >Sắp diễn ra</a
+                >
+              </li>
+              <li>
+                <a href="su-kien.html?state=past" data-hide-state="past" data-vi="Đã tổ chức" data-en="Past events"
+                  >Đã tổ chức</a
+                >
+                <a
+                  href="su-kien.html?state=past"
+                  data-show-state="past"
+                  hidden
+                  aria-current="page"
+                  data-vi="Đã tổ chức"
+                  data-en="Past events"
+                  >Đã tổ chức</a
+                >
+              </li>
+            </ul>
+            <ul class="event-tabs__types" data-hide-state="empty">
+              <li><a href="su-kien.html" aria-current="true" data-vi="Tất cả" data-en="All">Tất cả</a></li>
+              <li><a href="su-kien.html?type=concert" data-vi="Concert" data-en="Concerts">Concert</a></li>
+              <li><a href="su-kien.html?type=tiec" data-vi="Tiệc" data-en="Parties">Tiệc</a></li>
+              <li><a href="su-kien.html?type=hoi-nghi" data-vi="Hội nghị" data-en="Conferences">Hội nghị</a></li>
+            </ul>
+          </nav>
+
+          <!-- Sắp diễn ra: ngày tăng dần. -->
+          <ul class="event-grid" data-hide-state="past empty">
+            <li>
+              <a class="event-card" href="su-kien-chi-tiet.html">
+                <div class="event-card__media">
+                  <span class="date-block"
+                    ><span class="date-block__day">16</span
+                    ><span class="date-block__month" data-vi="Th01" data-en="Jan">Th01</span></span
+                  >
+                  <figure class="media" style="--ratio: 3 / 2">
+                    <img src="assets/img/san-khau-bieu-dien.jpg" width="1600" height="1067" alt="" loading="lazy" />
+                  </figure>
+                </div>
+                <div class="event-card__body">
+                  <span class="ticket-badge ticket-badge--open" data-vi="Đang mở đặt chỗ" data-en="Booking open"
+                    >Đang mở đặt chỗ</span
+                  >
+                  <h2
+                    class="event-card__title"
+                    data-vi="Đêm nhạc mẫu: ballad Việt và jazz đương đại"
+                    data-en="Sample Concert: An Evening of Vietnamese Ballads and Contemporary Jazz"
+                  >
+                    Đêm nhạc mẫu: ballad Việt và jazz đương đại
+                  </h2>
+                  <p class="event-card__meta">
+                    <span data-vi="20:00 · Thứ Bảy" data-en="8:00 PM · Saturday">20:00 · Thứ Bảy</span>
+                    <span data-vi="Hội trường lớn" data-en="Grand Hall">Hội trường lớn</span>
+                  </p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a class="event-card" href="su-kien-chi-tiet.html?state=soon">
+                <div class="event-card__media">
+                  <span class="date-block date-block--range"
+                    ><span class="date-block__day">20–22</span
+                    ><span class="date-block__month" data-vi="Th02" data-en="Feb">Th02</span></span
+                  >
+                  <figure class="media" style="--ratio: 3 / 2">
+                    <img src="assets/img/san-khau-3.jpg" width="1600" height="1067" alt="" loading="lazy" />
+                  </figure>
+                </div>
+                <div class="event-card__body">
+                  <span class="ticket-badge ticket-badge--soon" data-vi="Sắp mở bán" data-en="On sale soon"
+                    >Sắp mở bán</span
+                  >
+                  <h2 class="event-card__title" data-vi="Chuỗi đêm diễn mẫu" data-en="Sample show series">
+                    Chuỗi đêm diễn mẫu
+                  </h2>
+                  <p class="event-card__meta">
+                    <span data-vi="Ba đêm, 19:30" data-en="Three nights, 7:30 PM">Ba đêm, 19:30</span>
+                    <span data-vi="Hội trường lớn" data-en="Grand Hall">Hội trường lớn</span>
+                  </p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a class="event-card" href="su-kien-chi-tiet.html?state=none">
+                <div class="event-card__media">
+                  <span class="date-block"
+                    ><span class="date-block__day">27</span
+                    ><span class="date-block__month" data-vi="Th02" data-en="Feb">Th02</span></span
+                  >
+                  <figure class="media" style="--ratio: 3 / 2">
+                    <img src="assets/img/ban-tiec.jpg" width="1600" height="1067" alt="" loading="lazy" />
+                  </figure>
+                </div>
+                <div class="event-card__body">
+                  <span
+                    class="ticket-badge ticket-badge--free"
+                    data-vi="Không bán vé"
+                    data-en="Free entry / No ticketing"
+                    >Không bán vé</span
+                  >
+                  <h2 class="event-card__title" data-vi="Buổi giao lưu mẫu" data-en="Sample meet-and-greet">
+                    Buổi giao lưu mẫu
+                  </h2>
+                  <p class="event-card__meta">
+                    <span data-vi="15:00" data-en="3:00 PM">15:00</span>
+                    <span data-vi="Quầy bar" data-en="Bar">Quầy bar</span>
+                  </p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a class="event-card" href="su-kien-chi-tiet.html?state=soldout">
+                <div class="event-card__media">
+                  <span class="date-block"
+                    ><span class="date-block__day">08</span
+                    ><span class="date-block__month" data-vi="Th03" data-en="Mar">Th03</span></span
+                  >
+                  <figure class="media media--empty" style="--ratio: 3 / 2"></figure>
+                </div>
+                <div class="event-card__body">
+                  <span class="ticket-badge ticket-badge--soldout" data-vi="Hết vé" data-en="Sold out">Hết vé</span>
+                  <h2 class="event-card__title" data-vi="Tiệc nhạc mẫu" data-en="Sample music dinner">Tiệc nhạc mẫu</h2>
+                  <p class="event-card__meta">
+                    <span data-vi="19:00" data-en="7:00 PM">19:00</span>
+                    <span data-vi="Phòng VIP" data-en="VIP Rooms">Phòng VIP</span>
+                  </p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a class="event-card" href="su-kien-chi-tiet.html?state=external">
+                <div class="event-card__media">
+                  <span class="date-block"
+                    ><span class="date-block__day">21</span
+                    ><span class="date-block__month" data-vi="Th03" data-en="Mar">Th03</span></span
+                  >
+                  <figure class="media" style="--ratio: 3 / 2">
+                    <img src="assets/img/san-khau-2.jpg" width="1600" height="1067" alt="" loading="lazy" />
+                  </figure>
+                </div>
+                <div class="event-card__body">
+                  <span class="ticket-badge ticket-badge--open" data-vi="Đang mở đặt chỗ" data-en="Booking open"
+                    >Đang mở đặt chỗ</span
+                  >
+                  <h2 class="event-card__title" data-vi="Đêm diễn khách mời mẫu" data-en="Sample guest night">
+                    Đêm diễn khách mời mẫu
+                  </h2>
+                  <p class="event-card__meta">
+                    <span data-vi="20:00" data-en="8:00 PM">20:00</span>
+                    <span data-vi="Hội trường lớn" data-en="Grand Hall">Hội trường lớn</span>
+                  </p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a class="event-card" href="su-kien-chi-tiet.html">
+                <div class="event-card__media">
+                  <span class="date-block"
+                    ><span class="date-block__day">04</span
+                    ><span class="date-block__month" data-vi="Th04" data-en="Apr">Th04</span></span
+                  >
+                  <figure class="media" style="--ratio: 3 / 2">
+                    <img src="assets/img/hoi-truong-den-chum.jpg" width="1600" height="1067" alt="" loading="lazy" />
+                  </figure>
+                </div>
+                <div class="event-card__body">
+                  <span class="ticket-badge ticket-badge--soon" data-vi="Sắp mở bán" data-en="On sale soon"
+                    >Sắp mở bán</span
+                  >
+                  <h2 class="event-card__title" data-vi="Hội nghị mẫu" data-en="Sample conference">Hội nghị mẫu</h2>
+                  <p class="event-card__meta">
+                    <span data-vi="08:30" data-en="8:30 AM">08:30</span>
+                    <span data-vi="Hội trường lớn" data-en="Grand Hall">Hội trường lớn</span>
+                  </p>
+                </div>
+              </a>
+            </li>
+          </ul>
+
+          <!-- Đã tổ chức: ngày giảm dần. -->
+          <ul class="event-grid" data-show-state="past" hidden>
+            <li>
+              <a class="event-card event-card--past" href="su-kien-chi-tiet.html?state=past">
+                <div class="event-card__media">
+                  <span class="date-block"
+                    ><span class="date-block__day">20</span
+                    ><span class="date-block__month" data-vi="Th11" data-en="Nov">Th11</span></span
+                  >
+                  <figure class="media" style="--ratio: 3 / 2">
+                    <img src="assets/img/hoi-truong-tiec.jpg" width="1600" height="1067" alt="" loading="lazy" />
+                  </figure>
+                </div>
+                <div class="event-card__body">
+                  <span class="ticket-badge ticket-badge--past" data-vi="Đã diễn ra" data-en="Event ended"
+                    >Đã diễn ra</span
+                  >
+                  <h2 class="event-card__title" data-vi="Tiệc cuối năm mẫu" data-en="Sample year-end gala">
+                    Tiệc cuối năm mẫu
+                  </h2>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a class="event-card event-card--past" href="su-kien-chi-tiet.html?state=past">
+                <div class="event-card__media">
+                  <span class="date-block"
+                    ><span class="date-block__day">12</span
+                    ><span class="date-block__month" data-vi="Th10" data-en="Oct">Th10</span></span
+                  >
+                  <figure class="media" style="--ratio: 3 / 2">
+                    <img src="assets/img/san-khau-den.jpg" width="1600" height="1067" alt="" loading="lazy" />
+                  </figure>
+                </div>
+                <div class="event-card__body">
+                  <span class="ticket-badge ticket-badge--past" data-vi="Đã diễn ra" data-en="Event ended"
+                    >Đã diễn ra</span
+                  >
+                  <h2 class="event-card__title" data-vi="Đêm nhạc mẫu đã diễn" data-en="Past sample concert">
+                    Đêm nhạc mẫu đã diễn
+                  </h2>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a class="event-card event-card--past" href="su-kien-chi-tiet.html?state=past">
+                <div class="event-card__media">
+                  <span class="date-block"
+                    ><span class="date-block__day">05</span
+                    ><span class="date-block__month" data-vi="Th09" data-en="Sep">Th09</span></span
+                  >
+                  <figure class="media" style="--ratio: 3 / 2">
+                    <img src="assets/img/ban-tiec-2.jpg" width="1600" height="1067" alt="" loading="lazy" />
+                  </figure>
+                </div>
+                <div class="event-card__body">
+                  <span class="ticket-badge ticket-badge--past" data-vi="Đã diễn ra" data-en="Event ended"
+                    >Đã diễn ra</span
+                  >
+                  <h2 class="event-card__title" data-vi="Tiệc cưới mẫu" data-en="Sample wedding">Tiệc cưới mẫu</h2>
+                </div>
+              </a>
+            </li>
+          </ul>
+
+          <div class="empty-state" data-show-state="empty" hidden>
+            <h2 data-vi="Chưa có sự kiện sắp diễn ra" data-en="No upcoming events yet">Chưa có sự kiện sắp diễn ra</h2>
+            <p
+              data-vi="Xem các sự kiện đã tổ chức hoặc liên hệ để tổ chức sự kiện của bạn."
+              data-en="See past events or contact us to host your own."
+            >
+              Xem các sự kiện đã tổ chức hoặc liên hệ để tổ chức sự kiện của bạn.
+            </p>
+            <div class="actions">
+              <a
+                class="btn btn--secondary"
+                href="su-kien.html?state=past"
+                data-vi="Sự kiện đã tổ chức"
+                data-en="Past events"
+                >Sự kiện đã tổ chức</a
+              >
+              <a class="btn" href="lien-he.html?need=full-service" data-vi="Liên hệ" data-en="Contact us">Liên hệ</a>
+            </div>
+          </div>
+
+          <nav
+            class="pager"
+            aria-label="Phân trang"
+            data-vi-aria-label="Phân trang"
+            data-en-aria-label="Pages"
+            data-hide-state="empty"
+          >
+            <p class="pager__position" data-vi="Trang 1/2" data-en="Page 1 of 2">Trang 1/2</p>
+            <ol class="pager__numbers">
+              <li><a href="su-kien.html" aria-current="page">1</a></li>
+              <li><a href="su-kien.html?page=2">2</a></li>
+            </ol>
+            <a class="pager__step" href="su-kien.html?page=2" rel="next" data-vi="Trang sau" data-en="Next"
+              >Trang sau</a
+            >
+          </nav>
+        </div>
+      </section>
+    </main>
+    <!-- include: footer -->
+  </body>
+</html>

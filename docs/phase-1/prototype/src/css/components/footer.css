@@ -1,0 +1,128 @@
+/* ---------- Footer ---------- */
+
+.footer {
+  padding-block: var(--rr-space-8) var(--rr-space-5);
+  border-top: var(--rr-accent-rule) solid var(--rr-brand-red);
+  background: var(--rr-text);
+  color: rgb(255 255 255 / 78%);
+  font-size: 0.9375rem;
+}
+
+/* Năm cột từ 64rem (thương hiệu rộng hơn), hai cột từ 37.5rem, một cột dưới đó. */
+.footer__grid {
+  display: grid;
+  gap: var(--rr-space-7) var(--rr-column-gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 37.5rem) {
+  .footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .footer__grid {
+    grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
+  }
+}
+
+.footer__nav {
+  display: contents;
+}
+
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--rr-motion-fast) var(--rr-easing);
+}
+
+.footer a:hover,
+.footer a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--rr-brand-red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.footer :focus-visible {
+  outline-color: var(--rr-surface);
+  box-shadow: none;
+}
+
+/* Logo gọn trong khung trắng bo nhẹ; câu giới thiệu và tên pháp lý dịu hơn các liên kết. */
+.footer .logo {
+  display: inline-block;
+  width: 7.5rem;
+  margin-bottom: var(--rr-space-4);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--rr-radius);
+  color: var(--rr-surface);
+}
+
+.footer .logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.footer__grid > div:first-child p {
+  max-width: 24rem;
+  margin: 0 0 var(--rr-space-3);
+  line-height: 1.6;
+}
+
+.footer h2 {
+  margin: 0 0 var(--rr-space-3);
+  padding-bottom: var(--rr-space-2);
+  border-bottom: 1px solid rgb(255 255 255 / 18%);
+  color: #fff;
+  font: 600 0.8125rem var(--rr-font-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer li {
+  overflow-wrap: anywhere;
+}
+
+/* Cột liên hệ: địa chỉ là chữ thường, số điện thoại nổi bật hơn. */
+.footer__grid > div:last-child li:not(:has(a)) {
+  margin-bottom: var(--rr-space-2);
+  line-height: 1.6;
+}
+
+.footer__grid > div:last-child li a[href^="tel:"] {
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.footer__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rr-space-3);
+  margin-top: var(--rr-space-7);
+  padding-top: var(--rr-space-4);
+  border-top: 1px solid rgb(255 255 255 / 18%);
+  font-size: 0.875rem;
+}
+
+.footer__policies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rr-space-5);
+}

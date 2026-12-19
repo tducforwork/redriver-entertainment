@@ -1,0 +1,31 @@
+/* Khung ảnh giữ đúng tỷ lệ; thiếu ảnh thì hiện nền và logo mờ, không có biểu tượng ảnh vỡ. */
+.media {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--rr-surface-sunken);
+  aspect-ratio: var(--ratio, 3 / 2);
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media--empty::after {
+  content: "";
+  position: absolute;
+  inset: 25%;
+  background: url("/assets/brand/redriver-logo-stacked.png") center / contain no-repeat;
+  opacity: 0.18;
+}
+
+.facts__media {
+  max-width: 30rem;
+  margin-top: var(--rr-space-4);
+}
+
+.card > .media {
+  width: 100%;
+}

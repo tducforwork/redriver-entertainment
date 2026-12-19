@@ -1,0 +1,8 @@
+/* Danh sách sự kiện (kế hoạch website 3.4): tab, bộ lọc loại, lưới 9 thẻ, phân trang như tin tức redriverco. */
+.events-page .event-grid + .pager {
+  margin-top: var(--rr-space-8);
+}
+
+.events-page .empty-state {
+  margin-top: var(--rr-space-5);
+}

@@ -1,0 +1,112 @@
+/*
+ * Cụm nút cố định ở góc phải dưới: kênh mạng xã hội xếp dọc, dưới cùng là nút gọi hotline (lắc nhẹ định kỳ để gây
+ * chú ý). Các nút tròn thẳng hàng với mép phải của nút hotline.
+ */
+
+.contact-dock {
+  position: fixed;
+  right: max(var(--rr-space-4), env(safe-area-inset-right));
+  bottom: max(var(--rr-space-4), env(safe-area-inset-bottom));
+  z-index: 29;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--rr-space-3);
+  pointer-events: none;
+}
+
+.contact-dock > * {
+  pointer-events: auto;
+}
+
+.contact-dock .social {
+  flex-direction: column;
+  gap: var(--rr-space-2);
+  margin: 0;
+}
+
+.contact-dock .social a {
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--rr-line);
+  background: var(--rr-surface);
+  box-shadow: 0 6px 18px rgb(32 35 32 / 24%);
+  color: var(--rr-text);
+}
+
+.contact-dock .social a:hover,
+.contact-dock .social a:focus-visible {
+  border-color: var(--rr-brand-red);
+  background: var(--rr-brand-red);
+  color: var(--rr-surface);
+}
+
+.hotline-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rr-space-3);
+  padding: var(--rr-space-1) var(--rr-space-5) var(--rr-space-1) var(--rr-space-1);
+  border-radius: 999px;
+  background: var(--rr-red-strong);
+  box-shadow: 0 6px 20px rgb(32 35 32 / 30%);
+  color: var(--rr-surface);
+  font: var(--rr-weight-display) 1.25rem/1 var(--rr-font-display);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transform-origin: 50% 50%;
+  animation: hotline-shake 4s var(--rr-easing) infinite;
+  transition: background-color var(--rr-motion-fast) var(--rr-easing);
+}
+
+.hotline-fab:hover,
+.hotline-fab:focus-visible {
+  background: var(--rr-red-deep);
+  color: var(--rr-surface);
+  animation-play-state: paused;
+}
+
+.hotline-fab__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--rr-touch);
+  height: var(--rr-touch);
+  border-radius: 50%;
+  background: var(--rr-surface);
+  color: var(--rr-red-strong);
+}
+
+/* Lắc nhẹ khoảng 0,4 giây rồi nghỉ cho hết chu kỳ 4 giây. */
+@keyframes hotline-shake {
+  0%,
+  10%,
+  100% {
+    transform: none;
+  }
+
+  2.5% {
+    transform: rotate(-3deg);
+  }
+
+  5% {
+    transform: rotate(3deg);
+  }
+
+  7.5% {
+    transform: rotate(-1.5deg);
+  }
+}
+
+/* Màn hình nhỏ: nút mạng xã hội gọn hơn để không che nội dung. */
+@media (max-width: 37.4375rem) {
+  .contact-dock .social a {
+    width: var(--rr-touch);
+    height: var(--rr-touch);
+  }
+}
+
+@media print {
+  .contact-dock {
+    display: none;
+  }
+}

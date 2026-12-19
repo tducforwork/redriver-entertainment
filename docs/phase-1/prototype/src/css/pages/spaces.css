@@ -1,0 +1,84 @@
+/* Không gian & Dịch vụ (kế hoạch website 3.3). Thẻ, bảng thông số, FAQ, CTA dùng lại redriverco;
+   phần thêm: danh sách tiện ích có dấu, lưới dịch vụ đi kèm. */
+.amenities {
+  display: grid;
+  gap: var(--rr-space-3) var(--rr-column-gap);
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .amenities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.amenities li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: var(--rr-space-3);
+  align-items: start;
+}
+
+.amenities li::before {
+  content: "";
+  width: 1rem;
+  height: 0.5rem;
+  margin-top: 0.45em;
+  border-bottom: 2px solid var(--rr-brand-red);
+  border-left: 2px solid var(--rr-brand-red);
+  transform: rotate(-45deg);
+}
+
+.service-list {
+  display: grid;
+  gap: var(--rr-space-5) var(--rr-column-gap);
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .service-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .service-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.service-list li {
+  padding-top: var(--rr-space-4);
+  border-top: var(--rr-accent-rule) solid var(--rr-brand-red);
+}
+
+.service-list h3 {
+  margin-bottom: var(--rr-space-2);
+}
+
+.service-list p {
+  margin: 0;
+  color: var(--rr-text-muted);
+}
+
+.space-suits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rr-space-2);
+  margin: var(--rr-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.space-suits li {
+  padding: var(--rr-space-1) var(--rr-space-3);
+  border: 1px solid var(--rr-line-control);
+  border-radius: 999px;
+  font-size: var(--rr-size-caption);
+}

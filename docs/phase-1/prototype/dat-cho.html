@@ -1,0 +1,710 @@
+<!-- Sinh bởi scripts/build-prototype.mjs từ src/pages/dat-cho.html; sửa file nguồn. -->
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>M03 Form giữ chỗ — bản mẫu Red River Entertainment</title>
+    <link rel="stylesheet" href="assets/site.css" />
+    <script src="assets/site.js" defer></script>
+    <script src="assets/prototype.js" defer></script>
+  </head>
+  <body class="has-hero event-page">
+    <a class="skip" href="#main" data-vi="Bỏ qua để đến nội dung" data-en="Skip to content">Bỏ qua để đến nội dung</a>
+<div class="strip">
+  <div class="wrap strip__row">
+    <span class="strip__note" data-vi="Hotline: chờ xác nhận" data-en="Hotline: awaiting confirmation"
+      >Hotline: chờ xác nhận</span
+    >
+    <a
+      href="https://redriverco.com/vi/"
+      data-vi-href="https://redriverco.com/vi/"
+      data-en-href="https://redriverco.com/en/"
+      >Red River Corporation</a
+    >
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <a href="?lang=vi" lang="vi" hreflang="vi">VI</a>
+      <a href="?lang=en" lang="en" hreflang="en">EN</a>
+    </div>
+  </div>
+</div>
+<header class="bar">
+  <div class="bar__row">
+    <a class="logo logo--ent" href="trang-chu.html">
+      <img src="assets/brand/redriver-logo-horizontal.png" width="752" height="163" alt="Red River" />
+      <span class="logo__sub">Entertainment</span>
+    </a>
+    <nav class="nav" aria-label="Menu chính" data-vi-aria-label="Menu chính" data-en-aria-label="Main menu">
+      <a href="gioi-thieu.html" data-nav="about" data-vi="Giới thiệu" data-en="About">Giới thiệu</a>
+      <button
+        class="nav__trigger"
+        type="button"
+        data-mega
+        data-nav="spaces"
+        aria-expanded="false"
+        aria-controls="mega-spaces"
+        data-vi="Không gian &amp; Dịch vụ"
+        data-en="Spaces &amp; Services"
+      >
+        Không gian &amp; Dịch vụ
+      </button>
+      <div class="mega" id="mega-spaces" hidden>
+        <div class="mega__grid">
+          <div class="mega__intro">
+            <h2 data-vi="Không gian &amp; Dịch vụ" data-en="Spaces &amp; Services">Không gian &amp; Dịch vụ</h2>
+            <a class="btn" href="khong-gian.html" data-vi="Xem tất cả" data-en="See all">Xem tất cả</a>
+          </div>
+          <ul>
+            <li>
+              <a
+                href="khong-gian-chi-tiet.html"
+                data-preview="assets/img/hoi-truong-den-chum.jpg"
+                data-vi="Hội trường lớn"
+                data-en="Grand Hall"
+                >Hội trường lớn</a
+              >
+            </li>
+            <li>
+              <a href="khong-gian-chi-tiet.html?space=vip" data-preview="" data-vi="Phòng VIP" data-en="VIP Rooms"
+                >Phòng VIP</a
+              >
+            </li>
+            <li>
+              <a href="khong-gian-chi-tiet.html?space=bar" data-preview="" data-vi="Quầy bar" data-en="Bar">Quầy bar</a>
+            </li>
+            <li>
+              <a
+                href="khong-gian-chi-tiet.html?space=equipment"
+                data-preview="assets/img/san-khau-den.jpg"
+                data-vi="Thiết bị &amp; nhạc cụ"
+                data-en="Equipment &amp; Instruments"
+                >Thiết bị &amp; nhạc cụ</a
+              >
+            </li>
+          </ul>
+          <div class="mega__feature">
+            <img src="assets/img/hoi-truong-den-chum.jpg" alt="" width="768" height="576" loading="lazy" />
+            <strong>Hội trường lớn</strong>
+          </div>
+        </div>
+      </div>
+      <a href="su-kien.html" aria-current="page" data-nav="events" data-vi="Sự kiện" data-en="Events">Sự kiện</a>
+      <a href="tin-tuc.html" data-nav="news" data-vi="Tin tức" data-en="News">Tin tức</a>
+      <a href="thu-vien.html" data-nav="gallery" data-vi="Thư viện ảnh" data-en="Gallery">Thư viện ảnh</a>
+    </nav>
+    <a class="btn bar__cta" href="lien-he.html" data-nav="contact" data-vi="Liên hệ" data-en="Contact">Liên hệ</a>
+    <button class="menu-button menu-button--js" type="button" aria-haspopup="dialog" data-vi="Menu" data-en="Menu">
+      Menu
+    </button>
+    <a class="menu-button menu-button--fallback" href="#footer-nav">Menu</a>
+  </div>
+</header>
+<div class="veil" hidden></div>
+<dialog class="drawer" aria-label="Menu" data-vi-aria-label="Menu" data-en-aria-label="Menu">
+  <div class="drawer__top">
+    <span class="logo logo--stacked logo--ent">
+      <img src="assets/brand/redriver-logo-stacked.png" width="448" height="320" alt="Red River" />
+      <span class="logo__sub">Entertainment</span>
+    </span>
+    <button class="menu-button" type="button" data-close data-vi="Đóng" data-en="Close">Đóng</button>
+  </div>
+  <nav aria-label="Menu chính" data-vi-aria-label="Menu chính" data-en-aria-label="Main menu">
+    <a href="gioi-thieu.html" data-nav="about" data-vi="Giới thiệu" data-en="About">Giới thiệu</a>
+    <details data-nav="spaces">
+      <summary data-vi="Không gian &amp; Dịch vụ" data-en="Spaces &amp; Services">Không gian &amp; Dịch vụ</summary>
+      <a href="khong-gian.html" data-vi="Xem tất cả" data-en="See all">Xem tất cả</a>
+      <a href="khong-gian-chi-tiet.html" data-vi="Hội trường lớn" data-en="Grand Hall">Hội trường lớn</a>
+      <a href="khong-gian-chi-tiet.html?space=vip" data-vi="Phòng VIP" data-en="VIP Rooms">Phòng VIP</a>
+      <a href="khong-gian-chi-tiet.html?space=bar" data-vi="Quầy bar" data-en="Bar">Quầy bar</a>
+      <a
+        href="khong-gian-chi-tiet.html?space=equipment"
+        data-vi="Thiết bị &amp; nhạc cụ"
+        data-en="Equipment &amp; Instruments"
+        >Thiết bị &amp; nhạc cụ</a
+      >
+    </details>
+    <a href="su-kien.html" aria-current="page" data-nav="events" data-vi="Sự kiện" data-en="Events">Sự kiện</a>
+    <a href="tin-tuc.html" data-nav="news" data-vi="Tin tức" data-en="News">Tin tức</a>
+    <a href="thu-vien.html" data-nav="gallery" data-vi="Thư viện ảnh" data-en="Gallery">Thư viện ảnh</a>
+  </nav>
+  <a class="btn" href="lien-he.html" data-vi="Liên hệ" data-en="Contact">Liên hệ</a>
+  <p class="caption" data-vi="Hotline: chờ xác nhận" data-en="Hotline: awaiting confirmation">Hotline: chờ xác nhận</p>
+  <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+    <a href="?lang=vi" lang="vi" hreflang="vi">VI</a>
+    <a href="?lang=en" lang="en" hreflang="en">EN</a>
+  </div>
+</dialog>
+    <main id="main" tabindex="-1">
+      <section class="page-hero page-hero--compact is-dark">
+        <div class="page-hero__media">
+          <figure class="media" style="--ratio: 1.5">
+            <img src="assets/img/san-khau-bieu-dien.jpg" width="1600" height="1067" alt="" />
+          </figure>
+        </div>
+        <div class="wrap page-hero__text">
+          <nav class="crumbs" aria-label="Đường dẫn" data-vi-aria-label="Đường dẫn" data-en-aria-label="Breadcrumb">
+            <ol>
+              <li><a href="trang-chu.html" data-vi="Trang chủ" data-en="Home">Trang chủ</a></li>
+              <li><a href="su-kien.html" data-vi="Sự kiện" data-en="Events">Sự kiện</a></li>
+              <li><a href="su-kien-chi-tiet.html" data-vi="Đêm nhạc mẫu" data-en="Sample concert">Đêm nhạc mẫu</a></li>
+              <li aria-current="page" data-vi="Đặt vé" data-en="Book tickets">Đặt vé</li>
+            </ol>
+          </nav>
+          <h1
+            data-vi="Đêm nhạc mẫu: ballad Việt và jazz đương đại"
+            data-en="Sample Concert: An Evening of Vietnamese Ballads and Contemporary Jazz"
+          >
+            Đêm nhạc mẫu: ballad Việt và jazz đương đại
+          </h1>
+        </div>
+      </section>
+
+      <section class="section" id="dat-ve" aria-labelledby="dat-ve-tieu-de">
+        <div class="wrap event-body">
+          <div>
+            <h2 id="dat-ve-tieu-de" data-vi="Đặt vé" data-en="Book tickets">Đặt vé</h2>
+            <p
+              class="muted"
+              data-vi="Giữ chỗ trực tuyến, chưa thanh toán. Sau khi gửi, bạn nhận mã đơn và hướng dẫn thanh toán."
+              data-en="Reserve online now and pay later. After sending you get an order reference and payment instructions."
+            >
+              Giữ chỗ trực tuyến, chưa thanh toán. Sau khi gửi, bạn nhận mã đơn và hướng dẫn thanh toán.
+            </p>
+
+            <form class="booking-form contact-form" data-booking data-max="10" action="xac-nhan-don.html" novalidate>
+              <!-- Thông báo của form, như contact-status redriverco: role=alert, nhận focus khi hiện. -->
+              <div class="contact-status" tabindex="-1" role="alert" data-show-state="form-errors" hidden>
+                <p data-vi="Vui lòng sửa 5 lỗi trước khi gửi:" data-en="Please fix 5 errors before sending:">
+                  Vui lòng sửa 5 lỗi trước khi gửi:
+                </p>
+                <ul>
+                  <li>
+                    <a href="#dv-hang-a" data-vi="Chọn ít nhất một vé" data-en="Choose at least one ticket"
+                      >Chọn ít nhất một vé</a
+                    >
+                  </li>
+                  <li><a href="#dv-ten" data-vi="Nhập họ và tên" data-en="Enter your full name">Nhập họ và tên</a></li>
+                  <li>
+                    <a href="#dv-dien-thoai" data-vi="Nhập số điện thoại" data-en="Enter your phone number"
+                      >Nhập số điện thoại</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#dv-email" data-vi="Email chưa đúng định dạng" data-en="Email address is not valid"
+                      >Email chưa đúng định dạng</a
+                    >
+                  </li>
+                  <li>
+                    <a href="#dv-dong-y" data-vi="Đồng ý chính sách bảo mật" data-en="Accept the privacy policy"
+                      >Đồng ý chính sách bảo mật</a
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div class="contact-status" tabindex="-1" role="alert" data-show-state="form-over-max" hidden>
+                <p
+                  data-vi="Mỗi đơn tối đa 10 vé. Bớt số vé, hoặc liên hệ để đặt cho đoàn đông người."
+                  data-en="Up to 10 tickets per order. Reduce the number, or contact us for a group booking."
+                >
+                  Mỗi đơn tối đa 10 vé. Bớt số vé, hoặc liên hệ để đặt cho đoàn đông người.
+                </p>
+                <ul>
+                  <li>
+                    <a
+                      href="lien-he.html?need=ticket-support&amp;topic=dem-nhac-mau"
+                      data-vi="Liên hệ đặt vé đoàn"
+                      data-en="Contact us for group tickets"
+                      >Liên hệ đặt vé đoàn</a
+                    >
+                  </li>
+                </ul>
+              </div>
+              <div class="contact-status" tabindex="-1" role="alert" data-show-state="form-tier-soldout" hidden>
+                <p
+                  data-vi="Hạng B vừa hết vé trong lúc bạn đặt. Hạng này đã được bỏ khỏi đơn; kiểm tra lại số vé và tạm tính rồi gửi lại."
+                  data-en="Tier B sold out while you were booking. It has been removed from your order; check the tickets and subtotal, then send again."
+                >
+                  Hạng B vừa hết vé trong lúc bạn đặt. Hạng này đã được bỏ khỏi đơn; kiểm tra lại số vé và tạm tính rồi
+                  gửi lại.
+                </p>
+              </div>
+              <div class="contact-status" tabindex="-1" role="alert" data-show-state="form-save-error" hidden>
+                <p
+                  data-vi="Chưa lưu được đơn, vé chưa bị trừ. Thông tin bạn nhập vẫn còn; thử gửi lại sau ít phút hoặc gọi hotline."
+                  data-en="We could not save your order and no tickets were taken. Your details are kept; try again in a few minutes or call us."
+                >
+                  Chưa lưu được đơn, vé chưa bị trừ. Thông tin bạn nhập vẫn còn; thử gửi lại sau ít phút hoặc gọi
+                  hotline.
+                </p>
+                <ul>
+                  <li
+                    class="pending"
+                    data-vi="Hotline chờ xác nhận (DL-05)"
+                    data-en="Hotline awaiting confirmation (DL-05)"
+                  >
+                    Hotline chờ xác nhận (DL-05)
+                  </li>
+                </ul>
+              </div>
+              <div class="contact-status" tabindex="-1" role="alert" data-show-state="form-rate-limit" hidden>
+                <p
+                  data-vi="Bạn đã gửi nhiều lần trong thời gian ngắn. Vui lòng thử lại sau 10 phút."
+                  data-en="You have sent several times in a short period. Please try again in 10 minutes."
+                >
+                  Bạn đã gửi nhiều lần trong thời gian ngắn. Vui lòng thử lại sau 10 phút.
+                </p>
+              </div>
+
+              <fieldset>
+                <legend data-vi="1. Hạng vé và số lượng" data-en="1. Tickets">1. Hạng vé và số lượng</legend>
+                <ul class="booking-lines">
+                  <li class="booking-line" data-price="500000">
+                    <div>
+                      <p class="booking-line__name" data-vi="Hạng A (mẫu)" data-en="Tier A (sample)">Hạng A (mẫu)</p>
+                      <p class="booking-line__price" data-vi="500.000đ / vé" data-en="VND 500,000 / ticket">
+                        500.000đ / vé
+                      </p>
+                    </div>
+                    <div
+                      class="stepper"
+                      role="group"
+                      aria-label="Số vé Hạng A"
+                      data-vi-aria-label="Số vé Hạng A"
+                      data-en-aria-label="Tier A tickets"
+                    >
+                      <button
+                        type="button"
+                        data-step="-1"
+                        aria-label="Bớt một vé"
+                        data-vi-aria-label="Bớt một vé"
+                        data-en-aria-label="One fewer ticket"
+                      >
+                        −
+                      </button>
+                      <input
+                        id="dv-hang-a"
+                        type="number"
+                        aria-describedby="dv-ve-trong dv-ve-sai dv-ve-vuot"
+                        inputmode="numeric"
+                        min="0"
+                        max="10"
+                        step="1"
+                        value="0"
+                        aria-label="Số vé Hạng A"
+                        data-vi-aria-label="Số vé Hạng A"
+                        data-en-aria-label="Tier A tickets"
+                      />
+                      <button
+                        type="button"
+                        data-step="1"
+                        aria-label="Thêm một vé"
+                        data-vi-aria-label="Thêm một vé"
+                        data-en-aria-label="One more ticket"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </li>
+                  <li class="booking-line" data-price="300000" data-hide-state="form-tier-soldout">
+                    <div>
+                      <p class="booking-line__name" data-vi="Hạng B (mẫu)" data-en="Tier B (sample)">Hạng B (mẫu)</p>
+                      <p class="booking-line__price" data-vi="300.000đ / vé" data-en="VND 300,000 / ticket">
+                        300.000đ / vé
+                      </p>
+                    </div>
+                    <div
+                      class="stepper"
+                      role="group"
+                      aria-label="Số vé Hạng B"
+                      data-vi-aria-label="Số vé Hạng B"
+                      data-en-aria-label="Tier B tickets"
+                    >
+                      <button
+                        type="button"
+                        data-step="-1"
+                        aria-label="Bớt một vé"
+                        data-vi-aria-label="Bớt một vé"
+                        data-en-aria-label="One fewer ticket"
+                      >
+                        −
+                      </button>
+                      <input
+                        type="number"
+                        aria-describedby="dv-ve-trong dv-ve-sai dv-ve-vuot"
+                        inputmode="numeric"
+                        min="0"
+                        max="10"
+                        step="1"
+                        value="0"
+                        aria-label="Số vé Hạng B"
+                        data-vi-aria-label="Số vé Hạng B"
+                        data-en-aria-label="Tier B tickets"
+                      />
+                      <button
+                        type="button"
+                        data-step="1"
+                        aria-label="Thêm một vé"
+                        data-vi-aria-label="Thêm một vé"
+                        data-en-aria-label="One more ticket"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </li>
+                  <li class="booking-line booking-line--soldout" data-show-state="form-tier-soldout" hidden>
+                    <div>
+                      <p class="booking-line__name" data-vi="Hạng B (mẫu)" data-en="Tier B (sample)">Hạng B (mẫu)</p>
+                      <p class="booking-line__price" data-vi="300.000đ / vé" data-en="VND 300,000 / ticket">
+                        300.000đ / vé
+                      </p>
+                    </div>
+                    <span class="ticket-badge ticket-badge--soldout" data-vi="Vừa hết vé" data-en="Just sold out"
+                      >Vừa hết vé</span
+                    >
+                  </li>
+                  <li class="booking-line booking-line--soldout">
+                    <div>
+                      <p class="booking-line__name" data-vi="Hạng C (mẫu)" data-en="Tier C (sample)">Hạng C (mẫu)</p>
+                      <p class="booking-line__price" data-vi="200.000đ / vé" data-en="VND 200,000 / ticket">
+                        200.000đ / vé
+                      </p>
+                    </div>
+                    <span class="ticket-badge ticket-badge--soldout" data-vi="Hết vé" data-en="Sold out">Hết vé</span>
+                  </li>
+                </ul>
+                <p
+                  class="contact-error"
+                  id="dv-ve-trong"
+                  data-booking-none
+                  hidden
+                  data-vi="Chọn ít nhất một vé."
+                  data-en="Choose at least one ticket."
+                >
+                  Chọn ít nhất một vé.
+                </p>
+                <p
+                  class="contact-error"
+                  id="dv-ve-sai"
+                  role="alert"
+                  data-booking-invalid
+                  hidden
+                  data-vi="Số vé phải là số nguyên từ 0 đến 10."
+                  data-en="Tickets must be a whole number from 0 to 10."
+                >
+                  Số vé phải là số nguyên từ 0 đến 10.
+                </p>
+                <dl class="booking-total" aria-live="polite">
+                  <div>
+                    <dt data-vi="Số vé" data-en="Tickets">Số vé</dt>
+                    <dd><span data-booking-count>0</span> / 10</dd>
+                  </div>
+                  <div class="booking-total__sum">
+                    <dt data-vi="Tạm tính" data-en="Subtotal">Tạm tính</dt>
+                    <dd data-booking-total>0đ</dd>
+                  </div>
+                </dl>
+                <p
+                  class="contact-error"
+                  id="dv-ve-vuot"
+                  data-booking-over
+                  hidden
+                  data-vi="Vượt quá 10 vé mỗi đơn."
+                  data-en="More than 10 tickets per order."
+                >
+                  Vượt quá 10 vé mỗi đơn.
+                </p>
+                <p
+                  class="booking-total__hint"
+                  data-vi="Giá là Dữ liệu thử bố cục. Tổng chính thức ghi trong xác nhận đơn."
+                  data-en="Prices are layout test data. The final total is shown on the confirmation."
+                >
+                  Giá là Dữ liệu thử bố cục. Tổng chính thức ghi trong xác nhận đơn.
+                </p>
+              </fieldset>
+
+              <fieldset>
+                <legend data-vi="2. Thông tin người đặt" data-en="2. Your details">2. Thông tin người đặt</legend>
+                <div class="contact-fields">
+                  <div class="contact-field contact-field--wide">
+                    <label for="dv-ten" data-vi="Họ và tên" data-en="Full name">Họ và tên</label>
+                    <input
+                      class="field"
+                      id="dv-ten"
+                      name="name"
+                      type="text"
+                      maxlength="100"
+                      autocomplete="name"
+                      required
+                      data-invalid-state="form-errors"
+                      aria-describedby="dv-ten-loi"
+                    />
+                    <p
+                      class="contact-error"
+                      id="dv-ten-loi"
+                      data-show-state="form-errors"
+                      hidden
+                      data-vi="Nhập họ và tên."
+                      data-en="Enter your full name."
+                    >
+                      Nhập họ và tên.
+                    </p>
+                  </div>
+                  <div class="contact-field">
+                    <label for="dv-dien-thoai" data-vi="Điện thoại" data-en="Phone">Điện thoại</label>
+                    <input
+                      class="field"
+                      id="dv-dien-thoai"
+                      name="phone"
+                      type="tel"
+                      maxlength="20"
+                      autocomplete="tel"
+                      required
+                      data-invalid-state="form-errors"
+                      aria-describedby="dv-dien-thoai-loi"
+                    />
+                    <p
+                      class="contact-error"
+                      id="dv-dien-thoai-loi"
+                      data-show-state="form-errors"
+                      hidden
+                      data-vi="Nhập số điện thoại."
+                      data-en="Enter your phone number."
+                    >
+                      Nhập số điện thoại.
+                    </p>
+                  </div>
+                  <div class="contact-field">
+                    <label for="dv-email" data-vi="Email (nhận xác nhận)" data-en="Email (for your confirmation)"
+                      >Email (nhận xác nhận)</label
+                    >
+                    <input
+                      class="field"
+                      id="dv-email"
+                      name="email"
+                      type="email"
+                      maxlength="254"
+                      autocomplete="email"
+                      required
+                      data-invalid-state="form-errors"
+                      aria-describedby="dv-email-loi"
+                    />
+                    <p
+                      class="contact-error"
+                      id="dv-email-loi"
+                      data-show-state="form-errors"
+                      hidden
+                      data-vi="Email chưa đúng định dạng, ví dụ ten@congty.vn."
+                      data-en="Email address is not valid, e.g. name@company.com."
+                    >
+                      Email chưa đúng định dạng, ví dụ ten@congty.vn.
+                    </p>
+                  </div>
+                  <div class="contact-field contact-field--wide">
+                    <label for="dv-ghi-chu" data-vi="Ghi chú (không bắt buộc)" data-en="Note (optional)"
+                      >Ghi chú (không bắt buộc)</label
+                    >
+                    <textarea
+                      class="field"
+                      id="dv-ghi-chu"
+                      name="note"
+                      rows="4"
+                      maxlength="1000"
+                      aria-describedby="dv-ghi-chu-dem"
+                    ></textarea>
+                    <p
+                      class="field-count"
+                      id="dv-ghi-chu-dem"
+                      data-vi="Tối đa 1.000 ký tự"
+                      data-en="Up to 1,000 characters"
+                    >
+                      Tối đa 1.000 ký tự
+                    </p>
+                  </div>
+                  <div class="contact-field contact-field--wide">
+                    <label class="contact-consent">
+                      <input
+                        type="checkbox"
+                        id="dv-dong-y"
+                        name="consent"
+                        value="true"
+                        required
+                        data-invalid-state="form-errors"
+                        aria-describedby="dv-dong-y-loi"
+                      />
+                      <span
+                        data-vi="Tôi đồng ý để Red River Entertainment xử lý thông tin này cho việc đặt vé."
+                        data-en="I agree that Red River Entertainment may process these details for my booking."
+                        >Tôi đồng ý để Red River Entertainment xử lý thông tin này cho việc đặt vé.</span
+                      >
+                    </label>
+                    <p>
+                      <a href="chinh-sach.html" data-vi="Chính sách bảo mật" data-en="Privacy policy"
+                        >Chính sách bảo mật</a
+                      >
+                    </p>
+                    <p
+                      class="contact-error"
+                      id="dv-dong-y-loi"
+                      data-show-state="form-errors"
+                      hidden
+                      data-vi="Bạn cần đồng ý để gửi đơn."
+                      data-en="You need to agree before sending."
+                    >
+                      Bạn cần đồng ý để gửi đơn.
+                    </p>
+                  </div>
+                  <div class="contact-field contact-field--wide">
+                    <button
+                      class="btn contact-submit"
+                      type="submit"
+                      data-hide-state="form-sending form-rate-limit"
+                      data-vi="Gửi đặt vé"
+                      data-en="Send booking"
+                    >
+                      Gửi đặt vé
+                    </button>
+                    <button
+                      class="btn contact-submit is-busy"
+                      type="button"
+                      disabled
+                      aria-busy="true"
+                      data-show-state="form-sending"
+                      hidden
+                      data-vi="Đang gửi…"
+                      data-en="Sending…"
+                    >
+                      Đang gửi…
+                    </button>
+                    <button
+                      class="btn contact-submit"
+                      type="button"
+                      disabled
+                      data-show-state="form-rate-limit"
+                      hidden
+                      data-vi="Thử lại sau 10 phút"
+                      data-en="Try again in 10 minutes"
+                    >
+                      Thử lại sau 10 phút
+                    </button>
+                  </div>
+                </div>
+              </fieldset>
+            </form>
+          </div>
+
+          <aside class="event-body__aside event-aside" aria-labelledby="tom-tat-su-kien">
+            <h2 id="tom-tat-su-kien" data-vi="Sự kiện" data-en="Event">Sự kiện</h2>
+            <dl class="order-summary">
+              <div>
+                <dt data-vi="Thời gian" data-en="When">Thời gian</dt>
+                <dd data-vi="20:00 thứ Bảy 16/01/2027" data-en="8:00 PM Saturday 16 Jan 2027">
+                  20:00 thứ Bảy 16/01/2027
+                </dd>
+              </div>
+              <div>
+                <dt data-vi="Địa điểm" data-en="Venue">Địa điểm</dt>
+                <dd data-vi="Hội trường lớn" data-en="Grand Hall">Hội trường lớn</dd>
+              </div>
+            </dl>
+            <p class="review-note">
+              <span
+                data-vi="Trên website thật, form này là section #dat-ve ngay trong trang sự kiện, mở bằng nút “Đặt vé”. Bộ mẫu tách trang để chọn trạng thái."
+                data-en="On the live site this form is the #dat-ve section of the event page, opened by “Book tickets”. The prototype splits it out to show each state."
+                >Trên website thật, form này là section #dat-ve ngay trong trang sự kiện, mở bằng nút “Đặt vé”. Bộ mẫu
+                tách trang để chọn trạng thái.</span
+              >
+            </p>
+            <a class="link" href="su-kien-chi-tiet.html" data-vi="Quay lại trang sự kiện" data-en="Back to the event"
+              >Quay lại trang sự kiện</a
+            >
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <span class="logo logo--stacked logo--ent">
+          <img src="assets/brand/redriver-logo-stacked.png" width="448" height="320" alt="Red River" />
+          <span class="logo__sub">Entertainment</span>
+        </span>
+        <p
+          data-vi="Tổ chức sự kiện và cho thuê không gian biểu diễn. Mô tả chờ duyệt."
+          data-en="Events and performance venue hire. Description awaiting approval."
+        >
+          Tổ chức sự kiện và cho thuê không gian biểu diễn. Mô tả chờ duyệt.
+        </p>
+        <p data-vi="Tên pháp lý: chờ xác nhận (DL-03)" data-en="Legal name: awaiting confirmation (DL-03)">
+          Tên pháp lý: chờ xác nhận (DL-03)
+        </p>
+        <p>
+          <a
+            href="https://redriverco.com/vi/"
+            data-vi-href="https://redriverco.com/vi/"
+            data-en-href="https://redriverco.com/en/"
+            data-vi="Thuộc hệ sinh thái Red River"
+            data-en="Part of the Red River group"
+            >Thuộc hệ sinh thái Red River</a
+          >
+        </p>
+      </div>
+      <nav id="footer-nav" class="footer__nav" aria-label="Liên kết chân trang">
+        <div>
+          <h2 data-vi="Không gian &amp; Dịch vụ" data-en="Spaces &amp; Services">Không gian &amp; Dịch vụ</h2>
+          <ul>
+            <li><a href="khong-gian.html" data-vi="Xem tất cả" data-en="See all">Xem tất cả</a></li>
+            <li>
+              <a href="khong-gian-chi-tiet.html" data-vi="Hội trường lớn" data-en="Grand Hall">Hội trường lớn</a>
+            </li>
+            <li><a href="khong-gian-chi-tiet.html?space=vip" data-vi="Phòng VIP" data-en="VIP Rooms">Phòng VIP</a></li>
+            <li><a href="khong-gian-chi-tiet.html?space=bar" data-vi="Quầy bar" data-en="Bar">Quầy bar</a></li>
+            <li>
+              <a
+                href="khong-gian-chi-tiet.html?space=equipment"
+                data-vi="Thiết bị &amp; nhạc cụ"
+                data-en="Equipment &amp; Instruments"
+                >Thiết bị &amp; nhạc cụ</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2 data-vi="Khám phá" data-en="Explore">Khám phá</h2>
+          <ul>
+            <li><a href="trang-chu.html" data-vi="Trang chủ" data-en="Home">Trang chủ</a></li>
+            <li><a href="gioi-thieu.html" data-vi="Giới thiệu" data-en="About">Giới thiệu</a></li>
+            <li><a href="su-kien.html" data-vi="Sự kiện" data-en="Events">Sự kiện</a></li>
+            <li><a href="tin-tuc.html" data-vi="Tin tức" data-en="News">Tin tức</a></li>
+            <li><a href="thu-vien.html" data-vi="Thư viện ảnh" data-en="Gallery">Thư viện ảnh</a></li>
+            <li><a href="lien-he.html" data-vi="Liên hệ" data-en="Contact">Liên hệ</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div>
+        <h2 data-vi="Liên hệ" data-en="Contact">Liên hệ</h2>
+        <ul>
+          <li data-vi="Địa điểm: chờ xác nhận (DL-04)" data-en="Venue address: awaiting confirmation (DL-04)">
+            Địa điểm: chờ xác nhận (DL-04)
+          </li>
+          <li data-vi="Hotline: chờ xác nhận (DL-05)" data-en="Hotline: awaiting confirmation (DL-05)">
+            Hotline: chờ xác nhận (DL-05)
+          </li>
+          <li data-vi="Email: chờ xác nhận (DL-06)" data-en="Email: awaiting confirmation (DL-06)">
+            Email: chờ xác nhận (DL-06)
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__end">
+      <span>© <span data-year>2026</span> Red River Entertainment</span>
+      <span class="footer__policies">
+        <a href="chinh-sach.html" data-vi="Chính sách bảo mật" data-en="Privacy policy">Chính sách bảo mật</a>
+        <a href="chinh-sach.html?state=terms" data-vi="Điều khoản sử dụng" data-en="Terms of use">Điều khoản sử dụng</a>
+      </span>
+    </div>
+  </div>
+</footer>
+  </body>
+</html>

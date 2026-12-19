@@ -1,0 +1,51 @@
+/* ---------- Mạng xã hội ---------- */
+
+/*
+ * Nút tròn cùng cỡ, biểu tượng một màu theo màu chữ của vùng chứa (nền sáng hay tối đều hợp); di chuột thì nền đỏ
+ * thương hiệu. Dùng ở chân trang và trang Liên hệ.
+ */
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rr-space-2);
+  margin: var(--rr-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social a {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid color-mix(in srgb, currentcolor 32%, transparent);
+  border-radius: 50%;
+  color: inherit;
+  transition:
+    background-color var(--rr-motion-fast) var(--rr-easing),
+    border-color var(--rr-motion-fast) var(--rr-easing),
+    color var(--rr-motion-fast) var(--rr-easing),
+    transform var(--rr-motion-fast) var(--rr-easing);
+}
+
+.social svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+.social a:hover,
+.social a:focus-visible {
+  border-color: var(--rr-brand-red);
+  background: var(--rr-brand-red);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Chân trang: biểu tượng trắng hẳn, bỏ gạch chân của liên kết chân trang. */
+.footer .social a {
+  min-height: 0;
+  color: #fff;
+  text-decoration: none;
+}

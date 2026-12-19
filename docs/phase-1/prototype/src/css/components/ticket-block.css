@@ -1,0 +1,104 @@
+/* Khối vé trong trang sự kiện (kế hoạch website 3.5). data-ticket-state: none | soon | open | soldout | external | past.
+   "none" và "past" không render khối này ở website thật; bộ mẫu hiện ghi chú thay thế. */
+.ticket-block {
+  display: grid;
+  gap: var(--rr-space-5);
+}
+
+.ticket-block__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rr-space-3) var(--rr-space-5);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ticket-block__head h2 {
+  margin: 0;
+}
+
+.ticket-tiers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rr-rule) solid var(--line);
+}
+
+.ticket-tier {
+  display: grid;
+  gap: var(--rr-space-2) var(--rr-space-5);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  padding-block: var(--rr-space-4);
+  border-bottom: var(--rr-rule) solid var(--line);
+}
+
+.ticket-tier__name {
+  margin: 0;
+  font-family: var(--rr-font-display);
+  font-size: var(--rr-size-h3);
+  font-weight: var(--rr-weight-display);
+}
+
+.ticket-tier__price {
+  font-family: var(--rr-font-display);
+  font-size: var(--rr-size-h3);
+  font-weight: var(--rr-weight-display);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ticket-tier__desc {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.ticket-tier__stock {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--rr-size-caption);
+  font-weight: 600;
+}
+
+.ticket-tier--soldout .ticket-tier__name,
+.ticket-tier--soldout .ticket-tier__price {
+  color: var(--text-muted);
+}
+
+.ticket-tier--soldout .ticket-tier__price {
+  text-decoration: line-through;
+}
+
+.ticket-tier--soldout .ticket-tier__stock {
+  color: var(--accent);
+}
+
+.ticket-block__note {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.ticket-block[data-ticket-state="soon"] .ticket-tier__price {
+  color: var(--text-muted);
+}
+
+/* Liên kết mở tab mới: có ký hiệu và chữ ẩn cho trình đọc màn hình. */
+.external-mark {
+  font-size: 0.9em;
+  line-height: 1;
+}
+
+@media (min-width: 64rem) {
+  .event-body {
+    display: grid;
+    gap: var(--rr-space-7) var(--rr-column-gap);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+
+  .event-body__aside {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
