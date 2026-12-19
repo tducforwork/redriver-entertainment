@@ -53,6 +53,12 @@ public static class ContentViews
     public static IReadOnlyList<NewsCardView> Stories(IEnumerable<IPublishedContent>? items, string culture) =>
         [.. (items ?? []).Select(item => Story(item, culture)).OfType<NewsCardView>()];
 
+    /// <summary>Tên hiển thị của loại sự kiện theo ngôn ngữ; trống thì lấy tên mục.</summary>
+    public static IReadOnlyList<string> EventTypeNames(IEnumerable<IPublishedContent>? items, string culture) =>
+        [.. (items ?? []).OfType<EventType>()
+            .Where(type => type.IsPublished(culture))
+            .Select(type => FirstText(type.DisplayName) ?? type.Name(culture))];
+
     public static IReadOnlyList<PartnerView> Partners(IEnumerable<IPublishedContent>? items, string culture) =>
         [.. (items ?? []).OfType<Partner>()
             .Where(partner => partner.IsPublished(culture) && partner.PublishAllowed)

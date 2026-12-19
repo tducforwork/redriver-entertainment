@@ -86,5 +86,17 @@ else {
         Assert-Page ($pages.past -match 'ticket-badge--past' -and $pages.past -notmatch 'data-countdown-start|example\.com|need=ticket') "$language past con dem nguoc hoac nut mua."
         Assert-Page ($pages.bare -notmatch 'id="(nghe-si|luu-y|album-su-kien|dat-ve)"' -and $pages.bare -match 'id="su-kien-khac"') "$language bare hien phan rong."
     }
+    $sections = 'thong-so', 'tien-ich', 'anh-khong-gian', 'da-to-chuc-tai-day', 'faq-khong-gian'
+    foreach ($language in 'vi', 'en') {
+        $hall = Get-Page "/$language/spaces/grand-hall/"
+        Assert-Page ($hall.StatusCode -eq 200) "$language hall khong tra 200."
+        foreach ($id in $sections) { Assert-Page ($hall.Content -match "id=`"$id`"") "$language hall thieu $id." }
+        Assert-Page ($hall.Content -match "/$language/contact/\?need=hall&(amp;|#x26;)topic=grand-hall") "$language hall sai lien he."
+        Assert-Page ($hall.Content -match 'sample-past') "$language hall thieu su kien da to chuc."
+        $bar = Get-Page "/$language/spaces/bar/"
+        Assert-Page ($bar.StatusCode -eq 200) "$language bar khong tra 200."
+        foreach ($id in $sections) { Assert-Page ($bar.Content -notmatch "id=`"$id`"") "$language bar hien phan rong $id." }
+        Assert-Page ($bar.Content -match 'need=general&(amp;|#x26;)topic=bar') "$language bar sai lien he."
+    }
     Write-Host 'PASS: trang cong khai co layout, mot h1, bo chon ngon ngu.'
 }
