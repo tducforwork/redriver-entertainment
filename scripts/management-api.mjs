@@ -79,11 +79,12 @@ export async function connect({ baseUrl, email, password }) {
   return {
     async request(method, url, body) {
       const headers = { authorization: `Bearer ${bearer}` };
-      if (body !== undefined) headers["content-type"] = "application/json";
+      const form = body instanceof FormData;
+      if (body !== undefined && !form) headers["content-type"] = "application/json";
       const response = await send(apiRoot + url, {
         method,
         headers,
-        body: body === undefined ? undefined : JSON.stringify(body),
+        body: body === undefined || form ? body : JSON.stringify(body),
       });
       const text = await response.text();
       const data = text && response.headers.get("content-type")?.includes("json") ? JSON.parse(text) : text || null;
