@@ -419,8 +419,8 @@ Không dùng chung database, Media hay site IIS với redriverco. Hai website tr
 **Document Types cho trang:** Trang chủ, Giới thiệu, Tổng quan không gian, Trang không gian, Danh sách sự kiện, Sự kiện,
 Danh sách tin, Bài viết, Danh sách album, Album, Liên hệ, Trang chính sách.
 
-**Dữ liệu dùng chung (không sinh trang):** Địa điểm, Đối tác, Nghệ sĩ/khách mời, Loại sự kiện, Câu hỏi thường gặp, Cấu hình
-website, Bản ghi chuyển hướng.
+**Dữ liệu dùng chung (không sinh trang):** Địa điểm, Đối tác, Nghệ sĩ/khách mời, Loại sự kiện, Cấu hình
+website, Bản ghi chuyển hướng. Câu hỏi thường gặp là khối trong từng trang (đổi 19/12/2026, Phase 3).
 
 **Trường chính của Sự kiện**
 

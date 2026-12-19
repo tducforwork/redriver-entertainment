@@ -4,8 +4,8 @@ Mọi lệnh chạy trong **PowerShell 7** (`pwsh`) tại thư mục gốc dự 
 
 **Cập nhật:** 19/12/2026. Nền tảng: Umbraco 17.8.2 LTS, .NET SDK 10.0.404, Node.js 24 LTS, SQL Server LocalDB.
 
-Hiện mới có nền tảng (Phase 2): website chạy và đăng nhập được Backoffice, **chưa có trang nào**. Loại trang và ngôn ngữ
-làm ở Phase 3.
+Đã có cấu trúc nội dung hai ngôn ngữ và nhóm quyền (Phase 3); **chưa có giao diện**, trang công khai trả lỗi 404
+cho đến Phase 4. Đổi cấu trúc CMS theo [quy trình schema](quy-trinh-schema.md).
 
 ## 1. Tóm tắt nhanh
 
@@ -103,6 +103,13 @@ Khi website đang chạy:
 ./scripts/verify-development.ps1
 ```
 
+Database mới: đợi log ghi `uSync First boot complete` rồi mới đăng nhập. Dựng cây trang mẫu (website đang chạy bằng
+`start-admin.ps1`):
+
+```powershell
+node --use-system-ca scripts/seed-noi-dung.mjs
+```
+
 ## 7. Lệnh hằng ngày
 
 ```powershell
@@ -126,6 +133,6 @@ npm run build:assets
 | `start.ps1` lỗi ngay, không tìm thấy bản build | `./build.ps1 -SkipPublish`                                          |
 | Build không ghi được file trong `bin/Release`  | Dừng website (Ctrl+C) hoặc build Debug                              |
 | Đăng nhập Backoffice qua http không được       | Dùng `start-admin.ps1` và địa chỉ https                             |
-| Trang chủ chỉ có trang mặc định của Umbraco    | Đúng ở Phase 2: chưa có nội dung                                    |
+| Trang công khai trả 404                        | Đúng đến Phase 4: chưa có template                                  |
 
 Tài liệu liên quan: [kế hoạch triển khai](../../KE-HOACH-TRIEN-KHAI.md), [nhật ký](../../NHAT-KY-TRIEN-KHAI.md).
