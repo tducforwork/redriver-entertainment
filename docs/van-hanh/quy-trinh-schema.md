@@ -53,5 +53,6 @@ Chưa kiểm chứng vì chưa có máy chủ (Phase 11).
 3. Report lại phải còn 0 thay đổi.
 4. Sau khi tạo node “Cấu hình website”: Users → nhóm “Người duyệt” và “Biên tập viên” → quyền theo node → node đó chỉ để
    **Đọc**. Script seed không chạy trên máy chủ.
-5. Đặt `Umbraco:CMS:WebRouting:UmbracoApplicationUrl` và SMTP để người duyệt nhận thông báo.
-6. Tài khoản thật chỉ gán vào `rrReviewer`, `rrEditor`, `rrTicketManager`, `rrTicketViewer` hoặc `admin`.
+5. Trang chủ → Culture and Hostnames: thêm `/vi` (vi-VN) và `/en` (en-US). Script seed chỉ làm việc này trên máy local.
+6. Đặt `Umbraco:CMS:WebRouting:UmbracoApplicationUrl` và SMTP để người duyệt nhận thông báo.
+7. Tài khoản thật chỉ gán vào `rrReviewer`, `rrEditor`, `rrTicketManager`, `rrTicketViewer` hoặc `admin`.

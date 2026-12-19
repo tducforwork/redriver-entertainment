@@ -36,6 +36,20 @@ triển local, gọi qua Management API bằng bốn tài khoản thử (mật k
 
 Cả bốn tài khoản đăng nhập được; hai nhóm vé không vào được khu vực nào.
 
+## 2b. Luật chặn thêm sau rà soát
+
+Quyền theo nhóm của Umbraco không diễn đạt được hai điều dưới đây, nên có thêm
+`src/RedRiver.Entertainment.Web/Content/ProtectionGuard.cs`:
+
+| Thử                                                     | Kết quả            |
+| ------------------------------------------------------- | ------------------ |
+| Tạo Trang chủ hoặc Cấu hình website thứ hai (cả ba vai) | 400                |
+| Biên tập viên di chuyển, bỏ media vào thùng rác         | 400, kèm thông báo |
+| Người duyệt bỏ media vào thùng rác                      | 200                |
+
+- Chỉ Quản trị viên sửa được “Cấu hình website”, kể cả trên máy chủ chưa đặt quyền theo node.
+- **Giới hạn của Umbraco:** biên tập viên vẫn thay được file của một media đang dùng và thấy ngay trên website.
+
 ## 3. Thông báo duyệt
 
 Email ghi ra thư mục thử (`Smtp:DeliveryMethod = SpecifiedPickupDirectory`, đặt bằng biến môi trường cho riêng lần chạy);

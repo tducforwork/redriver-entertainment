@@ -4,6 +4,7 @@ namespace RedRiver.Entertainment.Core.Content;
 public static class ContentAliases
 {
     public const string HomePage = "homePage";
+    public const string SiteSettings = "siteSettings";
     public const string AboutPage = "aboutPage";
     public const string EventPage = "eventPage";
 

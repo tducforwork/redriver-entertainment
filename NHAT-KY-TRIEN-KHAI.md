@@ -957,6 +957,21 @@ Người dùng chọn chạy Native (“Chạy Native đi”).
 - **Nguồn chép (redriverco commit `d8fdd6e`):** `check-usync.mjs` và test; `EditorialRoles.cs`, bước tạo nhóm trong
   `RedRiverMigrationPlan.cs`; mẫu `PublishGuard`, `PickerValues` (từ `DocumentReferences`); quy trình schema; cấu hình uSync.
 
+### 19/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 3 — Sửa sau rà soát toàn nhánh
+
+Người rà soát độc lập (model Opus; model Fable cần credit nên không dùng được): không có lỗi nghiêm trọng, hai lỗi quan
+trọng, đã sửa:
+
+- Tạo được bản “Cấu hình website” hoặc Trang chủ thứ hai để lách khóa; biên tập viên xóa được media đang dùng. Thêm
+  `ProtectionGuard`, `ProtectionRules` và test.
+- Bổ sung bước gắn `/vi`, `/en` vào [quy trình triển khai](docs/van-hanh/quy-trinh-schema.md).
+
+**Ghi cho Phase 4:**
+
+- Chỉ hiển thị đối tác đã xuất bản và có “được phép công bố” ở bản đã xuất bản.
+- Kiểm tra, mã hóa các liên kết chưa được kiểm định dạng: video, đối tác, bản đồ, mạng xã hội, chuyển hướng.
+- Ghi vào hướng dẫn biên tập: lịch xuất bản bị chặn thì Umbraco chỉ ghi log, không báo cho ai.
+
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
 ### Mẫu phiên làm việc
