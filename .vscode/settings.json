@@ -1,0 +1,9 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[csharp]": { "editor.defaultFormatter": "ms-dotnettools.csharp" },
+  "[aspnetcorerazor]": { "editor.defaultFormatter": "ms-dotnettools.csharp" },
+  "[powershell]": { "editor.defaultFormatter": "ms-vscode.PowerShell" },
+  "files.eol": "\n",
+  "files.insertFinalNewline": true
+}

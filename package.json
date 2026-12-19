@@ -14,13 +14,18 @@
     "preview:design": "node scripts/preview-design.mjs",
     "check:design": "node scripts/check-design.mjs",
     "test:design": "node --test scripts/check-design.test.mjs scripts/prototype-logic.test.mjs",
-    "check:ts:prototype": "tsc -p docs/phase-1/prototype/src/tsconfig.json"
+    "check:ts:prototype": "tsc -p docs/phase-1/prototype/src/tsconfig.json",
+    "format": "pwsh -NoProfile -File scripts/format.ps1",
+    "format:check": "pwsh -NoProfile -File scripts/format.ps1 -Check",
+    "lint:razor": "node scripts/check-razor-format.mjs",
+    "test:scripts": "node --test scripts/*.test.mjs"
   },
   "devDependencies": {
     "@prettier/plugin-xml": "3.4.2",
     "esbuild": "^0.28.2",
     "prettier": "3.6.2",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "sql-formatter": "15.10.0"
   },
   "engines": {
     "node": ">=24.11.1"
