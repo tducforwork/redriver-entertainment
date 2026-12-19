@@ -68,6 +68,9 @@ else {
     Assert-Page ($parts.Content -match 'date-block__month">Th01') '/_thanh-phan khong dung nhan tieng Viet.'
     $partsEn = Get-Page '/_thanh-phan?lang=en'
     Assert-Page ($partsEn.Content -match 'date-block__month">Jan') '/_thanh-phan?lang=en khong dung nhan tieng Anh.'
+    Assert-Page ($parts.Content -match 'data-label="[^"]+"') 'Hop xem anh thieu ten.'
+    Assert-Page ($parts.Content -notmatch '(·|&#xB7;)\s*</p>') 'The su kien thua dau cham giua.'
+    Assert-Page ($partsEn.Content -match 'class="event-card__meta">[^<]*(Jan|January)') 'The su kien sai ngon ngu.'
     foreach ($language in 'vi', 'en') {
         $pages = @{}
         foreach ($slug in 'concert', 'website', 'external', 'past', 'bare') {
@@ -82,6 +85,41 @@ else {
         Assert-Page ($pages.external -match 'href="https://example\.com/ve"\s+target="_blank"\s+rel="noopener"') "$language external thieu lien ket mua ve."
         Assert-Page ($pages.past -match 'ticket-badge--past' -and $pages.past -notmatch 'data-countdown-start|example\.com|need=ticket') "$language past con dem nguoc hoac nut mua."
         Assert-Page ($pages.bare -notmatch 'id="(nghe-si|luu-y|album-su-kien|dat-ve)"' -and $pages.bare -match 'id="su-kien-khac"') "$language bare hien phan rong."
+    }
+    $sections = 'thong-so', 'tien-ich', 'anh-khong-gian', 'da-to-chuc-tai-day', 'faq-khong-gian'
+    foreach ($language in 'vi', 'en') {
+        $hall = Get-Page "/$language/spaces/grand-hall/"
+        Assert-Page ($hall.StatusCode -eq 200) "$language hall khong tra 200."
+        foreach ($id in $sections) { Assert-Page ($hall.Content -match "id=`"$id`"") "$language hall thieu $id." }
+        Assert-Page ($hall.Content -match "/$language/contact/\?need=hall&(amp;|#x26;)topic=grand-hall") "$language hall sai lien he."
+        Assert-Page ($hall.Content -match 'sample-past') "$language hall thieu su kien da to chuc."
+        $bar = Get-Page "/$language/spaces/bar/"
+        Assert-Page ($bar.StatusCode -eq 200) "$language bar khong tra 200."
+        foreach ($id in $sections) { Assert-Page ($bar.Content -notmatch "id=`"$id`"") "$language bar hien phan rong $id." }
+        Assert-Page ($bar.Content -match 'need=general&(amp;|#x26;)topic=bar') "$language bar sai lien he."
+    }
+    foreach ($language in 'vi', 'en') {
+        $spaces = [regex]::Match((Get-Page "/$language/spaces/").Content, '(?s)<main.*</main>').Value
+        foreach ($slug in 'grand-hall', 'vip-rooms', 'bar', 'equipment') {
+            Assert-Page ($spaces -match "href=`"/$language/spaces/$slug/`"") "$language tong quan thieu $slug."
+        }
+        Assert-Page ($spaces -match 'id="dich-vu-di-kem"' -and $spaces -match 'class="cta-band"') "$language tong quan thieu dich vu hoac lien he."
+    }
+    foreach ($language in 'vi', 'en') {
+        $about = (Get-Page "/$language/about/").Content
+        foreach ($id in 'loai-su-kien', 'nang-luc', 'tieu-bieu') { Assert-Page ($about -match "id=`"$id`"") "$language gioi thieu thieu $id." }
+        Assert-Page ($about -match 'sample-article') "$language gioi thieu thieu su kien tieu bieu."
+        Assert-Page ([regex]::Matches($about, '<h1[ >]').Count -eq 1 -and $about -notmatch 'id="doi-tac"') "$language gioi thieu sai h1 hoac hien doi tac."
+    }
+    foreach ($language in 'vi', 'en') {
+        $main = [regex]::Match((Get-Page "/$language/").Content, '(?s)<main.*</main>').Value
+        foreach ($id in 'sap-dien-ra', 'gioi-thieu-ngan', 'khong-gian-dich-vu', 'da-to-chuc', 'tin-moi') {
+            Assert-Page ($main -match "id=`"$id`"") "$language trang chu thieu $id."
+        }
+        Assert-Page ($main -notmatch 'id="doi-tac"') "$language trang chu hien doi tac chua duoc cong bo."
+        Assert-Page ($main -match 'class="hero__event"' -and $main -match 'sample-concert') "$language thieu su kien noi bat."
+        Assert-Page ([regex]::Matches($main, 'data-countdown-start="2026').Count -eq 0) "$language co dem nguoc da qua."
+        Assert-Page ($main -notmatch 'MẪU — nội dung thử|SAMPLE — test content') "$language trang chu hien toan van bai viet."
     }
     Write-Host 'PASS: trang cong khai co layout, mot h1, bo chon ngon ngu.'
 }

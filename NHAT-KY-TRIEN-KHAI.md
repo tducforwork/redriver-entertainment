@@ -3,30 +3,30 @@
 ## 1. Tổng quan mới nhất
 
 - **Cập nhật:** 19/12/2026 (Asia/Bangkok, UTC+07:00). Người dùng duyệt Phase 4.
-- **Phase đang thực hiện:** Không có; Phase 4 đã được duyệt. Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
+- **Phase đang thực hiện:** Phase 5, đã có plan, chưa bắt đầu task. Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
 - **Task đang làm:** Chưa có.
 - **Kết quả mới nhất:** Giao diện chung hai ngôn ngữ và trang Chi tiết sự kiện từ CMS; xem [biên bản](docs/phase-4/bien-ban-kiem-tra.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
-- **Tiếp theo:** gộp pull request Phase 4, rồi Phase 5 hoặc 6 ở phiên riêng. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
+- **Tiếp theo:** người dùng xem [plan Phase 5](docs/superpowers/plans/2026-12-19-phase-5-trang-gioi-thieu.md) và chọn cách chạy. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Hoàn thành website:** 28/74 task.
 
 ### Bảng tổng hợp
 
-| Phase                                            | Trạng thái   | Task hoàn thành | Kết quả chính                                               | Tồn đọng                                    |
-| ------------------------------------------------ | ------------ | --------------: | ----------------------------------------------------------- | ------------------------------------------- |
-| 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Bị chặn      |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ  | T04, T05 chờ công ty; T06 chờ đầu mối duyệt |
-| 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành   |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt | Logo, ảnh, nội dung thật chờ công ty        |
-| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Hoàn thành   |             7/7 | Solution, script, format, build, CI, hướng dẫn local        | Không có                                    |
-| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Hoàn thành   |             6/6 | Cấu trúc CMS, ngôn ngữ, quyền, uSync                        | Không có                                    |
-| 4 — Giao diện chung và trang mẫu Sự kiện         | Hoàn thành   |             6/6 | Giao diện chung, trang Chi tiết sự kiện                     | Không có                                    |
-| 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Chưa bắt đầu |             0/5 | Chưa có                                                     | Chưa thực hiện                              |
-| 6 — Sự kiện, Tin tức và Thư viện ảnh             | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
-| 7 — Liên hệ và form tư vấn                       | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
-| 8 — Module đặt vé bản khung                      | Chưa bắt đầu |             0/7 | Chưa có                                                     | Chưa thực hiện                              |
-| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
-| 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
-| 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu |             0/7 | Chưa có                                                     | Chưa thực hiện                              |
+| Phase                                            | Trạng thái                               | Task hoàn thành | Kết quả chính                                               | Tồn đọng                                    |
+| ------------------------------------------------ | ---------------------------------------- | --------------: | ----------------------------------------------------------- | ------------------------------------------- |
+| 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Bị chặn                                  |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ  | T04, T05 chờ công ty; T06 chờ đầu mối duyệt |
+| 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành                               |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt | Logo, ảnh, nội dung thật chờ công ty        |
+| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Hoàn thành                               |             7/7 | Solution, script, format, build, CI, hướng dẫn local        | Không có                                    |
+| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Hoàn thành                               |             6/6 | Cấu trúc CMS, ngôn ngữ, quyền, uSync                        | Không có                                    |
+| 4 — Giao diện chung và trang mẫu Sự kiện         | Hoàn thành                               |             6/6 | Giao diện chung, trang Chi tiết sự kiện                     | Không có                                    |
+| 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/5 | Bốn loại trang giới thiệu chạy từ CMS                       | Nội dung thật; chờ người dùng duyệt         |
+| 6 — Sự kiện, Tin tức và Thư viện ảnh             | Chưa bắt đầu                             |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
+| 7 — Liên hệ và form tư vấn                       | Chưa bắt đầu                             |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
+| 8 — Module đặt vé bản khung                      | Chưa bắt đầu                             |             0/7 | Chưa có                                                     | Chưa thực hiện                              |
+| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Chưa bắt đầu                             |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
+| 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu                             |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
+| 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu                             |             0/7 | Chưa có                                                     | Chưa thực hiện                              |
 
 ## 2. Quy tắc cập nhật và đối soát
 
@@ -326,43 +326,43 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 
 ### Phase 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ
 
-**Trạng thái:** Chưa bắt đầu.  
-**Bắt đầu:** Chưa có.  
-**Kết thúc:** Chưa có.  
+**Trạng thái:** Hoàn thành kỹ thuật — chờ nội dung/duyệt.  
+**Bắt đầu:** 19/12/2026 (Asia/Bangkok, UTC+07:00).  
+**Kết thúc:** 19/12/2026 (phần kỹ thuật).  
 **Mục tiêu:** Các trang giới thiệu chính chạy từ CMS.  
 **Phụ thuộc:** Phase 4.  
 **Tiêu chí:** [Xem kế hoạch Phase 5](KE-HOACH-TRIEN-KHAI.md#phase-5).
 
 - [ ] **P05-T01 — Xây Trang chủ**
   - Công việc: Tám section theo mục 3.1 kế hoạch website; section tự ẩn khi thiếu dữ liệu.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Trang chủ tám section từ CMS, section thiếu dữ liệu tự ẩn; video mở đầu tùy chọn.
+  - Bằng chứng: [Biên bản Phase 5](docs/phase-5/bien-ban-kiem-tra.md).
+  - Tồn đọng: Video, ảnh, đối tác thật (DL-04, 07, 11–15).
 - [ ] **P05-T02 — Xây Giới thiệu**
   - Công việc: Theo mục 3.2.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Trang Giới thiệu theo mục 3.2, liên kết Red River Corporation.
+  - Bằng chứng: [Biên bản Phase 5](docs/phase-5/bien-ban-kiem-tra.md).
+  - Tồn đọng: Lời giới thiệu, số liệu, đối tác thật.
 - [ ] **P05-T03 — Xây Tổng quan Không gian & Dịch vụ**
   - Công việc: Theo mục 3.3; bảng menu rộng của header đọc danh sách từ CMS.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Trang tổng quan liệt kê không gian và dịch vụ từ CMS.
+  - Bằng chứng: [Biên bản Phase 5](docs/phase-5/bien-ban-kiem-tra.md).
+  - Tồn đọng: Ảnh và mô tả thật.
 - [ ] **P05-T04 — Xây trang không gian**
   - Công việc: Một mẫu cho Hội trường, Phòng VIP, Quầy bar, Thiết bị; nút liên hệ điền sẵn tên không gian.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Một mẫu trang cho bốn không gian; nút liên hệ kèm tên không gian; thư viện ảnh, hộp xem ảnh.
+  - Bằng chứng: [Biên bản Phase 5](docs/phase-5/bien-ban-kiem-tra.md).
+  - Tồn đọng: Thông số, ảnh thật.
 - [ ] **P05-T05 — Kiểm tra nhóm trang giới thiệu**
   - Công việc: Responsive, bàn phím, thiếu dữ liệu, xuất bản; ảnh bằng chứng.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Kiểm tra sáu cỡ màn hình, bàn phím, thiếu dữ liệu, xuất bản; đã sửa lỗi tìm thấy.
+  - Bằng chứng: [Biên bản Phase 5](docs/phase-5/bien-ban-kiem-tra.md).
+  - Tồn đọng: Thiết bị thật, trình đọc màn hình ở Phase 10; CI chưa chạy.
 
 <a id="phase-6"></a>
 
@@ -1056,6 +1056,57 @@ Development.
 ### 19/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 4 — Được duyệt
 
 Người dùng duyệt Phase 4 và yêu cầu tạo pull request (“Duyệt, tạo PR”).
+
+### 19/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 5 — Bắt đầu
+
+Người dùng yêu cầu làm Phase 5 theo cùng quy trình. Pull request 2 đã gộp vào `main`; tạo nhánh `phase-5`. Người dùng
+duyệt thiết kế tóm tắt (“Duyệt, viết spec”); viết
+[spec](docs/superpowers/specs/2026-12-19-phase-5-trang-gioi-thieu-design.md), chờ duyệt. Chưa bắt đầu task P05.
+
+Người dùng duyệt spec (“Duyệt, viết plan”); viết
+[plan](docs/superpowers/plans/2026-12-19-phase-5-trang-gioi-thieu.md) 8 task, chờ chọn cách chạy.
+
+### 19/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 5 — Triển khai và rà soát
+
+#### Báo cáo kết thúc Phase 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ
+
+- Thời gian bắt đầu: 19/12/2026 (Asia/Bangkok, UTC+07:00).
+- Thời gian kết thúc: 19/12/2026 (Asia/Bangkok, UTC+07:00), phần kỹ thuật.
+- Trạng thái: Hoàn thành kỹ thuật — chờ nội dung/duyệt.
+
+**Công việc đã hoàn thành (kỹ thuật):** P05-T01 đến T05. Task còn để "Đang làm" vì thiếu nội dung và chờ duyệt.
+
+**Kết quả đạt được:** Trang chủ, Giới thiệu, Tổng quan Không gian & Dịch vụ và trang không gian chạy từ CMS ở hai ngôn
+ngữ, dùng nội dung mẫu. Nhánh `phase-5`, chưa đẩy lên.
+
+| Nội dung kiểm tra                 | Cách kiểm tra                         | Kết quả       | Bằng chứng                                    |
+| --------------------------------- | ------------------------------------- | ------------- | --------------------------------------------- |
+| Build và test                     | `build.ps1`, `verify-development.ps1` | Đạt           | [Biên bản](docs/phase-5/bien-ban-kiem-tra.md) |
+| Xuất bản, thiếu dữ liệu           | Management API                        | Đạt           | Biên bản                                      |
+| Giao diện, bàn phím               | Trình duyệt trong app                 | Đạt           | Biên bản và ảnh                               |
+| Thiết bị thật, trình đọc màn hình | Thử tay                               | Chưa kiểm tra | Phase 10                                      |
+| CI, staging, production           | Chạy thử                              | Chưa kiểm tra | Đẩy nhánh; Phase 11                           |
+
+**Rà soát độc lập:** không có lỗi nghiêm trọng hoặc quan trọng. Lỗi nhỏ chưa sửa:
+
+- Khối không gian ở Trang chủ cố định bốn cột, ít hơn bốn không gian thì còn cột trống.
+- Chỉ đặt ảnh di động mà không có ảnh ngang thì không hiện ảnh nào.
+- Video mở đầu chưa có nút tạm dừng và `aria-hidden`; màn hình hẹp vẫn tải video. Cần xử lý trước khi đưa video thật
+  lên.
+- Chữ liên kết "Red River Corporation" viết cứng, không qua Dictionary.
+- Sự kiện nổi bật lặp lại ở thẻ đầu của "Sắp diễn ra".
+
+**Thay đổi so với kế hoạch:** thêm nhãn Dictionary `Button.ViewSpace`, `Button.AboutUs`; phần định vị ở Giới thiệu không có
+ảnh bên cạnh vì CMS chưa có trường ảnh; video không tải khi khách bật giảm chuyển động.
+
+**Nội dung cần người dùng xem:** http://localhost:5180/vi/, http://localhost:5180/vi/about/,
+http://localhost:5180/vi/spaces/.
+
+**Bước tiếp theo:** người dùng duyệt Phase 5; sau đó Phase 6 ở phiên riêng.
+
+### 19/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 5 — Được duyệt
+
+Người dùng duyệt Phase 5 và yêu cầu tạo pull request (“Duyệt, tạo PR”). Phase vẫn chờ nội dung thật.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 

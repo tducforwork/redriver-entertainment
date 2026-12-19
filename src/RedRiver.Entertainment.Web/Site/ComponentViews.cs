@@ -23,14 +23,15 @@ public sealed record ImageView(string Url, int Width, int Height, string Alt)
 }
 
 /// <summary>Banner trang con: ảnh tràn viền, breadcrumb và một H1.</summary>
-public sealed record BannerView(string Title, ImageView? Image, SiteContext Site)
+public sealed record BannerView(string Title, ImageView? Image, SiteContext Site, ImageView? MobileImage = null)
 {
     public static BannerView For(IPublishedContent page, SiteContext site)
     {
         string? hero = (page as ICompHero)?.HeroTitle;
         MediaWithCrops? image = (page as ICompHero)?.HeroImage ?? (page as HomePage)?.HeroImage;
         string title = string.IsNullOrWhiteSpace(hero) ? page.Name(site.Culture) : hero;
-        return new BannerView(title, ImageView.From(image, 1600), site);
+        MediaWithCrops? mobile = (page as ICompHero)?.HeroImageMobile ?? (page as HomePage)?.HeroImageMobile;
+        return new BannerView(title, ImageView.From(image, 1600), site, ImageView.From(mobile, 768));
     }
 }
 
@@ -40,9 +41,26 @@ public sealed record EventCardView(
     DateTimeOffset Start,
     string Venue,
     Core.Events.TicketBadge Badge,
-    ImageView? Image);
+    ImageView? Image,
+    string Culture);
 
-public sealed record NewsCardView(string Title, string Url, DateTime Date, string Summary, ImageView? Image);
+public sealed record NewsCardView(
+    string Title,
+    string Url,
+    DateTime Date,
+    string Summary,
+    ImageView? Image,
+    bool IsAlbum = false);
 
 /// <summary>Một ô trong lưới ảnh: ảnh mở lightbox, hoặc video YouTube chỉ tải khi nhấn.</summary>
 public sealed record GalleryItemView(ImageView? Image, string Caption, string? VideoUrl);
+
+public sealed record FactView(string Label, string Value);
+
+public sealed record PartnerView(string Name, ImageView Logo, string? Url);
+
+public sealed record LinkTileView(string Title, string Url, string? Text, ImageView? Image);
+
+public sealed record ServiceView(string Title, string? Text, ImageView? Image);
+
+public sealed record CtaView(string Title, string? Text, string ButtonLabel, string Url, ImageView? Image);

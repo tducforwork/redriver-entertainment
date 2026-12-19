@@ -4,7 +4,14 @@
     Layout = null;
     SiteContext site = SiteFactory.Create(Model);
     bool notFound = Context.Items.ContainsKey(NotFoundContentFinder.Flag);
-    string bodyClass = notFound ? string.Empty : Model is EventPage ? "has-hero event-page" : "has-hero";
+    string bodyClass = notFound
+    ? string.Empty
+    : Model switch
+    {
+        HomePage => "has-hero home",
+        EventPage => "has-hero event-page",
+        _ => "has-hero",
+    };
 }
 <!doctype html>
 <html lang="@site.LanguageCode">

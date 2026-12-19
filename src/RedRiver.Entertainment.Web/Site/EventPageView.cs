@@ -1,7 +1,6 @@
 using RedRiver.Entertainment.Core.Events;
 using RedRiver.Entertainment.Core.Site;
 using RedRiver.Entertainment.Web.Models;
-using Umbraco.Cms.Core.Models.Blocks;
 using Umbraco.Cms.Core.Models.PublishedContent;
 using Umbraco.Cms.Core.Strings;
 using Umbraco.Extensions;
@@ -46,28 +45,26 @@ public static class EventPageViewFactory
         DateTimeOffset? start = EventRules.Local(page.StartAt);
         EventState? state = Evaluate(page, start, now);
         AlbumPage? album = state?.IsPast == true ? Published<AlbumPage>(page.Album, culture) : null;
-        List<GalleryItemView> items = album is null ? [] : AlbumItems(album.Gallery);
+        IReadOnlyList<GalleryItemView> items = album is null ? [] : ContentViews.Gallery(album.Gallery);
 
         return new EventPageView(
-            FirstText(page.HeroTitle) ?? page.Name(culture),
+            ContentViews.FirstText(page.HeroTitle) ?? page.Name(culture),
             ImageView.From(page.BannerImage ?? page.PosterImage, 1600),
             state,
             start,
             EventRules.Local(page.DoorsAt),
             ToVenue(page.Venue, culture),
-            FirstText(page.AgeLimit),
-            FirstText(page.Summary),
-            NonEmpty(page.Program),
+            ContentViews.FirstText(page.AgeLimit),
+            ContentViews.FirstText(page.Summary),
+            ContentViews.NonEmpty(page.Program),
             [.. (page.Artists ?? []).Select(item => Published<Artist>(item, culture)).OfType<Artist>().Select(artist =>
                 new ArtistView(
                     artist.Name(culture),
-                    FirstText(artist.Role),
-                    FirstText(artist.Bio),
+                    ContentViews.FirstText(artist.Role),
+                    ContentViews.FirstText(artist.Bio),
                     ImageView.From(artist.Photo, 600, artist.Name(culture))))],
-            NonEmpty(page.Rules),
-            [.. (page.Faq ?? Enumerable.Empty<BlockListItem>()).Select(block => block.Content).OfType<BlockFaq>()
-                .Where(faq => !string.IsNullOrWhiteSpace(faq.Question))
-                .Select(faq => new FaqView(faq.Question!, NonEmpty(faq.Answer)))],
+            ContentViews.NonEmpty(page.Rules),
+            ContentViews.Faq(page.Faq),
             items,
             items.Count > 0 && SiteContextFactory.IsRoutable(album!, culture) ? album!.Url(culture) : null,
             ToTickets(page, state, site),
@@ -90,10 +87,11 @@ public static class EventPageViewFactory
             start.Value,
             ToVenue(page.Venue, culture)?.Name ?? string.Empty,
             state.Badge,
-            ImageView.From(page.PosterImage, 768));
+            ImageView.From(page.PosterImage, 768),
+            culture);
     }
 
-    private static EventState? Evaluate(EventPage page, DateTimeOffset? start, DateTimeOffset now) =>
+    public static EventState? Evaluate(EventPage page, DateTimeOffset? start, DateTimeOffset now) =>
         start is null
             ? null
             : EventRules.Evaluate(
@@ -151,35 +149,12 @@ public static class EventPageViewFactory
         return new VenueView(
             venue.Name(culture),
             SiteContextFactory.IsRoutable(venue, culture) ? venue.Url(culture) : null,
-            FirstText(location?.Address),
+            ContentViews.FirstText(location?.Address),
             WebLinks.Http(location?.MapUrl));
-    }
-
-    private static List<GalleryItemView> AlbumItems(BlockListModel? gallery) =>
-        [.. (gallery ?? Enumerable.Empty<BlockListItem>()).Select(block => block.Content).Select(ToGalleryItem)
-            .OfType<GalleryItemView>()];
-
-    private static GalleryItemView? ToGalleryItem(IPublishedElement block)
-    {
-        if (block is BlockGalleryItem photo)
-        {
-            string caption = photo.Caption ?? string.Empty;
-            return ImageView.From(photo.Image, 1600, caption) is { } image
-                ? new GalleryItemView(image, caption, null)
-                : null;
-        }
-
-        return block is BlockVideo video && WebLinks.YouTubeId(video.YoutubeUrl) is not null
-            ? new GalleryItemView(ImageView.From(video.Poster, 768), video.Title ?? string.Empty, video.YoutubeUrl)
-            : null;
     }
 
     private static T? Published<T>(IPublishedContent? content, string culture)
         where T : class, IPublishedContent =>
         content is T typed && typed.IsPublished(culture) ? typed : null;
 
-    private static string? FirstText(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
-
-    private static IHtmlEncodedString? NonEmpty(IHtmlEncodedString? value) =>
-        string.IsNullOrWhiteSpace(value?.ToHtmlString()) ? null : value;
 }

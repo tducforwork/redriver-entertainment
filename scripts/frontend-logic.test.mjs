@@ -38,3 +38,34 @@ test("countdownParts: còn dưới 1 phút → 1 phút", async () => {
     minutes: 1,
   });
 });
+
+test("video mở đầu: không tải khi giảm chuyển động hoặc ?motion=off", async () => {
+  const { heroVideoAllowed } = await load("hero-video");
+  assert.equal(heroVideoAllowed(false, false), true);
+  assert.equal(heroVideoAllowed(true, false), false);
+  assert.equal(heroVideoAllowed(false, true), false);
+});
+
+test("video mở đầu không tải được thì gỡ, còn lại ảnh chờ", async () => {
+  const children = [];
+  const holder = { dataset: { heroVideo: "/media/loi.mp4" }, append: (node) => children.push(node) };
+  globalThis.document = {
+    querySelector: () => holder,
+    createElement: () => {
+      const video = { addEventListener: (_, handler) => (video.fail = handler) };
+      video.remove = () => children.splice(children.indexOf(video), 1);
+      return video;
+    },
+  };
+  globalThis.window = { matchMedia: () => ({ matches: false }), location: { search: "" } };
+  try {
+    const { initHeroVideo } = await load("hero-video");
+    initHeroVideo();
+    assert.equal(children.length, 1);
+    children[0].fail();
+    assert.equal(children.length, 0);
+  } finally {
+    delete globalThis.document;
+    delete globalThis.window;
+  }
+});

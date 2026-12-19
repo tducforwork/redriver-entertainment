@@ -1,8 +1,11 @@
 @inherits UmbracoViewPage<IPublishedContent>
 @{
     Layout = "layout.cshtml";
+    string Culture = System.Globalization.CultureInfo.CurrentUICulture.Name;
     DateTimeOffset start = new(2030, 1, 16, 20, 0, 0, TimeSpan.FromHours(7));
     ImageView sample = new("/assets/brand/redriver-logo-stacked.png", 448, 320, "MẪU");
+    EventCardView soon = new("MẪU sự kiện", "#", start, "MẪU Hội trường", TicketBadge.Soon, sample, Culture);
+    EventCardView bare = new("MẪU thiếu ảnh", "#", start, "", TicketBadge.Past, null, Culture);
     IReadOnlyList<GalleryItemView> gallery =
     [
     new(sample, "MẪU ảnh 1", null),
@@ -26,12 +29,12 @@
             <li>
                 <partial
                     name="Partials/Components/EventCard"
-                    model='new EventCardView("MẪU sự kiện", "#", start, "MẪU Hội trường", TicketBadge.Soon, sample)' />
+                    model="soon" />
             </li>
             <li>
                 <partial
                     name="Partials/Components/EventCard"
-                    model='new EventCardView("MẪU thiếu ảnh", "#", start, "MẪU Hội trường", TicketBadge.Past, null)' />
+                    model="bare" />
             </li>
             <li>
                 <partial

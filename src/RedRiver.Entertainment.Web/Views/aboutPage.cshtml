@@ -1,8 +1,112 @@
-@inherits UmbracoViewPage<IPublishedContent>
+@inherits UmbracoViewPage<AboutPage>
 @inject SiteContextFactory SiteFactory
 @{
     Layout = "layout.cshtml";
-    BannerView banner = BannerView.For(Model, SiteFactory.Create(Model));
+    string enquire = Umbraco.GetDictionaryValue("Button.EnquireNow") ?? string.Empty;
+    AboutPageView view = AboutPageViewFactory.Create(Model, SiteFactory.Create(Model), enquire, enquire);
 }
-@* Nội dung trang dựng ở Phase 5–7; hiện chỉ có banner để menu dùng được. *@
-<partial name="Partials/Components/PageBanner" model="banner" />
+<partial name="Partials/Components/PageBanner" model="view.Banner" />
+@if (view.Positioning is not null)
+{
+    <section class="section" aria-labelledby="dinh-vi">
+        <div class="wrap">
+            <div class="section__head">
+                <h2 id="dinh-vi">@Umbraco.GetDictionaryValue("About.Who")</h2>
+            </div>
+            <div class="prose">@Html.Raw(view.Positioning.ToHtmlString())</div>
+            @if (view.GroupUrl is not null)
+            {
+                <p><a class="link" href="@view.GroupUrl">Red River Corporation</a></p>
+            }
+        </div>
+    </section>
+}
+@if (view.EventTypes.Count > 0)
+{
+    <section class="section section--warm" aria-labelledby="loai-su-kien">
+        <div class="wrap">
+            <div class="section__head">
+                <h2 id="loai-su-kien">@Umbraco.GetDictionaryValue("About.EventTypes")</h2>
+            </div>
+            <ul class="service-list">
+                @foreach (string name in view.EventTypes)
+                {
+                    <li>
+                        <h3>@name</h3>
+                    </li>
+                }
+            </ul>
+        </div>
+    </section>
+}
+@if (view.Capability is not null || view.Stats.Count > 0)
+{
+    <section class="section" aria-labelledby="nang-luc">
+        <div class="wrap">
+            <div class="section__head">
+                <h2 id="nang-luc">@Umbraco.GetDictionaryValue("About.Capability")</h2>
+            </div>
+            @if (view.Stats.Count > 0)
+            {
+                <partial name="Partials/Components/Stats" model="view.Stats" />
+            }
+            @if (view.Capability is not null)
+            {
+                <div class="prose">@Html.Raw(view.Capability.ToHtmlString())</div>
+            }
+        </div>
+    </section>
+}
+@if (view.Featured.Count > 0)
+{
+    <section class="section is-dark" aria-labelledby="tieu-bieu">
+        <div class="wrap">
+            <div class="section__head">
+                <h2 id="tieu-bieu">@Umbraco.GetDictionaryValue("About.Featured")</h2>
+                @if (view.GalleryUrl is not null)
+                {
+                    <a class="link" href="@view.GalleryUrl">@Umbraco.GetDictionaryValue("Nav.Gallery")</a>
+                }
+            </div>
+            <ul class="event-grid">
+                @foreach (NewsCardView item in view.Featured)
+                {
+                    <li>
+                        <a class="event-card event-card--past" href="@item.Url">
+                            <div class="event-card__media">
+                                @if (item.Image is not null)
+                                {
+                                    <figure class="media" style="--ratio: 3 / 2">
+                                        <img src="@item.Image.Url" alt="" loading="lazy" />
+                                    </figure>
+                                }
+                                @if (item.Image is null)
+                                {
+                                    <figure class="media media--empty" style="--ratio: 3 / 2"></figure>
+                                }
+                            </div>
+                            <div class="event-card__body">
+                                <h3 class="event-card__title">@item.Title</h3>
+                            </div>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </section>
+}
+@if (view.Partners.Count > 0)
+{
+    <section class="section" aria-labelledby="doi-tac">
+        <div class="wrap">
+            <div class="section__head">
+                <h2 id="doi-tac">@Umbraco.GetDictionaryValue("Home.Partners")</h2>
+            </div>
+            <partial name="Partials/Components/PartnerGrid" model="view.Partners" />
+        </div>
+    </section>
+}
+@if (view.Cta is not null)
+{
+    <partial name="Partials/Components/CtaBand" model="view.Cta" />
+}

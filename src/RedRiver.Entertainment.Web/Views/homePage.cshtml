@@ -4,13 +4,16 @@
     Layout = "layout.cshtml";
     SiteContext site = SiteFactory.Create(Model);
     bool notFound = Context.Items.ContainsKey(NotFoundContentFinder.Flag);
+    string enquire = Umbraco.GetDictionaryValue("Button.EnquireNow") ?? string.Empty;
 }
-@* Nội dung Trang chủ dựng ở Phase 5. Trang 404 cũng đi qua view này (NotFoundContentFinder). *@
+@* Trang 404 cũng đi qua view này (NotFoundContentFinder). *@
 @if (notFound)
 {
     <partial name="Partials/Layout/NotFound" model="site" />
 }
-@if (!notFound)
+@if (!notFound && Model is HomePage home)
 {
-    <partial name="Partials/Components/PageBanner" model="BannerView.For(Model, site)" />
+    HomePageView view = HomePageViewFactory.Create(home, site, DateTimeOffset.UtcNow, enquire, enquire);
+    <partial name="Partials/Home/Hero" model="view" />
+    <partial name="Partials/Home/Sections" model="view" />
 }

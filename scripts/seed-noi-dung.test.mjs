@@ -3,8 +3,10 @@ import { test } from "node:test";
 import {
   SEED_NODES,
   SITE_SETTINGS_ID,
+  blockList,
   bodyFor,
   completeSeeded,
+  fillEmpty,
   plan,
   publishSeeded,
   templateId,
@@ -135,7 +137,8 @@ test("completeSeeded: node đã xuất bản sạch được xuất bản lại;
   const published = [];
   const api = {
     async request(method, url) {
-      const [, , id, action] = url.split("/");
+      const [, kind, id, action] = url.split("/");
+      if (kind === "media") return { status: 200 };
       if (method === "GET")
         return states.has(id)
           ? { status: 200, data: { template: null, values: [], variants: [{ state: states.get(id) }] } }
@@ -146,4 +149,45 @@ test("completeSeeded: node đã xuất bản sạch được xuất bản lại;
   };
   assert.equal(await completeSeeded(api), 2);
   assert.deepEqual(published, [home.id]);
+});
+
+test("blockList: mỗi ngôn ngữ một giá trị, expose đủ hai", () => {
+  const list = blockList("blockStat", [{ label: ["Sức chứa", "Capacity"], value: ["MẪU 1", "SAMPLE 1"] }]);
+  const [block] = list.contentData;
+  assert.equal(block.contentTypeKey, typeId("blockStat"));
+  assert.deepEqual(
+    block.values.filter((v) => v.alias === "label").map((v) => v.culture),
+    ["vi-VN", "en-US"],
+  );
+  assert.equal(list.layout["Umbraco.BlockList"][0].contentKey, block.key);
+  assert.deepEqual(
+    list.expose.map((e) => e.culture),
+    ["vi-VN", "en-US"],
+  );
+});
+
+test("fillEmpty chỉ điền trường trống", () => {
+  const node = SEED_NODES.find((n) => n.slug === "grand-hall");
+  const summary = { alias: "summary", culture: "vi-VN", segment: null, value: "đã sửa" };
+  const filled = fillEmpty({ values: [summary] }, node);
+  assert.equal(filled.values.find((v) => v.alias === "summary" && v.culture === "vi-VN").value, "đã sửa");
+  assert.ok(filled.values.some((v) => v.alias === "specs"));
+  assert.equal(fillEmpty(filled, node), null);
+});
+
+test("một không gian đủ phần, các không gian khác gần trống", () => {
+  const space = (slug) => valuesFor(SEED_NODES.find((n) => n.slug === slug)).map((v) => v.alias);
+  for (const alias of ["description", "eventTypes", "specs", "amenities", "gallery", "faq", "ctaNeed"])
+    assert.ok(space("grand-hall").includes(alias), alias);
+  for (const alias of ["description", "specs", "gallery", "faq"]) assert.ok(!space("bar").includes(alias), alias);
+});
+
+test("liên kết tới node tạo sau chỉ điền ở bước bổ sung", () => {
+  const byId = new Set();
+  for (const node of SEED_NODES) {
+    for (const value of bodyFor(node).values)
+      for (const item of Array.isArray(value.value) ? value.value : [])
+        if (item?.type === "document") assert.ok(byId.has(item.unique), `${node.nameVi}: ${value.alias}`);
+    byId.add(node.id);
+  }
 });

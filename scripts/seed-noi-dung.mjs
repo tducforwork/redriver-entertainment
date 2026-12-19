@@ -53,9 +53,13 @@ const invariantTypes = new Set(["dataFolder", "partner", "redirectRecord"]);
 
 export const SEED_NODES = [];
 
-function add(key, parent, type, nameVi, nameEn, { slug, fixedRoute, poster, shared = {}, localized = {} } = {}) {
+// later: liên kết tới node tạo sau, chỉ điền ở bước bổ sung khi mọi node đã có. media: ảnh mẫu cần tải trước.
+function add(key, parent, type, nameVi, nameEn, options = {}) {
+  const { slug, fixedRoute, poster, shared = {}, localized = {}, later = {}, media = [] } = options;
   SEED_NODES.push({
     poster,
+    later,
+    media,
     id: nodeId(key),
     parentId: parent ? nodeId(parent) : null,
     type,
@@ -77,23 +81,118 @@ const page = (key, parent, type, nameVi, nameEn, slug, extra = {}) =>
     ...extra,
     localized: { ...hero(nameVi, nameEn), ...extra.localized },
   });
+const doc = (...keys) => keys.map((key) => ({ type: "document", unique: nodeId(key) }));
+const image = (name, slot) => [{ key: nodeId(`pick:${slot}`), mediaKey: nodeId(`media:${name}`) }];
+const richTexts = (inVi, inEn) => [richText(inVi), richText(inEn)];
+
+// Giá trị Block List: mảng [vi, en] là trường theo ngôn ngữ, giá trị đơn dùng chung. Khóa khối ổn định giữa các lần chạy.
+export function blockList(elementAlias, items) {
+  const contentData = items.map((item, index) => ({
+    key: nodeId(`block:${elementAlias}:${index}:${JSON.stringify(item)}`),
+    contentTypeKey: typeId(elementAlias),
+    values: Object.entries(item).flatMap(([alias, v]) => {
+      const localized = Array.isArray(v) && (typeof v[0] === "string" || v[0]?.markup !== undefined);
+      return localized
+        ? [vi, en].map((culture, i) => ({ alias, culture, segment: null, value: v[i] }))
+        : [{ alias, culture: null, segment: null, value: v }];
+    }),
+  }));
+  return {
+    layout: { "Umbraco.BlockList": contentData.map((block) => ({ contentKey: block.key })) },
+    contentData,
+    settingsData: [],
+    expose: contentData.flatMap((block) =>
+      [vi, en].map((culture) => ({ contentKey: block.key, culture, segment: null })),
+    ),
+  };
+}
+
+const sampleFact = (labelVi, labelEn, value) => ({
+  label: [labelVi, labelEn],
+  value: [value, value],
+  source: "MẪU nguồn",
+  reviewedAt: "2026-12-19 00:00:00",
+});
+
 const policyBody = [richText("MẪU — chờ văn bản đã duyệt."), richText("SAMPLE — awaiting approved text.")];
 
 add("home", null, "homePage", "Trang chủ", "Home", {
   fixedRoute: true,
-  localized: { brandTitle: ["Red River Entertainment", "Red River Entertainment"] },
+  media: ["sample-hero", "sample-about"],
+  shared: {
+    heroImage: image("sample-hero", "home:hero"),
+    aboutImage: image("sample-about", "home:about"),
+    stats: blockList("blockStat", [sampleFact("MẪU Sức chứa", "SAMPLE Capacity", "000")]),
+  },
+  localized: {
+    brandTitle: ["Red River Entertainment", "Red River Entertainment"],
+    brandSubtitle: ["MẪU — dòng phụ.", "SAMPLE — tagline."],
+    aboutText: richTexts("MẪU — đoạn giới thiệu ngắn.", "SAMPLE — short introduction."),
+  },
+  later: { pastItems: doc("sample-article", "sample-album") },
 });
-page("about", "home", "aboutPage", "Giới thiệu", "About", "about");
-page("spaces", "home", "spacesPage", "Không gian & Dịch vụ", "Spaces & Services", "spaces");
+page("about", "home", "aboutPage", "Giới thiệu", "About", "about", {
+  shared: { stats: blockList("blockStat", [sampleFact("MẪU Sự kiện mỗi năm", "SAMPLE Events a year", "000")]) },
+  localized: {
+    positioning: richTexts("MẪU — đoạn định vị.", "SAMPLE — positioning."),
+    capability: richTexts("MẪU — đoạn năng lực.", "SAMPLE — capabilities."),
+  },
+  later: { eventTypes: doc("event-type"), featuredItems: doc("sample-article", "sample-album") },
+});
+page("spaces", "home", "spacesPage", "Không gian & Dịch vụ", "Spaces & Services", "spaces", {
+  shared: {
+    services: blockList("blockServiceCard", [
+      { title: ["MẪU Âm thanh, ánh sáng", "SAMPLE Sound and lighting"], text: ["MẪU — mô tả.", "SAMPLE — text."] },
+      { title: ["MẪU Trang trí", "SAMPLE Decoration"], text: ["MẪU — mô tả.", "SAMPLE — text."] },
+    ]),
+  },
+  localized: { lead: ["MẪU — đoạn dẫn.", "SAMPLE — lead."] },
+});
+// Hội trường lớn có đủ mọi phần; các không gian khác chỉ có mô tả ngắn để thử trạng thái thiếu dữ liệu.
+function spaceContent(key) {
+  const summary = ["MẪU — mô tả ngắn.", "SAMPLE — short description."];
+  if (key !== "grand-hall") return { localized: { summary } };
+  const amenity = (number) => ({
+    title: [`MẪU Tiện ích ${number}`, `SAMPLE Highlight ${number}`],
+    text: ["MẪU — mô tả.", "SAMPLE — text."],
+  });
+  const photo = (number) => ({
+    image: image(`sample-space-${number}`, `hall:photo:${number}`),
+    caption: [`MẪU Ảnh ${number}`, `SAMPLE Photo ${number}`],
+  });
+  const question = (number) => ({
+    question: [`MẪU Câu hỏi ${number}?`, `SAMPLE Question ${number}?`],
+    answer: richTexts("MẪU — trả lời.", "SAMPLE — answer."),
+  });
+  const gallery = blockList("blockGalleryItem", [photo(1), photo(2)]);
+  const video = blockList("blockVideo", [
+    { title: ["MẪU Video", "SAMPLE Video"], youtubeUrl: "https://youtu.be/aqz-KE-bpKQ" },
+  ]);
+  for (const list of ["contentData", "expose"]) gallery[list].push(...video[list]);
+  gallery.layout["Umbraco.BlockList"].push(...video.layout["Umbraco.BlockList"]);
+  return {
+    media: ["sample-space-1", "sample-space-2"],
+    shared: {
+      ctaNeed: ["Thuê hội trường"],
+      specs: blockList("blockSpec", [
+        sampleFact("MẪU Sức chứa", "SAMPLE Capacity", "000"),
+        sampleFact("MẪU Diện tích", "SAMPLE Area", "000 m²"),
+      ]),
+      amenities: blockList("blockServiceCard", [amenity(1), amenity(2), amenity(3)]),
+      gallery,
+      faq: blockList("blockFaq", [question(1), question(2)]),
+    },
+    localized: { summary, description: richTexts("MẪU — mô tả công năng.", "SAMPLE — what the hall is for.") },
+    later: { eventTypes: doc("event-type") },
+  };
+}
 for (const [key, nameVi, nameEn] of [
   ["grand-hall", "Hội trường lớn", "Grand Hall"],
   ["vip-rooms", "Phòng VIP", "VIP Rooms"],
   ["bar", "Quầy bar", "Bar"],
   ["equipment", "Thiết bị & nhạc cụ", "Equipment & Instruments"],
 ])
-  page(key, "spaces", "spacePage", nameVi, nameEn, key, {
-    localized: { summary: ["MẪU — mô tả ngắn.", "SAMPLE — short description."] },
-  });
+  page(key, "spaces", "spacePage", nameVi, nameEn, key, spaceContent(key));
 page("events", "home", "eventListPage", "Sự kiện", "Events", "events");
 page("news", "home", "newsListPage", "Tin tức", "News", "news");
 page("gallery", "home", "galleryPage", "Thư viện ảnh", "Gallery", "gallery");
@@ -127,6 +226,19 @@ add("event-type", "data-event-types", "eventType", "MẪU Concert", "SAMPLE Conc
   localized: { displayName: ["Concert", "Concert"] },
 });
 
+add("sample-album", "gallery", "albumPage", "MẪU Album", "SAMPLE Album", {
+  slug: "sample-album",
+  media: ["sample-album-cover"],
+  shared: {
+    albumDate: "2026-03-15 00:00:00",
+    coverImage: image("sample-album-cover", "album:cover"),
+    gallery: blockList("blockGalleryItem", [
+      { image: image("sample-album-cover", "album:photo"), caption: ["MẪU Ảnh album", "SAMPLE Album photo"] },
+    ]),
+  },
+  localized: hero("MẪU Album", "SAMPLE Album"),
+});
+
 add("sample-event", "events", "eventPage", "MẪU Đêm nhạc", "SAMPLE Concert night", {
   slug: "sample-concert",
   poster: "sample-poster",
@@ -138,6 +250,7 @@ add("sample-event", "events", "eventPage", "MẪU Đêm nhạc", "SAMPLE Concert
     eventType: [{ type: "document", unique: nodeId("event-type") }],
     artists: [{ type: "document", unique: nodeId("artist") }],
     ticketMode: ["Không bán vé"],
+    featured: true,
   },
   localized: {
     ...hero("MẪU Đêm nhạc", "SAMPLE Concert night"),
@@ -174,6 +287,7 @@ addEvent("sample-event-external", "sample-external", "MẪU Vé ở đơn vị k
 addEvent("sample-event-past", "sample-past", "MẪU Sự kiện đã qua", "SAMPLE Past event", "2026-03-14", {
   ticketMode: ["Không bán vé"],
   noTicketDisplay: ["Vào cửa tự do"],
+  album: doc("sample-album"),
 });
 addEvent(
   "sample-event-bare",
@@ -202,9 +316,14 @@ add("siteSettings", null, "siteSettings", "Cấu hình website", "Website settin
 
 export const plan = (existingIds) => SEED_NODES.filter((node) => !existingIds.has(node.id));
 
+// Gồm cả trường "later": giá trị đầy đủ của node mẫu.
 export function valuesFor(node) {
+  return toValues(node, { ...node.shared, ...node.later });
+}
+
+function toValues(node, shared) {
   const value = (alias, culture, v) => ({ alias, culture, segment: null, value: v });
-  const values = Object.entries(node.shared).map(([alias, v]) => value(alias, null, v));
+  const values = Object.entries(shared).map(([alias, v]) => value(alias, null, v));
   for (const [alias, [inVi, inEn]] of Object.entries(node.localized))
     values.push(value(alias, vi, inVi), value(alias, en, inEn));
   if (node.slug) values.push(value("umbracoUrlName", vi, node.slug), value("umbracoUrlName", en, node.slug));
@@ -218,7 +337,7 @@ export function bodyFor(node) {
     parent: node.parentId ? { id: node.parentId } : null,
     documentType: { id: typeId(node.type) },
     template: pageTypes.has(node.type) ? { id: templateId(node.type) } : null,
-    values: valuesFor(node),
+    values: toValues(node, node.shared),
     variants: invariantTypes.has(node.type)
       ? [variant(null, node.nameVi)]
       : [variant(vi, node.nameVi), variant(en, node.nameEn)],
@@ -228,6 +347,17 @@ export function bodyFor(node) {
 // Điền template cho node tạo từ trước Phase 4; trả null khi đã có.
 export function withTemplate(document, id) {
   return document.template ? null : { ...document, template: { id } };
+}
+
+const isEmpty = (v) => v === undefined || v === null || v === "" || (Array.isArray(v) && v.length === 0);
+
+// Chỉ điền trường còn trống, không sửa giá trị đã có; null khi không thiếu gì.
+export function fillEmpty(document, node) {
+  const same = (a, b) => a.alias === b.alias && (a.culture ?? null) === (b.culture ?? null);
+  const missing = valuesFor(node).filter((v) => !document.values.some((x) => same(x, v) && !isEmpty(x.value)));
+  if (missing.length === 0) return null;
+  const kept = document.values.filter((x) => !missing.some((v) => same(x, v)));
+  return { ...document, values: [...kept, ...missing] };
 }
 
 // Loại media "Image" có sẵn của Umbraco.
@@ -263,23 +393,23 @@ async function publish(api, node) {
     throw new Error(`Không xuất bản được ${node.nameVi}: HTTP ${response.status} ${JSON.stringify(response.data)}`);
 }
 
-// Node đã có: chỉ điền template và poster còn trống, không sửa giá trị biên tập viên đã nhập.
+// Node đã có: chỉ điền template, ảnh và trường còn trống, không sửa giá trị biên tập viên đã nhập.
 export async function completeSeeded(api) {
   let changed = 0;
   for (const node of SEED_NODES.filter((item) => pageTypes.has(item.type))) {
     const current = await api.request("GET", `/document/${node.id}`);
     if (current.status !== 200) continue;
     let body = withTemplate(current.data, templateId(node.type));
-    const image = node.type === "articlePage" ? "coverImage" : "posterImage";
-    if (node.poster && !current.data.values.some((v) => v.alias === image && v.value?.length)) {
+    for (const name of node.media) await ensureImage(api, name);
+    body = fillEmpty(body ?? current.data, node) ?? body;
+    const slot = node.type === "articlePage" ? "coverImage" : "posterImage";
+    const filled = (body ?? current.data).values;
+    if (node.poster && !filled.some((v) => v.alias === slot && v.value?.length)) {
       const mediaKey = await ensureImage(api, node.poster);
       const value = [{ key: nodeId(`pick:${node.id}`), mediaKey }];
       body = {
         ...(body ?? current.data),
-        values: [
-          ...current.data.values.filter((v) => v.alias !== image),
-          { alias: image, culture: null, segment: null, value },
-        ],
+        values: [...filled.filter((v) => v.alias !== slot), { alias: slot, culture: null, segment: null, value }],
       };
     }
     if (!body) continue;
@@ -341,6 +471,7 @@ export async function seed(api) {
     if ((await api.request("GET", `/document/${node.id}`)).status === 200) existing.add(node.id);
   const missing = plan(existing);
   for (const node of missing) {
+    for (const name of node.media) await ensureImage(api, name);
     const response = await api.request("POST", "/document", bodyFor(node));
     if (response.status !== 201)
       throw new Error(`Không tạo được ${node.nameVi}: HTTP ${response.status} ${JSON.stringify(response.data)}`);
@@ -364,6 +495,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const api = await connect({ baseUrl, ...readAdminSecrets() });
   console.log(`seed-noi-dung: tạo ${await seed(api)} node, bỏ qua phần đã có.`);
   console.log(`seed-noi-dung: khóa Cấu hình website cho ${await lockSettings(api)} nhóm.`);
-  console.log(`seed-noi-dung: điền template, poster cho ${await completeSeeded(api)} node.`);
+  console.log(`seed-noi-dung: điền chỗ trống cho ${await completeSeeded(api)} node.`);
   if (args.includes("--publish")) console.log(`seed-noi-dung: xuất bản ${await publishSeeded(api)} node.`);
 }

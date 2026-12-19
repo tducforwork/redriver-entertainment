@@ -1,0 +1,10 @@
+@inherits UmbracoViewPage<IReadOnlyList<FactView>>
+<dl class="stats grid grid--4">
+    @foreach (FactView fact in Model)
+    {
+        <div class="stats__item">
+            <dt>@fact.Label</dt>
+            <dd>@fact.Value</dd>
+        </div>
+    }
+</dl>

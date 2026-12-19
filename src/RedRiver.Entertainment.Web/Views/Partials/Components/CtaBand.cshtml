@@ -1,0 +1,24 @@
+@inherits UmbracoViewPage<CtaView>
+<section class="cta-band" data-reveal>
+    @if (Model.Image is not null)
+    {
+        <figure class="media" style="--ratio: 2.4">
+            <img
+                src="@Model.Image.Url"
+                width="@Model.Image.Width"
+                height="@Model.Image.Height"
+                alt=""
+                loading="lazy" />
+        </figure>
+    }
+    <div class="wrap">
+        <h2>@Model.Title</h2>
+        @if (Model.Text is not null)
+        {
+            <p>@Model.Text</p>
+        }
+        <div class="actions">
+            <a class="btn" href="@Model.Url">@Model.ButtonLabel</a>
+        </div>
+    </div>
+</section>

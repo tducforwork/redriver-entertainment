@@ -1,13 +1,12 @@
 @inherits UmbracoViewPage<EventCardView>
 @{
-    bool english = System.Threading.Thread.CurrentThread.CurrentUICulture.Name.StartsWith(
-    "en", StringComparison.OrdinalIgnoreCase);
-    string culture = english ? "en-US" : "vi-VN";
+    string culture = Model.Culture;
+    bool english = culture.StartsWith("en", StringComparison.OrdinalIgnoreCase);
     string month = english
     ? Model.Start.ToString("MMM", System.Globalization.CultureInfo.InvariantCulture)
     : $"Th{Model.Start.Month:00}";
 }
-<a class="event-card" href="@Model.Url">
+<a class="event-card @(Model.Badge == TicketBadge.Past ? "event-card--past" : null)" href="@Model.Url">
     <div class="event-card__media">
         <span class="date-block">
             <span class="date-block__day">@Model.Start.Day.ToString("00")</span>
@@ -32,6 +31,12 @@
     <div class="event-card__body">
         <partial name="Partials/Components/TicketBadge" model="Model.Badge" />
         <h3 class="event-card__title">@Model.Title</h3>
-        <p class="event-card__meta">@EventDates.Full(Model.Start, culture) · @Model.Venue</p>
+        <p class="event-card__meta">
+            @EventDates.Full(Model.Start, culture)
+            @if (Model.Venue.Length > 0)
+            {
+                <span>· @Model.Venue</span>
+            }
+        </p>
     </div>
 </a>

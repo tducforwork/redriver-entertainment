@@ -115,4 +115,35 @@ public class EventRulesTests
 
         Assert.Equal(["a", "b", "c"], result.Select(e => e.Name));
     }
+
+    private sealed record Item(string Name, DateTimeOffset? Start, DateTimeOffset? End = null, bool Star = false);
+
+    private static string? Featured(DateTimeOffset now, params Item[] items) =>
+        EventRules.Featured(items, i => i.Star, i => i.Start, i => i.End, now)?.Name;
+
+    [Fact]
+    public void Featured_is_nearest_starred_event_not_yet_ended()
+    {
+        Item plain = new("plain", _start.AddDays(-1), _start.AddDays(5));
+        Item later = new("later", _start.AddDays(7), Star: true);
+        Item running = new("running", _start, _end, true);
+        Assert.Equal("running", Featured(_start.AddMinutes(1), plain, later, running));
+        Assert.Equal("later", Featured(_end, plain, later, running));
+        Assert.Null(Featured(_start, plain, new Item("no-date", null, Star: true)));
+    }
+
+    [Fact]
+    public void Held_lists_ended_events_newest_first()
+    {
+        Item[] all =
+        [
+            new("old", _start.AddDays(-30)),
+            new("recent", _start, _end),
+            new("future", _start.AddDays(30)),
+            new("no-date", null),
+        ];
+        Assert.Equal(["recent", "old"], EventRules.Held(all, i => i.Start, i => i.End, _end).Select(i => i.Name));
+        Assert.Equal(["old"], EventRules.Held(all, i => i.Start, i => i.End, _end.AddMinutes(-1)).Select(i => i.Name));
+        Assert.Single(EventRules.Held(all, i => i.Start, i => i.End, _end, take: 1));
+    }
 }

@@ -1,0 +1,18 @@
+@inherits UmbracoViewPage<IReadOnlyList<PartnerView>>
+<ul class="partner-grid">
+    @foreach (PartnerView partner in Model)
+    {
+        <li>
+            @if (partner.Url is not null)
+            {
+                <a href="@partner.Url" rel="noopener">
+                    <img src="@partner.Logo.Url" alt="@partner.Logo.Alt" loading="lazy" />
+                </a>
+            }
+            @if (partner.Url is null)
+            {
+                <img src="@partner.Logo.Url" alt="@partner.Logo.Alt" loading="lazy" />
+            }
+        </li>
+    }
+</ul>

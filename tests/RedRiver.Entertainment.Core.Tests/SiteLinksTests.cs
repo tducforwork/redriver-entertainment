@@ -45,4 +45,24 @@ public class SiteLinksTests
     [InlineData("a&need=hall")]
     public void Contact_link_drops_topic_that_is_not_a_slug(string? topic) =>
         Assert.Equal("/c/?need=ticket-support", ContactLinks.Build("/c/", "ticket-support", topic));
+
+    [Theory]
+    [InlineData("Thuê hội trường", "hall")]
+    [InlineData("Thuê phòng VIP", "vip")]
+    [InlineData("Tổ chức sự kiện trọn gói", "full-service")]
+    [InlineData("Hợp tác biểu diễn/nghệ sĩ", "artist")]
+    [InlineData("Đặt vé/hỗ trợ đơn", "ticket-support")]
+    [InlineData("Thông tin chung", "general")]
+    [InlineData(null, "general")]
+    [InlineData("lạ", "general")]
+    public void Need_code_follows_phase_1(string? choice, string code) =>
+        Assert.Equal(code, ContactLinks.NeedCode(choice));
+
+    [Fact]
+    public void Topic_takes_first_valid_slug()
+    {
+        Assert.Equal("grand-hall", ContactLinks.Topic(" grand-hall ", "bar"));
+        Assert.Equal("bar", ContactLinks.Topic("Hội trường", "bar"));
+        Assert.Null(ContactLinks.Topic(null, null));
+    }
 }
