@@ -22,7 +22,7 @@ $body = @{
 } | ConvertTo-Json
 try {
     $login = Invoke-WebRequest "$BaseUrl/umbraco/management/api/v1/security/back-office/login" -Method Post -Body $body -ContentType application/json -WebSession $session -SkipHttpErrorCheck -TimeoutSec 20
-    if ($login.StatusCode -ne 200 -or -not ($session.Cookies.GetAllCookies() | Where-Object Name -EQ 'UMB_UCONTEXT')) {
+    if ($login.StatusCode -ne 200 -or -not ($session.Cookies.GetAllCookies() | Where-Object Name -EQ 'RRENT_UCONTEXT')) {
         throw "Backoffice authentication failed (HTTP $($login.StatusCode))."
     }
 }

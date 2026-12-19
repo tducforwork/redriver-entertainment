@@ -50,7 +50,8 @@ cd C:\asp\redriver-entertainment
 | sqlcmd             | Tạo database; go-sqlcmd dùng được, script tự xử lý tên `(localdb)`                    |
 | .NET SDK 10.0.404  | Không cần tự cài: `setup.ps1` cài vào `%LOCALAPPDATA%\Microsoft\dotnet` nếu còn thiếu |
 
-Website tập đoàn (redriverco) chạy song song được: khác database, user secrets và cổng.
+Website tập đoàn (redriverco) chạy song song được: khác database, user secrets, cổng
+và tên cookie Backoffice (`RRENT_UCONTEXT`, hậu tố `-rrent`), nên đăng nhập hai bên cùng lúc không đá nhau.
 
 ## 3. Cài thư viện
 
