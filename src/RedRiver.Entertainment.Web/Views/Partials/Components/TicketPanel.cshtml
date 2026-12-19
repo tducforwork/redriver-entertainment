@@ -1,0 +1,42 @@
+@inherits UmbracoViewPage<TicketPanelView>
+@{
+    TicketBlock block = Model.State.Block;
+}
+<aside class="event-body__aside event-aside" id="dat-ve" aria-labelledby="ve-tieu-de">
+    <h2 id="ve-tieu-de">@Umbraco.GetDictionaryValue("Ticket.Heading")</h2>
+    <div class="ticket-block">
+        @if (block == TicketBlock.Ended)
+        {
+            <p class="ticket-block__note">@Umbraco.GetDictionaryValue("Ticket.Ended")</p>
+            @if (Model.EventListUrl is not null)
+            {
+                <div class="actions">
+                    <a class="btn btn--secondary" href="@Model.EventListUrl">
+                        @Umbraco.GetDictionaryValue("Button.AllEvents")
+                    </a>
+                </div>
+            }
+        }
+        @if (block == TicketBlock.FreeEntry)
+        {
+            <p class="ticket-block__note">@Umbraco.GetDictionaryValue("Ticket.FreeEntry")</p>
+        }
+        @if (block == TicketBlock.External)
+        {
+            <p class="ticket-block__note">@Umbraco.GetDictionaryValue("Ticket.PartnerNote")</p>
+            <div class="actions">
+                <a class="btn" href="@Model.State.TicketUrl" target="_blank" rel="noopener">
+                    @Umbraco.GetDictionaryValue("Button.BuyTickets")
+                    <span class="external-mark" aria-hidden="true">↗</span>
+                    <span class="visually-hidden">(@Umbraco.GetDictionaryValue("Ticket.NewTab"))</span>
+                </a>
+            </div>
+        }
+        @if (block == TicketBlock.Contact)
+        {
+            <div class="actions">
+                <a class="btn" href="@Model.ContactUrl">@Umbraco.GetDictionaryValue("Button.EnquireNow")</a>
+            </div>
+        }
+    </div>
+</aside>
