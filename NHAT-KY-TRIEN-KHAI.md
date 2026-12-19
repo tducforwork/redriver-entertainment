@@ -892,6 +892,14 @@ Người dùng chọn chạy Native (“Chạy Native đi”). Chép nền từ 
 - **Xem tại:** [hướng dẫn dựng local](docs/van-hanh/dung-local.md), [plan](docs/superpowers/plans/2026-12-19-phase-2-nen-tang.md).
 - **Tiếp theo:** đẩy nhánh để chạy CI; Phase 3 ở phiên riêng.
 
+### 19/12/2026 — Phase 2 — Review toàn nhánh và sửa lỗi
+
+- Một agent review (Opus): clone mới chạy `build.ps1` đạt; 1 lỗi Important, 8 lỗi Minor.
+- Đã sửa: cookie Backoffice trùng tên với redriverco trên `localhost`; nay là `RRENT_UCONTEXT` và hậu tố `-rrent`.
+  Test `scripts/appsettings.test.mjs` đỏ rồi xanh; đăng nhập và đổi token trả HTTP 200 với tên cookie mới.
+- Hoãn (Minor): secrets.json rỗng hoặc lồng nhau; thiếu thông báo rõ khi không đọc được named pipe hoặc thiếu
+  `-CreateAdmin`; hai luật chọn SDK; BOM trong sln/csproj; CI chạy hai lần khi có PR; URL tập đoàn trong dữ liệu test.
+
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
 ### Mẫu phiên làm việc
