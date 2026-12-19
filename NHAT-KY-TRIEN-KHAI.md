@@ -2,12 +2,12 @@
 
 ## 1. Tổng quan mới nhất
 
-- **Cập nhật:** 19/12/2026 08:41 (Asia/Bangkok, UTC+07:00). Người dùng duyệt Phase 1.
+- **Cập nhật:** 19/12/2026 (Asia/Bangkok, UTC+07:00). Viết spec và plan Phase 2.
 - **Phase đang thực hiện:** Không có. Phase 1 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
 - **Task đang làm:** Không có. P00-T04, P00-T05, P00-T06 bị chặn chờ công ty xác nhận và người dùng nêu đầu mối duyệt.
 - **Kết quả mới nhất:** [Bộ duyệt Phase 1](docs/phase-1/README.md): bộ mẫu 16 màn hình VI/EN, wireframe, hành trình, design system, đặc tả responsive; xem báo cáo kết thúc Phase 1 ở mục 4.
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
-- **Tiếp theo:** Quyết định cách đưa nhánh `phase-1` vào main (lịch sử nhánh còn ảnh cũ có tên người); sau đó Phase 2 ở phiên riêng. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
+- **Tiếp theo:** Người dùng xem [plan Phase 2](docs/superpowers/plans/2026-12-19-phase-2-nen-tang.md) và chọn cách chạy. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Hoàn thành website:** 9/74 task.
 
@@ -860,6 +860,16 @@ Người dùng đồng ý trong chat (“Đồng ý ghi đè”). Thay năm ản
 Người dùng duyệt Phase 1 trong chat (“Duyệt Phase 1”). P01-T04, P01-T05, P01-T06 và Phase 1 chuyển Hoàn thành theo đặc tả mục 4. Logo, ảnh, số liệu và nội dung chính thức vẫn chờ công ty, theo dõi ở Phase 0 và Phase 9.
 
 **Tiếp theo:** quyết định cách đưa nhánh `phase-1` vào main; Phase 2 chạy trong phiên riêng.
+
+### 19/12/2026 — Phase 2 — Thiết kế và kế hoạch
+
+- Người dùng duyệt thiết kế ngắn trong chat (“Duyệt, viết đi”). Viết
+  [spec](docs/superpowers/specs/2026-12-19-phase-2-nen-tang-design.md) và
+  [plan](docs/superpowers/plans/2026-12-19-phase-2-nen-tang.md) trên nhánh `phase-2`.
+- Kiểm tra: Prettier cho hai file, `check:tracking` đạt. Chưa viết mã, chưa bắt đầu task P02.
+- Phát hiện: SDK cài chung chỉ có .NET 11 (10.0.404 nằm trong thư mục người dùng); `sqlcmd` là go-sqlcmd.
+
+**Tiếp theo:** người dùng xem plan và chọn cách chạy; sau đó làm P02-T01.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
