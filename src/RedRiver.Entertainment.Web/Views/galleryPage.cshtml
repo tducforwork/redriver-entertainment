@@ -43,7 +43,9 @@
                                 <p class="event-card__meta">
                                     @if (album.Date != default)
                                     {
-                                        <span>@album.Date.ToString("dd'/'MM'/'yyyy", System.Globalization.CultureInfo.InvariantCulture)</span>
+                                        <span>
+                                            @ViewDates.Short(album.Date)
+                                        </span>
                                     }
                                     @if (album.EventName is not null)
                                     {

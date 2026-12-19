@@ -5,7 +5,8 @@
     Layout = "layout.cshtml";
     SiteContext site = SiteFactory.Create(Model);
     ArticlePageView view = ArticlePageView.Create(Model, site);
-    string date = view.Date.ToString("dd'/'MM'/'yyyy", System.Globalization.CultureInfo.InvariantCulture);
+    string date = ViewDates.Short(view.Date);
+    string isoDate = view.Date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
 }
 <article class="section article-page">
     <div class="wrap article">
@@ -18,9 +19,7 @@
                 }
                 @if (view.Date != default)
                 {
-                    <time datetime="@view.Date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)">
-                        @date
-                    </time>
+                    <time datetime="@isoDate">@date</time>
                 }
             </p>
             <h1>@view.Title</h1>

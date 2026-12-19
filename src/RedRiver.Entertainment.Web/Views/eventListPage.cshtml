@@ -13,6 +13,9 @@
     DateTimeOffset.UtcNow,
     Umbraco.GetDictionaryValue("Pager.Label") ?? string.Empty);
     bool noneUpcoming = !view.Query.Past && view.Query.Type is null;
+    string? upcomingCurrent = view.Query.Past ? null : "page";
+    string? pastCurrent = view.Query.Past ? "page" : null;
+    string? allTypesCurrent = view.Query.Type is null ? "true" : null;
 }
 <partial name="Partials/Components/PageBanner" model="banner" />
 <section class="section events-page">
@@ -24,72 +27,74 @@
         <nav class="event-tabs" aria-label="@Umbraco.GetDictionaryValue("Event.Filter")">
             <ul class="event-tabs__list">
                 <li>
-                    <a href="@view.UpcomingUrl" aria-current="@(view.Query.Past ? null : "page")">
+                    <a href="@view.UpcomingUrl" aria-current="@upcomingCurrent">
                         @Umbraco.GetDictionaryValue("Event.Upcoming")
                     </a>
                 </li>
                 <li>
-                    <a href="@view.PastUrl" aria-current="@(view.Query.Past ? "page" : null)">
-                        @Umbraco.GetDictionaryValue("Event.Past")
-                    </a>
+                    <a href="@view.PastUrl" aria-current="@pastCurrent">@Umbraco.GetDictionaryValue("Event.Past")</a>
                 </li>
             </ul>
             @if (view.AllTypesUrl is not null)
             {
                 <ul class="event-tabs__types">
                     <li>
-                        <a href="@view.AllTypesUrl" aria-current="@(view.Query.Type is null ? "true" : null)">
+                        <a href="@view.AllTypesUrl" aria-current="@allTypesCurrent">
                             @Umbraco.GetDictionaryValue("Event.All")
                         </a>
                     </li>
-                    @foreach (FilterLink type in view.Types)
+                    @foreach (FilterLink filter in view.Types)
                     {
-                        <li><a href="@type.Url" aria-current="@(type.IsCurrent ? "true" : null)">@type.Label</a></li>
-                                }
-                    </ul>
+                        <li>
+                            <a href="@filter.Url" aria-current="@filter.AriaCurrent">@filter.Label</a>
+                        </li>
                     }
-                </nav>
-                @if (view.Cards.Count > 0)
+                </ul>
+            }
+        </nav>
+        @if (view.Cards.Count > 0)
+        {
+            <ul class="event-grid">
+                @foreach (EventCardView card in view.Cards)
                 {
-                    <ul class="event-grid">
-                        @foreach (EventCardView card in view.Cards)
-                        {
-                            <li>
-                                <partial name="Partials/Components/EventCard" model="card" />
-                            </li>
-                        }
-                    </ul>
+                    <li>
+                        <partial name="Partials/Components/EventCard" model="card" />
+                    </li>
                 }
-                @if (view.Cards.Count == 0)
+            </ul>
+        }
+        @if (view.Cards.Count == 0)
+        {
+            <div class="empty-state">
+                @if (noneUpcoming)
                 {
-                    <div class="empty-state">
-                        @if (noneUpcoming)
+                    <h2>@(view.EmptyMessage ?? Umbraco.GetDictionaryValue("Event.NoneUpcoming"))</h2>
+                    <div class="actions">
+                        <a class="btn btn--secondary" href="@view.PastUrl">
+                            @Umbraco.GetDictionaryValue("Button.AllPastEvents")
+                        </a>
+                        @if (view.ContactUrl is not null)
                         {
-                            <h2>@(view.EmptyMessage ?? Umbraco.GetDictionaryValue("Event.NoneUpcoming"))</h2>
-                            <div class="actions">
-                                <a class="btn btn--secondary" href="@view.PastUrl">
-                                    @Umbraco.GetDictionaryValue("Button.AllPastEvents")
-                                </a>
-                                @if (view.ContactUrl is not null)
-                                {
-                                    <a class="btn" href="@view.ContactUrl">@Umbraco.GetDictionaryValue("Button.EnquireNow")</a>
-                                }
-                            </div>
-                        }
-                        @if (!noneUpcoming)
-                        {
-                            <h2>@Umbraco.GetDictionaryValue("Event.NoneMatch")</h2>
-                            <div class="actions">
-                                <a class="btn btn--secondary" href="@Model.Url()">
-                                    @Umbraco.GetDictionaryValue("Button.ClearFilters")
-                                </a>
-                            </div>
+                            <a class="btn" href="@view.ContactUrl">
+                                @Umbraco.GetDictionaryValue("Button.EnquireNow")
+                            </a>
                         }
                     </div>
                 }
-                @if (view.Pager is not null)
+                @if (!noneUpcoming)
                 {
-                    <partial name="Partials/Components/Pager" model="view.Pager" />
+                    <h2>@Umbraco.GetDictionaryValue("Event.NoneMatch")</h2>
+                    <div class="actions">
+                        <a class="btn btn--secondary" href="@Model.Url()">
+                            @Umbraco.GetDictionaryValue("Button.ClearFilters")
+                        </a>
+                    </div>
                 }
             </div>
-        </section>
+        }
+        @if (view.Pager is not null)
+        {
+            <partial name="Partials/Components/Pager" model="view.Pager" />
+        }
+    </div>
+</section>

@@ -5,7 +5,10 @@ using Umbraco.Extensions;
 
 namespace RedRiver.Entertainment.Web.Site;
 
-public sealed record FilterLink(string Label, string Url, bool IsCurrent);
+public sealed record FilterLink(string Label, string Url, bool IsCurrent)
+{
+    public string? AriaCurrent => IsCurrent ? "true" : null;
+}
 
 /// <summary>Dữ liệu danh sách Sự kiện theo tham số trên URL (thiết kế Phase 6 mục 4).</summary>
 public sealed record EventListPageView(

@@ -13,7 +13,9 @@
         <div class="album-head">
             @if (view.Date != default)
             {
-                <p class="meta">@view.Date.ToString("dd'/'MM'/'yyyy", System.Globalization.CultureInfo.InvariantCulture)</p>
+                <p class="meta">
+                    @ViewDates.Short(view.Date)
+                </p>
             }
             @if (view.Event is not null)
             {
