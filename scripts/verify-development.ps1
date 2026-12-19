@@ -105,5 +105,11 @@ else {
         }
         Assert-Page ($spaces -match 'id="dich-vu-di-kem"' -and $spaces -match 'class="cta-band"') "$language tong quan thieu dich vu hoac lien he."
     }
+    foreach ($language in 'vi', 'en') {
+        $about = (Get-Page "/$language/about/").Content
+        foreach ($id in 'loai-su-kien', 'nang-luc', 'tieu-bieu') { Assert-Page ($about -match "id=`"$id`"") "$language gioi thieu thieu $id." }
+        Assert-Page ($about -match 'sample-article') "$language gioi thieu thieu su kien tieu bieu."
+        Assert-Page ([regex]::Matches($about, '<h1[ >]').Count -eq 1 -and $about -notmatch 'id="doi-tac"') "$language gioi thieu sai h1 hoac hien doi tac."
+    }
     Write-Host 'PASS: trang cong khai co layout, mot h1, bo chon ngon ngu.'
 }

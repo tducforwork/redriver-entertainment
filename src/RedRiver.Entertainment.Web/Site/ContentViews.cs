@@ -11,6 +11,13 @@ namespace RedRiver.Entertainment.Web.Site;
 /// <summary>Dựng phần dùng chung của các trang từ nội dung đã xuất bản (thiết kế Phase 5 mục 3).</summary>
 public static class ContentViews
 {
+    /// <summary>Đường dẫn trang mục của Trang chủ; null khi chưa truy cập được.</summary>
+    public static string? SectionUrl<T>(SiteContext site)
+        where T : class, IPublishedContent =>
+        Section<T>(site) is { } page && SiteContextFactory.IsRoutable(page, site.Culture)
+            ? page.Url(site.Culture)
+            : null;
+
     public static IReadOnlyList<EventPage> Events(SiteContext site) =>
         Routable<EventPage>(Section<EventListPage>(site), site.Culture);
 
