@@ -1017,6 +1017,8 @@ Người dùng yêu cầu làm Phase 4 trong phiên này và duyệt đóng Phas
 
 Người dùng chọn cách A (“Đồng ý cách A”). Viết
 [spec](docs/superpowers/specs/2026-12-19-phase-4-giao-dien-chung-design.md), chờ duyệt.
+Người dùng duyệt (“Duyệt, viết plan”); viết
+[plan](docs/superpowers/plans/2026-12-19-phase-4-giao-dien-chung.md) 8 task, chờ chọn cách chạy.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 

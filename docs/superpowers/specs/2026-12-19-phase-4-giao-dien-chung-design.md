@@ -1,6 +1,6 @@
 # Thiết kế Phase 4 — Giao diện chung và trang mẫu Sự kiện
 
-**Ngày:** 19/12/2026. **Trạng thái:** chờ người dùng duyệt. **Task:** P04-T01 đến P04-T06.
+**Ngày:** 19/12/2026. **Trạng thái:** người dùng duyệt 19/12/2026. **Task:** P04-T01 đến P04-T06.
 **Căn cứ:** [kế hoạch website](../../../KE-HOACH-WEBSITE-RED-RIVER-ENTERTAINMENT.md) mục 2 và 3.4,
 [kế hoạch Phase 4](../../../KE-HOACH-TRIEN-KHAI.md#phase-4), [bộ mẫu Phase 1](../../phase-1/README.md),
 [thiết kế Phase 3](2026-12-19-phase-3-mo-hinh-noi-dung-design.md), website redriverco (commit `d8fdd6e`).
@@ -77,7 +77,7 @@ dùng đủ được xem ở một trang thử `/_thanh-phan` dữ liệu mẫu,
 | Liên kết ngoài       | Đang mở bán tại đơn vị phân phối | Nút mua vé mở tab mới, ghi chú bán bởi đơn vị khác               |
 
 - Đếm ngược chỉ hiện khi bật trong CMS và chưa tới giờ bắt đầu; tới giờ thì tự ẩn trên trang đang mở.
-- Nút Liên hệ mở trang Liên hệ kèm `need` và `topic` là tên sự kiện; Phase 7 đọc hai tham số này.
+- Nút Liên hệ mở trang Liên hệ kèm `need` (`ticket-support`) và `topic` là đường dẫn của sự kiện, theo quy ước Phase 1; Phase 7 đọc hai tham số này.
 - Liên kết nhập tay (vé ngoài, video, bản đồ, mạng xã hội) chỉ xuất ra khi là `http(s)`.
 
 ## 7. Kiểm tra (P04-T05, T06)
