@@ -34,8 +34,9 @@ public sealed class SiteContextFactory(IPublishedContentQuery content, IVariatio
         };
     }
 
+    // Trang mục cha bị gỡ xuất bản thì trang con vẫn “published” nhưng không còn đường dẫn (URL là “#”).
     public static bool IsRoutable(IPublishedContent page, string culture) =>
-        page.TemplateId > 0 && page.IsPublished(culture);
+        page.TemplateId > 0 && page.IsPublished(culture) && page.Url(culture) != "#";
 
     private static NavLink? ToLink(IPublishedContent? page, IPublishedContent current, string culture) =>
         page is null || !IsRoutable(page, culture)
