@@ -1,6 +1,6 @@
 # Thiết kế Phase 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ
 
-**Ngày:** 19/12/2026. **Trạng thái:** chờ người dùng duyệt bản viết (thiết kế tóm tắt đã duyệt trong chat). **Task:**
+**Ngày:** 19/12/2026. **Trạng thái:** người dùng duyệt 19/12/2026. **Task:**
 P05-T01 đến P05-T05.
 **Căn cứ:** [kế hoạch website](../../../KE-HOACH-WEBSITE-RED-RIVER-ENTERTAINMENT.md) mục 3.1–3.3,
 [kế hoạch Phase 5](../../../KE-HOACH-TRIEN-KHAI.md#phase-5), [bộ mẫu Phase 1](../../phase-1/README.md),
