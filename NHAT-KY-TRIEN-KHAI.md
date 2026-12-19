@@ -2,12 +2,12 @@
 
 ## 1. Tổng quan mới nhất
 
-- **Cập nhật:** 19/12/2026 (Asia/Bangkok, UTC+07:00). Hoàn thành Phase 4, chờ duyệt.
-- **Phase đang thực hiện:** Không có; Phase 4 vừa xong, chờ người dùng duyệt. Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
+- **Cập nhật:** 19/12/2026 (Asia/Bangkok, UTC+07:00). Người dùng duyệt Phase 4.
+- **Phase đang thực hiện:** Không có; Phase 4 đã được duyệt. Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
 - **Task đang làm:** Chưa có.
 - **Kết quả mới nhất:** Giao diện chung hai ngôn ngữ và trang Chi tiết sự kiện từ CMS; xem [biên bản](docs/phase-4/bien-ban-kiem-tra.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
-- **Tiếp theo:** người dùng duyệt Phase 4. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
+- **Tiếp theo:** gộp pull request Phase 4, rồi Phase 5 hoặc 6 ở phiên riêng. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Hoàn thành website:** 28/74 task.
 
@@ -19,7 +19,7 @@
 | 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành   |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt | Logo, ảnh, nội dung thật chờ công ty        |
 | 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Hoàn thành   |             7/7 | Solution, script, format, build, CI, hướng dẫn local        | Không có                                    |
 | 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Hoàn thành   |             6/6 | Cấu trúc CMS, ngôn ngữ, quyền, uSync                        | Không có                                    |
-| 4 — Giao diện chung và trang mẫu Sự kiện         | Hoàn thành   |             6/6 | Giao diện chung, trang Chi tiết sự kiện                     | Chờ người dùng duyệt                        |
+| 4 — Giao diện chung và trang mẫu Sự kiện         | Hoàn thành   |             6/6 | Giao diện chung, trang Chi tiết sự kiện                     | Không có                                    |
 | 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Chưa bắt đầu |             0/5 | Chưa có                                                     | Chưa thực hiện                              |
 | 6 — Sự kiện, Tin tức và Thư viện ảnh             | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
 | 7 — Liên hệ và form tư vấn                       | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
@@ -1052,6 +1052,10 @@ mới có banner.
 Development.  
 **Nội dung cần người dùng xem:** [biên bản và ảnh](docs/phase-4/bien-ban-kiem-tra.md), http://localhost:5180/vi/events/sample-website/.  
 **Bước tiếp theo:** người dùng duyệt Phase 4; sau đó Phase 5 hoặc 6 ở phiên riêng.
+
+### 19/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 4 — Được duyệt
+
+Người dùng duyệt Phase 4 và yêu cầu tạo pull request (“Duyệt, tạo PR”).
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
