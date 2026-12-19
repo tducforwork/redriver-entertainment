@@ -2,14 +2,14 @@
 
 ## 1. Tổng quan mới nhất
 
-- **Cập nhật:** 19/12/2026 (Asia/Bangkok, UTC+07:00). Xong mã và tài liệu Phase 3, chờ CI.
-- **Phase đang thực hiện:** Phase 3 (5/6, chờ CI). Phase 1, 2 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
-- **Task đang làm:** P03-T06 (chờ CI).
+- **Cập nhật:** 19/12/2026 (Asia/Bangkok, UTC+07:00). Phase 3 hoàn thành, người dùng đã duyệt.
+- **Phase đang thực hiện:** Chưa có. Phase 1, 2, 3 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
+- **Task đang làm:** Chưa có.
 - **Kết quả mới nhất:** Cấu trúc CMS hai ngôn ngữ, bốn nhóm quyền, database trống dựng lại được; xem [biên bản](docs/phase-3/bien-ban-kiem-tra.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
-- **Tiếp theo:** người dùng duyệt Phase 3 và đồng ý đẩy nhánh `phase-3` để chạy CI; Phase 4 ở phiên riêng. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
+- **Tiếp theo:** gộp pull request 1 vào `main`, bắt đầu Phase 4. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
-- **Hoàn thành website:** 21/74 task.
+- **Hoàn thành website:** 22/74 task.
 
 ### Bảng tổng hợp
 
@@ -18,7 +18,7 @@
 | 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Bị chặn      |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ  | T04, T05 chờ công ty; T06 chờ đầu mối duyệt |
 | 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành   |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt | Logo, ảnh, nội dung thật chờ công ty        |
 | 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Hoàn thành   |             7/7 | Solution, script, format, build, CI, hướng dẫn local        | Không có                                    |
-| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Đang làm     |             5/6 | Cấu trúc CMS, ngôn ngữ, quyền, uSync                        | T06 chờ CI                                  |
+| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Hoàn thành   |             6/6 | Cấu trúc CMS, ngôn ngữ, quyền, uSync                        | Không có                                    |
 | 4 — Giao diện chung và trang mẫu Sự kiện         | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
 | 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Chưa bắt đầu |             0/5 | Chưa có                                                     | Chưa thực hiện                              |
 | 6 — Sự kiện, Tin tức và Thư viện ảnh             | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
@@ -230,9 +230,9 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 
 ### Phase 3 — Mô hình nội dung, ngôn ngữ và quản trị
 
-**Trạng thái:** Đang làm.  
+**Trạng thái:** Hoàn thành.  
 **Bắt đầu:** 19/12/2026 (Asia/Bangkok, UTC+07:00).  
-**Kết thúc:** Chưa có.  
+**Kết thúc:** 19/12/2026 (Asia/Bangkok, UTC+07:00).  
 **Mục tiêu:** Cấu trúc CMS chính thức, có phiên bản trong uSync, phân quyền rõ.  
 **Phụ thuộc:** Phase 2; cấu trúc đã chốt ở Phase 1.  
 **Tiêu chí:** [Xem kế hoạch Phase 3](KE-HOACH-TRIEN-KHAI.md#phase-3).
@@ -267,12 +267,12 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
   - Kết quả: Bốn nhóm quyền; khóa Cấu hình website; thông báo cho người duyệt.
   - Bằng chứng: [Ma trận quyền](docs/phase-3/ma-tran-quyen.md).
   - Tồn đọng: Kiểm quyền với dữ liệu tư vấn, đơn vé ở Phase 7, 8.
-- [ ] **P03-T06 — Đồng bộ schema và kiểm tra**
+- [x] **P03-T06 — Đồng bộ schema và kiểm tra**
   - Công việc: uSync theo môi trường; dựng lại trên database trống; kiểm tra quyền và dữ liệu.
-  - Trạng thái: Đang làm.
+  - Trạng thái: Hoàn thành.
   - Kết quả: uSync; database trống dựng lại đủ; nhập lại 0 thay đổi.
-  - Bằng chứng: [Biên bản](docs/phase-3/bien-ban-kiem-tra.md) mục 1, 1b, 7.
-  - Tồn đọng: Chờ lượt CI (cần đồng ý đẩy nhánh).
+  - Bằng chứng: [Biên bản](docs/phase-3/bien-ban-kiem-tra.md) mục 1, 1b, 7; [CI trên pull request 1](https://github.com/tducforwork/redriver-entertainment/pull/1) đạt.
+  - Tồn đọng: Không.
 
 <a id="phase-4"></a>
 
@@ -971,6 +971,44 @@ trọng, đã sửa:
 - Chỉ hiển thị đối tác đã xuất bản và có “được phép công bố” ở bản đã xuất bản.
 - Kiểm tra, mã hóa các liên kết chưa được kiểm định dạng: video, đối tác, bản đồ, mạng xã hội, chuyển hướng.
 - Ghi vào hướng dẫn biên tập: lịch xuất bản bị chặn thì Umbraco chỉ ghi log, không báo cho ai.
+
+### 19/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 3 — Đóng phase
+
+Người dùng duyệt trong chat (“Duyệt, làm đi”) và đồng ý gộp vào `main`. CI đạt trên commit `3d87f43` (cả lượt push và
+pull request). P03-T06 và Phase 3 Hoàn thành.
+
+- **Chưa kiểm tra:** Backoffice bằng mắt; xem trước bản nháp (kiểm ở P04-T05); Staging/Production.
+
+#### Báo cáo kết thúc Phase 3 — Mô hình nội dung, ngôn ngữ và quản trị
+
+- Thời gian bắt đầu: 19/12/2026 (Asia/Bangkok, UTC+07:00).
+- Thời gian kết thúc: 19/12/2026 (Asia/Bangkok, UTC+07:00).
+- Trạng thái: Hoàn thành.
+
+**Công việc đã hoàn thành:** P03-T01, T02, T03, T04, T05, T06.
+
+**Kết quả đạt được:** cấu trúc CMS hai ngôn ngữ trong uSync, bốn nhóm quyền, luật chặn xuất bản và bảo vệ dữ liệu dùng
+chung, cây trang mẫu, [quy trình schema](docs/van-hanh/quy-trinh-schema.md). Website chưa có template.
+
+| Nội dung kiểm tra   | Cách kiểm tra           | Kết quả       | Bằng chứng                                                                     |
+| ------------------- | ----------------------- | ------------- | ------------------------------------------------------------------------------ |
+| Database trống      | Khởi động và nhập uSync | Đạt           | [Biên bản](docs/phase-3/bien-ban-kiem-tra.md) mục 1, 1b                        |
+| Quyền theo vai trò  | Management API          | Đạt           | [Ma trận quyền](docs/phase-3/ma-tran-quyen.md)                                 |
+| Build, check, test  | `build.ps1`, CI         | Đạt           | [Pull request 1](https://github.com/tducforwork/redriver-entertainment/pull/1) |
+| Backoffice bằng mắt | Xem giao diện           | Chưa kiểm tra | Mọi thao tác qua Management API                                                |
+| Xem trước bản nháp  | Mở trang nháp           | Chưa kiểm tra | Chưa có template; kiểm ở P04-T05                                               |
+| Staging, Production | Chạy thử                | Chưa kiểm tra | Phase 11                                                                       |
+
+**Đối chiếu tiêu chí hoàn thành:** database trống dựng lại đủ cấu trúc từ uSync: đạt. Biên tập viên không xuất bản được:
+đạt. Biên tập viên không thấy dữ liệu tư vấn, đơn vé: chưa có dữ liệu này, kiểm lại ở Phase 7, 8.
+
+| Task chưa hoàn thành | Phần thiếu | Lý do    | Xử lý tiếp |
+| -------------------- | ---------- | -------- | ---------- |
+| Không có             | Không có   | Không có | Không có   |
+
+**Thay đổi so với kế hoạch:** câu hỏi thường gặp thành khối trong trang; nhóm “Tiếp nhận tư vấn” tạo ở Phase 7.  
+**Nội dung cần người dùng xem:** [biên bản kiểm tra](docs/phase-3/bien-ban-kiem-tra.md).  
+**Bước tiếp theo:** gộp `phase-3` vào `main`; Phase 4.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 

@@ -15,7 +15,7 @@ mục 7.
 | 5   | URL node dữ liệu trả 404; không tạo được sai loại con                       | Đạt           | Sự kiện dưới Tin tức: HTTP 400                                                                                      |
 | 6   | Người duyệt nhận email khi biên tập viên lưu                                | Đạt           | Email ghi ra thư mục thử, chưa qua SMTP                                                                             |
 | 7   | `build.ps1` đạt                                                             | Đạt           | Kết quả cuối ghi ở nhật ký                                                                                          |
-| 7b  | CI trên GitHub                                                              | Chưa kiểm tra | Chờ người dùng đồng ý đẩy nhánh                                                                                     |
+| 7b  | CI trên GitHub                                                              | Đạt           | Lượt push và pull request 1 đạt trên commit `3d87f43`, 19/12/2026                                                   |
 | 8   | Sau rà soát: một Trang chủ, một Cấu hình; biên tập viên không bỏ được media | Đạt           | [Ma trận quyền](ma-tran-quyen.md) mục 2b                                                                            |
 | 9   | Sắp xếp và xuất bản kèm trang con không đưa bản nháp sai ra ngoài           | Đạt           | Bản đã xuất bản giữ nguyên giờ kết thúc                                                                             |
 
