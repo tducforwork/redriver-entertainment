@@ -51,5 +51,13 @@ else {
     Assert-Page ($about -match 'href="/en/about/"[^>]*lang="en"') 'Bo chon EN khong tro dung trang.'
     Assert-Page ($about -notmatch 'href="tel:') 'Hotline trong ma van co lien ket goi.'
     Assert-Page ($about -notmatch 'Ch(ờ|&#x1EDD;) x(á|&#xE1;)c nh') 'Con nhan cho xac nhan.'
+    foreach ($case in @(@('vi', '/vi/khong-co/'), @('en', '/en/khong-co/'))) {
+        $missing = Get-Page $case[1]
+        $language = $case[0]
+        Assert-Page ($missing.StatusCode -eq 404) "$($case[1]) khong tra 404."
+        Assert-Page ($missing.Content -match "<html lang=`"$language`"") "Trang 404 $language sai ngon ngu."
+        Assert-Page ($missing.Content -match 'class="bar"' -and $missing.Content -match '>404</p>') "Trang 404 $language thieu header hoac noi dung."
+        Assert-Page ($missing.Content -match "class=`"btn`" href=`"/$language/`"") "Trang 404 $language thieu nut ve trang chu."
+    }
     Write-Host 'PASS: trang cong khai co layout, mot h1, bo chon ngon ngu.'
 }

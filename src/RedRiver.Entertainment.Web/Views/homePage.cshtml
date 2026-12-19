@@ -2,7 +2,15 @@
 @inject SiteContextFactory SiteFactory
 @{
     Layout = "layout.cshtml";
-    BannerView banner = BannerView.For(Model, SiteFactory.Create(Model));
+    SiteContext site = SiteFactory.Create(Model);
+    bool notFound = Context.Items.ContainsKey(NotFoundContentFinder.Flag);
 }
-@* Nội dung trang dựng ở Phase 5–7; hiện chỉ có banner để menu dùng được. *@
-<partial name="Partials/Components/PageBanner" model="banner" />
+@* Nội dung Trang chủ dựng ở Phase 5. Trang 404 cũng đi qua view này (NotFoundContentFinder). *@
+@if (notFound)
+{
+    <partial name="Partials/Layout/NotFound" model="site" />
+}
+@if (!notFound)
+{
+    <partial name="Partials/Components/PageBanner" model="BannerView.For(Model, site)" />
+}
