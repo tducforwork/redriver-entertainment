@@ -69,3 +69,11 @@ test("video mở đầu không tải được thì gỡ, còn lại ảnh chờ"
     delete globalThis.window;
   }
 });
+
+test("swipeStep: vuốt trái sang ảnh sau, vuốt phải về ảnh trước, vuốt ngắn hoặc dọc thì bỏ qua", async () => {
+  const { swipeStep } = await load("swipe");
+  assert.equal(swipeStep(-60, 5), 1);
+  assert.equal(swipeStep(60, 5), -1);
+  assert.equal(swipeStep(30, 0), 0);
+  assert.equal(swipeStep(50, 80), 0);
+});

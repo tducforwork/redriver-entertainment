@@ -1,4 +1,6 @@
 // Thư viện ảnh: không có script thì mỗi ô là liên kết tới ảnh lớn; có script thì mở trong dialog gốc.
+import { swipeStep } from "./swipe";
+
 export function initGalleries(): void {
   for (const gallery of document.querySelectorAll<HTMLElement>("[data-gallery]")) {
     const items = [...gallery.querySelectorAll<HTMLAnchorElement>("a[data-lightbox]")];
@@ -56,6 +58,16 @@ function setUp(gallery: HTMLElement, items: HTMLAnchorElement[]): void {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
     show(index + (event.key === "ArrowLeft" ? -1 : 1));
+  });
+  let start: { x: number; y: number } | null = null;
+  image.addEventListener("pointerdown", (event) => {
+    start = event.pointerType === "touch" ? { x: event.clientX, y: event.clientY } : null;
+  });
+  image.addEventListener("pointerup", (event) => {
+    if (!start || items.length < 2) return;
+    const step = swipeStep(event.clientX - start.x, event.clientY - start.y);
+    start = null;
+    if (step) show(index + step);
   });
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
