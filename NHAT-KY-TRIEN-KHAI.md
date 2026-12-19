@@ -1108,6 +1108,12 @@ http://localhost:5180/vi/spaces/.
 
 Người dùng duyệt Phase 5 và yêu cầu tạo pull request (“Duyệt, tạo PR”). Phase vẫn chờ nội dung thật.
 
+### 19/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 6 — Bắt đầu
+
+Người dùng yêu cầu làm Phase 6. Tạo nhánh `phase-6` từ `phase-5` (pull request 3 đã đạt kiểm tra, chưa gộp). Người dùng
+duyệt thiết kế tóm tắt (“Duyệt, viết spec”); viết
+[spec](docs/superpowers/specs/2026-12-19-phase-6-noi-dung-dong-design.md), chờ duyệt. Chưa bắt đầu task P06.
+
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
 ### Mẫu phiên làm việc
