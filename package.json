@@ -7,6 +7,7 @@
   "scripts": {
     "format:web": "prettier --write .",
     "format:web:check": "prettier --check .",
+    "check:usync": "node scripts/check-usync.mjs",
     "check:tracking": "node scripts/check-tracking.mjs",
     "check:phase-0": "node scripts/check-phase-0.mjs",
     "test:phase-0": "node --test scripts/check-phase-0.test.mjs",
@@ -22,7 +23,7 @@
     "build:assets": "node scripts/build-assets.mjs",
     "build:assets:prod": "node scripts/build-assets.mjs --minify",
     "check:ts": "tsc -p src/RedRiver.Entertainment.Web/Frontend/tsconfig.json",
-    "check": "npm run format:check && npm run lint:razor && npm run test:scripts && npm run check:tracking && npm run check:phase-0 && npm run check:design && npm run check:ts && npm run check:ts:prototype"
+    "check": "npm run format:check && npm run lint:razor && npm run test:scripts && npm run check:usync && npm run check:tracking && npm run check:phase-0 && npm run check:design && npm run check:ts && npm run check:ts:prototype"
   },
   "devDependencies": {
     "@prettier/plugin-xml": "3.4.2",

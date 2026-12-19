@@ -85,6 +85,8 @@ try {
 
     Invoke-Step "Kiem tra TypeScript bo mau" { npm run check:ts:prototype }
 
+    Invoke-Step "Kiem tra cau truc uSync" { npm run check:usync }
+
     # Phai co truoc dotnet build de vao static web assets va ban publish.
     Invoke-Step "Build CSS/TS (minify)" { npm run build:assets:prod }
 
