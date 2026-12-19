@@ -1,0 +1,75 @@
+/* Tab Sắp diễn ra / Đã tổ chức và bộ lọc loại sự kiện. Tab là liên kết có URL riêng (?tab=, ?type=), như bộ lọc tin redriverco. */
+.event-tabs {
+  display: grid;
+  gap: var(--rr-space-4);
+  margin-block: 0 var(--rr-space-6);
+  padding-bottom: var(--rr-space-4);
+  border-bottom: var(--rr-rule) solid var(--line);
+}
+
+.event-tabs__list,
+.event-tabs__types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--rr-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event-tabs__list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--rr-touch);
+  border-bottom: var(--rr-accent-rule) solid transparent;
+  color: var(--text);
+  font-family: var(--rr-font-display);
+  font-size: var(--rr-size-h3);
+  font-weight: var(--rr-weight-display);
+  text-decoration: none;
+}
+
+.event-tabs__list a:hover {
+  border-bottom-color: var(--line);
+}
+
+.event-tabs__list a[aria-current="page"] {
+  border-bottom-color: var(--rr-brand-red);
+}
+
+.event-tabs__types {
+  gap: var(--rr-space-2);
+}
+
+.event-tabs__types a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--rr-touch);
+  padding-inline: var(--rr-space-4);
+  border: var(--rr-rule) solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.event-tabs__types a:hover {
+  border-color: var(--text);
+}
+
+.event-tabs__types a[aria-current="true"] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--surface);
+}
+
+.empty-state {
+  display: grid;
+  gap: var(--rr-space-3);
+  justify-items: start;
+  padding: var(--rr-space-7) var(--rr-space-5);
+  border: var(--rr-rule) dashed var(--line);
+}
+
+.empty-state > * {
+  margin: 0;
+}

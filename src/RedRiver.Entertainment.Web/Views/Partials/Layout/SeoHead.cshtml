@@ -1,0 +1,16 @@
+@inherits UmbracoViewPage<SiteContext>
+@{
+    bool notFound = Context.Items.ContainsKey(NotFoundContentFinder.Flag);
+    string title = notFound
+    ? $"{Umbraco.GetDictionaryValue("State.NotFoundTitle")} | {Model.Brand}"
+    : Model.Title;
+}
+<title>@title</title>
+@if (Model.Description is not null)
+{
+    <meta name="description" content="@Model.Description" />
+}
+@if (notFound || (Model.Current as ICompSeo)?.SeoNoIndex == true)
+{
+    <meta name="robots" content="noindex, nofollow" />
+}

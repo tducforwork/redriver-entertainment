@@ -1,0 +1,10 @@
+@inherits UmbracoViewPage<BannerView>
+<section class="page-hero is-dark">
+    <div class="page-hero__media">
+        <partial name="Partials/Components/Media" model="Model.Image" />
+    </div>
+    <div class="wrap page-hero__text">
+        <partial name="Partials/Layout/Breadcrumb" model="Model.Site" />
+        <h1>@Model.Title</h1>
+    </div>
+</section>

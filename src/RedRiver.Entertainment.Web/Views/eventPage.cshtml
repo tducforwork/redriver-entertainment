@@ -1,0 +1,214 @@
+@using RedRiver.Entertainment.Web.Models
+@inherits UmbracoViewPage<EventPage>
+@inject SiteContextFactory SiteFactory
+@{
+    Layout = "layout.cshtml";
+    SiteContext site = SiteFactory.Create(Model);
+    EventPageView view = EventPageViewFactory.Create(Model, site, DateTimeOffset.UtcNow);
+    string culture = site.Culture;
+    string When(DateTimeOffset value) => EventDates.Full(value, culture);
+
+    bool past = view.State?.IsPast == true;
+    string pastLabel = past ? Umbraco.GetDictionaryValue("TicketStatus.Past") + " " : string.Empty;
+    bool hasProgramme = view.Summary is not null || view.Programme is not null;
+    bool hasNotes = view.Rules is not null || view.Faq.Count > 0;
+    bool hasFacts = view.Start is not null
+    || view.Doors is not null
+    || view.Venue is not null
+    || view.AgeLimit is not null;
+}
+<section class="page-hero event-hero is-dark">
+    <div class="page-hero__media">
+        <partial name="Partials/Components/Media" model="view.Banner" />
+    </div>
+    <div class="wrap page-hero__text">
+        <partial name="Partials/Layout/Breadcrumb" model="site" />
+        @if (view.State is not null)
+        {
+            <partial name="Partials/Components/TicketBadge" model="view.State.Badge" />
+        }
+        <h1>@view.Title</h1>
+        @if (view.Start is not null)
+        {
+            <p class="event-hero__when">
+                @pastLabel@When(view.Start.Value)
+                @if (view.Venue is not null)
+                {
+                    <span>· @view.Venue.Name</span>
+                }
+            </p>
+        }
+        @if (view.State?.CountdownTo is not null)
+        {
+            <partial name="Partials/Components/Countdown" model="view.State.CountdownTo.Value" />
+        }
+    </div>
+</section>
+@if (hasFacts)
+{
+    <div class="wrap">
+        <dl class="quick-facts">
+            @if (view.Doors is not null)
+            {
+                <div>
+                    <dt>@Umbraco.GetDictionaryValue("Event.DoorsOpen")</dt>
+                    <dd>@EventDates.Time(view.Doors.Value, culture)</dd>
+                </div>
+            }
+            @if (view.Start is not null)
+            {
+                <div>
+                    <dt>@Umbraco.GetDictionaryValue("Event.Starts")</dt>
+                    <dd>@When(view.Start.Value)</dd>
+                </div>
+            }
+            @if (view.Venue is not null)
+            {
+                <div>
+                    <dt>@Umbraco.GetDictionaryValue("Event.Venue")</dt>
+                    <dd>
+                        @if (view.Venue.Url is not null)
+                        {
+                            <a href="@view.Venue.Url">@view.Venue.Name</a>
+                        }
+                        @if (view.Venue.Url is null)
+                        {
+                            @view.Venue.Name
+                        }
+                        @if (view.Venue.Address is not null)
+                        {
+                            <br />
+                            @view.Venue.Address
+                        }
+                        @if (view.Venue.MapUrl is not null)
+                        {
+                            <br />
+                            <a href="@view.Venue.MapUrl">@Umbraco.GetDictionaryValue("Button.ShowMap")</a>
+                        }
+                    </dd>
+                </div>
+            }
+            @if (view.AgeLimit is not null)
+            {
+                <div>
+                    <dt>@Umbraco.GetDictionaryValue("Event.Age")</dt>
+                    <dd>@view.AgeLimit</dd>
+                </div>
+            }
+        </dl>
+    </div>
+}
+<div class="section">
+    <div class="wrap event-body">
+        <div class="event-main">
+            @if (hasProgramme)
+            {
+                <section aria-labelledby="chuong-trinh">
+                    <h2 id="chuong-trinh">@Umbraco.GetDictionaryValue("Event.Programme")</h2>
+                    @if (view.Summary is not null)
+                    {
+                        <p class="lead">@view.Summary</p>
+                    }
+                    @if (view.Programme is not null)
+                    {
+                        <div class="prose">@Html.Raw(view.Programme.ToHtmlString())</div>
+                    }
+                </section>
+            }
+            @if (view.Artists.Count > 0)
+            {
+                <section aria-labelledby="nghe-si">
+                    <h2 id="nghe-si">@Umbraco.GetDictionaryValue("Event.Artists")</h2>
+                    <ul class="artist-grid">
+                        @foreach (ArtistView artist in view.Artists)
+                        {
+                            <li>
+                                @if (artist.Photo is not null)
+                                {
+                                    <figure class="media" style="--ratio: 4 / 5">
+                                        <img
+                                            src="@artist.Photo.Url"
+                                            width="@artist.Photo.Width"
+                                            height="@artist.Photo.Height"
+                                            alt="@artist.Photo.Alt"
+                                            loading="lazy" />
+                                    </figure>
+                                }
+                                @if (artist.Photo is null)
+                                {
+                                    <figure class="media media--empty" style="--ratio: 4 / 5"></figure>
+                                }
+                                <h3>@artist.Name</h3>
+                                @if (artist.Role is not null)
+                                {
+                                    <p class="caption">@artist.Role</p>
+                                }
+                                @if (artist.Bio is not null)
+                                {
+                                    <p>@artist.Bio</p>
+                                }
+                            </li>
+                        }
+                    </ul>
+                </section>
+            }
+            @if (view.Album.Count > 0)
+            {
+                <section aria-labelledby="album-su-kien">
+                    <h2 id="album-su-kien">@Umbraco.GetDictionaryValue("Event.Photos")</h2>
+                    <partial name="Partials/Components/GalleryGrid" model="view.Album" />
+                    @if (view.AlbumUrl is not null)
+                    {
+                        <p class="more">
+                            <a class="link" href="@view.AlbumUrl">@Umbraco.GetDictionaryValue("Button.ViewAlbum")</a>
+                        </p>
+                    }
+                </section>
+            }
+            @if (hasNotes)
+            {
+                <section aria-labelledby="luu-y">
+                    <h2 id="luu-y">@Umbraco.GetDictionaryValue("Event.NotesAndFaq")</h2>
+                    @if (view.Rules is not null)
+                    {
+                        <div class="prose">@Html.Raw(view.Rules.ToHtmlString())</div>
+                    }
+                    @if (view.Faq.Count > 0)
+                    {
+                        <div class="faq">
+                            @foreach (FaqView faq in view.Faq)
+                            {
+                                <details>
+                                    <summary>@faq.Question</summary>
+                                    <div class="prose">@Html.Raw(faq.Answer?.ToHtmlString())</div>
+                                </details>
+                            }
+                        </div>
+                    }
+                </section>
+            }
+        </div>
+        @if (view.Tickets is not null)
+        {
+            <partial name="Partials/Components/TicketPanel" model="view.Tickets" />
+        }
+    </div>
+</div>
+@if (view.Others.Count > 0)
+{
+    <section class="section section--warm" aria-labelledby="su-kien-khac">
+        <div class="wrap">
+            <div class="section__head">
+                <h2 id="su-kien-khac">@Umbraco.GetDictionaryValue("Event.More")</h2>
+            </div>
+            <ul class="event-grid">
+                @foreach (EventCardView card in view.Others)
+                {
+                    <li>
+                        <partial name="Partials/Components/EventCard" model="card" />
+                    </li>
+                }
+            </ul>
+        </div>
+    </section>
+}

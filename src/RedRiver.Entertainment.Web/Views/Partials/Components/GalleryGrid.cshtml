@@ -1,0 +1,39 @@
+@inherits UmbracoViewPage<IReadOnlyList<GalleryItemView>>
+@{
+    string close = Umbraco.GetDictionaryValue("Header.Close") ?? string.Empty;
+    string previous = Umbraco.GetDictionaryValue("Gallery.Previous") ?? string.Empty;
+    string next = Umbraco.GetDictionaryValue("Gallery.Next") ?? string.Empty;
+}
+<div class="grid gallery" data-gallery data-close="@close" data-previous="@previous" data-next="@next">
+    @foreach (GalleryItemView item in Model)
+    {
+        string? video = WebLinks.YouTubeId(item.VideoUrl);
+        @if (video is not null)
+        {
+            <a
+                class="video"
+                href="https://www.youtube.com/watch?v=@video"
+                data-youtube="@video"
+                data-title="@item.Caption">
+                @if (item.Image is not null)
+                {
+                    <img src="@item.Image.Url" alt="" loading="lazy" />
+                }
+                <span class="video__label">@Umbraco.GetDictionaryValue("Gallery.PlayVideo"): @item.Caption</span>
+            </a>
+        }
+        @if (video is null && item.Image is not null)
+        {
+            <a class="gallery__item" href="@item.Image.Url" data-lightbox data-caption="@item.Caption">
+                <figure class="media" style="--ratio: 1.5">
+                    <img
+                        src="@item.Image.Url"
+                        width="@item.Image.Width"
+                        height="@item.Image.Height"
+                        alt="@item.Image.Alt"
+                        loading="lazy" />
+                </figure>
+            </a>
+        }
+    }
+</div>

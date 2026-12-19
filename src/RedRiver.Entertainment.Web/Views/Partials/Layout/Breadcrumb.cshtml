@@ -1,0 +1,18 @@
+@inherits UmbracoViewPage<SiteContext>
+<nav class="crumbs" aria-label="@Umbraco.GetDictionaryValue("Header.Breadcrumb")">
+    <ol>
+        @foreach (Crumb crumb in Model.Breadcrumbs)
+        {
+            <li aria-current="@(crumb.IsCurrent ? "page" : null)">
+                @if (crumb.Url is not null)
+                {
+                    <a href="@crumb.Url">@crumb.Title</a>
+                }
+                @if (crumb.Url is null)
+                {
+                    @crumb.Title
+                }
+            </li>
+        }
+    </ol>
+</nav>

@@ -1,0 +1,29 @@
+/* Khối ngày–tháng: VI "20 TH12", EN "20 DEC"; sự kiện nhiều ngày ghi "20–22". Chữ trắng trên đỏ redriverco (6,31:1). */
+.date-block {
+  display: inline-grid;
+  justify-items: center;
+  min-width: 4rem;
+  padding: var(--rr-space-2) var(--rr-space-3);
+  background: var(--rr-red-strong);
+  color: var(--rr-surface);
+  font-family: var(--rr-font-display);
+  font-weight: var(--rr-weight-display);
+  line-height: 1;
+  text-align: center;
+}
+
+.date-block__day {
+  font-size: 1.75rem;
+  white-space: nowrap;
+}
+
+.date-block__month {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.date-block--range .date-block__day {
+  font-size: 1.375rem;
+}

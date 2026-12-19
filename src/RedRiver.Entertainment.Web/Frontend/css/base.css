@@ -1,0 +1,105 @@
+/* Nền chung, chuyển từ docs/phase-1/prototype/assets/prototype.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+/* Trang có thanh SubNav dính: neo dừng đúng mép dưới thanh (đầu trang 4.25rem + thanh 3.5rem), không hở dải section trước. */
+html:has(.page-subnav) {
+  scroll-padding-top: 7.75rem;
+}
+
+body {
+  margin: 0;
+  background: var(--rr-surface);
+  color: var(--rr-text);
+  font-family: var(--rr-font-body);
+  font-size: var(--rr-size-body);
+  line-height: var(--rr-leading-body);
+  overflow-wrap: break-word;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--rr-space-4);
+  font-family: var(--rr-font-display);
+  font-weight: var(--rr-weight-display);
+  line-height: var(--rr-leading-heading);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: calc(var(--rr-size-h1) * var(--rr-display-scale));
+}
+
+h2 {
+  font-size: calc(var(--rr-size-h2) * var(--rr-display-scale));
+}
+
+h3 {
+  font-size: calc(var(--rr-size-h3) * var(--rr-display-scale));
+}
+
+p {
+  margin: 0 0 var(--rr-space-4);
+  max-width: var(--rr-measure);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:where(a) {
+  color: var(--rr-red-strong);
+  text-underline-offset: 0.2em;
+}
+
+:where(a:hover) {
+  color: var(--rr-red-deep);
+}
+
+:focus-visible {
+  outline: var(--rr-focus-width) solid var(--rr-text);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--rr-surface);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: var(--rr-space-4);
+  top: -4rem;
+  z-index: 40;
+  padding: var(--rr-space-2) var(--rr-space-4);
+  background: var(--rr-surface);
+}
+
+.skip:focus {
+  top: var(--rr-space-2);
+}

@@ -1,0 +1,101 @@
+/* ---------- Bố cục ---------- */
+
+.wrap {
+  width: min(100% - 2 * var(--rr-gutter), var(--rr-container));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--rr-space-section);
+}
+
+.section--warm {
+  background: var(--rr-surface-warm);
+}
+
+.section--tight {
+  padding-block: var(--rr-space-7);
+}
+
+.section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--rr-space-4);
+  margin-bottom: var(--rr-space-6);
+}
+
+.section__head > * {
+  margin-bottom: 0;
+}
+
+.grid {
+  display: grid;
+  gap: var(--rr-space-6) var(--rr-column-gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.split {
+  display: grid;
+  gap: var(--rr-space-6) var(--rr-column-gap);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+
+.split--top {
+  align-items: start;
+}
+
+@media (min-width: 48rem) {
+  .grid--2,
+  .grid--3,
+  .grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  }
+
+  .split--5-7 {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .split--7-5 {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .split--4-8 {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+}
+
+/* Các khối ảnh–chữ liên tiếp đổi bên để trang dài không đều một nhịp. */
+@media (min-width: 48rem) {
+  .image-text:nth-child(even) > :first-child {
+    order: 2;
+  }
+}
+
+.lead {
+  font-size: var(--rr-size-lead);
+}
+
+.muted {
+  color: var(--rr-text-muted);
+}
+
+.caption {
+  font-size: var(--rr-size-caption);
+}

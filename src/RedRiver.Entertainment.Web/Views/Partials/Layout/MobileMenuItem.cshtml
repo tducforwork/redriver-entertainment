@@ -1,0 +1,19 @@
+@inherits UmbracoViewPage<NavItem>
+@if (Model.Children.Count > 0)
+{
+    <details open="@Model.IsCurrent">
+        <summary>@Model.Title</summary>
+        @if (Model.Url is not null)
+        {
+            <a href="@Model.Url">@Umbraco.GetDictionaryValue("Button.SeeAll")</a>
+        }
+        @foreach (NavLink link in Model.Children)
+        {
+            <a href="@link.Url" aria-current="@(link.IsCurrent ? "page" : null)">@link.Title</a>
+        }
+    </details>
+}
+@if (Model.Children.Count == 0)
+{
+    <a href="@Model.Url" aria-current="@(Model.IsCurrent ? "page" : null)">@Model.Title</a>
+}

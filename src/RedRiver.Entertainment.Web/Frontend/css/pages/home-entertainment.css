@@ -1,0 +1,72 @@
+/* Trang chủ Red River Entertainment: phần thêm vào home.css redriverco (giữ nguyên file đó).
+   Hero có thêm khối sự kiện nổi bật; lưới bốn không gian; section sự kiện đã tổ chức trên nền tối. */
+.hero__event {
+  display: grid;
+  justify-items: center;
+  gap: var(--rr-space-3);
+  margin-top: var(--rr-space-6);
+}
+
+.hero__event-label {
+  margin: 0;
+  font-size: var(--rr-size-caption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.hero .hero__event-name {
+  margin: 0;
+  max-width: 32ch;
+  font-family: var(--rr-font-display);
+  font-size: calc(var(--rr-size-h3) * 1.2 * var(--rr-display-scale));
+  font-weight: var(--rr-weight-display);
+  line-height: var(--rr-leading-heading);
+}
+
+.hero .hero__event-date {
+  margin: 0;
+  font-size: var(--rr-size-body);
+}
+
+.hero .actions {
+  justify-content: center;
+}
+
+.hero .countdown {
+  margin-bottom: 0;
+}
+
+.mosaic--four .tile {
+  min-height: 16rem;
+}
+
+@media (min-width: 64rem) {
+  .mosaic--four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .mosaic--four .tile {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+.home-section.is-dark {
+  padding-bottom: clamp(3rem, 1.5rem + 3.5vw, 5rem);
+}
+
+.home-section.is-dark .more a {
+  color: var(--text);
+}
+
+.home-section .event-grid {
+  margin-inline: auto;
+}
+
+.home-intro {
+  padding-block: clamp(3rem, 1.5rem + 3.5vw, 5rem) 0;
+}
+
+.home-intro h2 {
+  margin-bottom: var(--rr-space-4);
+}

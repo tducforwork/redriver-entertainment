@@ -33,3 +33,55 @@ finally {
     $secrets = $null
 }
 Write-Host 'PASS: health 200, noindex/robots, Backoffice 200 and authenticated login cookie. Credentials not printed.'
+
+# Giao dien cong khai (can cay mau: scripts/seed-noi-dung.mjs --publish).
+function Get-Page([string]$Path) { Invoke-WebRequest "$BaseUrl$Path" -SkipHttpErrorCheck -TimeoutSec 60 }
+function Assert-Page([bool]$Condition, [string]$Message) { if (-not $Condition) { throw $Message } }
+
+$vi = Get-Page '/vi/'
+if ($vi.StatusCode -eq 404) {
+    Write-Warning 'Chua co cay mau da xuat ban; bo qua kiem tra trang cong khai.'
+}
+else {
+    Assert-Page ($vi.StatusCode -eq 200) '/vi/ khong tra 200.'
+    Assert-Page ((Get-Page '/en/').StatusCode -eq 200) '/en/ khong tra 200.'
+    $about = (Get-Page '/vi/about/').Content
+    Assert-Page ([regex]::Matches($about, '<h1[ >]').Count -eq 1) 'Trang Gioi thieu phai co dung mot h1.'
+    Assert-Page ($about -match 'class="bar"' -and $about -match 'class="footer"') 'Thieu header hoac footer.'
+    Assert-Page ($about -match 'href="/en/about/"[^>]*lang="en"') 'Bo chon EN khong tro dung trang.'
+    Assert-Page ($about -notmatch 'href="tel:') 'Hotline trong ma van co lien ket goi.'
+    Assert-Page ($about -notmatch 'Ch(ờ|&#x1EDD;) x(á|&#xE1;)c nh') 'Con nhan cho xac nhan.'
+    foreach ($case in @(@('vi', '/vi/khong-co/'), @('en', '/en/khong-co/'))) {
+        $missing = Get-Page $case[1]
+        $language = $case[0]
+        Assert-Page ($missing.StatusCode -eq 404) "$($case[1]) khong tra 404."
+        Assert-Page ($missing.Content -match "<html lang=`"$language`"") "Trang 404 $language sai ngon ngu."
+        Assert-Page ($missing.Content -match 'class="bar"' -and $missing.Content -match '>404</p>') "Trang 404 $language thieu header hoac noi dung."
+        Assert-Page ($missing.Content -match "class=`"btn`" href=`"/$language/`"") "Trang 404 $language thieu nut ve trang chu."
+    }
+    $parts = Get-Page '/_thanh-phan'
+    Assert-Page ($parts.StatusCode -eq 200) '/_thanh-phan khong tra 200 o Development.'
+    foreach ($kind in 'past', 'free', 'soon', 'open') {
+        Assert-Page ($parts.Content -match "ticket-badge--$kind") "Thieu nhan ve $kind."
+    }
+    Assert-Page ($parts.Content -match 'data-gallery' -and $parts.Content -match 'data-youtube' -and $parts.Content -match 'data-countdown-start') 'Thieu luoi anh, video hoac dem nguoc.'
+    Assert-Page ($parts.Content -match 'date-block__month">Th01') '/_thanh-phan khong dung nhan tieng Viet.'
+    $partsEn = Get-Page '/_thanh-phan?lang=en'
+    Assert-Page ($partsEn.Content -match 'date-block__month">Jan') '/_thanh-phan?lang=en khong dung nhan tieng Anh.'
+    foreach ($language in 'vi', 'en') {
+        $pages = @{}
+        foreach ($slug in 'concert', 'website', 'external', 'past', 'bare') {
+            $result = Get-Page "/$language/events/sample-$slug/"
+            Assert-Page ($result.StatusCode -eq 200) "/$language/events/sample-$slug/ khong tra 200."
+            $pages[$slug] = [regex]::Match($result.Content, '(?s)<main.*</main>').Value
+        }
+        Assert-Page ($pages.concert -match 'ticket-badge--free' -and $pages.concert -notmatch 'data-countdown-start') "$language concert sai nhan ve hoac dem nguoc."
+        Assert-Page ($pages.concert -match 'class="quick-facts"' -and $pages.concert -notmatch '00:00') "$language concert sai thong tin nhanh."
+        $contact = "/$language/contact/\?need=ticket-support&(amp;|#x26;)topic=sample-website"
+        Assert-Page ($pages.website -match 'ticket-badge--soon' -and $pages.website -match $contact -and $pages.website -match 'data-countdown-start') "$language website sai khoi ve."
+        Assert-Page ($pages.external -match 'href="https://example\.com/ve"\s+target="_blank"\s+rel="noopener"') "$language external thieu lien ket mua ve."
+        Assert-Page ($pages.past -match 'ticket-badge--past' -and $pages.past -notmatch 'data-countdown-start|example\.com|need=ticket') "$language past con dem nguoc hoac nut mua."
+        Assert-Page ($pages.bare -notmatch 'id="(nghe-si|luu-y|album-su-kien|dat-ve)"' -and $pages.bare -match 'id="su-kien-khac"') "$language bare hien phan rong."
+    }
+    Write-Host 'PASS: trang cong khai co layout, mot h1, bo chon ngon ngu.'
+}

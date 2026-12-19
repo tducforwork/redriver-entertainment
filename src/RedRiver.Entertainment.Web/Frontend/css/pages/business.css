@@ -1,0 +1,556 @@
+/* Phần riêng của trang lĩnh vực: tổng quan, cửa hàng, số liệu, FAQ và tin liên quan. */
+.actions--flush {
+  margin: 0;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+.prose ul,
+.prose ol {
+  max-width: var(--rr-measure);
+}
+
+.location + .location,
+.location-profile + .location-profile {
+  padding-top: var(--rr-space-6);
+  border-top: 1px solid var(--rr-line);
+}
+
+.location .facts > div,
+.location-profile .facts > div {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 48rem) {
+  .location .facts > div,
+  .location-profile .facts > div {
+    grid-template-columns: 10rem minmax(0, 1fr);
+  }
+}
+
+.stats {
+  margin: 0;
+}
+
+.stats__item {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  border-top: var(--rr-accent-rule) solid var(--rr-brand-red);
+}
+
+.stats__item dd {
+  margin: 0;
+  padding-top: var(--rr-space-3);
+  font: var(--rr-weight-display) var(--rr-size-h2) var(--rr-font-display);
+}
+
+/* Hỏi đáp: tiêu đề đứng bên trái, câu hỏi bên phải, dấu cộng xoay khi mở. */
+@media (min-width: 64rem) {
+  .faq-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--rr-column-gap);
+    align-items: start;
+  }
+
+  .faq-layout .section__head {
+    position: sticky;
+    top: 8rem;
+    display: block;
+  }
+}
+
+.faq details {
+  border-top: 1px solid var(--rr-line);
+}
+
+.faq details:last-child {
+  border-bottom: 1px solid var(--rr-line);
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--rr-space-5);
+  min-height: var(--rr-touch);
+  padding-block: var(--rr-space-4);
+  font-size: var(--rr-size-lead);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+  transition: color var(--rr-motion-fast) var(--rr-easing);
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary:hover,
+.faq details[open] summary {
+  color: var(--rr-red-strong);
+}
+
+.faq summary::after {
+  content: "";
+  flex: 0 0 1rem;
+  height: 1rem;
+  background:
+    linear-gradient(var(--rr-brand-red) 0 0) center / 100% 2px no-repeat,
+    linear-gradient(var(--rr-brand-red) 0 0) center / 2px 100% no-repeat;
+  transition: transform var(--rr-motion-base) var(--rr-easing);
+}
+
+.faq details[open] summary::after {
+  transform: rotate(135deg);
+}
+
+.faq .prose {
+  padding-bottom: var(--rr-space-4);
+  color: var(--rr-text-muted);
+}
+
+.faq details[open] .prose {
+  animation: fade-in var(--rr-motion-slow) var(--rr-easing);
+}
+
+.related__title {
+  margin-top: var(--rr-space-7);
+}
+
+/* Kênh chính thức và thực đơn PDF: cuối section cơ sở hoặc cuối tổng quan. */
+.official-links {
+  margin-top: var(--rr-space-7);
+  padding-top: var(--rr-space-6);
+  border-top: 1px solid var(--rr-line);
+}
+
+.official-links h3 + .actions {
+  margin-top: var(--rr-space-3);
+}
+
+/* Danh mục cơ sở cho thuê: 3 cột, 2 cột dưới 1024px, 1 cột dưới 600px. */
+.directory__grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 63.999rem) {
+  .directory__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 37.499rem) {
+  .directory__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.directory__card {
+  color: var(--rr-text);
+  text-decoration: none;
+}
+
+.directory__card[href]:hover h3,
+.directory__card[href]:focus-visible h3 {
+  color: var(--rr-red-strong);
+}
+
+/* Tổng quan lĩnh vực: lưới thẻ 3 cột, 2 cột dưới 1024px, 1 cột dưới 600px; mọi thẻ cùng chiều cao. */
+.sector-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--rr-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 63.999rem) {
+  .sector-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 37.499rem) {
+  .sector-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sector-cards > li {
+  display: flex;
+  min-width: 0;
+}
+
+.sector-cards .card {
+  flex: 1;
+}
+
+/* Nút nằm sát đáy thẻ dù mô tả dài ngắn khác nhau. */
+.sector-cards__more {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* Quy trình phục vụ: một tuyến đường có mốc. Vạch đỏ chạy dọc tuyến, mốc sáng lần lượt, số thứ tự viền mảnh. */
+.route {
+  --route-rail: 0.375rem;
+  position: relative;
+  display: grid;
+  gap: var(--rr-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: route;
+}
+
+.route::before,
+.route::after {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: var(--route-rail);
+  width: 1px;
+  background: var(--rr-line);
+}
+
+.route::after {
+  width: 2px;
+  margin-left: -0.5px;
+  background: var(--rr-brand-red);
+  transform-origin: top;
+}
+
+.route__stop {
+  position: relative;
+  padding-left: 2.75rem;
+  counter-increment: route;
+}
+
+.route__stop::before {
+  content: counter(route, decimal-leading-zero);
+  display: block;
+  margin-bottom: var(--rr-space-2);
+  color: transparent;
+  font: var(--rr-weight-display) clamp(2.75rem, 2rem + 2.6vw, 4.5rem) / 1 var(--rr-font-display);
+  letter-spacing: 0.02em;
+  -webkit-text-stroke: 1px var(--rr-text);
+  transition: color var(--rr-motion-base) var(--rr-easing);
+}
+
+.route__stop:hover::before {
+  color: var(--rr-red-strong);
+  -webkit-text-stroke-color: var(--rr-red-strong);
+}
+
+.route__mark {
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+  z-index: 1;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--rr-brand-red);
+  border-radius: 2px;
+  background: var(--rr-surface);
+  rotate: 45deg;
+}
+
+.route__stop:last-child .route__mark {
+  background: var(--rr-brand-red);
+}
+
+.route h3 {
+  margin: 0 0 var(--rr-space-2);
+  font-size: var(--rr-size-h3);
+}
+
+.route p {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--rr-text-muted);
+}
+
+@media (min-width: 64rem) {
+  .route {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: var(--rr-column-gap);
+    padding-top: 2.5rem;
+  }
+
+  .route::before,
+  .route::after {
+    top: 0.375rem;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: auto;
+    height: 1px;
+  }
+
+  .route::after {
+    height: 2px;
+    margin: -0.5px 0 0;
+    transform-origin: left;
+  }
+
+  .route__stop {
+    padding-left: 0;
+  }
+
+  .route__mark {
+    top: -2.5rem;
+  }
+}
+
+/* Chuyển động: vạch đỏ chạy hết tuyến, mỗi mốc bật lên khi vạch đi qua, rồi chữ hiện. */
+.route__stop:nth-child(2) {
+  --step: 1;
+}
+
+.route__stop:nth-child(3) {
+  --step: 2;
+}
+
+.route__stop:nth-child(4) {
+  --step: 3;
+}
+
+.route__stop:nth-child(5) {
+  --step: 4;
+}
+
+.route__stop:nth-child(6) {
+  --step: 5;
+}
+
+.motion .route:not(.is-in)::after,
+.motion .route:not(.is-in) .route__mark,
+.motion .route:not(.is-in) .route__stop > :not(.route__mark),
+.motion .route:not(.is-in) .route__stop::before {
+  opacity: 0;
+}
+
+.motion .route.is-in::after {
+  animation: route-run-down 1800ms var(--rr-easing) 150ms both;
+}
+
+.motion .route.is-in .route__mark {
+  animation: route-mark 500ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  animation-delay: calc(150ms + var(--step, 0) * 380ms);
+}
+
+.motion .route.is-in .route__stop > :not(.route__mark),
+.motion .route.is-in .route__stop::before {
+  animation: route-text 700ms var(--rr-easing) both;
+  animation-delay: calc(250ms + var(--step, 0) * 380ms);
+}
+
+.motion .route.is-in .route__stop > p {
+  animation-delay: calc(400ms + var(--step, 0) * 380ms);
+}
+
+@media (min-width: 64rem) {
+  .motion .route.is-in::after {
+    animation-name: route-run-across;
+  }
+}
+
+@keyframes route-run-down {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes route-run-across {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes route-mark {
+  from {
+    scale: 0;
+  }
+}
+
+@keyframes route-text {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+@media print {
+  .motion .route:not(.is-in)::after,
+  .motion .route:not(.is-in) .route__mark,
+  .motion .route:not(.is-in) .route__stop > :not(.route__mark),
+  .motion .route:not(.is-in) .route__stop::before {
+    opacity: 1;
+  }
+}
+
+/* Nhịp khoảng cách trang lĩnh vực (.board đỏ, .reviews, .menu-board có nền riêng nên không gộp): hai section liền nhau cùng màu nền thì chỉ giữ một khoảng (của section trên),
+   tránh khoảng trắng gấp đôi; section đầu tiên ngay dưới thanh SubNav dính thì khoảng trên ngắn hơn. */
+.page-subnav + .section {
+  padding-top: var(--rr-space-7);
+}
+
+.page-subnav
+  ~ .section:not(.section--warm, .board, .reviews, .menu-board)
+  + .section:not(.section--warm, .board, .reviews, .menu-board),
+.page-subnav ~ .section--warm + .section--warm {
+  padding-top: 0;
+}
+
+.page-subnav ~ .overview:has(.figures) + .section:not(.section--warm) {
+  padding-top: var(--rr-space-7);
+}
+
+/* ---------- Bistro & Café ---------- */
+/* Không gian: lưới so le như trang tạp chí, ảnh ngang rộng xen ảnh đứng, cột phải lệch xuống một nhịp. */
+.spaces {
+  display: grid;
+  gap: var(--rr-space-7) var(--rr-column-gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.spaces__text h3 {
+  margin: var(--rr-space-5) 0 var(--rr-space-3);
+}
+
+.spaces__text p {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--rr-text-muted);
+}
+
+@media (min-width: 48rem) {
+  .spaces {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    row-gap: var(--rr-space-8);
+    align-items: start;
+  }
+
+  .spaces__item:nth-child(4n + 1),
+  .spaces__item:nth-child(4n) {
+    grid-column: span 7;
+  }
+
+  .spaces__item:nth-child(4n + 2),
+  .spaces__item:nth-child(4n + 3) {
+    grid-column: span 5;
+  }
+
+  .spaces__item:nth-child(even) {
+    margin-top: var(--rr-space-8);
+  }
+
+  .spaces__item:nth-child(4n + 2) .spaces__text,
+  .spaces__item:nth-child(4n + 3) .spaces__text {
+    padding-right: var(--rr-space-5);
+  }
+}
+
+@media (min-width: 64rem) {
+  .spaces__item:nth-child(even) {
+    margin-top: calc(var(--rr-space-8) * 2);
+  }
+}
+
+.spaces .media img {
+  transition: scale 1200ms var(--rr-easing);
+}
+
+.spaces__item:hover .media img {
+  scale: 1.03;
+}
+
+/* Thực đơn: nền màu sữa, chữ màu cà phê, ảnh trong khung vòm viền đồng như tủ vòm sau quầy bar. */
+.menu-board {
+  --menu-paper: #f2e9dc;
+  --menu-ink: #3a2a20;
+  --menu-brass: #9c7440;
+  background: var(--menu-paper);
+  color: var(--menu-ink);
+}
+
+.menu-board h2,
+.menu-board h3 {
+  color: inherit;
+}
+
+main .menu-board .section__head h2::after {
+  border-color: var(--menu-brass);
+}
+
+.menu-board__list {
+  display: grid;
+  gap: var(--rr-space-8) var(--rr-column-gap);
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .menu-board__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .menu-board__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: calc(var(--rr-column-gap) * 2);
+  }
+}
+
+.menu-board__item {
+  text-align: center;
+}
+
+.menu-board__frame {
+  max-width: 20rem;
+  margin: 0 auto;
+  padding: 0.5rem;
+  border: 1px solid var(--menu-brass);
+  border-radius: 999px 999px var(--rr-radius) var(--rr-radius);
+}
+
+.menu-board__frame .media {
+  border-radius: 999px 999px 2px 2px;
+}
+
+.menu-board__frame img {
+  transition: scale 900ms var(--rr-easing);
+}
+
+.menu-board__item:hover .menu-board__frame img {
+  scale: 1.05;
+}
+
+.menu-board__item h3 {
+  margin: var(--rr-space-5) 0 0;
+}
+
+.menu-board__item h3::after {
+  content: "";
+  display: block;
+  width: 2rem;
+  margin: var(--rr-space-3) auto;
+  border-top: 1px solid var(--menu-brass);
+}
+
+.menu-board__item p {
+  max-width: 30ch;
+  margin: 0 auto;
+  color: rgb(58 42 32 / 80%);
+}

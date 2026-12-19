@@ -1,6 +1,18 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { SEED_NODES, SITE_SETTINGS_ID, plan, typeId, valuesFor, withReadOnly } from "./seed-noi-dung.mjs";
+import {
+  SEED_NODES,
+  SITE_SETTINGS_ID,
+  bodyFor,
+  completeSeeded,
+  plan,
+  publishSeeded,
+  templateId,
+  typeId,
+  valuesFor,
+  withReadOnly,
+  withTemplate,
+} from "./seed-noi-dung.mjs";
 
 test("database trống: đủ node, cha đứng trước con", () => {
   const nodes = plan(new Set());
@@ -65,4 +77,73 @@ test("khóa Cấu hình website: chỉ đọc, chạy lại không đổi", () =
   assert.deepEqual(locked.permissions[0], other);
   assert.deepEqual(locked.permissions[1].verbs, ["Umb.Document.Read", "Umb.Document.PropertyValue.Read"]);
   assert.equal(withReadOnly(locked, "b"), null);
+});
+
+const eventNode = (slug) => SEED_NODES.find((n) => n.slug === slug);
+
+test("trang có template theo alias; node dữ liệu không có", () => {
+  const page = eventNode("sample-concert");
+  assert.equal(bodyFor(page).template.id, templateId("eventPage"));
+  assert.equal(bodyFor(SEED_NODES.find((n) => n.type === "artist")).template, null);
+});
+
+test("đủ năm sự kiện mẫu cho bốn tình huống vé và một sự kiện thiếu dữ liệu", () => {
+  assert.deepEqual(eventNode("sample-website").shared.ticketMode, ["Đặt chỗ trên website"]);
+  assert.equal(eventNode("sample-external").shared.externalTicketUrl, "https://example.com/ve");
+  assert.match(eventNode("sample-past").shared.startAt, /^2026-/);
+  assert.deepEqual(eventNode("sample-past").shared.noTicketDisplay, ["Vào cửa tự do"]);
+  const bare = eventNode("sample-bare");
+  for (const alias of ["doorsAt", "artists"]) assert.equal(bare.shared[alias], undefined);
+  assert.ok(bare.nameVi.length > 60);
+  assert.equal(eventNode("sample-concert").poster, "sample-poster");
+});
+
+test("withTemplate chỉ điền chỗ trống, không đổi giá trị", () => {
+  const document = { template: null, values: [{ alias: "summary", value: "đã sửa" }], variants: [] };
+  const updated = withTemplate(document, "abc");
+  assert.deepEqual(updated.template, { id: "abc" });
+  assert.deepEqual(updated.values, document.values);
+  assert.equal(withTemplate(updated, "abc"), null);
+});
+
+test("publishSeeded: chỉ node seed còn nháp, cả hai ngôn ngữ, bỏ qua đối tác", async () => {
+  const published = new Set([SEED_NODES[0].id]);
+  const calls = [];
+  const api = {
+    async request(method, url, body) {
+      const id = url.split("/")[2];
+      if (method === "GET")
+        return { status: 200, data: { variants: [{ state: published.has(id) ? "Published" : "Draft" }] } };
+      calls.push({ id, cultures: body.publishSchedules.map((s) => s.culture) });
+      return { status: 200 };
+    },
+  };
+  assert.equal(await publishSeeded(api), calls.length);
+  const ids = calls.map((c) => c.id);
+  assert.ok(!ids.includes(SEED_NODES[0].id));
+  assert.ok(!ids.includes(SEED_NODES.find((n) => n.type === "partner").id));
+  assert.deepEqual(calls.find((c) => c.id === eventNode("sample-concert").id).cultures, ["vi-VN", "en-US"]);
+});
+
+test("completeSeeded: node đã xuất bản sạch được xuất bản lại; node đang có bản nháp thì không", async () => {
+  const home = SEED_NODES[0];
+  const about = SEED_NODES.find((n) => n.slug === "about");
+  const states = new Map([
+    [home.id, "Published"],
+    [about.id, "PublishedPendingChanges"],
+  ]);
+  const published = [];
+  const api = {
+    async request(method, url) {
+      const [, , id, action] = url.split("/");
+      if (method === "GET")
+        return states.has(id)
+          ? { status: 200, data: { template: null, values: [], variants: [{ state: states.get(id) }] } }
+          : { status: 404 };
+      if (action === "publish") published.push(id);
+      return { status: 200 };
+    },
+  };
+  assert.equal(await completeSeeded(api), 2);
+  assert.deepEqual(published, [home.id]);
 });

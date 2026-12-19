@@ -1,0 +1,20 @@
+@inherits UmbracoViewPage<SiteContext>
+@{
+    bool stacked = ViewData["stacked"] is true;
+    ImageView? custom = ImageView.From(Model.Settings?.Logo, 376, Model.Brand);
+    string file = stacked ? "redriver-logo-stacked.png" : "redriver-logo-horizontal.png";
+}
+@* Logo riêng trong Cấu hình website; chưa có thì dùng logo tập đoàn kèm chữ "Entertainment". *@
+@if (custom is not null)
+{
+    <img src="@custom.Url" width="@custom.Width" height="@custom.Height" alt="@custom.Alt" />
+}
+@if (custom is null)
+{
+    <img
+        src="/assets/brand/@file"
+        width="@(stacked ? 448 : 752)"
+        height="@(stacked ? 320 : 163)"
+        alt="Red River" />
+    <span class="logo__sub">Entertainment</span>
+}

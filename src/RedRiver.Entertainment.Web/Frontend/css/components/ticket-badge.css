@@ -1,0 +1,55 @@
+/* Nhãn trạng thái vé: luôn có chữ và chấm, màu chỉ là tín hiệu phụ. Màu lấy từ biến ngữ cảnh để đạt 4,5:1 cả hai nền. */
+.ticket-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: start;
+  width: fit-content;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid currentColor;
+  border-radius: var(--rr-radius);
+  color: var(--text);
+  font: 600 0.75rem / 1.4 var(--rr-font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ticket-badge::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.ticket-badge--soon {
+  color: var(--warning);
+}
+
+.ticket-badge--open {
+  color: var(--success);
+}
+
+.ticket-badge--soldout {
+  color: var(--accent);
+}
+
+.ticket-badge--soldout::before {
+  border-radius: 0;
+  height: 2px;
+}
+
+.ticket-badge--past {
+  color: var(--text-muted);
+}
+
+.ticket-badge--past::before,
+.ticket-badge--free::before {
+  background: transparent;
+  border: 1px solid currentColor;
+}
+
+.ticket-badge--free {
+  color: var(--text);
+}

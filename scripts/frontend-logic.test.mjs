@@ -1,0 +1,40 @@
+// Kiểm thử phần logic của giao diện website thật (Frontend/ts). Chạy: node --test scripts/*.test.mjs
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+import * as esbuild from "esbuild";
+
+const source = fileURLToPath(new URL("../src/RedRiver.Entertainment.Web/Frontend/ts/", import.meta.url));
+
+async function load(name) {
+  const built = await esbuild.build({
+    entryPoints: [`${source}${name}.ts`],
+    format: "esm",
+    write: false,
+    bundle: true,
+  });
+  return import(`data:text/javascript,${encodeURIComponent(built.outputFiles[0].text)}`);
+}
+
+test("countdownParts: còn 1 ngày 2 giờ 3 phút", async () => {
+  const { countdownParts } = await load("countdown");
+  assert.deepEqual(countdownParts("2026-12-20T20:00:00+07:00", new Date("2026-12-19T10:57:00Z")), {
+    days: 1,
+    hours: 2,
+    minutes: 3,
+  });
+});
+
+test("countdownParts: đúng giờ bắt đầu → null", async () => {
+  const { countdownParts } = await load("countdown");
+  assert.equal(countdownParts("2026-12-20T20:00:00+07:00", new Date("2026-12-20T13:00:00Z")), null);
+});
+
+test("countdownParts: còn dưới 1 phút → 1 phút", async () => {
+  const { countdownParts } = await load("countdown");
+  assert.deepEqual(countdownParts("2026-12-20T20:00:00+07:00", new Date("2026-12-20T12:59:30Z")), {
+    days: 0,
+    hours: 0,
+    minutes: 1,
+  });
+});

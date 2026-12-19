@@ -24,3 +24,10 @@ test("bản phát hành được minify", async () => {
   const prod = (await build(true))("site.css").toString();
   assert.ok(prod.length < dev.length);
 });
+
+test("chép font và logo, không kèm kiểu dáng của bộ mẫu", async () => {
+  const read = await build(false);
+  assert.ok(read("fonts/plusjakartasans.ttf").length > 0);
+  assert.ok(read("brand/redriver-logo-horizontal.png").length > 0);
+  assert.doesNotMatch(read("site.css").toString(), /review-note/);
+});

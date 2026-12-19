@@ -52,3 +52,10 @@ quyền dùng (DL-23)".
 Phần chữ tên người trên màn LED của năm ảnh (`hoi-truong-den-chum`, `hoi-truong-tiec`, `hoi-truong-2`, `san-khau-2`, `san-khau-bieu-dien`) đã làm mờ và thay ngày 19/12/2026 (người dùng đồng ý).
 
 Bản chỉnh màu `giai-tri-san-khau-16x9.jpg` của redriverco không dùng, vì ảnh đó thấy rõ mặt người biểu diễn.
+
+## Phase 4: chép vào website
+
+Ngày 19/12/2026, `prototype/src/{css,fonts,brand,ts}` được chép vào `src/RedRiver.Entertainment.Web/Frontend`, giữ nguyên
+nội dung và nguồn ở bảng trên. Không chép `prototype.ts`, `booking.ts`, `components/booking-form.css` (Phase 8),
+`contact-prefill.ts` (Phase 7), `components/prototype.css` (ghi chú duyệt). Sửa duy nhất: dòng import và chú thích đầu file
+của `site.css`, `main.ts`. Từ đây bản trong `Frontend` là bản của website; bộ mẫu giữ nguyên làm hồ sơ duyệt.

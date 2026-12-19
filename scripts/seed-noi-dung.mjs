@@ -1,6 +1,6 @@
 // Dựng cây trang mẫu cho máy phát triển: nội dung không nằm trong Git nên database mới cần bước này.
-// Chỉ tạo node còn thiếu (lưu nháp), không sửa node đã có. Dữ liệu thử ghi rõ “MẪU”.
-// Chạy: node --use-system-ca scripts/seed-noi-dung.mjs [https://localhost:44397]
+// Tạo node còn thiếu (lưu nháp); node đã có chỉ được điền template và ảnh poster còn trống. Dữ liệu thử ghi rõ “MẪU”.
+// Chạy: node --use-system-ca scripts/seed-noi-dung.mjs [https://localhost:44397] [--publish]
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -24,13 +24,38 @@ function nodeId(key) {
 
 export const SITE_SETTINGS_ID = nodeId("siteSettings");
 
+export function templateId(alias) {
+  const file = new URL(
+    `../src/RedRiver.Entertainment.Web/uSync/v17/Templates/${alias.toLowerCase()}.config`,
+    import.meta.url,
+  );
+  return /<Template Key="([^"]+)"/.exec(fs.readFileSync(file, "utf8"))[1];
+}
+
+// Loại có trang công khai (trùng danh sách template).
+const pageTypes = new Set([
+  "homePage",
+  "aboutPage",
+  "spacesPage",
+  "spacePage",
+  "eventListPage",
+  "eventPage",
+  "newsListPage",
+  "articlePage",
+  "galleryPage",
+  "albumPage",
+  "contactPage",
+  "policyPage",
+]);
+
 // Loại không biến thể theo ngôn ngữ.
 const invariantTypes = new Set(["dataFolder", "partner", "redirectRecord"]);
 
 export const SEED_NODES = [];
 
-function add(key, parent, type, nameVi, nameEn, { slug, fixedRoute, shared = {}, localized = {} } = {}) {
+function add(key, parent, type, nameVi, nameEn, { slug, fixedRoute, poster, shared = {}, localized = {} } = {}) {
   SEED_NODES.push({
+    poster,
     id: nodeId(key),
     parentId: parent ? nodeId(parent) : null,
     type,
@@ -104,6 +129,7 @@ add("event-type", "data-event-types", "eventType", "MẪU Concert", "SAMPLE Conc
 
 add("sample-event", "events", "eventPage", "MẪU Đêm nhạc", "SAMPLE Concert night", {
   slug: "sample-concert",
+  poster: "sample-poster",
   shared: {
     startAt: "2027-01-16 20:00:00",
     endAt: "2027-01-16 22:00:00",
@@ -118,8 +144,50 @@ add("sample-event", "events", "eventPage", "MẪU Đêm nhạc", "SAMPLE Concert
     summary: ["MẪU — dữ liệu thử bố cục.", "SAMPLE — layout test data."],
   },
 });
+// Mỗi sự kiện mẫu thử một tình huống của khối vé.
+function addEvent(key, slug, nameVi, nameEn, startDate, shared, poster = "sample-poster") {
+  add(key, "events", "eventPage", nameVi, nameEn, {
+    slug,
+    poster,
+    shared: {
+      startAt: `${startDate} 20:00:00`,
+      endAt: `${startDate} 22:00:00`,
+      venue: [{ type: "document", unique: nodeId("grand-hall") }],
+      eventType: [{ type: "document", unique: nodeId("event-type") }],
+      ...shared,
+    },
+    localized: {
+      ...hero(nameVi, nameEn),
+      summary: ["MẪU — dữ liệu thử bố cục.", "SAMPLE — layout test data."],
+    },
+  });
+}
+
+addEvent("sample-event-website", "sample-website", "MẪU Đặt chỗ trên website", "SAMPLE Website booking", "2027-02-20", {
+  ticketMode: ["Đặt chỗ trên website"],
+  showCountdown: true,
+});
+addEvent("sample-event-external", "sample-external", "MẪU Vé ở đơn vị khác", "SAMPLE Partner tickets", "2027-03-20", {
+  ticketMode: ["Liên kết ngoài"],
+  externalTicketUrl: "https://example.com/ve",
+});
+addEvent("sample-event-past", "sample-past", "MẪU Sự kiện đã qua", "SAMPLE Past event", "2026-03-14", {
+  ticketMode: ["Không bán vé"],
+  noTicketDisplay: ["Vào cửa tự do"],
+});
+addEvent(
+  "sample-event-bare",
+  "sample-bare",
+  "MẪU Sự kiện chỉ có trường bắt buộc và một cái tên rất dài để thử xuống dòng trên màn hình hẹp",
+  "SAMPLE Required fields only, with a very long title to test wrapping on narrow screens",
+  "2027-04-17",
+  { ticketMode: ["Không bán vé"] },
+  "sample-poster-bare",
+);
+
 add("sample-article", "news", "articlePage", "MẪU Bài viết", "SAMPLE Article", {
   slug: "sample-article",
+  poster: "sample-poster",
   shared: { publishedOn: "2026-12-19 00:00:00", category: ["Hoạt động"] },
   localized: {
     ...hero("MẪU Bài viết", "SAMPLE Article"),
@@ -149,12 +217,97 @@ export function bodyFor(node) {
     id: node.id,
     parent: node.parentId ? { id: node.parentId } : null,
     documentType: { id: typeId(node.type) },
-    template: null,
+    template: pageTypes.has(node.type) ? { id: templateId(node.type) } : null,
     values: valuesFor(node),
     variants: invariantTypes.has(node.type)
       ? [variant(null, node.nameVi)]
       : [variant(vi, node.nameVi), variant(en, node.nameEn)],
   };
+}
+
+// Điền template cho node tạo từ trước Phase 4; trả null khi đã có.
+export function withTemplate(document, id) {
+  return document.template ? null : { ...document, template: { id } };
+}
+
+// Loại media "Image" có sẵn của Umbraco.
+const imageMediaType = "cc07b313-0843-4aa8-bbda-871c8da728c8";
+
+async function ensureImage(api, name) {
+  const id = nodeId(`media:${name}`);
+  if ((await api.request("GET", `/media/${id}`)).status === 200) return id;
+  const temporary = nodeId(`temporary:${name}:${Date.now()}`);
+  const source = new URL("../docs/phase-1/prototype/assets/img/san-khau-bieu-dien.jpg", import.meta.url);
+  const form = new FormData();
+  form.set("Id", temporary);
+  form.set("File", new Blob([fs.readFileSync(source)], { type: "image/jpeg" }), `${name}.jpg`);
+  const upload = await api.request("POST", "/temporary-file", form);
+  if (upload.status !== 201) throw new Error(`Không tải được ảnh mẫu: HTTP ${upload.status}`);
+  const created = await api.request("POST", "/media", {
+    id,
+    parent: null,
+    mediaType: { id: imageMediaType },
+    values: [{ alias: "umbracoFile", culture: null, segment: null, value: { temporaryFileId: temporary } }],
+    variants: [{ culture: null, segment: null, name: `MẪU ${name}` }],
+  });
+  if (created.status !== 201) throw new Error(`Không tạo được ảnh mẫu: HTTP ${created.status}`);
+  return id;
+}
+
+async function publish(api, node) {
+  const cultures = invariantTypes.has(node.type) ? [null] : [vi, en];
+  const response = await api.request("PUT", `/document/${node.id}/publish`, {
+    publishSchedules: cultures.map((culture) => ({ culture })),
+  });
+  if (response.status !== 200)
+    throw new Error(`Không xuất bản được ${node.nameVi}: HTTP ${response.status} ${JSON.stringify(response.data)}`);
+}
+
+// Node đã có: chỉ điền template và poster còn trống, không sửa giá trị biên tập viên đã nhập.
+export async function completeSeeded(api) {
+  let changed = 0;
+  for (const node of SEED_NODES.filter((item) => pageTypes.has(item.type))) {
+    const current = await api.request("GET", `/document/${node.id}`);
+    if (current.status !== 200) continue;
+    let body = withTemplate(current.data, templateId(node.type));
+    const image = node.type === "articlePage" ? "coverImage" : "posterImage";
+    if (node.poster && !current.data.values.some((v) => v.alias === image && v.value?.length)) {
+      const mediaKey = await ensureImage(api, node.poster);
+      const value = [{ key: nodeId(`pick:${node.id}`), mediaKey }];
+      body = {
+        ...(body ?? current.data),
+        values: [
+          ...current.data.values.filter((v) => v.alias !== image),
+          { alias: image, culture: null, segment: null, value },
+        ],
+      };
+    }
+    if (!body) continue;
+    const response = await api.request("PUT", `/document/${node.id}`, {
+      template: body.template,
+      values: body.values,
+      variants: body.variants,
+    });
+    if (response.status !== 200)
+      throw new Error(`Không cập nhật được ${node.nameVi}: HTTP ${response.status} ${JSON.stringify(response.data)}`);
+    // Website đọc bản đã xuất bản: xuất bản lại để template có hiệu lực, trừ khi đang có bản nháp của người khác.
+    if (current.data.variants.every((variant) => variant.state === "Published")) await publish(api, node);
+    changed++;
+  }
+  return changed;
+}
+
+// Xuất bản cây mẫu trên máy local; node đã xuất bản (kể cả đang có bản nháp) giữ nguyên.
+export async function publishSeeded(api) {
+  let count = 0;
+  for (const node of SEED_NODES.filter((item) => item.type !== "partner")) {
+    const current = await api.request("GET", `/document/${node.id}`);
+    if (current.status !== 200 || current.data.isTrashed) continue;
+    if (!current.data.variants.every((variant) => variant.state === "Draft")) continue;
+    await publish(api, node);
+    count++;
+  }
+  return count;
 }
 
 const readOnly = ["Umb.Document.Read", "Umb.Document.PropertyValue.Read"];
@@ -206,8 +359,11 @@ export async function seed(api) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const baseUrl = process.argv[2] ?? "https://localhost:44397";
+  const args = process.argv.slice(2);
+  const baseUrl = args.find((arg) => !arg.startsWith("--")) ?? "https://localhost:44397";
   const api = await connect({ baseUrl, ...readAdminSecrets() });
   console.log(`seed-noi-dung: tạo ${await seed(api)} node, bỏ qua phần đã có.`);
   console.log(`seed-noi-dung: khóa Cấu hình website cho ${await lockSettings(api)} nhóm.`);
+  console.log(`seed-noi-dung: điền template, poster cho ${await completeSeeded(api)} node.`);
+  if (args.includes("--publish")) console.log(`seed-noi-dung: xuất bản ${await publishSeeded(api)} node.`);
 }

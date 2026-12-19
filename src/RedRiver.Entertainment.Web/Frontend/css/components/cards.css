@@ -1,0 +1,49 @@
+/* ---------- Thẻ ---------- */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card h3 {
+  margin: var(--rr-space-4) 0 var(--rr-space-2);
+}
+
+.card p {
+  margin-bottom: var(--rr-space-3);
+}
+
+.card--link {
+  padding-bottom: var(--rr-space-4);
+  border-bottom: var(--rr-accent-rule) solid var(--rr-line);
+  color: var(--rr-text);
+  text-decoration: none;
+  transition: border-color var(--rr-motion-fast) var(--rr-easing);
+}
+
+.card--link:hover,
+.card--link:focus-visible {
+  border-bottom-color: var(--rr-brand-red);
+  color: var(--rr-text);
+}
+
+.card--link:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--rr-space-4);
+  margin: var(--rr-space-3) 0 0;
+  color: var(--rr-text-muted);
+  font-size: var(--rr-size-caption);
+}
+
+.card .meta + h3 {
+  margin-top: var(--rr-space-2);
+}

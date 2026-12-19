@@ -1,0 +1,11 @@
+@inherits UmbracoViewPage<TicketBadge>
+@{
+    (string kind, string key) = Model switch
+    {
+        TicketBadge.Past => ("past", "TicketStatus.Past"),
+        TicketBadge.Soon => ("soon", "TicketStatus.Soon"),
+        TicketBadge.External => ("open", "TicketStatus.External"),
+        _ => ("free", "TicketStatus.None"),
+    };
+}
+<span class="ticket-badge ticket-badge--@kind">@Umbraco.GetDictionaryValue(key)</span>

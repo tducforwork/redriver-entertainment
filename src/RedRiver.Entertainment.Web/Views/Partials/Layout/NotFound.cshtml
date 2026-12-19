@@ -1,0 +1,22 @@
+@inherits UmbracoViewPage<SiteContext>
+@{
+    IEnumerable<NavItem> pages = Model.Menu.Where(item => item.Children.Count == 0 && item.Url is not null).Take(1);
+}
+<section class="section">
+    <div class="wrap">
+        <p class="caption muted">404</p>
+        <h1>@Umbraco.GetDictionaryValue("State.NotFoundTitle")</h1>
+        <p class="lead">@Umbraco.GetDictionaryValue("State.NotFound")</p>
+        <div class="actions">
+            <a class="btn" href="@Model.HomeUrl">@Umbraco.GetDictionaryValue("Nav.Home")</a>
+            @foreach (NavItem item in pages)
+            {
+                <a class="btn btn--secondary" href="@item.Url">@item.Title</a>
+            }
+            @if (Model.Contact is not null)
+            {
+                <a class="btn btn--secondary" href="@Model.Contact.Url">@Model.Contact.Title</a>
+            }
+        </div>
+    </div>
+</section>

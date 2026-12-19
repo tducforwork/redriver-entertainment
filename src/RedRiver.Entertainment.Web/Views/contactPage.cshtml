@@ -1,0 +1,8 @@
+@inherits UmbracoViewPage<IPublishedContent>
+@inject SiteContextFactory SiteFactory
+@{
+    Layout = "layout.cshtml";
+    BannerView banner = BannerView.For(Model, SiteFactory.Create(Model));
+}
+@* Nội dung trang dựng ở Phase 5–7; hiện chỉ có banner để menu dùng được. *@
+<partial name="Partials/Components/PageBanner" model="banner" />

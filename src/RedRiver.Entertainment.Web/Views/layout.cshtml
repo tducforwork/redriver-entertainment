@@ -1,0 +1,29 @@
+@inherits UmbracoViewPage<IPublishedContent>
+@inject SiteContextFactory SiteFactory
+@{
+    Layout = null;
+    SiteContext site = SiteFactory.Create(Model);
+    bool notFound = Context.Items.ContainsKey(NotFoundContentFinder.Flag);
+    string bodyClass = notFound ? string.Empty : Model is EventPage ? "has-hero event-page" : "has-hero";
+}
+<!doctype html>
+<html lang="@site.LanguageCode">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <partial name="Partials/Layout/SeoHead" model="site" />
+        <link rel="icon" type="image/png" href="/assets/brand/redriver-logo-stacked.png" />
+        <link rel="preload" href="/assets/fonts/plusjakartasans.ttf" as="font" type="font/ttf" crossorigin />
+        <link rel="stylesheet" href="~/assets/site.css" asp-append-version="true" />
+        <script src="~/assets/site.js" asp-append-version="true" defer></script>
+    </head>
+    <body class="@bodyClass">
+        <a class="skip" href="#main">@Umbraco.GetDictionaryValue("Header.SkipToContent")</a>
+        <partial name="Partials/Layout/Header" model="site" />
+        <main id="main" tabindex="-1">
+            @RenderBody()
+        </main>
+        <partial name="Partials/Layout/Footer" model="site" />
+        <partial name="Partials/Layout/HotlineButton" model="site" />
+    </body>
+</html>

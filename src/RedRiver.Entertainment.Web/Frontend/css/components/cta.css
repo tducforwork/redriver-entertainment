@@ -1,0 +1,69 @@
+/* ---------- Khối mời liên hệ cuối trang: ảnh nền phủ tối, chữ trắng. ---------- */
+.cta-band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(22rem, 36vw, 30rem);
+  padding-block: var(--rr-space-section);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--rr-red-deep);
+  color: var(--rr-surface);
+}
+
+.cta-band > .media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  height: 100%;
+  margin: 0;
+  aspect-ratio: auto;
+}
+
+.cta-band > .media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Lớp phủ đậm phía chữ để đọc rõ trên mọi ảnh. */
+.cta-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(20 8 9 / 88%), rgb(20 8 9 / 68%) 55%, rgb(20 8 9 / 40%));
+}
+
+.cta-band h2 {
+  max-width: 30ch;
+  color: inherit;
+}
+
+.cta-band p {
+  max-width: 44ch;
+  font-size: var(--rr-size-lead);
+}
+
+.btn--on-photo {
+  background: transparent;
+  border-color: var(--rr-surface);
+}
+
+.btn--on-photo:hover {
+  background: var(--rr-surface);
+  border-color: var(--rr-surface);
+  color: var(--rr-text);
+}
+
+.cta-band :focus-visible {
+  outline-color: var(--rr-surface);
+}
+
+.motion .cta-band > .media img {
+  transition: transform 2200ms var(--rr-easing);
+}
+
+.motion .cta-band:not(.is-in) > .media img {
+  transform: scale(1.14);
+}

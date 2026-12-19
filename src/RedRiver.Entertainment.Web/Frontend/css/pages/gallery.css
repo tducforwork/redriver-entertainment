@@ -1,0 +1,59 @@
+/* Thư viện ảnh và album trên nền tối (kế hoạch website 3.7). Lưới và lightbox dùng lại gallery redriverco. */
+.gallery-page {
+  min-height: 60svh;
+}
+
+.gallery-page .crumbs a,
+.gallery-page .crumbs li + li::before {
+  color: var(--text-muted);
+}
+
+.gallery-page .crumbs [aria-current] {
+  color: var(--text);
+}
+
+.album-head {
+  display: grid;
+  gap: var(--rr-space-3);
+  margin-bottom: var(--rr-space-6);
+}
+
+.album-head > * {
+  margin: 0;
+}
+
+.is-dark .gallery__item {
+  color: var(--text);
+}
+
+.is-dark .gallery__item .caption {
+  color: var(--text-muted);
+}
+
+/* Trạng thái tải: khung xám nhấp nháy nhẹ, không quay vòng vô hạn ở giữa trang. */
+.skeleton {
+  display: grid;
+  gap: var(--rr-space-3);
+}
+
+.skeleton span {
+  display: block;
+  height: 1rem;
+  border-radius: var(--rr-radius);
+  background: var(--rr-surface-sunken);
+  animation: skeleton 1.4s ease-in-out infinite;
+}
+
+.skeleton span:first-child {
+  height: 10rem;
+}
+
+.skeleton span:last-child {
+  width: 60%;
+}
+
+@keyframes skeleton {
+  50% {
+    opacity: 0.5;
+  }
+}
