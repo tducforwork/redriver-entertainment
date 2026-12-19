@@ -44,7 +44,13 @@ public sealed record EventCardView(
     ImageView? Image,
     string Culture);
 
-public sealed record NewsCardView(string Title, string Url, DateTime Date, string Summary, ImageView? Image);
+public sealed record NewsCardView(
+    string Title,
+    string Url,
+    DateTime Date,
+    string Summary,
+    ImageView? Image,
+    bool IsAlbum = false);
 
 /// <summary>Một ô trong lưới ảnh: ảnh mở lightbox, hoặc video YouTube chỉ tải khi nhấn.</summary>
 public sealed record GalleryItemView(ImageView? Image, string Caption, string? VideoUrl);

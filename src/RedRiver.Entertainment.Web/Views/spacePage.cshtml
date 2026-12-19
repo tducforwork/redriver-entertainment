@@ -23,114 +23,114 @@
                 @if (view.EventTypes.Count > 0)
                 {
                     <ul class="space-suits" aria-label="@Umbraco.GetDictionaryValue("Space.SuitedTo")">
-                        @foreach (string type in view.EventTypes)
+                        @foreach (string name in view.EventTypes)
                         {
-                            <li>@type</li>
-                                }
-                        </ul>
-                    }
-                </div>
-                @if (view.Cta is not null)
-                {
-                    <div class="actions">
-                        <a class="btn" href="@view.Cta.Url">@view.Cta.ButtonLabel</a>
-                    </div>
+                            <li>@name</li>
+                        }
+                    </ul>
                 }
             </div>
-        </section>
-    }
-    @if (view.Specs.Count > 0)
-    {
-        <section class="section section--warm" aria-labelledby="thong-so">
-            <div class="wrap">
-                <div class="section__head">
-                    <h2 id="thong-so">@Umbraco.GetDictionaryValue("Space.Specifications")</h2>
+            @if (view.Cta is not null)
+            {
+                <div class="actions">
+                    <a class="btn" href="@view.Cta.Url">@view.Cta.ButtonLabel</a>
                 </div>
-                <dl class="facts">
-                    @foreach (FactView fact in view.Specs)
-                    {
+            }
+        </div>
+    </section>
+}
+@if (view.Specs.Count > 0)
+{
+    <section class="section section--warm" aria-labelledby="thong-so">
+        <div class="wrap">
+            <div class="section__head">
+                <h2 id="thong-so">@Umbraco.GetDictionaryValue("Space.Specifications")</h2>
+            </div>
+            <dl class="facts">
+                @foreach (FactView fact in view.Specs)
+                {
+                    <div>
+                        <dt>@fact.Label</dt>
+                        <dd>@fact.Value</dd>
+                    </div>
+                }
+            </dl>
+        </div>
+    </section>
+}
+@if (view.Amenities.Count > 0)
+{
+    <section class="section" aria-labelledby="tien-ich">
+        <div class="wrap">
+            <div class="section__head">
+                <h2 id="tien-ich">@Umbraco.GetDictionaryValue("Space.Highlights")</h2>
+            </div>
+            <ul class="amenities">
+                @foreach (ServiceView amenity in view.Amenities)
+                {
+                    <li>
                         <div>
-                            <dt>@fact.Label</dt>
-                            <dd>@fact.Value</dd>
+                            <strong>@amenity.Title</strong>
+                            @if (amenity.Text is not null)
+                            {
+                                <p>@amenity.Text</p>
+                            }
                         </div>
-                    }
-                </dl>
+                    </li>
+                }
+            </ul>
+        </div>
+    </section>
+}
+@if (view.Gallery.Count > 0)
+{
+    <section class="section is-dark" aria-labelledby="anh-khong-gian">
+        <div class="wrap">
+            <div class="section__head">
+                <h2 id="anh-khong-gian">@Umbraco.GetDictionaryValue("Space.Photos")</h2>
             </div>
-        </section>
-    }
-    @if (view.Amenities.Count > 0)
-    {
-        <section class="section" aria-labelledby="tien-ich">
-            <div class="wrap">
-                <div class="section__head">
-                    <h2 id="tien-ich">@Umbraco.GetDictionaryValue("Space.Highlights")</h2>
-                </div>
-                <ul class="amenities">
-                    @foreach (ServiceView amenity in view.Amenities)
-                    {
-                        <li>
-                            <div>
-                                <strong>@amenity.Title</strong>
-                                @if (amenity.Text is not null)
-                                {
-                                    <p>@amenity.Text</p>
-                                }
-                            </div>
-                        </li>
-                    }
-                </ul>
+            <partial name="Partials/Components/GalleryGrid" model="view.Gallery" />
+        </div>
+    </section>
+}
+@if (view.Held.Count > 0)
+{
+    <section class="section" aria-labelledby="da-to-chuc-tai-day">
+        <div class="wrap">
+            <div class="section__head">
+                <h2 id="da-to-chuc-tai-day">@Umbraco.GetDictionaryValue("Space.HeldHere")</h2>
             </div>
-        </section>
-    }
-    @if (view.Gallery.Count > 0)
-    {
-        <section class="section is-dark" aria-labelledby="anh-khong-gian">
-            <div class="wrap">
-                <div class="section__head">
-                    <h2 id="anh-khong-gian">@Umbraco.GetDictionaryValue("Space.Photos")</h2>
-                </div>
-                <partial name="Partials/Components/GalleryGrid" model="view.Gallery" />
+            <ul class="event-grid">
+                @foreach (EventCardView card in view.Held)
+                {
+                    <li>
+                        <partial name="Partials/Components/EventCard" model="card" />
+                    </li>
+                }
+            </ul>
+        </div>
+    </section>
+}
+@if (view.Faq.Count > 0)
+{
+    <section class="section section--warm" aria-labelledby="faq-khong-gian">
+        <div class="wrap faq-layout">
+            <div class="section__head">
+                <h2 id="faq-khong-gian">@Umbraco.GetDictionaryValue("Space.Faq")</h2>
             </div>
-        </section>
-    }
-    @if (view.Held.Count > 0)
-    {
-        <section class="section" aria-labelledby="da-to-chuc-tai-day">
-            <div class="wrap">
-                <div class="section__head">
-                    <h2 id="da-to-chuc-tai-day">@Umbraco.GetDictionaryValue("Space.HeldHere")</h2>
-                </div>
-                <ul class="event-grid">
-                    @foreach (EventCardView card in view.Held)
-                    {
-                        <li>
-                            <partial name="Partials/Components/EventCard" model="card" />
-                        </li>
-                    }
-                </ul>
+            <div class="faq">
+                @foreach (FaqView faq in view.Faq)
+                {
+                    <details>
+                        <summary>@faq.Question</summary>
+                        <div class="prose">@Html.Raw(faq.Answer?.ToHtmlString())</div>
+                    </details>
+                }
             </div>
-        </section>
-    }
-    @if (view.Faq.Count > 0)
-    {
-        <section class="section section--warm" aria-labelledby="faq-khong-gian">
-            <div class="wrap faq-layout">
-                <div class="section__head">
-                    <h2 id="faq-khong-gian">@Umbraco.GetDictionaryValue("Space.Faq")</h2>
-                </div>
-                <div class="faq">
-                    @foreach (FaqView faq in view.Faq)
-                    {
-                        <details>
-                            <summary>@faq.Question</summary>
-                            <div class="prose">@Html.Raw(faq.Answer?.ToHtmlString())</div>
-                        </details>
-                    }
-                </div>
-            </div>
-        </section>
-    }
-    @if (view.Cta is not null)
-    {
-        <partial name="Partials/Components/CtaBand" model="view.Cta" />
-    }
+        </div>
+    </section>
+}
+@if (view.Cta is not null)
+{
+    <partial name="Partials/Components/CtaBand" model="view.Cta" />
+}

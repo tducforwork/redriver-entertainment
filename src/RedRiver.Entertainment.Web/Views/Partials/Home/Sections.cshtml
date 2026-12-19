@@ -1,0 +1,192 @@
+@inherits UmbracoViewPage<HomePageView>
+@if (Model.Upcoming.Count > 0)
+{
+    <section class="home-section" aria-labelledby="sap-dien-ra">
+        <h2 class="wrap home-heading" id="sap-dien-ra">@Umbraco.GetDictionaryValue("Event.Upcoming")</h2>
+        <ul class="wrap box event-grid">
+            @foreach (EventCardView card in Model.Upcoming)
+            {
+                <li>
+                    <partial name="Partials/Components/EventCard" model="card" />
+                </li>
+            }
+        </ul>
+        @if (Model.Hero.EventListUrl is not null)
+        {
+            <p class="wrap more">
+                <a href="@Model.Hero.EventListUrl">@Umbraco.GetDictionaryValue("Button.AllEvents")</a>
+            </p>
+        }
+    </section>
+}
+@if (Model.About is not null)
+{
+    <section class="home-intro" aria-labelledby="gioi-thieu-ngan">
+        <div class="wrap box split split--5-7">
+            @if (Model.About.Image is not null)
+            {
+                <figure class="media" style="--ratio: 4 / 3">
+                    <img src="@Model.About.Image.Url" alt="" loading="lazy" />
+                </figure>
+            }
+            <div>
+                <h2 id="gioi-thieu-ngan">@Umbraco.GetDictionaryValue("Nav.About")</h2>
+                @if (Model.About.Text is not null)
+                {
+                    <div class="lead">@Html.Raw(Model.About.Text.ToHtmlString())</div>
+                }
+                @if (Model.About.Stats.Count > 0)
+                {
+                    <partial name="Partials/Components/Stats" model="Model.About.Stats" />
+                }
+                @if (Model.About.Url is not null)
+                {
+                    <a class="link" href="@Model.About.Url">@Umbraco.GetDictionaryValue("Button.SeeAll")</a>
+                }
+            </div>
+        </div>
+    </section>
+}
+@if (Model.Spaces.Count > 0)
+{
+    <section class="home-section" aria-labelledby="khong-gian-dich-vu">
+        <h2 class="wrap home-heading" id="khong-gian-dich-vu">@Umbraco.GetDictionaryValue("Nav.Spaces")</h2>
+        <ul class="wrap box mosaic mosaic--four">
+            @foreach (LinkTileView space in Model.Spaces)
+            {
+                <li>
+                    <a class="tile" href="@space.Url">
+                        @if (space.Image is not null)
+                        {
+                            <figure class="media" style="--ratio: 0.75">
+                                <img src="@space.Image.Url" alt="" loading="lazy" />
+                            </figure>
+                        }
+                        @if (space.Image is null)
+                        {
+                            <figure class="media media--empty" style="--ratio: 0.75"></figure>
+                        }
+                        <span class="tile__body">
+                            <span class="tile__name">@space.Title</span>
+                            <span class="tile__more">
+                                <span>
+                                    <span>
+                                        @if (space.Text is not null)
+                                        {
+                                            <span class="tile__text">@space.Text</span>
+                                        }
+                                        <span class="tile__go">@Umbraco.GetDictionaryValue("Button.ViewSpace")</span>
+                                    </span>
+                                </span>
+                            </span>
+                        </span>
+                    </a>
+                </li>
+            }
+        </ul>
+        @if (Model.SpacesUrl is not null)
+        {
+            <p class="wrap more">
+                <a href="@Model.SpacesUrl">@Umbraco.GetDictionaryValue("Button.AllSpaces")</a>
+            </p>
+        }
+    </section>
+}
+@if (Model.Past.Count > 0)
+{
+    <section class="home-section is-dark" aria-labelledby="da-to-chuc">
+        <h2 class="wrap home-heading" id="da-to-chuc">@Umbraco.GetDictionaryValue("Home.PastEvents")</h2>
+        <ul class="wrap box mosaic mosaic--feature">
+            @foreach (NewsCardView item in Model.Past)
+            {
+                <li>
+                    <a class="tile" href="@item.Url">
+                        @if (item.Image is not null)
+                        {
+                            <figure class="media" style="--ratio: 1.5">
+                                <img src="@item.Image.Url" alt="" loading="lazy" />
+                            </figure>
+                        }
+                        @if (item.Image is null)
+                        {
+                            <figure class="media media--empty" style="--ratio: 1.5"></figure>
+                        }
+                        <span class="tile__body">
+                            <span class="tile__name">@item.Title</span>
+                            <span class="tile__more">
+                                <span>
+                                    <span class="tile__go">
+                                        @Umbraco.GetDictionaryValue(
+                                        item.IsAlbum ? "Button.ViewAlbum" : "Button.ReadStory")
+                                    </span>
+                                </span>
+                            </span>
+                        </span>
+                    </a>
+                </li>
+            }
+        </ul>
+        @if (Model.Hero.EventListUrl is not null)
+        {
+            <p class="wrap more">
+                <a href="@Model.Hero.EventListUrl">@Umbraco.GetDictionaryValue("Button.AllPastEvents")</a>
+            </p>
+        }
+    </section>
+}
+@if (Model.Partners.Count > 0)
+{
+    <section class="home-section" aria-labelledby="doi-tac">
+        <h2 class="wrap home-heading" id="doi-tac">@Umbraco.GetDictionaryValue("Home.Partners")</h2>
+        <div class="wrap">
+            <partial name="Partials/Components/PartnerGrid" model="Model.Partners" />
+        </div>
+    </section>
+}
+@if (Model.News.Count > 0)
+{
+    <section class="home-section" aria-labelledby="tin-moi">
+        <h2 class="wrap home-heading" id="tin-moi">@Umbraco.GetDictionaryValue("News.Latest")</h2>
+        <ul class="wrap box news">
+            @foreach (NewsCardView item in Model.News)
+            {
+                <li>
+                    <a class="news__item" href="@item.Url">
+                        <span class="news__media">
+                            @if (item.Image is not null)
+                            {
+                                <figure class="media" style="--ratio: 1.5">
+                                    <img src="@item.Image.Url" alt="" loading="lazy" />
+                                </figure>
+                            }
+                            @if (item.Image is null)
+                            {
+                                <figure class="media media--empty" style="--ratio: 1.5"></figure>
+                            }
+                        </span>
+                        <span class="news__body">
+                            <span class="news__title">@item.Title</span>
+                            <span class="news__meta">
+                                @item.Date.ToString("dd'/'MM'/'yyyy", System.Globalization.CultureInfo.InvariantCulture)
+                            </span>
+                            @if (item.Summary.Length > 0)
+                            {
+                                <span class="news__meta">@item.Summary</span>
+                            }
+                        </span>
+                    </a>
+                </li>
+            }
+        </ul>
+        @if (Model.NewsUrl is not null)
+        {
+            <p class="wrap more">
+                <a href="@Model.NewsUrl">@Umbraco.GetDictionaryValue("Button.AllNews")</a>
+            </p>
+        }
+    </section>
+}
+@if (Model.Cta is not null)
+{
+    <partial name="Partials/Components/CtaBand" model="Model.Cta" />
+}

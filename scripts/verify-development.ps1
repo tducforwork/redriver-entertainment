@@ -111,5 +111,15 @@ else {
         Assert-Page ($about -match 'sample-article') "$language gioi thieu thieu su kien tieu bieu."
         Assert-Page ([regex]::Matches($about, '<h1[ >]').Count -eq 1 -and $about -notmatch 'id="doi-tac"') "$language gioi thieu sai h1 hoac hien doi tac."
     }
+    foreach ($language in 'vi', 'en') {
+        $main = [regex]::Match((Get-Page "/$language/").Content, '(?s)<main.*</main>').Value
+        foreach ($id in 'sap-dien-ra', 'gioi-thieu-ngan', 'khong-gian-dich-vu', 'da-to-chuc', 'tin-moi') {
+            Assert-Page ($main -match "id=`"$id`"") "$language trang chu thieu $id."
+        }
+        Assert-Page ($main -notmatch 'id="doi-tac"') "$language trang chu hien doi tac chua duoc cong bo."
+        Assert-Page ($main -match 'class="hero__event"' -and $main -match 'sample-concert') "$language thieu su kien noi bat."
+        Assert-Page ([regex]::Matches($main, 'data-countdown-start="2026').Count -eq 0) "$language co dem nguoc da qua."
+        Assert-Page ($main -notmatch 'MẪU — nội dung thử|SAMPLE — test content') "$language trang chu hien toan van bai viet."
+    }
     Write-Host 'PASS: trang cong khai co layout, mot h1, bo chon ngon ngu.'
 }

@@ -5,7 +5,13 @@
     string next = Umbraco.GetDictionaryValue("Gallery.Next") ?? string.Empty;
     string label = Umbraco.GetDictionaryValue("Nav.Gallery") ?? string.Empty;
 }
-<div class="grid gallery" data-gallery data-label="@label" data-close="@close" data-previous="@previous" data-next="@next">
+<div
+    class="grid gallery"
+    data-gallery
+    data-label="@label"
+    data-close="@close"
+    data-previous="@previous"
+    data-next="@next">
     @foreach (GalleryItemView item in Model)
     {
         string? video = WebLinks.YouTubeId(item.VideoUrl);

@@ -38,3 +38,10 @@ test("countdownParts: còn dưới 1 phút → 1 phút", async () => {
     minutes: 1,
   });
 });
+
+test("video mở đầu: không tải khi giảm chuyển động hoặc ?motion=off", async () => {
+  const { heroVideoAllowed } = await load("hero-video");
+  assert.equal(heroVideoAllowed(false, false), true);
+  assert.equal(heroVideoAllowed(true, false), false);
+  assert.equal(heroVideoAllowed(false, true), false);
+});

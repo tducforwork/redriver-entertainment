@@ -1,0 +1,77 @@
+@inherits UmbracoViewPage<HomePageView>
+@{
+    HeroView hero = Model.Hero;
+}
+<div class="first">
+    <section class="hero is-dark">
+        <div class="hero__media" data-hero-video="@hero.VideoUrl">
+            @if (hero.Image is not null)
+            {
+                <div class="hero__slide is-active">
+                    <figure class="media" style="--ratio: 1.5">
+                        <picture>
+                            @if (hero.MobileImage is not null)
+                            {
+                                <source media="(max-width: 47.99rem)" srcset="@hero.MobileImage.Url" />
+                            }
+                            <img
+                                src="@hero.Image.Url"
+                                width="@hero.Image.Width"
+                                height="@hero.Image.Height"
+                                alt=""
+                                fetchpriority="high" />
+                        </picture>
+                    </figure>
+                </div>
+            }
+        </div>
+        <div class="hero__text">
+            <h1>@hero.Title</h1>
+            @if (hero.Subtitle is not null)
+            {
+                <p class="hero__message">@hero.Subtitle</p>
+            }
+            @if (hero.Featured is not null)
+            {
+                <div class="hero__event">
+                    <p class="hero__event-name">@hero.Featured.Title</p>
+                    <p class="hero__event-date">
+                        @EventDates.Full(hero.Featured.Start, hero.Featured.Culture)
+                        @if (hero.Featured.Venue.Length > 0)
+                        {
+                            <span>· @hero.Featured.Venue</span>
+                        }
+                    </p>
+                    @if (hero.CountdownTo is not null)
+                    {
+                        <partial name="Partials/Components/Countdown" model="hero.CountdownTo.Value" />
+                    }
+                    <div class="actions">
+                        <a class="btn" href="@hero.Featured.Url">
+                            @Umbraco.GetDictionaryValue("Button.EventDetails")
+                        </a>
+                    </div>
+                </div>
+            }
+            @if (hero.Featured is null && hero.EventListUrl is not null)
+            {
+                <div class="actions">
+                    <a class="btn btn--on-photo" href="@hero.EventListUrl">
+                        @Umbraco.GetDictionaryValue("Button.AllEvents")
+                    </a>
+                </div>
+            }
+        </div>
+    </section>
+    @if (Model.Spaces.Count > 0)
+    {
+        <nav class="ledger" aria-label="@Umbraco.GetDictionaryValue("Home.Shortcuts")">
+            <ul>
+                @foreach (LinkTileView space in Model.Spaces)
+                {
+                    <li><a href="@space.Url">@space.Title</a></li>
+                }
+            </ul>
+        </nav>
+    }
+</div>

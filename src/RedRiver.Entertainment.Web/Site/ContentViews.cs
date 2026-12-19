@@ -52,7 +52,8 @@ public static class ContentViews
                 album.Url(culture),
                 album.AlbumDate,
                 string.Empty,
-                ImageView.From(album.CoverImage, 768)),
+                ImageView.From(album.CoverImage, 768),
+                IsAlbum: true),
             _ => null,
         };
     }

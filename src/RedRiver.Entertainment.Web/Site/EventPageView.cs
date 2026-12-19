@@ -91,7 +91,7 @@ public static class EventPageViewFactory
             culture);
     }
 
-    private static EventState? Evaluate(EventPage page, DateTimeOffset? start, DateTimeOffset now) =>
+    public static EventState? Evaluate(EventPage page, DateTimeOffset? start, DateTimeOffset now) =>
         start is null
             ? null
             : EventRules.Evaluate(
