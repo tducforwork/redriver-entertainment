@@ -2,14 +2,14 @@
 
 ## 1. Tổng quan mới nhất
 
-- **Cập nhật:** 19/12/2026 (Asia/Bangkok, UTC+07:00). Viết spec và plan Phase 2.
+- **Cập nhật:** 19/12/2026 (Asia/Bangkok, UTC+07:00). Xong mã và tài liệu Phase 2, chờ CI.
 - **Phase đang thực hiện:** Phase 2 (bắt đầu 19/12/2026 09:36). Phase 1 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
-- **Task đang làm:** P02-T01 đến P02-T07 theo plan. P00-T04, P00-T05, P00-T06 bị chặn chờ công ty xác nhận và người dùng nêu đầu mối duyệt.
-- **Kết quả mới nhất:** [Bộ duyệt Phase 1](docs/phase-1/README.md): bộ mẫu 16 màn hình VI/EN, wireframe, hành trình, design system, đặc tả responsive; xem báo cáo kết thúc Phase 1 ở mục 4.
+- **Task đang làm:** P02-T06 chờ lượt CI trên GitHub.
+- **Kết quả mới nhất:** Nền Umbraco chạy được từ clone sạch; xem [hướng dẫn dựng local](docs/van-hanh/dung-local.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
-- **Tiếp theo:** Người dùng xem [plan Phase 2](docs/superpowers/plans/2026-12-19-phase-2-nen-tang.md) và chọn cách chạy. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
+- **Tiếp theo:** Người dùng đồng ý đẩy nhánh `phase-2` để chạy CI; sau đó đóng P02-T06 và Phase 2. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
-- **Hoàn thành website:** 14/74 task.
+- **Hoàn thành website:** 15/74 task.
 
 ### Bảng tổng hợp
 
@@ -17,7 +17,7 @@
 | ------------------------------------------------ | ------------ | --------------: | ----------------------------------------------------------- | ------------------------------------------- |
 | 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Bị chặn      |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ  | T04, T05 chờ công ty; T06 chờ đầu mối duyệt |
 | 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành   |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt | Logo, ảnh, nội dung thật chờ công ty        |
-| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Đang làm     |             5/7 | Chưa có                                                     | Chưa thực hiện                              |
+| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Đang làm     |             6/7 | Solution, script, format, build, hướng dẫn local            | T06 chờ CI                                  |
 | 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
 | 4 — Giao diện chung và trang mẫu Sự kiện         | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
 | 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Chưa bắt đầu |             0/5 | Chưa có                                                     | Chưa thực hiện                              |
@@ -219,12 +219,12 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
   - Kết quả: esbuild assets, `npm run check`, `build.ps1`, workflow `.github/workflows/build.yml`.
   - Bằng chứng: `./build.ps1` đạt tất cả bước trên máy (19/12/2026); test script 65/65, test .NET 6/6.
   - Tồn đọng: Chưa chạy CI trên GitHub (chờ người dùng đồng ý đẩy nhánh).
-- [ ] **P02-T07 — Xác minh chạy từ checkout sạch**
+- [x] **P02-T07 — Xác minh chạy từ checkout sạch**
   - Công việc: Clone mới, chạy setup, build, test, mở website và Backoffice; viết `docs/van-hanh/dung-local.md`.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Hoàn thành.
+  - Kết quả: [Hướng dẫn dựng local](docs/van-hanh/dung-local.md); clone mới chạy setup, database trống `RedRiverEntClean`, build, website, Backoffice.
+  - Bằng chứng: 19/12/2026: `build.ps1` đạt trong bản clone (commit `73295ea`), `verify-development.ps1` PASS, `git status` sạch; mở trang đăng nhập và trang trống trên trình duyệt.
+  - Tồn đọng: Clone từ máy local, dùng chung cache NuGet/npm và SDK đã cài; chưa thử trên máy mới.
 
 <a id="phase-3"></a>
 
@@ -874,6 +874,23 @@ Người dùng duyệt Phase 1 trong chat (“Duyệt Phase 1”). P01-T04, P01-
 ### 19/12/2026 09:36 (Asia/Bangkok, UTC+07:00) — Phase 2 — Bắt đầu triển khai
 
 Người dùng chọn chạy Native (“Chạy Native đi”). Chép nền từ redriverco commit `d8fdd6e`.
+
+### 19/12/2026 — Phase 2 — Báo cáo kỹ thuật (chờ CI)
+
+- **Đã làm:** solution `RedRiver.Entertainment.sln` (Web, Core, Ticketing, hai project test), database development, cấu
+  hình môi trường, format, assets, `build.ps1`, workflow CI, hướng dẫn local.
+- **Đạt được:** 6/7 task hoàn thành; P02-T06 chờ lượt CI.
+- **Đã kiểm tra:** `build.ps1` đạt trong repo và trong bản clone sạch; test .NET 6/6, test script 65/65;
+  `verify-development.ps1` PASS; chạy lại script database giữ nguyên khóa và dữ liệu.
+- **Chưa kiểm tra:** CI GitHub; cấu hình Staging/Production; máy mới chưa cài gì.
+- **Còn thiếu:** lượt CI xanh. Database thử `RedRiverEntClean` còn trên LocalDB, chờ người dùng quyết định xóa.
+- **Nguồn chép (redriverco commit `d8fdd6e`):** `global.json`, `dotnet-tools.json`, `Directory.*.props`, `build.ps1`,
+  `.github/workflows/build.yml`, `.vscode/`, `scripts/` (Initialize-Environment, Initialize-Development, setup, start,
+  start-admin, verify-development, format*, check-razor-format*, razor-generics, formatters.test, build-assets),
+  `src/RedRiver.Web` (csproj, `Program.cs`, appsettings, launchSettings, `_ViewImports`, `tsconfig.json`),
+  `src/RedRiver.Core/DeploymentPolicy.cs` và test.
+- **Xem tại:** [hướng dẫn dựng local](docs/van-hanh/dung-local.md), [plan](docs/superpowers/plans/2026-12-19-phase-2-nen-tang.md).
+- **Tiếp theo:** đẩy nhánh để chạy CI; Phase 3 ở phiên riêng.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
