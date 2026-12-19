@@ -3,7 +3,7 @@
 ## 1. Tổng quan mới nhất
 
 - **Cập nhật:** 19/12/2026 (Asia/Bangkok, UTC+07:00). Xong mã và tài liệu Phase 2, chờ CI.
-- **Phase đang thực hiện:** Không có. Phase 1, 2 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
+- **Phase đang thực hiện:** Phase 3 (đang chốt thiết kế, chưa viết mã). Phase 1, 2 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
 - **Task đang làm:** Không có.
 - **Kết quả mới nhất:** Nền Umbraco chạy được từ clone sạch; xem [hướng dẫn dựng local](docs/van-hanh/dung-local.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
@@ -18,7 +18,7 @@
 | 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Bị chặn      |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ  | T04, T05 chờ công ty; T06 chờ đầu mối duyệt |
 | 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành   |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt | Logo, ảnh, nội dung thật chờ công ty        |
 | 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Hoàn thành   |             7/7 | Solution, script, format, build, CI, hướng dẫn local        | Không có                                    |
-| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
+| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Đang làm     |             0/6 | Đang chốt thiết kế                                          | Chưa viết mã                                |
 | 4 — Giao diện chung và trang mẫu Sự kiện         | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
 | 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Chưa bắt đầu |             0/5 | Chưa có                                                     | Chưa thực hiện                              |
 | 6 — Sự kiện, Tin tức và Thư viện ảnh             | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
@@ -230,8 +230,8 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 
 ### Phase 3 — Mô hình nội dung, ngôn ngữ và quản trị
 
-**Trạng thái:** Chưa bắt đầu.  
-**Bắt đầu:** Chưa có.  
+**Trạng thái:** Đang làm.  
+**Bắt đầu:** 19/12/2026 (Asia/Bangkok, UTC+07:00).  
 **Kết thúc:** Chưa có.  
 **Mục tiêu:** Cấu trúc CMS chính thức, có phiên bản trong uSync, phân quyền rõ.  
 **Phụ thuộc:** Phase 2; cấu trúc đã chốt ở Phase 1.  
@@ -933,6 +933,14 @@ quản lý.
 **Thay đổi so với kế hoạch:** thêm tên cookie Backoffice riêng (`RRENT_UCONTEXT`, hậu tố `-rrent`) sau review.
 **Nội dung cần người dùng xem:** [hướng dẫn dựng local](docs/van-hanh/dung-local.md).
 **Bước tiếp theo:** đưa nhánh `phase-2` vào `main`; Phase 3 ở phiên riêng.
+
+### 19/12/2026 — Phase 3 — Bắt đầu
+
+Người dùng yêu cầu trong chat (“bắt đầu phase 3 đi”). Phụ thuộc Phase 1, 2 đã đạt. Tạo nhánh `phase-3`, đọc phần Phase 3
+của redriverco để kế thừa. Đang chốt thiết kế; chưa bắt đầu task P03.
+
+Người dùng chọn cách tạo cấu trúc bằng script và uSync (“Đồng ý cách 1”). Viết
+[spec](docs/superpowers/specs/2026-12-19-phase-3-mo-hinh-noi-dung-design.md), chờ duyệt.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
