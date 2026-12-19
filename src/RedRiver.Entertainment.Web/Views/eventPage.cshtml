@@ -1,1 +1,7 @@
-@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@inherits UmbracoViewPage<IPublishedContent>
+@inject SiteContextFactory SiteFactory
+@{
+    Layout = "layout.cshtml";
+    BannerView banner = BannerView.For(Model, SiteFactory.Create(Model));
+}
+<partial name="Partials/Components/PageBanner" model="banner" />

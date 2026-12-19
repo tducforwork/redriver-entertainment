@@ -1,0 +1,29 @@
+@inherits UmbracoViewPage<SiteContext>
+@{
+    ViewDataDictionary stacked = new(ViewData) { { "stacked", true } };
+    string? hotline = Model.Settings?.Hotline;
+    string? phoneLink = WebLinks.Phone(hotline);
+}
+<dialog class="drawer" aria-label="@Umbraco.GetDictionaryValue("Header.Menu")">
+    <div class="drawer__top">
+        <span class="logo logo--stacked logo--ent">
+            <partial name="Partials/Layout/Logo" model="Model" view-data="@stacked" />
+        </span>
+        <button class="menu-button" type="button" data-close>@Umbraco.GetDictionaryValue("Header.Close")</button>
+    </div>
+    <nav aria-label="@Umbraco.GetDictionaryValue("Header.MainMenu")">
+        @foreach (NavItem item in Model.Menu)
+        {
+            <partial name="Partials/Layout/MobileMenuItem" model="item" />
+        }
+    </nav>
+    @if (Model.Contact is not null)
+    {
+        <a class="btn" href="@Model.Contact.Url">@Model.Contact.Title</a>
+    }
+    @if (phoneLink is not null)
+    {
+        <p class="caption"><a href="@phoneLink">@hotline</a></p>
+    }
+    <partial name="Partials/Layout/LanguageSwitch" model="Model" />
+</dialog>

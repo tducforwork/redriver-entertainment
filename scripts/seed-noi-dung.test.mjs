@@ -4,6 +4,7 @@ import {
   SEED_NODES,
   SITE_SETTINGS_ID,
   bodyFor,
+  completeSeeded,
   plan,
   publishSeeded,
   templateId,
@@ -122,4 +123,27 @@ test("publishSeeded: chỉ node seed còn nháp, cả hai ngôn ngữ, bỏ qua 
   assert.ok(!ids.includes(SEED_NODES[0].id));
   assert.ok(!ids.includes(SEED_NODES.find((n) => n.type === "partner").id));
   assert.deepEqual(calls.find((c) => c.id === eventNode("sample-concert").id).cultures, ["vi-VN", "en-US"]);
+});
+
+test("completeSeeded: node đã xuất bản sạch được xuất bản lại; node đang có bản nháp thì không", async () => {
+  const home = SEED_NODES[0];
+  const about = SEED_NODES.find((n) => n.slug === "about");
+  const states = new Map([
+    [home.id, "Published"],
+    [about.id, "PublishedPendingChanges"],
+  ]);
+  const published = [];
+  const api = {
+    async request(method, url) {
+      const [, , id, action] = url.split("/");
+      if (method === "GET")
+        return states.has(id)
+          ? { status: 200, data: { template: null, values: [], variants: [{ state: states.get(id) }] } }
+          : { status: 404 };
+      if (action === "publish") published.push(id);
+      return { status: 200 };
+    },
+  };
+  assert.equal(await completeSeeded(api), 2);
+  assert.deepEqual(published, [home.id]);
 });

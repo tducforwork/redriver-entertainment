@@ -33,3 +33,23 @@ finally {
     $secrets = $null
 }
 Write-Host 'PASS: health 200, noindex/robots, Backoffice 200 and authenticated login cookie. Credentials not printed.'
+
+# Giao dien cong khai (can cay mau: scripts/seed-noi-dung.mjs --publish).
+function Get-Page([string]$Path) { Invoke-WebRequest "$BaseUrl$Path" -SkipHttpErrorCheck -TimeoutSec 60 }
+function Assert-Page([bool]$Condition, [string]$Message) { if (-not $Condition) { throw $Message } }
+
+$vi = Get-Page '/vi/'
+if ($vi.StatusCode -eq 404) {
+    Write-Warning 'Chua co cay mau da xuat ban; bo qua kiem tra trang cong khai.'
+}
+else {
+    Assert-Page ($vi.StatusCode -eq 200) '/vi/ khong tra 200.'
+    Assert-Page ((Get-Page '/en/').StatusCode -eq 200) '/en/ khong tra 200.'
+    $about = (Get-Page '/vi/about/').Content
+    Assert-Page ([regex]::Matches($about, '<h1[ >]').Count -eq 1) 'Trang Gioi thieu phai co dung mot h1.'
+    Assert-Page ($about -match 'class="bar"' -and $about -match 'class="footer"') 'Thieu header hoac footer.'
+    Assert-Page ($about -match 'href="/en/about/"[^>]*lang="en"') 'Bo chon EN khong tro dung trang.'
+    Assert-Page ($about -notmatch 'href="tel:') 'Hotline trong ma van co lien ket goi.'
+    Assert-Page ($about -notmatch 'Ch(ờ|&#x1EDD;) x(á|&#xE1;)c nh') 'Con nhan cho xac nhan.'
+    Write-Host 'PASS: trang cong khai co layout, mot h1, bo chon ngon ngu.'
+}

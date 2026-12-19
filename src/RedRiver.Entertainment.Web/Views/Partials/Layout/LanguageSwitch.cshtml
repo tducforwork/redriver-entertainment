@@ -1,0 +1,10 @@
+@inherits UmbracoViewPage<SiteContext>
+<div class="lang" role="group" aria-label="@Umbraco.GetDictionaryValue("Header.Language")">
+    @foreach (LanguageLink language in Model.Languages)
+    {
+        string? current = language.IsCurrent ? "true" : null;
+        <a href="@language.Url" lang="@language.Code" hreflang="@language.Code" aria-current="@current">
+            @language.Label
+        </a>
+    }
+</div>

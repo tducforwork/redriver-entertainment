@@ -1,0 +1,104 @@
+@inherits UmbracoViewPage<SiteContext>
+@{
+    ViewDataDictionary stacked = new(ViewData) { { "stacked", true } };
+    SiteSettings? settings = Model.Settings;
+    string? phoneLink = WebLinks.Phone(settings?.Hotline);
+    string? group = WebLinks.Http(settings?.GroupUrl);
+    string? facebook = WebLinks.Http(settings?.FacebookUrl);
+    string? youtube = WebLinks.Http(settings?.YoutubeUrl);
+    List<NavItem> groups = [.. Model.Menu.Where(item => item.Children.Count > 0)];
+    List<NavItem> pages = [.. Model.Menu.Where(item => item.Children.Count == 0)];
+    bool hasContact = phoneLink is not null
+    || facebook is not null
+    || youtube is not null
+    || !string.IsNullOrWhiteSpace(settings?.Address)
+    || !string.IsNullOrWhiteSpace(settings?.Email);
+}
+<footer class="footer">
+    <div class="wrap">
+        <div class="footer__grid">
+            <div>
+                <span class="logo logo--stacked logo--ent">
+                    <partial name="Partials/Layout/Logo" model="Model" view-data="@stacked" />
+                </span>
+                @if (!string.IsNullOrWhiteSpace(settings?.LegalName))
+                {
+                    <p>@settings.LegalName</p>
+                }
+                @if (group is not null)
+                {
+                    <p><a href="@group">@Umbraco.GetDictionaryValue("Footer.Ecosystem")</a></p>
+                }
+            </div>
+            <nav id="footer-nav" class="footer__nav" aria-label="@Umbraco.GetDictionaryValue("Footer.Links")">
+                @foreach (NavItem item in groups)
+                {
+                    <div>
+                        <h2>@item.Title</h2>
+                        <ul>
+                            @if (item.Url is not null)
+                            {
+                                <li><a href="@item.Url">@Umbraco.GetDictionaryValue("Button.SeeAll")</a></li>
+                            }
+                            @foreach (NavLink link in item.Children)
+                            {
+                                <li><a href="@link.Url">@link.Title</a></li>
+                            }
+                        </ul>
+                    </div>
+                }
+                <div>
+                    <h2>@Umbraco.GetDictionaryValue("Footer.Explore")</h2>
+                    <ul>
+                        <li><a href="@Model.HomeUrl">@Umbraco.GetDictionaryValue("Nav.Home")</a></li>
+                        @foreach (NavItem item in pages)
+                        {
+                            <li><a href="@item.Url">@item.Title</a></li>
+                        }
+                        @if (Model.Contact is not null)
+                        {
+                            <li><a href="@Model.Contact.Url">@Model.Contact.Title</a></li>
+                        }
+                    </ul>
+                </div>
+            </nav>
+            @if (hasContact)
+            {
+                <div>
+                    <h2>@Umbraco.GetDictionaryValue("Footer.Contact")</h2>
+                    <ul>
+                        @if (!string.IsNullOrWhiteSpace(settings?.Address))
+                        {
+                            <li>@settings.Address</li>
+                        }
+                        @if (phoneLink is not null)
+                        {
+                            <li><a href="@phoneLink">@settings!.Hotline</a></li>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(settings?.Email))
+                        {
+                            <li><a href="mailto:@settings.Email">@settings.Email</a></li>
+                        }
+                        @if (facebook is not null)
+                        {
+                            <li><a href="@facebook">Facebook</a></li>
+                        }
+                        @if (youtube is not null)
+                        {
+                            <li><a href="@youtube">YouTube</a></li>
+                        }
+                    </ul>
+                </div>
+            }
+        </div>
+        <div class="footer__end">
+            <span>© @DateTime.Now.Year @Model.Brand</span>
+            <span class="footer__policies">
+                @foreach (NavLink link in Model.Policies)
+                {
+                    <a href="@link.Url">@link.Title</a>
+                }
+            </span>
+        </div>
+    </div>
+</footer>

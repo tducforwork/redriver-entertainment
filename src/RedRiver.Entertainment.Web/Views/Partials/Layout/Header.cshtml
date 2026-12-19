@@ -1,0 +1,43 @@
+@inherits UmbracoViewPage<SiteContext>
+@{
+    string? hotline = Model.Settings?.Hotline;
+    string? phoneLink = WebLinks.Phone(hotline);
+    string? group = WebLinks.Http(Model.Settings?.GroupUrl);
+}
+<div class="strip">
+    <div class="wrap strip__row">
+        @if (phoneLink is not null)
+        {
+            <a class="strip__note" href="@phoneLink">@hotline</a>
+        }
+        @if (group is not null)
+        {
+            <a href="@group">Red River Corporation</a>
+        }
+        <partial name="Partials/Layout/LanguageSwitch" model="Model" />
+    </div>
+</div>
+<header class="bar">
+    <div class="bar__row">
+        <a class="logo logo--ent" href="@Model.HomeUrl">
+            <partial name="Partials/Layout/Logo" model="Model" />
+        </a>
+        <nav class="nav" aria-label="@Umbraco.GetDictionaryValue("Header.MainMenu")">
+            @foreach (NavItem item in Model.Menu)
+            {
+                <partial name="Partials/Layout/MenuItem" model="item" />
+            }
+        </nav>
+        @if (Model.Contact is not null)
+        {
+            <a class="btn bar__cta" href="@Model.Contact.Url">@Model.Contact.Title</a>
+        }
+        <button class="menu-button menu-button--js" type="button" aria-haspopup="dialog">
+            @Umbraco.GetDictionaryValue("Header.Menu")
+        </button>
+        <a class="menu-button menu-button--fallback" href="#footer-nav">@Umbraco.GetDictionaryValue("Header.Menu")</a>
+    </div>
+</header>
+<div class="veil" hidden>
+</div>
+<partial name="Partials/Layout/MobileMenu" model="Model" />

@@ -1,0 +1,10 @@
+@inherits UmbracoViewPage<SiteContext>
+<title>@Model.Title</title>
+@if (Model.Description is not null)
+{
+    <meta name="description" content="@Model.Description" />
+}
+@if ((Model.Current as ICompSeo)?.SeoNoIndex == true)
+{
+    <meta name="robots" content="noindex, nofollow" />
+}

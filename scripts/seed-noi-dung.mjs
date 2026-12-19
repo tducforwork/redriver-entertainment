@@ -254,6 +254,15 @@ async function ensureImage(api, name) {
   return id;
 }
 
+async function publish(api, node) {
+  const cultures = invariantTypes.has(node.type) ? [null] : [vi, en];
+  const response = await api.request("PUT", `/document/${node.id}/publish`, {
+    publishSchedules: cultures.map((culture) => ({ culture })),
+  });
+  if (response.status !== 200)
+    throw new Error(`Không xuất bản được ${node.nameVi}: HTTP ${response.status} ${JSON.stringify(response.data)}`);
+}
+
 // Node đã có: chỉ điền template và poster còn trống, không sửa giá trị biên tập viên đã nhập.
 export async function completeSeeded(api) {
   let changed = 0;
@@ -281,6 +290,8 @@ export async function completeSeeded(api) {
     });
     if (response.status !== 200)
       throw new Error(`Không cập nhật được ${node.nameVi}: HTTP ${response.status} ${JSON.stringify(response.data)}`);
+    // Website đọc bản đã xuất bản: xuất bản lại để template có hiệu lực, trừ khi đang có bản nháp của người khác.
+    if (current.data.variants.every((variant) => variant.state === "Published")) await publish(api, node);
     changed++;
   }
   return changed;
@@ -293,12 +304,7 @@ export async function publishSeeded(api) {
     const current = await api.request("GET", `/document/${node.id}`);
     if (current.status !== 200 || current.data.isTrashed) continue;
     if (!current.data.variants.every((variant) => variant.state === "Draft")) continue;
-    const cultures = invariantTypes.has(node.type) ? [null] : [vi, en];
-    const response = await api.request("PUT", `/document/${node.id}/publish`, {
-      publishSchedules: cultures.map((culture) => ({ culture })),
-    });
-    if (response.status !== 200)
-      throw new Error(`Không xuất bản được ${node.nameVi}: HTTP ${response.status} ${JSON.stringify(response.data)}`);
+    await publish(api, node);
     count++;
   }
   return count;

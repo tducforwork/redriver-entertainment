@@ -1,0 +1,17 @@
+@inherits UmbracoViewPage<NavItem>
+@if (Model.Children.Count > 0)
+{
+    <button
+        class="nav__trigger @(Model.IsCurrent ? "is-current" : null)"
+        type="button"
+        data-mega
+        aria-expanded="false"
+        aria-controls="mega-@Model.Id">
+        @Model.Title
+    </button>
+    <partial name="Partials/Layout/MegaMenu" model="Model" />
+}
+@if (Model.Children.Count == 0)
+{
+    <a href="@Model.Url" aria-current="@(Model.IsCurrent ? "page" : null)">@Model.Title</a>
+}

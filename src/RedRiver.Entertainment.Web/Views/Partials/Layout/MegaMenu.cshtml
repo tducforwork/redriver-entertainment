@@ -1,0 +1,31 @@
+@inherits UmbracoViewPage<NavItem>
+@{
+    string? Preview(NavLink link) => ImageView.From((link.Content as SpacePage)?.TileImage, 768)?.Url;
+
+    string? first = Preview(Model.Children[0]);
+}
+<div class="mega" id="mega-@Model.Id" hidden>
+    <div class="mega__grid">
+        <div class="mega__intro">
+            <h2>@Model.Title</h2>
+            @if (Model.Url is not null)
+            {
+                <a class="btn" href="@Model.Url">@Umbraco.GetDictionaryValue("Button.SeeAll")</a>
+            }
+        </div>
+        <ul>
+            @foreach (NavLink link in Model.Children)
+            {
+                <li>
+                    <a href="@link.Url" data-preview="@Preview(link)" aria-current="@(link.IsCurrent ? "page" : null)">
+                        @link.Title
+                    </a>
+                </li>
+            }
+        </ul>
+        <div class="mega__feature">
+            <img src="@first" alt="" width="768" height="576" loading="lazy" hidden="@(first is null)" />
+            <strong>@Model.Children[0].Title</strong>
+        </div>
+    </div>
+</div>
