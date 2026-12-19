@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { SEED_NODES, SITE_SETTINGS_ID, plan, typeId, valuesFor } from "./seed-noi-dung.mjs";
+import { SEED_NODES, SITE_SETTINGS_ID, plan, typeId, valuesFor, withReadOnly } from "./seed-noi-dung.mjs";
 
 test("database trống: đủ node, cha đứng trước con", () => {
   const nodes = plan(new Set());
@@ -56,4 +56,13 @@ test("dữ liệu mẫu ghi rõ MẪU và giá trị theo đúng ngôn ngữ", (
   );
   assert.equal(values.find((v) => v.alias === "ticketMode").culture, null);
   assert.match(typeId("eventPage"), /^[0-9a-f-]{36}$/);
+});
+
+test("khóa Cấu hình website: chỉ đọc, chạy lại không đổi", () => {
+  const other = { $type: "DocumentPermissionPresentationModel", document: { id: "a" }, verbs: ["Umb.Document.Update"] };
+  const group = { alias: "rrEditor", permissions: [other] };
+  const locked = withReadOnly(group, "b");
+  assert.deepEqual(locked.permissions[0], other);
+  assert.deepEqual(locked.permissions[1].verbs, ["Umb.Document.Read", "Umb.Document.PropertyValue.Read"]);
+  assert.equal(withReadOnly(locked, "b"), null);
 });

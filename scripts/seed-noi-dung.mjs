@@ -157,6 +157,31 @@ export function bodyFor(node) {
   };
 }
 
+const readOnly = ["Umb.Document.Read", "Umb.Document.PropertyValue.Read"];
+
+// Quyền theo node: trả nhóm đã thêm quyền chỉ đọc, hoặc null khi đã có.
+export function withReadOnly(group, documentId) {
+  if (group.permissions.some((p) => p.document?.id === documentId)) return null;
+  const entry = { $type: "DocumentPermissionPresentationModel", document: { id: documentId }, verbs: readOnly };
+  return { ...group, permissions: [...group.permissions, entry] };
+}
+
+// Biên tập viên và Người duyệt không sửa được “Cấu hình website”.
+export async function lockSettings(api) {
+  const list = await api.request("GET", "/user-group?take=100");
+  let changed = 0;
+  for (const alias of ["rrEditor", "rrReviewer"]) {
+    const group = list.data.items.find((item) => item.alias === alias);
+    if (!group) throw new Error(`Chưa có nhóm ${alias}; khởi động website để migration tạo nhóm.`);
+    const locked = withReadOnly(group, SITE_SETTINGS_ID);
+    if (!locked) continue;
+    const response = await api.request("PUT", `/user-group/${group.id}`, locked);
+    if (response.status !== 200) throw new Error(`Không đặt được quyền cho ${alias}: HTTP ${response.status}`);
+    changed++;
+  }
+  return changed;
+}
+
 export async function seed(api) {
   const existing = new Set();
   for (const node of SEED_NODES)
@@ -184,4 +209,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const baseUrl = process.argv[2] ?? "https://localhost:44397";
   const api = await connect({ baseUrl, ...readAdminSecrets() });
   console.log(`seed-noi-dung: tạo ${await seed(api)} node, bỏ qua phần đã có.`);
+  console.log(`seed-noi-dung: khóa Cấu hình website cho ${await lockSettings(api)} nhóm.`);
 }
