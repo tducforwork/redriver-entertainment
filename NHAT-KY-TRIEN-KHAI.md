@@ -2,14 +2,14 @@
 
 ## 1. Tổng quan mới nhất
 
-- **Cập nhật:** 19/12/2026 (Asia/Bangkok, UTC+07:00). Bắt đầu Phase 4.
-- **Phase đang thực hiện:** Phase 4 (0/6). Phase 1, 2, 3 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
+- **Cập nhật:** 19/12/2026 (Asia/Bangkok, UTC+07:00). Hoàn thành Phase 4, chờ duyệt.
+- **Phase đang thực hiện:** Không có; Phase 4 vừa xong, chờ người dùng duyệt. Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
 - **Task đang làm:** Chưa có.
-- **Kết quả mới nhất:** Cấu trúc CMS hai ngôn ngữ, bốn nhóm quyền, database trống dựng lại được; xem [biên bản](docs/phase-3/bien-ban-kiem-tra.md).
+- **Kết quả mới nhất:** Giao diện chung hai ngôn ngữ và trang Chi tiết sự kiện từ CMS; xem [biên bản](docs/phase-4/bien-ban-kiem-tra.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
-- **Tiếp theo:** chốt thiết kế Phase 4 cho người dùng duyệt. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
+- **Tiếp theo:** người dùng duyệt Phase 4. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
-- **Hoàn thành website:** 22/74 task.
+- **Hoàn thành website:** 28/74 task.
 
 ### Bảng tổng hợp
 
@@ -19,7 +19,7 @@
 | 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành   |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt | Logo, ảnh, nội dung thật chờ công ty        |
 | 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Hoàn thành   |             7/7 | Solution, script, format, build, CI, hướng dẫn local        | Không có                                    |
 | 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Hoàn thành   |             6/6 | Cấu trúc CMS, ngôn ngữ, quyền, uSync                        | Không có                                    |
-| 4 — Giao diện chung và trang mẫu Sự kiện         | Đang làm     |             0/6 | Chưa có                                                     | Đang chốt thiết kế                          |
+| 4 — Giao diện chung và trang mẫu Sự kiện         | Hoàn thành   |             6/6 | Giao diện chung, trang Chi tiết sự kiện                     | Chờ người dùng duyệt                        |
 | 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Chưa bắt đầu |             0/5 | Chưa có                                                     | Chưa thực hiện                              |
 | 6 — Sự kiện, Tin tức và Thư viện ảnh             | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
 | 7 — Liên hệ và form tư vấn                       | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
@@ -278,49 +278,49 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 
 ### Phase 4 — Giao diện chung và trang mẫu Sự kiện
 
-**Trạng thái:** Đang làm.  
+**Trạng thái:** Hoàn thành.  
 **Bắt đầu:** 19/12/2026 (Asia/Bangkok, UTC+07:00).  
-**Kết thúc:** Chưa có.  
+**Kết thúc:** 19/12/2026 (Asia/Bangkok, UTC+07:00).  
 **Mục tiêu:** Layout chung giống redriverco và một trang mẫu hoàn chỉnh từ CMS.  
 **Phụ thuộc:** Phase 1, 2 và 3.  
 **Tiêu chí:** [Xem kế hoạch Phase 4](KE-HOACH-TRIEN-KHAI.md#phase-4).
 
-- [ ] **P04-T01 — Dựng layout dùng chung**
+- [x] **P04-T01 — Dựng layout dùng chung**
   - Công việc: Header (sao chép từ redriverco, đổi menu), footer, banner trang con, breadcrumb, trang 404.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
-- [ ] **P04-T02 — Dựng component tái sử dụng**
+  - Trạng thái: Hoàn thành.
+  - Kết quả: Layout, header, footer, banner trang con, breadcrumb, 404 hai ngôn ngữ; 12 template.
+  - Bằng chứng: [Biên bản](docs/phase-4/bien-ban-kiem-tra.md).
+  - Tồn đọng: Không.
+- [x] **P04-T02 — Dựng component tái sử dụng**
   - Công việc: Thẻ sự kiện, nhãn trạng thái vé, đồng hồ đếm ngược, thẻ tin, lưới ảnh, lightbox, khối nền tối.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
-- [ ] **P04-T03 — Hoàn thiện Chi tiết sự kiện từ CMS**
+  - Trạng thái: Hoàn thành.
+  - Kết quả: Thẻ sự kiện, nhãn vé, đếm ngược, thẻ tin, lưới ảnh, video, lightbox; trang xem thử ở Development.
+  - Bằng chứng: [Biên bản](docs/phase-4/bien-ban-kiem-tra.md).
+  - Tồn đọng: Không.
+- [x] **P04-T03 — Hoàn thiện Chi tiết sự kiện từ CMS**
   - Công việc: Đủ section mục 3.4 kế hoạch website; khối vé hiển thị theo chế độ “Không bán vé” và “Liên kết ngoài” (đặt chỗ làm ở Phase 8).
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
-- [ ] **P04-T04 — Xử lý thiếu dữ liệu**
+  - Trạng thái: Hoàn thành.
+  - Kết quả: Chi tiết sự kiện từ CMS theo mục 3.4; khối vé cho Không bán vé, Liên kết ngoài.
+  - Bằng chứng: [Biên bản](docs/phase-4/bien-ban-kiem-tra.md).
+  - Tồn đọng: Đặt chỗ trên website hiện nút Liên hệ đến Phase 8.
+- [x] **P04-T04 — Xử lý thiếu dữ liệu**
   - Công việc: Ẩn section rỗng, ảnh thay thế, sự kiện đã qua tự chuyển trạng thái, đếm ngược tự ẩn.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
-- [ ] **P04-T05 — Kiểm tra luồng xuất bản**
+  - Trạng thái: Hoàn thành.
+  - Kết quả: Phần rỗng và nội dung đã gỡ thì ẩn; sự kiện đã qua tự đổi trạng thái.
+  - Bằng chứng: [Biên bản](docs/phase-4/bien-ban-kiem-tra.md).
+  - Tồn đọng: Không.
+- [x] **P04-T05 — Kiểm tra luồng xuất bản**
   - Công việc: Sửa trong Backoffice phản ánh đúng trên trang ở cả hai ngôn ngữ; bộ chọn VI/EN mở đúng trang; bản nháp không lộ.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
-- [ ] **P04-T06 — Kiểm tra giao diện mẫu**
+  - Trạng thái: Hoàn thành.
+  - Kết quả: Nháp không lộ, xem trước đúng template, xuất bản đổi cả hai ngôn ngữ.
+  - Bằng chứng: [Biên bản](docs/phase-4/bien-ban-kiem-tra.md).
+  - Tồn đọng: Thử qua Management API.
+- [x] **P04-T06 — Kiểm tra giao diện mẫu**
   - Công việc: 360–1920px, bàn phím, so sánh header với redriverco; ảnh bằng chứng.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Hoàn thành.
+  - Kết quả: Không tràn ngang 360–1920px; bàn phím đạt; ảnh bằng chứng.
+  - Bằng chứng: [Biên bản](docs/phase-4/bien-ban-kiem-tra.md).
+  - Tồn đọng: Chưa thử điện thoại thật, trình đọc màn hình.
 
 <a id="phase-5"></a>
 
@@ -1019,6 +1019,36 @@ Người dùng chọn cách A (“Đồng ý cách A”). Viết
 [spec](docs/superpowers/specs/2026-12-19-phase-4-giao-dien-chung-design.md), chờ duyệt.
 Người dùng duyệt (“Duyệt, viết plan”); viết
 [plan](docs/superpowers/plans/2026-12-19-phase-4-giao-dien-chung.md) 8 task, chờ chọn cách chạy.
+
+#### Báo cáo kết thúc Phase 4 — Giao diện chung và trang mẫu Sự kiện
+
+- Thời gian bắt đầu: 19/12/2026 (Asia/Bangkok, UTC+07:00).
+- Thời gian kết thúc: 19/12/2026 (Asia/Bangkok, UTC+07:00).
+- Trạng thái: Hoàn thành.
+
+**Công việc đã hoàn thành:** P04-T01, T02, T03, T04, T05, T06.
+
+**Kết quả đạt được:** website hai ngôn ngữ có header, footer, 404 và trang Chi tiết sự kiện lấy từ CMS. Các trang khác
+mới có banner.
+
+| Nội dung kiểm tra                 | Cách kiểm tra                         | Kết quả       | Bằng chứng                                          |
+| --------------------------------- | ------------------------------------- | ------------- | --------------------------------------------------- |
+| Build và test                     | `build.ps1`, `verify-development.ps1` | Đạt           | [Biên bản](docs/phase-4/bien-ban-kiem-tra.md) mục 1 |
+| Luồng xuất bản                    | Management API                        | Đạt           | Biên bản mục 2                                      |
+| Giao diện, bàn phím               | Trình duyệt trong app                 | Đạt           | Biên bản mục 3                                      |
+| Thiết bị thật, trình đọc màn hình | Thử tay                               | Chưa kiểm tra | Phase 10                                            |
+| Staging, Production               | Chạy thử                              | Chưa kiểm tra | Phase 11                                            |
+
+**Đối chiếu tiêu chí hoàn thành:** trang sự kiện mẫu từ CMS đúng ở hai ngôn ngữ: đạt. Thiếu dữ liệu không vỡ trang: đạt.
+
+| Task chưa hoàn thành | Phần thiếu | Lý do    | Xử lý tiếp |
+| -------------------- | ---------- | -------- | ---------- |
+| Không có             | Không có   | Không có | Không có   |
+
+**Thay đổi so với kế hoạch:** đặt chỗ trên website tạm hiện nút Liên hệ (Phase 8); thêm trang xem thử thành phần chỉ có ở
+Development.  
+**Nội dung cần người dùng xem:** [biên bản và ảnh](docs/phase-4/bien-ban-kiem-tra.md), http://localhost:5180/vi/events/sample-website/.  
+**Bước tiếp theo:** người dùng duyệt Phase 4; sau đó Phase 5 hoặc 6 ở phiên riêng.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 

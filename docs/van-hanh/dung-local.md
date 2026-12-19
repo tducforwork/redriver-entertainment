@@ -4,8 +4,8 @@ Mọi lệnh chạy trong **PowerShell 7** (`pwsh`) tại thư mục gốc dự 
 
 **Cập nhật:** 19/12/2026. Nền tảng: Umbraco 17.8.2 LTS, .NET SDK 10.0.404, Node.js 24 LTS, SQL Server LocalDB.
 
-Đã có cấu trúc nội dung hai ngôn ngữ và nhóm quyền (Phase 3); **chưa có giao diện**, trang công khai trả lỗi 404
-cho đến Phase 4. Đổi cấu trúc CMS theo [quy trình schema](quy-trinh-schema.md).
+Đã có cấu trúc nội dung hai ngôn ngữ, nhóm quyền (Phase 3), giao diện chung và trang Chi tiết sự kiện (Phase 4);
+các trang khác mới có banner. Đổi cấu trúc CMS theo [quy trình schema](quy-trinh-schema.md).
 
 ## 1. Tóm tắt nhanh
 
@@ -107,8 +107,11 @@ Database mới: đợi log ghi `uSync First boot complete` rồi mới đăng nh
 `start-admin.ps1`):
 
 ```powershell
-node --use-system-ca scripts/seed-noi-dung.mjs
+node --use-system-ca scripts/seed-noi-dung.mjs --publish
 ```
+
+`--publish` xuất bản các trang mẫu để xem được trên website; không dùng trên dữ liệu thật. Xem thử các thành phần giao
+diện (chỉ ở Development): http://localhost:5180/\_thanh-phan (`?lang=en` cho tiếng Anh).
 
 ## 7. Lệnh hằng ngày
 
@@ -133,6 +136,6 @@ npm run build:assets
 | `start.ps1` lỗi ngay, không tìm thấy bản build | `./build.ps1 -SkipPublish`                                          |
 | Build không ghi được file trong `bin/Release`  | Dừng website (Ctrl+C) hoặc build Debug                              |
 | Đăng nhập Backoffice qua http không được       | Dùng `start-admin.ps1` và địa chỉ https                             |
-| Trang công khai trả 404                        | Đúng đến Phase 4: chưa có template                                  |
+| Trang mẫu trả 404                              | Chưa xuất bản: chạy seed với `--publish`                            |
 
 Tài liệu liên quan: [kế hoạch triển khai](../../KE-HOACH-TRIEN-KHAI.md), [nhật ký](../../NHAT-KY-TRIEN-KHAI.md).
