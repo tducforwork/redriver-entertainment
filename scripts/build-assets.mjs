@@ -15,6 +15,9 @@ export async function buildAssets({ outdir = path.join(web, "wwwroot/assets"), m
     ...shared,
     entryPoints: [path.join(source, "css/site.css")],
     outfile: path.join(outdir, "site.css"),
+    loader: { ".ttf": "file", ".woff2": "file" },
+    assetNames: "fonts/[name]",
+    external: ["/assets/*"],
   });
   await esbuild.build({
     ...shared,
@@ -22,6 +25,10 @@ export async function buildAssets({ outdir = path.join(web, "wwwroot/assets"), m
     outfile: path.join(outdir, "site.js"),
     format: "iife",
   });
+  fs.cpSync(path.join(source, "brand"), path.join(outdir, "brand"), { recursive: true });
+  // Giấy phép OFL phải đi cùng file font.
+  for (const name of fs.readdirSync(path.join(source, "fonts")).filter((file) => file.endsWith(".txt")))
+    fs.copyFileSync(path.join(source, "fonts", name), path.join(outdir, "fonts", name));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

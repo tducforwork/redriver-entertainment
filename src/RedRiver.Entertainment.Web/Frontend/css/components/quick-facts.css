@@ -1,0 +1,43 @@
+/* Khối thông tin nhanh của sự kiện: mở cửa, bắt đầu, địa điểm, độ tuổi. Dòng thiếu giá trị không hiện. */
+.quick-facts {
+  display: grid;
+  gap: var(--rr-space-4) var(--rr-column-gap);
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding-block: var(--rr-space-5);
+  border-block: var(--rr-rule) solid var(--line);
+}
+
+@media (min-width: 48rem) {
+  .quick-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .quick-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.quick-facts > div {
+  display: grid;
+  gap: var(--rr-space-1);
+  min-width: 0;
+}
+
+.quick-facts > div:has(dd:empty) {
+  display: none;
+}
+
+.quick-facts dt {
+  color: var(--text-muted);
+  font-size: var(--rr-size-caption);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.quick-facts dd {
+  margin: 0;
+  font-weight: 600;
+}

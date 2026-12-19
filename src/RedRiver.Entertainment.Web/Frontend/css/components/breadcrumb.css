@@ -1,0 +1,20 @@
+/* ---------- Breadcrumb ---------- */
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: var(--rr-space-3) 0;
+  list-style: none;
+  font-size: var(--rr-size-caption);
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-inline: var(--rr-space-2);
+  color: var(--rr-text-muted);
+}
+
+.crumbs a {
+  color: var(--rr-text-muted);
+}

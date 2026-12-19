@@ -1,0 +1,137 @@
+/* Thẻ sự kiện (kế hoạch website 2.5): ảnh, khối ngày, nhãn vé, tên, địa điểm.
+   Cùng một markup chạy trên nền sáng và trong .is-dark nhờ biến ngữ cảnh của dark.css. */
+.event-grid {
+  display: grid;
+  gap: var(--rr-space-7) var(--rr-column-gap);
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .event-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .event-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.event-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  padding-bottom: var(--rr-space-4);
+  border-bottom: var(--rr-accent-rule) solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color var(--rr-motion-fast) var(--rr-easing);
+}
+
+.event-card:hover,
+.event-card:focus-visible {
+  border-bottom-color: var(--rr-brand-red);
+  color: var(--text);
+}
+
+.event-card__media {
+  position: relative;
+}
+
+.event-card .media img {
+  transition: transform var(--rr-motion-slow) var(--rr-easing);
+}
+
+.event-card:hover .media img {
+  transform: scale(1.03);
+}
+
+.event-card .date-block {
+  position: absolute;
+  top: var(--rr-space-3);
+  left: var(--rr-space-3);
+  z-index: 1;
+}
+
+.event-card__body {
+  display: grid;
+  gap: var(--rr-space-2);
+  padding-top: var(--rr-space-4);
+}
+
+.event-card__title {
+  margin: 0;
+  font-size: var(--rr-size-h3);
+}
+
+.event-card:hover .event-card__title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.event-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--rr-space-4);
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--rr-size-caption);
+}
+
+/* Sự kiện đã diễn ra: ảnh dịu đi, vẫn đọc được. */
+.event-card--past .media img {
+  filter: saturate(0.4);
+}
+
+/* Thẻ nổi bật lớn: ảnh 7 cột, chữ 5 cột từ 64rem. */
+.event-card--feature {
+  display: grid;
+  gap: var(--rr-space-5) var(--rr-column-gap);
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.event-card--feature .event-card__title {
+  font-size: calc(var(--rr-size-h2) * var(--rr-display-scale));
+}
+
+.event-card--feature .event-card__body {
+  align-content: center;
+  gap: var(--rr-space-3);
+}
+
+@media (min-width: 64rem) {
+  .event-card--feature {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+/* Khung ảnh chưa có ảnh: mô tả ảnh cần chụp, phục vụ danh sách chụp ảnh DL-23. */
+.media__need {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  margin: 0;
+  padding: var(--rr-space-3);
+  color: var(--text-muted);
+  font-size: var(--rr-size-caption);
+}
+
+.media__credit {
+  position: absolute;
+  right: var(--rr-space-2);
+  bottom: var(--rr-space-2);
+  z-index: 1;
+  padding: 0.125rem 0.5rem;
+  background: rgb(10 11 10 / 72%);
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}

@@ -1,0 +1,122 @@
+/* Menu phủ trên màn hình hẹp và bộ đổi ngôn ngữ. */
+
+.drawer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 1rem var(--rr-gutter) 2rem;
+  border: 0;
+  background: var(--rr-text);
+  color: var(--rr-surface);
+  overflow-y: auto;
+}
+
+.drawer[open] {
+  animation: shell-fade var(--rr-motion-base) var(--rr-easing);
+}
+
+.drawer :focus-visible {
+  outline-color: var(--rr-surface);
+  box-shadow: none;
+}
+
+.drawer__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.drawer__top .menu-button {
+  margin-left: 0;
+}
+
+/* Logo trong menu chỉ để nhận diện, nhỏ hơn logo chân trang để menu không bị đẩy xuống. */
+.drawer__top .logo--stacked img {
+  width: 5rem;
+}
+
+.drawer nav a,
+.drawer summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.25rem;
+  color: var(--rr-surface);
+  font: var(--rr-weight-display) calc(1.25rem * var(--rr-display-scale)) / 1.35 var(--rr-font-display);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.drawer summary::after {
+  content: "+";
+}
+
+.drawer details[open] summary::after {
+  content: "−";
+}
+
+.drawer details,
+.drawer nav > a {
+  border-bottom: 1px solid rgb(255 255 255 / 20%);
+}
+
+.drawer details a {
+  min-height: 2.75rem;
+  padding-left: 1rem;
+  font: 400 1rem var(--rr-font-body);
+}
+
+.drawer > .btn {
+  display: flex;
+  margin-top: 1.5rem;
+}
+
+.lang {
+  display: flex;
+}
+
+.lang a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: inherit;
+  min-width: var(--rr-touch);
+  min-height: var(--rr-touch);
+  border: 0;
+  border-bottom: var(--rr-accent-rule) solid transparent;
+  background: none;
+  color: inherit;
+  font: 500 0.9375rem var(--rr-font-body);
+  cursor: pointer;
+}
+
+.lang a[aria-current="true"] {
+  border-bottom-color: var(--rr-brand-red);
+  font-weight: 700;
+}
+
+.drawer .lang {
+  margin-top: 1rem;
+}
+
+/* Tắt JavaScript: nút mở bảng không hoạt động nên thay bằng liên kết tới menu ở cuối trang. */
+.menu-button--fallback {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  text-decoration: none;
+}
+
+.js .menu-button--fallback,
+html:not(.js) .menu-button--js,
+html:not(.js) .nav {
+  display: none;
+}
+
+html:not(.js) .bar .menu-button--fallback {
+  display: inline-flex;
+}

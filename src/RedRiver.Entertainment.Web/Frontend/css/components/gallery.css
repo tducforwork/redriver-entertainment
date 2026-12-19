@@ -1,0 +1,72 @@
+/* Thư viện ảnh, lightbox và video. */
+.gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 64rem) {
+  .gallery {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.gallery__item {
+  display: block;
+  color: var(--rr-text);
+  text-decoration: none;
+}
+
+.gallery__item .caption {
+  display: block;
+  padding-top: var(--rr-space-2);
+}
+
+.lightbox {
+  width: min(70rem, 100% - 2rem);
+  max-height: calc(100svh - 2rem);
+  padding: var(--rr-space-4);
+  overflow: auto;
+  border: 0;
+  border-radius: var(--rr-radius);
+  background: var(--rr-surface);
+  color: var(--rr-text);
+}
+
+.lightbox::backdrop {
+  background: rgb(0 0 0 / 80%);
+}
+
+.lightbox img {
+  max-height: 70svh;
+  margin: var(--rr-space-3) auto;
+  object-fit: contain;
+}
+
+.lightbox__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--rr-space-3);
+}
+
+.video {
+  display: block;
+  position: relative;
+  width: 100%;
+  margin: 0;
+  color: var(--rr-text);
+}
+
+.video video,
+.video--playing {
+  width: 100%;
+  border: 0;
+  background: var(--rr-text);
+  aspect-ratio: 16 / 9;
+}
+
+.video__label {
+  display: block;
+  min-height: var(--rr-touch);
+  padding-top: var(--rr-space-2);
+  font-weight: 500;
+}
