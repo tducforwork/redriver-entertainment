@@ -13,6 +13,14 @@ public static class QueryUrl
         return query.Length == 0 ? baseUrl : $"{baseUrl}?{query}";
     }
 
+    private static readonly string[] _listKeys = ["tab", "type", "category", "q", "page"];
+
+    /// <summary>Phần truy vấn giữ lại khi đổi ngôn ngữ: chỉ tham số lọc của các trang danh sách.</summary>
+    public static string Keep(IEnumerable<KeyValuePair<string, string>> request) =>
+        Build(string.Empty, [.. request
+            .Where(pair => _listKeys.Contains(pair.Key))
+            .Select(pair => (pair.Key, (string?)pair.Value))]);
+
     /// <summary>Số trang dương; giá trị khác là trang 1.</summary>
     public static int Page(string? value) =>
         int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int number) && number > 0 ? number : 1;

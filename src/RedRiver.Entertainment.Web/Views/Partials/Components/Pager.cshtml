@@ -1,0 +1,18 @@
+@inherits UmbracoViewPage<PagerView>
+<nav class="pager" aria-label="@Umbraco.GetDictionaryValue("Pager.Label")">
+    <p class="pager__position">@Model.Position</p>
+    @if (Model.PreviousUrl is not null)
+    {
+        <a class="pager__step" href="@Model.PreviousUrl" rel="prev">@Umbraco.GetDictionaryValue("Pager.Previous")</a>
+    }
+    <ol class="pager__numbers">
+        @foreach (PagerLink link in Model.Pages)
+        {
+            <li><a href="@link.Url" aria-current="@(link.IsCurrent ? "page" : null)">@link.Number</a></li>
+        }
+    </ol>
+    @if (Model.NextUrl is not null)
+    {
+        <a class="pager__step" href="@Model.NextUrl" rel="next">@Umbraco.GetDictionaryValue("Pager.Next")</a>
+    }
+</nav>
