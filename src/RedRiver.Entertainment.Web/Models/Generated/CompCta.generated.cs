@@ -18,9 +18,44 @@ using Umbraco.Extensions;
 
 namespace RedRiver.Entertainment.Web.Models
 {
+	// Mixin Content Type with alias "compCta"
+	/// <summary>Phần ghép — Liên hệ cuối trang</summary>
+	public partial interface ICompCta : IPublishedContent
+	{
+		/// <summary>Ảnh</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		global::Umbraco.Cms.Core.Models.MediaWithCrops CtaImage { get; }
+
+		/// <summary>Nhãn nút</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		string CtaLabel { get; }
+
+		/// <summary>Nhu cầu chọn sẵn</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		string CtaNeed { get; }
+
+		/// <summary>Lời mời</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		string CtaText { get; }
+
+		/// <summary>Tiêu đề</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		string CtaTitle { get; }
+
+		/// <summary>Chủ đề điền sẵn</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		string CtaTopic { get; }
+	}
+
 	/// <summary>Phần ghép — Liên hệ cuối trang</summary>
 	[PublishedModel("compCta")]
-	public partial class CompCta : PublishedContentModel
+	public partial class CompCta : PublishedContentModel, ICompCta
 	{
 		// helpers
 #pragma warning disable 0109 // new is redundant
@@ -55,7 +90,12 @@ namespace RedRiver.Entertainment.Web.Models
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("ctaImage")]
-		public virtual global::Umbraco.Cms.Core.Models.MediaWithCrops CtaImage => this.Value<global::Umbraco.Cms.Core.Models.MediaWithCrops>(_publishedValueFallback, "ctaImage");
+		public virtual global::Umbraco.Cms.Core.Models.MediaWithCrops CtaImage => GetCtaImage(this, _publishedValueFallback);
+
+		/// <summary>Static getter for Ảnh</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[return: global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		public static global::Umbraco.Cms.Core.Models.MediaWithCrops GetCtaImage(ICompCta that, IPublishedValueFallback publishedValueFallback) => that.Value<global::Umbraco.Cms.Core.Models.MediaWithCrops>(publishedValueFallback, "ctaImage");
 
 		///<summary>
 		/// Nhãn nút
@@ -63,7 +103,12 @@ namespace RedRiver.Entertainment.Web.Models
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("ctaLabel")]
-		public virtual string CtaLabel => this.Value<string>(_publishedValueFallback, "ctaLabel");
+		public virtual string CtaLabel => GetCtaLabel(this, _publishedValueFallback);
+
+		/// <summary>Static getter for Nhãn nút</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[return: global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		public static string GetCtaLabel(ICompCta that, IPublishedValueFallback publishedValueFallback) => that.Value<string>(publishedValueFallback, "ctaLabel");
 
 		///<summary>
 		/// Nhu cầu chọn sẵn
@@ -71,7 +116,12 @@ namespace RedRiver.Entertainment.Web.Models
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("ctaNeed")]
-		public virtual string CtaNeed => this.Value<string>(_publishedValueFallback, "ctaNeed");
+		public virtual string CtaNeed => GetCtaNeed(this, _publishedValueFallback);
+
+		/// <summary>Static getter for Nhu cầu chọn sẵn</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[return: global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		public static string GetCtaNeed(ICompCta that, IPublishedValueFallback publishedValueFallback) => that.Value<string>(publishedValueFallback, "ctaNeed");
 
 		///<summary>
 		/// Lời mời
@@ -79,7 +129,12 @@ namespace RedRiver.Entertainment.Web.Models
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("ctaText")]
-		public virtual string CtaText => this.Value<string>(_publishedValueFallback, "ctaText");
+		public virtual string CtaText => GetCtaText(this, _publishedValueFallback);
+
+		/// <summary>Static getter for Lời mời</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[return: global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		public static string GetCtaText(ICompCta that, IPublishedValueFallback publishedValueFallback) => that.Value<string>(publishedValueFallback, "ctaText");
 
 		///<summary>
 		/// Tiêu đề
@@ -87,7 +142,12 @@ namespace RedRiver.Entertainment.Web.Models
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("ctaTitle")]
-		public virtual string CtaTitle => this.Value<string>(_publishedValueFallback, "ctaTitle");
+		public virtual string CtaTitle => GetCtaTitle(this, _publishedValueFallback);
+
+		/// <summary>Static getter for Tiêu đề</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[return: global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		public static string GetCtaTitle(ICompCta that, IPublishedValueFallback publishedValueFallback) => that.Value<string>(publishedValueFallback, "ctaTitle");
 
 		///<summary>
 		/// Chủ đề điền sẵn
@@ -95,6 +155,11 @@ namespace RedRiver.Entertainment.Web.Models
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("ctaTopic")]
-		public virtual string CtaTopic => this.Value<string>(_publishedValueFallback, "ctaTopic");
+		public virtual string CtaTopic => GetCtaTopic(this, _publishedValueFallback);
+
+		/// <summary>Static getter for Chủ đề điền sẵn</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[return: global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		public static string GetCtaTopic(ICompCta that, IPublishedValueFallback publishedValueFallback) => that.Value<string>(publishedValueFallback, "ctaTopic");
 	}
 }

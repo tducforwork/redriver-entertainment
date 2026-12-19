@@ -18,9 +18,34 @@ using Umbraco.Extensions;
 
 namespace RedRiver.Entertainment.Web.Models
 {
+	// Mixin Content Type with alias "compHero"
+	/// <summary>Phần ghép — Banner</summary>
+	public partial interface ICompHero : IPublishedContent
+	{
+		/// <summary>Chú thích ảnh</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		string HeroCaption { get; }
+
+		/// <summary>Ảnh desktop</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		global::Umbraco.Cms.Core.Models.MediaWithCrops HeroImage { get; }
+
+		/// <summary>Ảnh mobile</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		global::Umbraco.Cms.Core.Models.MediaWithCrops HeroImageMobile { get; }
+
+		/// <summary>Tiêu đề (H1)</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		string HeroTitle { get; }
+	}
+
 	/// <summary>Phần ghép — Banner</summary>
 	[PublishedModel("compHero")]
-	public partial class CompHero : PublishedContentModel
+	public partial class CompHero : PublishedContentModel, ICompHero
 	{
 		// helpers
 #pragma warning disable 0109 // new is redundant
@@ -55,7 +80,12 @@ namespace RedRiver.Entertainment.Web.Models
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("heroCaption")]
-		public virtual string HeroCaption => this.Value<string>(_publishedValueFallback, "heroCaption");
+		public virtual string HeroCaption => GetHeroCaption(this, _publishedValueFallback);
+
+		/// <summary>Static getter for Chú thích ảnh</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[return: global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		public static string GetHeroCaption(ICompHero that, IPublishedValueFallback publishedValueFallback) => that.Value<string>(publishedValueFallback, "heroCaption");
 
 		///<summary>
 		/// Ảnh desktop
@@ -63,7 +93,12 @@ namespace RedRiver.Entertainment.Web.Models
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("heroImage")]
-		public virtual global::Umbraco.Cms.Core.Models.MediaWithCrops HeroImage => this.Value<global::Umbraco.Cms.Core.Models.MediaWithCrops>(_publishedValueFallback, "heroImage");
+		public virtual global::Umbraco.Cms.Core.Models.MediaWithCrops HeroImage => GetHeroImage(this, _publishedValueFallback);
+
+		/// <summary>Static getter for Ảnh desktop</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[return: global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		public static global::Umbraco.Cms.Core.Models.MediaWithCrops GetHeroImage(ICompHero that, IPublishedValueFallback publishedValueFallback) => that.Value<global::Umbraco.Cms.Core.Models.MediaWithCrops>(publishedValueFallback, "heroImage");
 
 		///<summary>
 		/// Ảnh mobile
@@ -71,7 +106,12 @@ namespace RedRiver.Entertainment.Web.Models
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("heroImageMobile")]
-		public virtual global::Umbraco.Cms.Core.Models.MediaWithCrops HeroImageMobile => this.Value<global::Umbraco.Cms.Core.Models.MediaWithCrops>(_publishedValueFallback, "heroImageMobile");
+		public virtual global::Umbraco.Cms.Core.Models.MediaWithCrops HeroImageMobile => GetHeroImageMobile(this, _publishedValueFallback);
+
+		/// <summary>Static getter for Ảnh mobile</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[return: global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		public static global::Umbraco.Cms.Core.Models.MediaWithCrops GetHeroImageMobile(ICompHero that, IPublishedValueFallback publishedValueFallback) => that.Value<global::Umbraco.Cms.Core.Models.MediaWithCrops>(publishedValueFallback, "heroImageMobile");
 
 		///<summary>
 		/// Tiêu đề (H1)
@@ -79,6 +119,11 @@ namespace RedRiver.Entertainment.Web.Models
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("heroTitle")]
-		public virtual string HeroTitle => this.Value<string>(_publishedValueFallback, "heroTitle");
+		public virtual string HeroTitle => GetHeroTitle(this, _publishedValueFallback);
+
+		/// <summary>Static getter for Tiêu đề (H1)</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[return: global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		public static string GetHeroTitle(ICompHero that, IPublishedValueFallback publishedValueFallback) => that.Value<string>(publishedValueFallback, "heroTitle");
 	}
 }

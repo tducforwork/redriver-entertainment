@@ -18,9 +18,38 @@ using Umbraco.Extensions;
 
 namespace RedRiver.Entertainment.Web.Models
 {
+	// Mixin Content Type with alias "compSeo"
+	/// <summary>Phần ghép — SEO</summary>
+	public partial interface ICompSeo : IPublishedContent
+	{
+		/// <summary>Mô tả SEO</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		string SeoDescription { get; }
+
+		/// <summary>Ảnh chia sẻ</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		global::Umbraco.Cms.Core.Models.MediaWithCrops SeoImage { get; }
+
+		/// <summary>Chặn lập chỉ mục</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		bool SeoNoIndex { get; }
+
+		/// <summary>Tiêu đề khi chia sẻ</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		string SeoShareTitle { get; }
+
+		/// <summary>Tiêu đề SEO</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		string SeoTitle { get; }
+	}
+
 	/// <summary>Phần ghép — SEO</summary>
 	[PublishedModel("compSeo")]
-	public partial class CompSeo : PublishedContentModel
+	public partial class CompSeo : PublishedContentModel, ICompSeo
 	{
 		// helpers
 #pragma warning disable 0109 // new is redundant
@@ -55,7 +84,12 @@ namespace RedRiver.Entertainment.Web.Models
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("seoDescription")]
-		public virtual string SeoDescription => this.Value<string>(_publishedValueFallback, "seoDescription");
+		public virtual string SeoDescription => GetSeoDescription(this, _publishedValueFallback);
+
+		/// <summary>Static getter for Mô tả SEO</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[return: global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		public static string GetSeoDescription(ICompSeo that, IPublishedValueFallback publishedValueFallback) => that.Value<string>(publishedValueFallback, "seoDescription");
 
 		///<summary>
 		/// Ảnh chia sẻ
@@ -63,14 +97,23 @@ namespace RedRiver.Entertainment.Web.Models
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("seoImage")]
-		public virtual global::Umbraco.Cms.Core.Models.MediaWithCrops SeoImage => this.Value<global::Umbraco.Cms.Core.Models.MediaWithCrops>(_publishedValueFallback, "seoImage");
+		public virtual global::Umbraco.Cms.Core.Models.MediaWithCrops SeoImage => GetSeoImage(this, _publishedValueFallback);
+
+		/// <summary>Static getter for Ảnh chia sẻ</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[return: global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		public static global::Umbraco.Cms.Core.Models.MediaWithCrops GetSeoImage(ICompSeo that, IPublishedValueFallback publishedValueFallback) => that.Value<global::Umbraco.Cms.Core.Models.MediaWithCrops>(publishedValueFallback, "seoImage");
 
 		///<summary>
 		/// Chặn lập chỉ mục
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
 		[ImplementPropertyType("seoNoIndex")]
-		public virtual bool SeoNoIndex => this.Value<bool>(_publishedValueFallback, "seoNoIndex");
+		public virtual bool SeoNoIndex => GetSeoNoIndex(this, _publishedValueFallback);
+
+		/// <summary>Static getter for Chặn lập chỉ mục</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		public static bool GetSeoNoIndex(ICompSeo that, IPublishedValueFallback publishedValueFallback) => that.Value<bool>(publishedValueFallback, "seoNoIndex");
 
 		///<summary>
 		/// Tiêu đề khi chia sẻ
@@ -78,7 +121,12 @@ namespace RedRiver.Entertainment.Web.Models
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("seoShareTitle")]
-		public virtual string SeoShareTitle => this.Value<string>(_publishedValueFallback, "seoShareTitle");
+		public virtual string SeoShareTitle => GetSeoShareTitle(this, _publishedValueFallback);
+
+		/// <summary>Static getter for Tiêu đề khi chia sẻ</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[return: global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		public static string GetSeoShareTitle(ICompSeo that, IPublishedValueFallback publishedValueFallback) => that.Value<string>(publishedValueFallback, "seoShareTitle");
 
 		///<summary>
 		/// Tiêu đề SEO
@@ -86,6 +134,11 @@ namespace RedRiver.Entertainment.Web.Models
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("seoTitle")]
-		public virtual string SeoTitle => this.Value<string>(_publishedValueFallback, "seoTitle");
+		public virtual string SeoTitle => GetSeoTitle(this, _publishedValueFallback);
+
+		/// <summary>Static getter for Tiêu đề SEO</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[return: global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		public static string GetSeoTitle(ICompSeo that, IPublishedValueFallback publishedValueFallback) => that.Value<string>(publishedValueFallback, "seoTitle");
 	}
 }

@@ -18,9 +18,19 @@ using Umbraco.Extensions;
 
 namespace RedRiver.Entertainment.Web.Models
 {
+	// Mixin Content Type with alias "compUrl"
+	/// <summary>Phần ghép — Đường dẫn</summary>
+	public partial interface ICompUrl : IPublishedContent
+	{
+		/// <summary>Đường dẫn</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		string UmbracoUrlName { get; }
+	}
+
 	/// <summary>Phần ghép — Đường dẫn</summary>
 	[PublishedModel("compUrl")]
-	public partial class CompUrl : PublishedContentModel
+	public partial class CompUrl : PublishedContentModel, ICompUrl
 	{
 		// helpers
 #pragma warning disable 0109 // new is redundant
@@ -55,6 +65,11 @@ namespace RedRiver.Entertainment.Web.Models
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("umbracoUrlName")]
-		public virtual string UmbracoUrlName => this.Value<string>(_publishedValueFallback, "umbracoUrlName");
+		public virtual string UmbracoUrlName => GetUmbracoUrlName(this, _publishedValueFallback);
+
+		/// <summary>Static getter for Đường dẫn</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[return: global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		public static string GetUmbracoUrlName(ICompUrl that, IPublishedValueFallback publishedValueFallback) => that.Value<string>(publishedValueFallback, "umbracoUrlName");
 	}
 }
