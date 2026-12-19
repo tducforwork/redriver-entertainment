@@ -9,7 +9,7 @@
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
 - **Tiếp theo:** Người dùng xem [plan Phase 2](docs/superpowers/plans/2026-12-19-phase-2-nen-tang.md) và chọn cách chạy. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
-- **Hoàn thành website:** 10/74 task.
+- **Hoàn thành website:** 13/74 task.
 
 ### Bảng tổng hợp
 
@@ -17,7 +17,7 @@
 | ------------------------------------------------ | ------------ | --------------: | ----------------------------------------------------------- | ------------------------------------------- |
 | 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Bị chặn      |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ  | T04, T05 chờ công ty; T06 chờ đầu mối duyệt |
 | 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành   |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt | Logo, ảnh, nội dung thật chờ công ty        |
-| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Đang làm     |             1/7 | Chưa có                                                     | Chưa thực hiện                              |
+| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Đang làm     |             4/7 | Chưa có                                                     | Chưa thực hiện                              |
 | 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
 | 4 — Giao diện chung và trang mẫu Sự kiện         | Chưa bắt đầu |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
 | 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Chưa bắt đầu |             0/5 | Chưa có                                                     | Chưa thực hiện                              |
@@ -189,24 +189,24 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
   - Kết quả: `global.json` (SDK 10.0.404), `dotnet-tools.json`, `Directory.*.props`, `scripts/Initialize-Environment.ps1`; `engines` Node đã có sẵn.
   - Bằng chứng: `dotnet --version` = 10.0.404; `dotnet test` 5/5 ngày 19/12/2026.
   - Tồn đọng: Không có.
-- [ ] **P02-T02 — Khởi tạo solution Umbraco và project Ticketing**
+- [x] **P02-T02 — Khởi tạo solution Umbraco và project Ticketing**
   - Công việc: Tạo `RedRiver.Entertainment.sln` với Web, Core, Ticketing và test; quản lý phiên bản package tập trung như redriverco.
-  - Trạng thái: Đang làm.
+  - Trạng thái: Hoàn thành.
   - Kết quả: Solution có Web, Core, Ticketing và hai project test; package quản lý tập trung.
-  - Bằng chứng: Build Release 0 cảnh báo; `dotnet test` 6/6.
-  - Tồn đọng: Chưa chạy thử website (Task 3).
-- [ ] **P02-T03 — Cấu hình SQL Server**
+  - Bằng chứng: Build Release 0 cảnh báo; `dotnet test` 6/6; website chạy ở 5180.
+  - Tồn đọng: Không có.
+- [x] **P02-T03 — Cấu hình SQL Server**
   - Công việc: Database development riêng; connection string ngoài mã nguồn; script cấp database như redriverco.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
-- [ ] **P02-T04 — Tách cấu hình các môi trường**
+  - Trạng thái: Hoàn thành.
+  - Kết quả: Database `RedRiverEntDev`; chuỗi kết nối, tài khoản, khóa HMAC trong user secrets; script chạy. Sửa lỗi go-sqlcmd với `(localdb)`.
+  - Bằng chứng: `verify-development.ps1` PASS; chạy lại script khởi tạo giữ nguyên 8 khóa và database (19/12/2026).
+  - Tồn đọng: Không có.
+- [x] **P02-T04 — Tách cấu hình các môi trường**
   - Công việc: Development, Staging, Production; cấu hình nhạy cảm không vào Git.
-  - Trạng thái: Đang làm.
-  - Kết quả: `appsettings` chung, Development, Staging, Production; không có bí mật trong Git.
-  - Bằng chứng: Build Release đạt.
-  - Tồn đọng: Chưa chạy thử website (Task 3).
+  - Trạng thái: Hoàn thành.
+  - Kết quả: `appsettings` chung, Development, Staging, Production; bí mật ngoài Git.
+  - Bằng chứng: Development chặn lập chỉ mục (`verify-development.ps1`); `git status` không có file bị Umbraco sửa.
+  - Tồn đọng: Staging và Production chưa chạy thử; kiểm ở Phase 11.
 - [ ] **P02-T05 — Thiết lập format toàn dự án**
   - Công việc: Sao chép và chạy `.editorconfig`, Prettier, format Razor/PowerShell/SQL, lệnh `format` và `format:check`.
   - Trạng thái: Chưa làm.
