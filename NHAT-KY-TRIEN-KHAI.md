@@ -1045,6 +1045,9 @@ mới có banner.
 | -------------------- | ---------- | -------- | ---------- |
 | Không có             | Không có   | Không có | Không có   |
 
+**Rà soát độc lập:** không có lỗi nghiêm trọng hoặc quan trọng; 11 lỗi nhỏ ghi ở
+[biên bản](docs/phase-4/bien-ban-kiem-tra.md) mục 5, chưa sửa.
+
 **Thay đổi so với kế hoạch:** đặt chỗ trên website tạm hiện nút Liên hệ (Phase 8); thêm trang xem thử thành phần chỉ có ở
 Development.  
 **Nội dung cần người dùng xem:** [biên bản và ảnh](docs/phase-4/bien-ban-kiem-tra.md), http://localhost:5180/vi/events/sample-website/.  
