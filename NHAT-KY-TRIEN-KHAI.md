@@ -4,7 +4,7 @@
 
 - **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Phase 8 đã duyệt; bắt đầu Phase 9, đã viết spec và plan, chờ người dùng duyệt.
 - **Phase đang thực hiện:** Phase 9 Đang làm (nhánh `phase-9`; spec và plan đã duyệt 21/12/2026). Phase 8 đã duyệt, đã đẩy `phase-8`. Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
-- **Task đang làm:** P09-T02 (Media demo); P09-T04, T05 xong, P09-T06 mới có công cụ.
+- **Task đang làm:** P09-T01 (nội dung demo); T04, T05 xong; T02 hoàn thành kỹ thuật; T06 mới có công cụ.
 - **Kết quả mới nhất:** Khách đặt vé trên trang sự kiện (VI, EN, có hoặc không script), nhân viên quản lý đơn ở `/quan-ly-ve`; xem [biên bản](docs/phase-8/bien-ban-kiem-tra.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
 - **Tiếp theo:** người dùng duyệt [spec](docs/superpowers/specs/2026-12-21-phase-9-noi-dung-seo-design.md) và [plan](docs/superpowers/plans/2026-12-21-phase-9-noi-dung-seo.md) Phase 9; đưa `phase-5`, `phase-6`, `phase-7` vào `main`. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
@@ -536,9 +536,9 @@ Gamuda; việc này thuộc P09-T01/T02, chưa bắt đầu. Xem mục 4, nhật
 - [ ] **P09-T02 — Hoàn thiện Media**
   - Công việc: Ảnh nén, chú thích, văn bản thay thế, điểm lấy nét.
   - Trạng thái: Đang làm.
-  - Kết quả: Mã đã xong, chưa ghi vào database dev: thêm hai ô `altTextVi`/`altTextEn` vào loại Image (uSync và model), `ImageView` tự lấy alt theo ngôn ngữ trang; bảng 14 ảnh demo (alt VI/EN, chú thích, điểm lấy nét) từ ảnh cũ mức A (không có người nhận diện được); script nén `prepare-demo-images.ps1` (15 ảnh gốc 128 MB → 4,7 MB) và `seed-demo-media.mjs` (xem trước theo mặc định).
-  - Bằng chứng: `dotnet test` Core 279, Ticketing 160 đạt; `node --test` 137 đạt; `check-usync` đạt; xem trước: 14 ảnh (4,5 MB) sẽ tải vào thư mục Media `Demo`.
-  - Tồn đọng: Chờ người dùng đồng ý để nhập uSync (ô alt) và tải ảnh vào database dev; sau đó kiểm tra alt hiển thị đúng ngôn ngữ ở `/vi` và `/en`. Ảnh dùng được chỉ ở development (DL-23).
+  - Kết quả: Hoàn thành kỹ thuật — chờ nội dung/duyệt (ảnh thật chờ DL-23). Loại Image có thêm `altTextVi`/`altTextEn` (đã nhập uSync vào database dev), `ImageView` lấy alt theo ngôn ngữ trang; 14 ảnh demo (từ ảnh cũ mức A, nén 128 MB → 4,5 MB, bỏ EXIF) đã tải vào thư mục Media `Demo` kèm alt VI/EN và điểm lấy nét; chú thích VI/EN nằm trong bảng ảnh để dùng ở khối thư viện và banner (P09-T01).
+  - Bằng chứng: `dotnet test` Core 279, Ticketing 160 đạt; `node --test` 137 đạt; uSync nhập "8 handlers, processed 350 items, 1 changes"; tải ảnh "Đã tạo 14 ảnh"; đọc lại một ảnh qua Management API: alt VI và EN, điểm lấy nét (0,5; 0,55), tệp 2400×1600 288 KB phục vụ HTTP 200; thư mục `Demo` có 14 ảnh.
+  - Tồn đọng: Alt hiển thị đúng ngôn ngữ trên trang kiểm tra ở P09-T01 (khi trang dùng ảnh demo); ảnh thật và quyền dùng ảnh (DL-23) chờ công ty; ảnh chia sẻ 1200×630 chuyên dụng chờ ảnh duyệt.
 - [ ] **P09-T03 — Hoàn thiện chính sách**
   - Công việc: Bảo mật (gồm dữ liệu đặt vé), điều khoản, chính sách hủy/đổi vé; công ty duyệt.
   - Trạng thái: Chưa làm.
@@ -1425,6 +1425,15 @@ Thời điểm: 21/12/2026. Task: P09-T02.
 - **Kiểm tra đã chạy:** Core 279, Ticketing 160; `node --test` 137; `check-usync`, `lint:razor`, format đạt; xem trước tải ảnh (chỉ đọc).
 - **Chưa chạy:** nhập uSync vào database dev và tải ảnh (chờ đồng ý ngay trước khi chạy); kiểm tra alt trên trang.
 - **Tiếp theo:** sau khi được đồng ý: nhập uSync, tải ảnh, kiểm tra alt; rồi P09-T01.
+
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 9 — P09-T02 Media demo (đã ghi database dev)
+
+Người dùng đồng ý trong chat ghi hai việc vào database development (nhập uSync cho hai ô alt, tải 14 ảnh demo).
+
+- **Đã làm:** khởi động website một lần với `uSync__Settings__ImportAtStartup=Settings` (cấu hình chạy riêng `rrent-usync` trong `.claude/launch.json`, tệp cục bộ không vào Git): uSync báo 1 thay đổi; chạy `seed-demo-media.mjs --execute`: tạo 14 ảnh trong thư mục Media `Demo`; dừng website rồi chạy lại cấu hình thường.
+- **Kiểm tra:** đọc lại ảnh `demo-stage-wide`: alt VI/EN, điểm lấy nét, kích thước, phục vụ HTTP 200; thư mục có 14 ảnh. Kiểm tra alt trên trang chưa làm được vì chưa có trang dùng ảnh demo (làm ở P09-T01).
+- **Lưu ý:** database dev đã có thêm 15 mục Media (1 thư mục + 14 ảnh); xóa bằng `clean-dev-data.mjs` (thư mục `Demo` nằm trong danh sách).
+- **Tiếp theo:** P09-T01 (nội dung demo).
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
