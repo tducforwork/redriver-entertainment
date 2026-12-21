@@ -23,19 +23,17 @@ public sealed class TicketAccessRequirement(TicketAccessLevel minimum) : IAuthor
 }
 
 /// <summary>
-/// Cho vào khu quản lý vé khi người dùng Backoffice đang đăng nhập (cookie Backoffice) còn hoạt động và thuộc nhóm đủ quyền.
-/// Nhóm được đọc lại từ database mỗi lượt, không tin claim trong cookie: gỡ nhóm có hiệu lực ngay.
+/// Tra mức quyền vé của người dùng Backoffice đang đăng nhập (cookie Backoffice). Nhóm được đọc lại từ database mỗi lượt,
+/// không tin claim trong cookie: gỡ nhóm, khóa hoặc vô hiệu hóa tài khoản có hiệu lực ngay.
 /// </summary>
-public sealed class TicketAccessHandler(IServiceScopeFactory scopes) : AuthorizationHandler<TicketAccessRequirement>
+public sealed class TicketAccessResolver(IServiceScopeFactory scopes)
 {
-    protected override async Task HandleRequirementAsync(
-        AuthorizationHandlerContext context,
-        TicketAccessRequirement requirement)
+    public async Task<TicketAccessLevel> LevelAsync(ClaimsPrincipal principal)
     {
-        string? id = context.User.FindFirstValue(ClaimTypes.NameIdentifier);
+        string? id = principal.FindFirstValue(ClaimTypes.NameIdentifier);
         if (id is null)
         {
-            return;
+            return TicketAccessLevel.None;
         }
 
         using IServiceScope scope = scopes.CreateScope();
@@ -43,16 +41,24 @@ public sealed class TicketAccessHandler(IServiceScopeFactory scopes) : Authoriza
             await scope.ServiceProvider.GetRequiredService<IBackOfficeUserManager>().FindByIdAsync(id);
         if (identity is null)
         {
-            return;
+            return TicketAccessLevel.None;
         }
 
         IUser? user = await scope.ServiceProvider.GetRequiredService<IUserService>().GetAsync(identity.Key);
-        if (user is null || !user.IsApproved || user.IsLockedOut)
-        {
-            return;
-        }
+        return user is null || !user.IsApproved || user.IsLockedOut
+            ? TicketAccessLevel.None
+            : TicketAccess.For(user.Groups.Select(group => group.Alias));
+    }
+}
 
-        if (TicketAccess.For(user.Groups.Select(group => group.Alias)) >= requirement.Minimum)
+/// <summary>Cho vào khu quản lý vé khi người dùng đủ mức quyền của chính sách.</summary>
+public sealed class TicketAccessHandler(TicketAccessResolver resolver) : AuthorizationHandler<TicketAccessRequirement>
+{
+    protected override async Task HandleRequirementAsync(
+        AuthorizationHandlerContext context,
+        TicketAccessRequirement requirement)
+    {
+        if (await resolver.LevelAsync(context.User) >= requirement.Minimum)
         {
             context.Succeed(requirement);
         }
@@ -77,7 +83,11 @@ public sealed class TicketAuthorizationResultHandler : IAuthorizationMiddlewareR
         {
             context.Response.StatusCode = StatusCodes.Status403Forbidden;
             context.Response.Headers.CacheControl = "no-store";
-            return Task.CompletedTask;
+            context.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
+            context.Response.ContentType = "text/html; charset=utf-8";
+            return context.Response.WriteAsync(
+                "<!doctype html><meta charset=utf-8><meta name=robots content=noindex><title>403</title>"
+                + "<h1>403</h1><p>Tài khoản này không có quyền dùng chức năng này.</p>");
         }
 
         return _inner.HandleAsync(next, context, policy, authorizeResult);
@@ -89,6 +99,7 @@ public sealed class TicketAccessComposer : IComposer
     public void Compose(IUmbracoBuilder builder)
     {
         // Phải là singleton: các authorizer singleton của Umbraco dùng IAuthorizationService.
+        builder.Services.AddSingleton<TicketAccessResolver>();
         builder.Services.AddSingleton<IAuthorizationHandler, TicketAccessHandler>();
         builder.Services.AddSingleton<IAuthorizationMiddlewareResultHandler, TicketAuthorizationResultHandler>();
         builder.Services.AddAuthorization(options =>

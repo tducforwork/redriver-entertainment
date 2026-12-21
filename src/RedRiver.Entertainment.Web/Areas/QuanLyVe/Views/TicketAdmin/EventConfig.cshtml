@@ -1,0 +1,77 @@
+@model EventModel
+@{
+    ViewData["Title"] = Model.Info?.Title ?? "Sự kiện";
+    ViewData["Message"] = Model.Message;
+    bool canManage = ViewData["CanManage"] is true;
+    bool off = !canManage;
+    EventDetail detail = Model.Detail;
+    Check sales = new("Bật bán vé trên website", "SalesEnabled", detail.SalesEnabled, off);
+    Field openFrom = new(
+    "Mở bán từ (giờ Việt Nam)", "OpenFrom", AdminText.Local(detail.OpenFromUtc), "datetime-local", off);
+    Field closeAt = new(
+    "Đóng bán lúc (giờ Việt Nam)", "CloseAt", AdminText.Local(detail.CloseAtUtc), "datetime-local", off);
+    Field perBooking = new(
+    "Tối đa vé mỗi đơn", "MaxPerBooking", detail.MaxPerBooking.ToString(), "number", off, true, 1, 100);
+    Field noteVi = new(
+    "Hướng dẫn thanh toán (tiếng Việt)", "PaymentNoteVi", detail.PaymentNoteVi,
+    Disabled: off, MaxLength: 2000, Rows: 3);
+    Field noteEn = new(
+    "Hướng dẫn thanh toán (tiếng Anh)", "PaymentNoteEn", detail.PaymentNoteEn,
+    Disabled: off, MaxLength: 2000, Rows: 3);
+    TierEditor blank = new(detail.Id, null, detail.Tiers.Count, true);
+}
+<p><a href="/quan-ly-ve">← Sự kiện</a></p>
+<h1>@(Model.Info?.Title ?? "(không tìm thấy trang)")</h1>
+@if (Model.Info is not null)
+{
+    <p><a href="@Model.Info.EditUrl">Mở trang trong Backoffice</a></p>
+}
+<h2>Thống kê nhanh</h2>
+<table class="qlv-table">
+    <thead>
+        <tr>
+            <th scope="col">Trạng thái</th>
+            <th scope="col">Đơn</th>
+            <th scope="col">Vé</th>
+            <th scope="col">Tạm tính</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (StatusStat stat in Model.Stats)
+        {
+            <tr>
+                <th scope="row">@AdminText.Status(stat.Status)</th>
+                <td>@stat.Orders</td>
+                <td>@stat.Tickets</td>
+                <td>@AdminText.Money(stat.Revenue)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<h2>Cấu hình bán vé</h2>
+<form method="post" action="/quan-ly-ve/su-kien/@detail.Id/cau-hinh" class="qlv-form">
+    @Html.AntiForgeryToken()
+    <partial name="_Check" model="sales" />
+    <partial name="_Field" model="openFrom" />
+    <partial name="_Field" model="closeAt" />
+    <partial name="_Field" model="perBooking" />
+    <partial name="_Field" model="noteVi" />
+    <partial name="_Field" model="noteEn" />
+    @if (canManage)
+    {
+        <button class="btn" type="submit">Lưu cấu hình</button>
+    }
+</form>
+<h2>Hạng vé</h2>
+<p class="muted">
+    Đổi giá chỉ áp cho đơn mới. Không giảm sức chứa dưới số vé đang giữ.
+    Hạng đã có đơn chỉ ngừng dùng, không xóa.
+</p>
+@foreach (TierDetail tier in detail.Tiers)
+{
+    <partial name="_Tier" model="@(new TierEditor(detail.Id, tier, 0, canManage))" />
+}
+@if (canManage)
+{
+    <partial name="_Tier" model="blank" />
+}

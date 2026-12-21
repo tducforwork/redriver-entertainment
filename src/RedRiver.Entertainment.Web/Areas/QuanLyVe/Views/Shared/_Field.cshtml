@@ -1,0 +1,26 @@
+@model Field
+<label>
+    @Model.Label
+    @if (Model.Rows > 0)
+    {
+        <textarea
+            class="field"
+            name="@Model.Name"
+            rows="@Model.Rows"
+            maxlength="@Model.MaxLength"
+            disabled="@Model.Disabled">@Model.Value</textarea>
+    }
+    else
+    {
+        <input
+            class="field"
+            type="@Model.Type"
+            name="@Model.Name"
+            value="@Model.Value"
+            min="@Model.Min"
+            max="@Model.Max"
+            maxlength="@Model.MaxLength"
+            required="@Model.Required"
+            disabled="@Model.Disabled" />
+    }
+</label>

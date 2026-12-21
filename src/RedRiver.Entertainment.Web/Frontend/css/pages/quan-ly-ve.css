@@ -1,0 +1,125 @@
+/* Khu quản lý đặt vé (/quan-ly-ve): giao diện nội bộ đơn giản, dùng lại màu và trường nhập của website. */
+.qlv-bar {
+  background: var(--text, #1c1c1c);
+  color: #fff;
+}
+
+.qlv-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rr-space-3) var(--rr-space-5);
+  align-items: center;
+  padding-block: var(--rr-space-3);
+}
+
+.qlv-bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rr-space-4);
+  margin-right: auto;
+}
+
+.qlv-bar a {
+  color: inherit;
+}
+
+.qlv-badge {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid currentColor;
+  font-size: var(--rr-size-caption);
+}
+
+.qlv-main {
+  display: grid;
+  gap: var(--rr-space-5);
+  padding-block: var(--rr-space-6);
+}
+
+.qlv-flash {
+  margin: 0;
+  padding: var(--rr-space-3) var(--rr-space-4);
+  border-left: 4px solid currentColor;
+}
+
+.qlv-flash--ok {
+  color: var(--success);
+}
+
+.qlv-flash--error {
+  color: var(--accent);
+}
+
+.qlv-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.qlv-table th,
+.qlv-table td {
+  padding: var(--rr-space-3);
+  border-bottom: var(--rr-rule) solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.qlv-form,
+.qlv-filter {
+  display: grid;
+  gap: var(--rr-space-4);
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  align-items: end;
+}
+
+.qlv-form label,
+.qlv-filter label {
+  display: grid;
+  gap: var(--rr-space-2);
+}
+
+.qlv-form > button,
+.qlv-form > h3,
+.qlv-form > .qlv-check {
+  grid-column: 1 / -1;
+}
+
+.qlv-tier {
+  padding-block: var(--rr-space-4);
+  border-top: var(--rr-rule) solid var(--line);
+}
+
+.qlv-check {
+  display: flex;
+  align-items: center;
+  gap: var(--rr-space-3);
+}
+
+.qlv-inline {
+  display: inline-block;
+  margin-inline: var(--rr-space-3);
+}
+
+.qlv-dl {
+  display: grid;
+  gap: var(--rr-space-2) var(--rr-space-5);
+  grid-template-columns: minmax(8rem, max-content) minmax(0, 1fr);
+}
+
+.qlv-dl dt {
+  color: var(--text-muted);
+}
+
+.qlv-dl dd {
+  margin: 0;
+}
+
+.qlv-pager {
+  display: flex;
+  gap: var(--rr-space-5);
+}
+
+@media (max-width: 40rem) {
+  .qlv-table {
+    display: block;
+    overflow-x: auto;
+  }
+}

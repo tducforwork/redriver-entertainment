@@ -1,0 +1,49 @@
+@model TierEditor
+@{
+    TierDetail? tier = Model.Tier;
+    bool off = !Model.CanManage;
+    string action = $"/quan-ly-ve/su-kien/{Model.EventId}/hang";
+    int held = tier?.Held ?? 0;
+    Field nameVi = new("Tên (VI)", "NameVi", tier?.NameVi, Disabled: off, Required: true, MaxLength: 150);
+    Field nameEn = new("Tên (EN)", "NameEn", tier?.NameEn, Disabled: off, Required: true, MaxLength: 150);
+    Field descVi = new("Mô tả (VI)", "DescriptionVi", tier?.DescriptionVi, Disabled: off, MaxLength: 500);
+    Field descEn = new("Mô tả (EN)", "DescriptionEn", tier?.DescriptionEn, Disabled: off, MaxLength: 500);
+    Field price = new(
+    "Giá (₫)", "Price", (tier?.Price ?? 0).ToString(), "number", off, true, 0, 1000000000);
+    Field capacity = new(
+    "Sức chứa", "Capacity", (tier?.Capacity ?? 0).ToString(), "number", off, true, held, 1000000);
+    Field order = new(
+    "Thứ tự", "SortOrder", (tier?.SortOrder ?? Model.SortOrder).ToString(), "number", off, true);
+    Check active = new("Đang bán", "IsActive", tier?.IsActive ?? true, off);
+}
+<form method="post" action="@action" class="qlv-form qlv-tier">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="TierId" value="@tier?.Id" />
+    @if (tier is not null)
+    {
+        <h3>@tier.NameVi <small>(đang giữ @tier.Held/@tier.Capacity)</small></h3>
+    }
+    else
+    {
+        <h3>Thêm hạng vé</h3>
+    }
+    <partial name="_Field" model="nameVi" />
+    <partial name="_Field" model="nameEn" />
+    <partial name="_Field" model="descVi" />
+    <partial name="_Field" model="descEn" />
+    <partial name="_Field" model="price" />
+    <partial name="_Field" model="capacity" />
+    <partial name="_Field" model="order" />
+    <partial name="_Check" model="active" />
+    @if (Model.CanManage)
+    {
+        <button class="btn btn--secondary" type="submit">@(tier is null ? "Thêm hạng" : "Lưu hạng")</button>
+    }
+</form>
+@if (Model.CanManage && tier is { HasBookings: false })
+{
+    <form method="post" action="@action/@tier.Id/xoa" class="qlv-inline">
+        @Html.AntiForgeryToken()
+        <button class="btn btn--secondary" type="submit">Xóa hạng “@tier.NameVi”</button>
+    </form>
+}

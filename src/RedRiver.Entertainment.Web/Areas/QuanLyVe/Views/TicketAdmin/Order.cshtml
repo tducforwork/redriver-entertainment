@@ -1,0 +1,99 @@
+@model OrderModel
+@{
+    BookingDetail order = Model.Detail;
+    ViewData["Title"] = order.Code;
+    ViewData["Message"] = Model.Message;
+    bool canManage = ViewData["CanManage"] is true;
+    BookingStatus[] next =
+    [
+    .. Enum.GetValues<BookingStatus>().Where(to => BookingStatusRules.CanMove(order.Status, to, "x")),
+    ];
+    string language = order.Culture == "en" ? "Tiếng Anh" : "Tiếng Việt";
+    string eventTitle = Model.Info?.Title ?? "(không tìm thấy trang)";
+    string Move(HistoryLine line) =>
+    line.From is null ? "Tạo đơn" : AdminText.Status(line.From.Value) + " → " + AdminText.Status(line.To);
+    string Mail(EmailState mail) =>
+    AdminText.EmailKind(mail.Kind) + ": " + AdminText.Email(mail.Status) + " (" + mail.Attempts + " lần thử"
+    + (mail.ErrorCode is null ? string.Empty : ", " + mail.ErrorCode) + ")";
+}
+<p><a href="/quan-ly-ve/don">← Đơn vé</a></p>
+<h1>@order.Code</h1>
+<dl class="qlv-dl">
+    <dt>Trạng thái</dt>
+    <dd>@AdminText.Status(order.Status)</dd>
+    <dt>Sự kiện</dt>
+    <dd><a href="/quan-ly-ve/su-kien/@order.EventId">@eventTitle</a></dd>
+    <dt>Thời điểm đặt</dt>
+    <dd>@AdminText.Time(order.CreatedUtc)</dd>
+    <dt>Họ và tên</dt>
+    <dd>@order.Name</dd>
+    <dt>Điện thoại</dt>
+    <dd>@order.Phone</dd>
+    <dt>Email</dt>
+    <dd>@order.Email</dd>
+    <dt>Ngôn ngữ</dt>
+    <dd>@language</dd>
+    <dt>Ghi chú của khách</dt>
+    <dd>@(order.Note ?? "—")</dd>
+    <dt>Tổng tạm tính</dt>
+    <dd>@AdminText.Money(order.Total)</dd>
+</dl>
+<h2>Vé</h2>
+<ul>
+    @foreach (SnapshotLine line in order.Lines)
+    {
+        <li>
+            @line.TierNameVi × @line.Quantity — @AdminText.Money(line.UnitPrice * line.Quantity)
+            (@AdminText.Money(line.UnitPrice)/vé lúc đặt)
+        </li>
+    }
+</ul>
+@if (canManage && next.Length > 0)
+{
+    <h2>Đổi trạng thái</h2>
+    <form method="post" action="/quan-ly-ve/don/@order.Id/trang-thai" class="qlv-form">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Expected" value="@order.Status" />
+        <label>
+            Chuyển sang
+            <select class="field" name="To" required>
+                @foreach (BookingStatus to in next)
+                {
+                    <option value="@to">@AdminText.Status(to)</option>
+                }
+            </select>
+        </label>
+        <label>
+            Ghi chú (bắt buộc khi hủy đơn đã thanh toán)
+            <textarea class="field" name="Note" rows="2" maxlength="1000"></textarea>
+        </label>
+        <button class="btn" type="submit">Đổi trạng thái</button>
+    </form>
+}
+<h2>Lịch sử</h2>
+<ol class="qlv-history">
+    @foreach (HistoryLine line in order.History)
+    {
+        <li>
+            @AdminText.Time(line.CreatedUtc) · @Move(line) · @line.Actor@(line.Note is null ? null : " — " + line.Note)
+        </li>
+    }
+</ol>
+<h2>Thư của đơn</h2>
+<ul>
+    @foreach (EmailState mail in order.Emails)
+    {
+        <li>@Mail(mail)</li>
+    }
+    @if (order.Emails.Count == 0)
+    {
+        <li>Chưa có thư nào trong hàng đợi.</li>
+    }
+</ul>
+@if (canManage && order.Emails.Any(mail => mail.Status == 3))
+{
+    <form method="post" action="/quan-ly-ve/don/@order.Id/gui-lai-email" class="qlv-inline">
+        @Html.AntiForgeryToken()
+        <button class="btn btn--secondary" type="submit">Gửi lại thư lỗi</button>
+    </form>
+}

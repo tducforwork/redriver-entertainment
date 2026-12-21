@@ -1,0 +1,39 @@
+@{
+    bool canManage = ViewData["CanManage"] is true;
+    string? message = ViewData["Message"] as string;
+    string flashClass = AdminText.IsError(message) ? "qlv-flash--error" : "qlv-flash--ok";
+}
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex, nofollow" />
+        <meta name="referrer" content="no-referrer" />
+        <title>@ViewData["Title"] · Quản lý đặt vé</title>
+        <link
+            rel="stylesheet"
+            href="~/assets/site.css"
+            asp-append-version="true" />
+    </head>
+    <body class="qlv">
+        <header class="qlv-bar">
+            <div class="wrap qlv-bar__inner">
+                <strong>Quản lý đặt vé</strong>
+                <nav aria-label="Quản lý đặt vé">
+                    <a href="/quan-ly-ve">Sự kiện</a>
+                    <a href="/quan-ly-ve/don">Đơn vé</a>
+                    <a href="/umbraco">Quay lại Backoffice</a>
+                </nav>
+                <span class="qlv-badge">@(canManage ? "Quản lý vé" : "Chỉ xem")</span>
+            </div>
+        </header>
+        <main class="wrap qlv-main" id="main">
+            @if (AdminText.Message(message) is { } text)
+            {
+                <p class="qlv-flash @flashClass" role="status">@text</p>
+            }
+            @RenderBody()
+        </main>
+    </body>
+</html>

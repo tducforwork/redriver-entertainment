@@ -1,5 +1,6 @@
 using RedRiver.Entertainment.Core.Events;
 using RedRiver.Entertainment.Ticketing.Services;
+using RedRiver.Entertainment.Web.Areas.QuanLyVe.Models;
 using RedRiver.Entertainment.Web.Models;
 using RedRiver.Entertainment.Web.Site;
 using Umbraco.Cms.Core;
@@ -26,6 +27,16 @@ public sealed class EventResolver(IPublishedContentQuery content)
             && string.Equals(candidate.Url(culture).TrimEnd('/').Split('/').LastOrDefault(), slug, StringComparison.Ordinal));
         return page is null ? null : For(page);
     }
+
+    /// <summary>Mọi sự kiện đã xuất bản chọn "Đặt chỗ trên website", để khu quản lý tạo cấu hình bán vé cho từng sự kiện.</summary>
+    public IReadOnlyList<EventRef> Bookable() =>
+        [.. Home()?.Descendants<EventPage>(Vietnamese).Select(For).OfType<EventRef>() ?? []];
+
+    /// <summary>Tên và liên kết soạn trong Backoffice; null khi trang không còn hoặc chưa xuất bản.</summary>
+    public EventInfo? Describe(Guid key) =>
+        content.Content(key) is EventPage page
+            ? new EventInfo(page.Name(Vietnamese) ?? key.ToString(), $"/umbraco/section/content/workspace/document/edit/{key}")
+            : null;
 
     public EventRef? ByKey(Guid key) =>
         content.Content(key) is EventPage page ? For(page) : null;

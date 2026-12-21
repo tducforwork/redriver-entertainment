@@ -25,6 +25,7 @@ public sealed class TicketingComposer : IComposer
             provider.GetRequiredService<IBookingMailer>()));
         builder.Services.AddSingleton<ITicketCatalog, TicketCatalog>();
         builder.Services.AddSingleton<IBookingLookup, BookingLookup>();
+        builder.Services.AddSingleton<IBookingAdmin, BookingAdmin>();
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddSingleton<BookingRateLimiter>();
         builder.Services.AddScoped<EventResolver>();

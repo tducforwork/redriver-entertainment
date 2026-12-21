@@ -1,0 +1,81 @@
+@model IndexModel
+@{
+    ViewData["Title"] = "Sự kiện";
+    bool canManage = ViewData["CanManage"] is true;
+}
+<h1>Sự kiện bán vé</h1>
+@if (!Model.HasRecipients)
+{
+    <p class="qlv-flash qlv-flash--error" role="alert">
+        Chưa khai báo hộp thư nhận đơn mới (<code>Ticketing:Recipients:Orders</code>).
+        Khách vẫn nhận thư xác nhận, nhưng đơn mới sẽ không có thư báo cho nhân viên.
+    </p>
+}
+@if (Model.FailedEmails > 0)
+{
+    <p class="qlv-flash qlv-flash--error" role="alert">
+        Có @Model.FailedEmails thư đặt vé gửi lỗi.
+        Mở đơn tương ứng để gửi lại sau khi kiểm tra cấu hình thư.
+    </p>
+}
+<table class="qlv-table">
+    <caption class="visually-hidden">Sự kiện có cấu hình bán vé</caption>
+    <thead>
+        <tr>
+            <th scope="col">Sự kiện</th>
+            <th scope="col">Bán vé</th>
+            <th scope="col">Hạng</th>
+            <th scope="col">Đơn</th>
+            <th scope="col">Vé</th>
+            <th scope="col">Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (EventRow row in Model.Events)
+        {
+            <tr>
+                <th scope="row">@(row.Info?.Title ?? "(không tìm thấy trang)")</th>
+                <td>@(row.Summary.SalesEnabled ? "Đang bật" : "Tắt")</td>
+                <td>@row.Summary.Tiers</td>
+                <td>@row.Summary.Orders</td>
+                <td>@row.Summary.Tickets</td>
+                <td>
+                    <a href="/quan-ly-ve/su-kien/@row.Summary.Id">Cấu hình</a>
+                    ·
+                    <a href="/quan-ly-ve/don?event=@row.Summary.Id">Đơn</a>
+                    @if (row.Info is not null)
+                    {
+                        <text>·</text>
+                        <a href="@row.Info.EditUrl">Trang trong Backoffice</a>
+                    }
+                </td>
+            </tr>
+        }
+        @if (Model.Events.Count == 0)
+        {
+            <tr>
+                <td colspan="6">Chưa có sự kiện nào được cấu hình bán vé.</td>
+            </tr>
+        }
+    </tbody>
+</table>
+@if (Model.Unconfigured.Count > 0)
+{
+    <h2>Chọn "Đặt chỗ trên website" nhưng chưa cấu hình</h2>
+    <ul class="qlv-list">
+        @foreach (UnconfiguredRow row in Model.Unconfigured)
+        {
+            <li>
+                @row.Title
+                @if (canManage)
+                {
+                    <form method="post" action="/quan-ly-ve/su-kien/tao" class="qlv-inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="key" value="@row.Key" />
+                        <button class="btn btn--secondary" type="submit">Tạo cấu hình bán vé</button>
+                    </form>
+                }
+            </li>
+        }
+    </ul>
+}
