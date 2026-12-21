@@ -1,7 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Đặt vé (mục 4.7 kế hoạch website). Không tham chiếu CMS (test DependencyTests). -->
+  <!-- Đặt vé (mục 4.7 kế hoạch website). Không tham chiếu CMS (test DependencyTests); được tham chiếu Core. -->
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RedRiver.Entertainment.Core\RedRiver.Entertainment.Core.csproj" />
   </ItemGroup>
 </Project>

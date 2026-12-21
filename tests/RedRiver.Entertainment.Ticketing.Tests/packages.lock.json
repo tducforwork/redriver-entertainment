@@ -377,10 +377,14 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
+      "redriver.entertainment.core": {
+        "type": "Project"
+      },
       "redriver.entertainment.ticketing": {
         "type": "Project",
         "dependencies": {
           "Microsoft.EntityFrameworkCore.SqlServer": "[10.0.12, )",
+          "RedRiver.Entertainment.Core": "[1.0.0, )",
           "System.Security.Cryptography.Pkcs": "[10.0.13, )"
         }
       },

@@ -4,12 +4,12 @@
 
 - **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Người dùng duyệt spec và plan Phase 8; xong P08-T01, T02.
 - **Phase đang thực hiện:** Phase 8 Đang làm (nhánh `phase-8`). Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
-- **Task đang làm:** P08-T03 là bước tiếp theo (chưa bắt đầu).
+- **Task đang làm:** P08-T05 (soạn email) rồi P08-T04, T06, T07.
 - **Kết quả mới nhất:** Trang Liên hệ và form tư vấn gửi được, lưu trước rồi gửi email qua hàng đợi, có mục Tư vấn trong Backoffice; xem [biên bản](docs/phase-7/bien-ban-kiem-tra.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
 - **Tiếp theo:** P08-T03; đưa `phase-5`, `phase-6`, `phase-7` vào `main`. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
-- **Hoàn thành website:** 30/74 task.
+- **Hoàn thành website:** 31/74 task.
 
 ### Bảng tổng hợp
 
@@ -23,7 +23,7 @@
 | 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/5 | Bốn loại trang giới thiệu chạy từ CMS                        | Nội dung thật; chờ người dùng duyệt         |
 | 6 — Sự kiện, Tin tức và Thư viện ảnh             | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Danh sách Sự kiện, Tin tức, bài viết, Thư viện chạy từ CMS   | Nội dung thật; chờ người dùng duyệt         |
 | 7 — Liên hệ và form tư vấn                       | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Form tư vấn, hàng đợi email, mục Tư vấn trong Backoffice     | Số hotline, SMTP thật; chờ người dùng duyệt |
-| 8 — Module đặt vé bản khung                      | Đang làm                                 |             2/7 | Phương án A cho khu quản lý; schema `ticketing` và migration | Chưa làm T03–T07                            |
+| 8 — Module đặt vé bản khung                      | Đang làm                                 |             3/7 | Phương án A cho khu quản lý; schema `ticketing` và migration | Chưa làm T03–T07                            |
 | 9 — Nội dung thật, SEO và chuyển dữ liệu         | Chưa bắt đầu                             |             0/6 | Chưa có                                                      | Chưa thực hiện                              |
 | 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu                             |             0/6 | Chưa có                                                      | Chưa thực hiện                              |
 | 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu                             |             0/7 | Chưa có                                                      | Chưa thực hiện                              |
@@ -483,12 +483,12 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
   - Kết quả: Năm bảng trong schema `ticketing` (EF Core 10.0.12), migration `InitialTicketing` chạy khi khởi động và có script SQL idempotent; `rrEmailOutbox` được ánh xạ nhưng loại khỏi migration.
   - Bằng chứng: `dotnet test` Ticketing 14 đạt (cấu hình model, migration); build Release 0 cảnh báo; bảng và 6 ràng buộc CHECK có trong `RedRiverEntDev`; [quy trình schema](docs/van-hanh/quy-trinh-schema.md).
   - Tồn đọng: Chưa chạy trên SQL Server để thử hành vi khóa và ràng buộc (test tích hợp ở P08-T03); chưa thử trên Staging/Production.
-- [ ] **P08-T03 — Dịch vụ giữ chỗ chống bán vượt**
+- [x] **P08-T03 — Dịch vụ giữ chỗ chống bán vượt**
   - Công việc: Tính vé còn, tạo đơn trong giao dịch có khóa, kiểm tra thời gian mở bán, mã đơn, mã chống gửi trùng; test đặt đồng thời.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Hoàn thành.
+  - Kết quả: Quy tắc thuần (trạng thái bán, chuyển trạng thái đơn, mã đơn, kiểm tra form, tổng tiền) và `BookingService` tạo đơn trong một giao dịch khóa hạng vé; không bán vượt, gửi lặp cùng key trả lại đơn cũ, thư xếp hàng cùng giao dịch; `TicketCatalog` đọc cấu hình và vé còn.
+  - Bằng chứng: `dotnet test` Ticketing 117 đạt, không bỏ qua, gồm 19 test tích hợp trên SQL Server LocalDB (50 yêu cầu song song vào hạng 10 vé; hai hạng thứ tự ngược; 12 lượt cùng key); chạy lại ba lần ổn định.
+  - Tồn đọng: Soạn thư thật ở P08-T05 (hiện `NullBookingMailer`); chưa nối vào Web (P08-T04).
 - [ ] **P08-T04 — Form đặt vé và trang xác nhận**
   - Công việc: Khối vé theo trạng thái, form giữ chỗ, tạm tính, trang xác nhận có token; chống spam như form tư vấn.
   - Trạng thái: Chưa làm.
@@ -1275,6 +1275,18 @@ Thời điểm: 21/12/2026. Task: P08-T02.
 - Kiểm tra chưa chạy: hành vi khóa hàng, ràng buộc CHECK bị vi phạm, chèn vào `rrEmailOutbox` bằng EF (test tích hợp P08-T03); chạy migration trên database trống thứ hai.
 - Tồn đọng: migration sinh bằng công cụ cần `dotnet format` ngay sau khi sinh (ghi trong tài liệu schema).
 - Tiếp theo: P08-T03 (quy tắc và dịch vụ giữ chỗ).
+
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 8 — P08-T03 Dịch vụ giữ chỗ chống bán vượt
+
+Thời điểm: 21/12/2026. Task: P08-T03.
+
+- Công việc thực hiện: `SalesRules`, `BookingStatusRules`, `BookingCode`, `BookingForm`, `BookingTotals`; `BookingService`, `TicketCatalog`, giao diện `IBookingMailer` cho P08-T05; test đơn vị và test tích hợp trên LocalDB (`SqlFixture`, `[SqlFact]` bỏ qua có lý do khi không có LocalDB).
+- Kết quả đạt được: khóa `UPDLOCK` mọi hạng của sự kiện theo thứ tự Id rồi mới đếm vé giữ nên các đơn cùng sự kiện xếp hàng, không deadlock; trùng key kiểm sau khóa và có chỉ mục duy nhất làm lớp dự phòng; trùng mã đơn thử lại tối đa 5 lần; lỗi soạn thư không làm mất đơn.
+- Quyết định: form làm phẳng xuống dòng trong trường một dòng thay vì từ chối (như `ConsultForm`); trường mồi có giá trị thì không tạo bản nháp; `Ticketing` tham chiếu `Core` (không Umbraco).
+- File thay đổi: [Rules](src/RedRiver.Entertainment.Ticketing/Rules), [Services](src/RedRiver.Entertainment.Ticketing/Services), [tests](tests/RedRiver.Entertainment.Ticketing.Tests).
+- Kiểm tra đã chạy: 117 test Ticketing đạt; concurrency chạy ba lần liên tiếp đạt.
+- Kiểm tra chưa chạy: trên bảng `rrEmailOutbox` thật của Umbraco (bảng thử tạo tay cùng cột); sẽ kiểm ở P08-T04 trên database dev.
+- Tiếp theo: P08-T05 (soạn email), rồi P08-T04.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
