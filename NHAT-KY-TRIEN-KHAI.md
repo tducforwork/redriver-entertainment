@@ -1171,6 +1171,11 @@ tắt (“Duyệt, viết spec”); viết [spec](docs/superpowers/specs/2026-12
 Nguồn sao chép dự kiến: redriverco commit `9a80ed4`, `Consult/` ở `RedRiver.Core` và `RedRiver.Web`. Chưa bắt đầu task
 P07.
 
+Người dùng duyệt spec (“Duyệt, viết plan”); viết [plan](docs/superpowers/plans/2026-12-21-phase-7-lien-he-tu-van.md) 7
+task, chờ duyệt và chọn cách chạy. Khi viết plan phát hiện spec mục 4.1 ghi mã nhu cầu khác mã đang dùng trên liên kết
+(`ContactLinks.NeedCode`: `hall`, `vip`, `full-service`, `artist`, `ticket-support`, `general`); plan dùng mã đang có và
+spec sẽ được sửa ở cuối phase.
+
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
 ### Mẫu phiên làm việc
