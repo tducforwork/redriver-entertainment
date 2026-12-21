@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using RedRiver.Entertainment.Core.Consult;
 using RedRiver.Entertainment.Core.Mail;
 using Umbraco.Cms.Core.Composing;
@@ -21,5 +22,10 @@ public sealed class ConsultComposer : IComposer
         builder.Services.AddSingleton<ConsultRateLimiter>();
         builder.Services.AddScoped<ConsultIntake>();
         builder.Services.AddHostedService<EmailWorker>();
+        // Phải là singleton: các authorizer singleton của Umbraco dùng IAuthorizationService.
+        builder.Services.AddSingleton<IAuthorizationHandler, ConsultAccessHandler>();
+        builder.Services.AddAuthorization(options => options.AddPolicy(
+            ConsultPolicies.Access,
+            policy => policy.RequireAuthenticatedUser().AddRequirements(new ConsultAccessRequirement())));
     }
 }

@@ -21,10 +21,11 @@ public sealed class EntertainmentMigrationPlan : PackageMigrationPlan
 
     protected override void DefinePlan() =>
         To<CreateEditorialUserGroups>("rre-user-groups-1")
-            .To<CreateConsultTables>("rre-consult-1");
+            .To<CreateConsultTables>("rre-consult-1")
+            .To<CreateConsultAccess>("rre-consult-2");
 }
 
-// Tạo bốn nhóm theo EditorialRoles; nhóm đã có thì giữ nguyên.
+// Tạo các nhóm biên tập và vé theo EditorialRoles; nhóm đã có thì giữ nguyên.
 public sealed class CreateEditorialUserGroups(
     IMigrationContext context,
     IUserGroupService userGroupService,
@@ -32,7 +33,8 @@ public sealed class CreateEditorialUserGroups(
 {
     protected override async Task MigrateAsync()
     {
-        foreach (EditorialRole role in EditorialRoles.All)
+        // Nhóm tư vấn có bước riêng (CreateConsultAccess): nó có khu vực nhưng không được đặt nút gốc nội dung, media.
+        foreach (EditorialRole role in EditorialRoles.All.Where(role => role != EditorialRoles.Consult))
         {
             if (await userGroupService.GetAsync(role.Alias) is not null)
             {
@@ -91,5 +93,48 @@ public sealed class CreateConsultTables(IMigrationContext context) : AsyncMigrat
         }
 
         return Task.CompletedTask;
+    }
+}
+
+// Nhóm "Tiếp nhận tư vấn" (chỉ khu vực Tư vấn) và khu vực đó cho nhóm quản trị. CreateEditorialUserGroups chạy trước
+// nên không tạo nhóm này ở bước đầu trên database cũ; bước riêng này bù cho cả database đã chạy bước một.
+// Chép có chọn lọc từ redriverco (RedRiver.Web/Migrations/ConsultMigrations.cs, commit 9a80ed4).
+public sealed class CreateConsultAccess(
+    IMigrationContext context,
+    IUserGroupService userGroupService,
+    IShortStringHelper shortStringHelper) : AsyncMigrationBase(context)
+{
+    protected override async Task MigrateAsync()
+    {
+        EditorialRole role = EditorialRoles.Consult;
+        if (await userGroupService.GetAsync(role.Alias) is null)
+        {
+            var group = new UserGroup(shortStringHelper)
+            {
+                Alias = role.Alias,
+                Name = role.Name,
+                Icon = role.Icon,
+                HasAccessToAllLanguages = true,
+                Permissions = new HashSet<string>(),
+            };
+            group.AddAllowedSection(EditorialRoles.ConsultSection);
+            Ensure(await userGroupService.CreateAsync(group, Constants.Security.SuperUserKey, []), role.Alias);
+        }
+
+        IUserGroup admins = await userGroupService.GetAsync(Constants.Security.AdminGroupAlias)
+            ?? throw new InvalidOperationException("Không tìm thấy nhóm quản trị.");
+        if (!admins.AllowedSections.Contains(EditorialRoles.ConsultSection))
+        {
+            admins.AddAllowedSection(EditorialRoles.ConsultSection);
+            Ensure(await userGroupService.UpdateAsync(admins, Constants.Security.SuperUserKey), admins.Alias);
+        }
+    }
+
+    private static void Ensure(Attempt<IUserGroup, UserGroupOperationStatus> result, string alias)
+    {
+        if (!result.Success)
+        {
+            throw new InvalidOperationException($"Không cấu hình được nhóm {alias}: {result.Status}");
+        }
     }
 }

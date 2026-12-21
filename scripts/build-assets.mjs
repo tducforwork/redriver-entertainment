@@ -31,7 +31,35 @@ export async function buildAssets({ outdir = path.join(web, "wwwroot/assets"), m
     fs.copyFileSync(path.join(source, "fonts", name), path.join(outdir, "fonts", name));
 }
 
+// Phần mở rộng Backoffice (mục "Tư vấn"). Thư viện @umbraco-cms do Backoffice cung cấp lúc chạy nên không gộp.
+// Chép có chọn lọc từ redriverco (scripts/build-assets.mjs, commit 9a80ed4).
+export async function buildPlugin({
+  outdir = path.join(web, "wwwroot/App_Plugins/RedRiverEntertainmentConsult"),
+  minify = false,
+} = {}) {
+  const plugin = path.join(web, "Backoffice/consult");
+  fs.rmSync(outdir, { recursive: true, force: true });
+  await esbuild.build({
+    bundle: true,
+    minify,
+    logLevel: "warning",
+    target: ["es2022"],
+    format: "esm",
+    external: ["@umbraco-cms/*"],
+    entryPoints: [
+      { in: path.join(plugin, "dashboard.element.ts"), out: "consult" },
+      { in: path.join(plugin, "recipients.element.ts"), out: "recipients" },
+    ],
+    outdir,
+  });
+  fs.copyFileSync(path.join(plugin, "umbraco-package.json"), path.join(outdir, "umbraco-package.json"));
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  await buildAssets({ minify: process.argv.includes("--minify") });
-  console.log("build-assets: đã ghi src/RedRiver.Entertainment.Web/wwwroot/assets");
+  const minify = process.argv.includes("--minify");
+  await buildAssets({ minify });
+  await buildPlugin({ minify });
+  console.log(
+    "build-assets: đã ghi src/RedRiver.Entertainment.Web/wwwroot/assets và wwwroot/App_Plugins/RedRiverEntertainmentConsult",
+  );
 }
