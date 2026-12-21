@@ -8,7 +8,7 @@ namespace RedRiver.Entertainment.Web.Site;
 /// </summary>
 public sealed class LegacyRedirectMiddleware(RequestDelegate next)
 {
-    private const string GonePage =
+    private const string _gonePage =
         "<!doctype html><html lang=\"vi\"><head><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex\">"
         + "<title>410</title></head><body><main><h1>Trang này không còn tồn tại / This page is gone</h1>"
         + "<p><a href=\"/vi/\">Trang chủ</a> · <a href=\"/en/\">Home</a></p></main></body></html>";
@@ -35,7 +35,7 @@ public sealed class LegacyRedirectMiddleware(RequestDelegate next)
                 context.Response.Headers["X-Robots-Tag"] = "noindex";
                 return HttpMethods.IsHead(context.Request.Method)
                     ? Task.CompletedTask
-                    : context.Response.WriteAsync(GonePage);
+                    : context.Response.WriteAsync(_gonePage);
             default:
                 return next(context);
         }

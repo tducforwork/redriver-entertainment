@@ -24,7 +24,7 @@ public readonly record struct LegacyRedirect(LegacyRedirectKind Kind, string? Lo
 /// </summary>
 public static class LegacyRedirects
 {
-    private static readonly Dictionary<string, string> Moves = new(StringComparer.OrdinalIgnoreCase)
+    private static readonly Dictionary<string, string> _moves = new(StringComparer.OrdinalIgnoreCase)
     {
         ["/"] = "/vi/",
         ["/intro/gioi-thieu.introduce"] = "/vi/about",
@@ -46,7 +46,7 @@ public static class LegacyRedirects
         ["/article/tu-do-e-cu-nhac-cung-tao-nen-playlist-inh-nhat-cho-em-hoi-"] = "/vi/news",
     };
 
-    private static readonly string[] Gones = ["/login"];
+    private static readonly string[] _gones = ["/login"];
 
     public static LegacyRedirect Resolve(string? path)
     {
@@ -61,12 +61,12 @@ public static class LegacyRedirects
             key = "/";
         }
 
-        if (Gones.Contains(key, StringComparer.OrdinalIgnoreCase))
+        if (_gones.Contains(key, StringComparer.OrdinalIgnoreCase))
         {
             return LegacyRedirect.Gone;
         }
 
-        return Moves.TryGetValue(key, out string? location)
+        return _moves.TryGetValue(key, out string? location)
             ? LegacyRedirect.MovedTo(location)
             : LegacyRedirect.NotMatched;
     }

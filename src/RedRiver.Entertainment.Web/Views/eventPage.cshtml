@@ -4,6 +4,7 @@
 @using RedRiver.Entertainment.Ticketing.Services
 @using RedRiver.Entertainment.Web.Ticketing
 @inject SiteContextFactory SiteFactory
+@inject RedRiver.Entertainment.Web.Site.Seo.SeoHeadFactory Seo
 @inject ITicketCatalog Catalog
 @inject IOptionsMonitor<TicketingOptions> TicketingSettings
 @{
@@ -27,6 +28,7 @@
 
     string? resultCode = Context.Request.Query[BookingController.ResultParameter];
     EventPageView view = EventPageViewFactory.Create(Model, site, now, sales, resultCode);
+    RedRiver.Entertainment.Web.Site.Seo.SeoStructuredData.ForEvent(Context, Seo, Model, site, view);
     string culture = site.Culture;
     string When(DateTimeOffset value) => EventDates.Full(value, culture);
 

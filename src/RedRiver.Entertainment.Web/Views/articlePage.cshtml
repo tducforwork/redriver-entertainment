@@ -1,10 +1,12 @@
 @using RedRiver.Entertainment.Web.Models
 @inherits UmbracoViewPage<ArticlePage>
 @inject SiteContextFactory SiteFactory
+@inject RedRiver.Entertainment.Web.Site.Seo.SeoHeadFactory Seo
 @{
     Layout = "layout.cshtml";
     SiteContext site = SiteFactory.Create(Model);
     ArticlePageView view = ArticlePageView.Create(Model, site);
+    RedRiver.Entertainment.Web.Site.Seo.SeoStructuredData.ForArticle(Context, Seo, Model, site, view);
     string date = ViewDates.Short(view.Date);
     string isoDate = view.Date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
 }

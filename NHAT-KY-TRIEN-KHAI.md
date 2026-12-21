@@ -4,12 +4,12 @@
 
 - **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Phase 8 đã duyệt; bắt đầu Phase 9, đã viết spec và plan, chờ người dùng duyệt.
 - **Phase đang thực hiện:** Phase 9 Đang làm (nhánh `phase-9`; spec và plan đã duyệt 21/12/2026). Phase 8 đã duyệt, đã đẩy `phase-8`. Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
-- **Task đang làm:** P09-T04 (SEO); P09-T05 đã xong.
+- **Task đang làm:** P09-T06 (công cụ dọn dữ liệu); P09-T04, T05 đã xong.
 - **Kết quả mới nhất:** Khách đặt vé trên trang sự kiện (VI, EN, có hoặc không script), nhân viên quản lý đơn ở `/quan-ly-ve`; xem [biên bản](docs/phase-8/bien-ban-kiem-tra.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
 - **Tiếp theo:** người dùng duyệt [spec](docs/superpowers/specs/2026-12-21-phase-9-noi-dung-seo-design.md) và [plan](docs/superpowers/plans/2026-12-21-phase-9-noi-dung-seo.md) Phase 9; đưa `phase-5`, `phase-6`, `phase-7` vào `main`. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
-- **Hoàn thành website:** 36/74 task.
+- **Hoàn thành website:** 37/74 task.
 
 ### Bảng tổng hợp
 
@@ -24,7 +24,7 @@
 | 6 — Sự kiện, Tin tức và Thư viện ảnh             | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Danh sách Sự kiện, Tin tức, bài viết, Thư viện chạy từ CMS   | Nội dung thật; chờ người dùng duyệt         |
 | 7 — Liên hệ và form tư vấn                       | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Form tư vấn, hàng đợi email, mục Tư vấn trong Backoffice     | Số hotline, SMTP thật; chờ người dùng duyệt |
 | 8 — Module đặt vé bản khung                      | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             7/7 | Phương án A cho khu quản lý; schema `ticketing` và migration | Chưa làm T03–T07                            |
-| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Đang làm                                 |             1/6 | Chuyển URL cũ (T05) xong; spec và plan đã duyệt              | Chưa làm T01–T04, T06                       |
+| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Đang làm                                 |             2/6 | Chuyển URL cũ (T05), SEO (T04) xong                          | Chưa làm T01–T03, T06                       |
 | 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu                             |             0/6 | Chưa có                                                      | Chưa thực hiện                              |
 | 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu                             |             0/7 | Chưa có                                                      | Chưa thực hiện                              |
 
@@ -545,12 +545,12 @@ Gamuda; việc này thuộc P09-T01/T02, chưa bắt đầu. Xem mục 4, nhật
   - Kết quả: Chưa có.
   - Bằng chứng: Chưa có.
   - Tồn đọng: Chưa thực hiện.
-- [ ] **P09-T04 — Thiết lập SEO**
+- [x] **P09-T04 — Thiết lập SEO**
   - Công việc: Metadata, canonical, sitemap, robots, ảnh chia sẻ, JSON-LD Organization/BreadcrumbList/Article/Event.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Hoàn thành.
+  - Kết quả: Canonical tuyệt đối từ `Seo:PublicBaseUrl`, hreflang vi/en/x-default, Open Graph, Twitter Card, ảnh chia sẻ (ảnh SEO → ảnh trang → banner → logo); `/sitemap.xml` hai ngôn ngữ kèm hreflang và lastmod; `/robots.txt` (Production cho phép và chặn khu quản lý, môi trường khác chặn hết); JSON-LD Organization, BreadcrumbList, Article, Event (có `offers` chỉ khi có hạng vé và giá thật).
+  - Bằng chứng: `dotnet test` Core 271, Ticketing 160 đạt (Core thêm 23 test SEO); `node --test scripts/*.test.mjs` 114 đạt; `check-seo.mjs` trên website dev: 78 URL trong sitemap, 0 không đạt — [kết quả](docs/phase-9/kiem-tra-seo.md).
+  - Tồn đọng: Nhánh Production của robots và `offers` từ hạng vé thật chưa thử trên chạy thật (chỉ unit test; `offers` thử ở P09-T01); `Seo:PublicBaseUrl` ở Staging/Production để trống đến khi có tên miền (DL-09).
 - [x] **P09-T05 — Chuyển URL cũ**
   - Công việc: 301 theo bảng Phase 0; `/login` trả 410; kiểm tra từng URL.
   - Trạng thái: Hoàn thành.
@@ -1389,6 +1389,18 @@ Thời điểm: 21/12/2026. Task: P09-T05. Người dùng duyệt spec và plan 
 - **Kiểm tra chưa chạy:** Staging/Production (chưa có); `npm run check` đầy đủ chạy ở cuối phase.
 - **Format:** `scripts/format.ps1` và prettier cho file mới/sửa.
 - **Tiếp theo:** P09-T04 (SEO).
+
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 9 — P09-T04 Thiết lập SEO
+
+Thời điểm: 21/12/2026. Task: P09-T04.
+
+- **Rà trước khi làm:** `SeoHead.cshtml` chỉ có title, description và noindex; `robots.txt` chỉ ở môi trường không phải Production (Disallow tất cả); chưa có canonical, hreflang, Open Graph, sitemap, JSON-LD. `ICompSeo` đã có seoTitle, seoDescription, seoImage, seoNoIndex, seoShareTitle.
+- **Công việc:** phần thuần ở Core (`SeoUrls`, `RobotsTxt`, `SitemapBuilder`, `JsonLd`); phần Web (`SeoOptions`, `SeoHeadFactory`, `SeoStructuredData`, `SeoEndpoints`, `SeoHead.cshtml`, trang sự kiện và bài viết đặt JSON-LD vào `SeoExtras`); `scripts/check-seo.mjs`.
+- **Quyết định:** thêm khóa riêng `Seo:PublicBaseUrl` thay vì dùng `Ticketing:PublicBaseUrl` (khác nghĩa, tránh ràng buộc nhau); không suy canonical từ Host; canonical không kèm chuỗi truy vấn (trang phân trang canonical về trang không tham số — chấp nhận được, ghi nhận); sitemap trả 503 khi chưa cấu hình tên miền; mô tả og lấy từ SEO hoặc mô tả mặc định, thiếu thì bỏ thẻ; ảnh chia sẻ dự phòng là logo tĩnh `/assets/brand/redriver-logo-stacked.png` (chưa phải ảnh 1200×630 chuyên dụng — chờ ảnh duyệt); Staging/Production để `Seo:PublicBaseUrl` trống đến khi có tên miền (DL-09); tên quy ước `_camelCase` cho hằng và trường tĩnh riêng theo `.editorconfig`.
+- **Sửa lỗi tìm thấy khi chạy:** sitemap ban đầu chỉ có 2 URL (duyệt cây cần `DescendantsOrSelf("*")` ngoài ngữ cảnh yêu cầu) và khai báo UTF-16; thẻ JSON-LD bị Razor mã hóa dấu `+` trong `type`; đã sửa và thêm test mã hóa UTF-8.
+- **Kiểm tra đã chạy:** `dotnet test` Core 271, Ticketing 160; `node --test scripts/*.test.mjs` 114; `check-seo.mjs` trên bản Release (Development): 78 URL, 0 không đạt; `npm run format:check`, `lint:razor`, `check:tracking` đạt.
+- **Kiểm tra chưa chạy:** nhánh Production của robots chạy thật; `offers` từ hạng vé thật (chưa có hạng vé ở database dev); kiểm tra bằng công cụ xác thực JSON-LD ngoài mạng (không gửi dữ liệu ra ngoài).
+- **Tiếp theo:** P09-T06 (công cụ dọn dữ liệu và kiểm tra trước phát hành).
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
