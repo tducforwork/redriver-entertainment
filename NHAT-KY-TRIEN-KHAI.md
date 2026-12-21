@@ -1364,6 +1364,10 @@ xuất CSV cắt 5000 dòng không cảnh báo; tra quyền hai lần mỗi yêu
 
 **Bước tiếp theo:** người dùng duyệt Phase 8; Phase 9 ở phiên riêng.
 
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 8 — Người dùng duyệt
+
+Người dùng duyệt Phase 8 trong chat và yêu cầu đẩy nhánh `phase-8` lên `origin`. Phase 9 chưa bắt đầu.
+
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
 ### Mẫu phiên làm việc
