@@ -2,6 +2,7 @@
 // Số liệu là giả định để xem bố cục (nguồn "Demo — chưa xác nhận"). Địa điểm: tầng 6 Sông Hồng Gamuda (người dùng chốt
 // 21/12/2026 cho bản demo; DL-04 vẫn chờ công ty).
 import { blockList, docs, fact, para, pick, rich, section } from "./helpers.mjs";
+import { POLICIES } from "./policies.mjs";
 
 const hero = (image, slot, captionVi, captionEn) => ({
   shared: { heroImage: pick(image, `${slot}:hero`) },
@@ -9,6 +10,7 @@ const hero = (image, slot, captionVi, captionEn) => ({
 });
 
 export const FIXED = [
+  ...POLICIES,
   {
     key: "siteSettings",
     shared: { email: "lienhe@example.com" },

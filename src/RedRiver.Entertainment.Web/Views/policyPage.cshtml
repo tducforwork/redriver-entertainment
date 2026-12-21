@@ -1,8 +1,35 @@
-@inherits UmbracoViewPage<IPublishedContent>
+@using RedRiver.Entertainment.Web.Models
+@inherits UmbracoViewPage<PolicyPage>
 @inject SiteContextFactory SiteFactory
 @{
     Layout = "layout.cshtml";
-    BannerView banner = BannerView.For(Model, SiteFactory.Create(Model));
+    SiteContext site = SiteFactory.Create(Model);
+    BannerView banner = BannerView.For(Model, site);
+    PolicyPageView view = PolicyPageView.Create(Model);
+    string? isoDate = view.UpdatedOn?.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
 }
-@* Nội dung trang dựng ở Phase 5–7; hiện chỉ có banner để menu dùng được. *@
 <partial name="Partials/Components/PageBanner" model="banner" />
+<section class="section policy-page">
+    <div class="wrap article">
+        @if (view.UpdatedOn is not null)
+        {
+            <p class="meta">
+                @Umbraco.GetDictionaryValue("Policy.Updated")
+                <time datetime="@isoDate">@ViewDates.Short(view.UpdatedOn.Value)</time>
+            </p>
+        }
+        @if (view.Body.ShowContents)
+        {
+            <nav class="toc" aria-labelledby="toc-title">
+                <h2 class="toc__title" id="toc-title">@Umbraco.GetDictionaryValue("News.Contents")</h2>
+                <ol>
+                    @foreach (Heading heading in view.Body.Headings)
+                    {
+                        <li class="toc__level-@heading.Level"><a href="@("#" + heading.Id)">@heading.Text</a></li>
+                    }
+                </ol>
+            </nav>
+        }
+        <div class="prose">@Html.Raw(view.Body.Html)</div>
+    </div>
+</section>

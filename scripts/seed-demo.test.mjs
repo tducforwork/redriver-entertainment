@@ -5,6 +5,7 @@ import { FIXED } from "./demo-content/fixed.mjs";
 import { DEMO_NODES, DEMO_TICKETS } from "./demo-content/nodes.mjs";
 import { DEMO_FILLED_KEYS, DEMO_NODE_KEYS, demoNodeId, findMarkers } from "./demo-manifest.mjs";
 import { DEMO_IMAGES } from "./demo-images.mjs";
+import { POLICIES } from "./demo-content/policies.mjs";
 import { createBody, mergeFixed, parentId, ticketScript, valuesOf } from "./seed-demo.mjs";
 import { SEED_NODES, nodeId, typeId } from "./seed-noi-dung.mjs";
 
@@ -91,7 +92,10 @@ test("văn bản demo không có dấu hiệu MẪU và có đủ bản tiếng 
       );
     }
     const text = strings(valuesOf(item).map((v) => v.value)).join(" ");
-    assert.ok(!findMarkers(text.replace(/Demo — chưa xác nhận/g, "")).length, `${item.key}: còn dấu hiệu mẫu`);
+    assert.ok(
+      !findMarkers(text.replace(/Demo — chưa xác nhận/g, "")).filter((name) => name !== "ô chờ công ty").length,
+      `${item.key}: còn dấu hiệu mẫu`,
+    );
   }
 });
 
@@ -160,4 +164,26 @@ test("SQL vé: khóa theo ContentKey, thoát dấu nháy, giao dịch", () => {
   assert.ok(sql.startsWith("SET XACT_ABORT ON; BEGIN TRAN;") && sql.endsWith("COMMIT;"));
   assert.equal((ticketScript(DEMO_TICKETS).match(/DECLARE @id/g) ?? []).length, 1);
   assert.equal((sql.match(/INSERT ticketing\.TicketTiers/g) ?? []).length, DEMO_TICKETS[0].tiers.length);
+});
+
+test("chính sách nháp: đủ VI/EN, có mục lục, ô chờ công ty hai ngôn ngữ, không khẳng định đã duyệt", () => {
+  for (const policy of POLICIES) {
+    const [vi, en] = policy.localized.body.map((v) => v.markup);
+    for (const html of [vi, en]) assert.ok((html.match(/<h2>/g) ?? []).length >= 3, `${policy.key}: cần ít nhất 3 mục`);
+    assert.match(vi, /\[chờ công ty: /);
+    assert.match(en, /\[pending company: /);
+    assert.deepEqual(findMarkers(vi).sort(), ["ô chờ công ty"]);
+    assert.deepEqual(findMarkers(en).sort(), ["ô chờ công ty"]);
+    assert.ok(policy.force.includes("updatedOn") && policy.shared.updatedOn);
+  }
+  const privacy = POLICIES.find((p) => p.key === "privacy").localized.body[0].markup;
+  for (const data of ["họ tên", "email", "số điện thoại", "đặt chỗ"])
+    assert.ok(privacy.includes(data), `privacy thiếu: ${data}`);
+  assert.ok(POLICIES.find((p) => p.key === "terms").localized.body[0].markup.includes("Hủy, đổi vé"));
+});
+
+test("mergeFixed: ô trong force được ghi đè dù đã có giá trị", () => {
+  const item = { key: "x", shared: { updatedOn: "2026-12-21 00:00:00" }, force: ["updatedOn"] };
+  const merged = mergeFixed({ values: [{ alias: "updatedOn", culture: null, value: "2026-12-19 00:00:00" }] }, item);
+  assert.equal(merged.values.find((v) => v.alias === "updatedOn").value, "2026-12-21 00:00:00");
 });

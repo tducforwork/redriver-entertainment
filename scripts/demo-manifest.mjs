@@ -47,6 +47,8 @@ export const DEMO_NODE_KEYS = [
 
 /** Khóa node cố định mà bộ demo chỉ điền chữ (không xóa; công ty thay bằng nội dung thật). Khớp demo-content/fixed.mjs (có test). */
 export const DEMO_FILLED_KEYS = [
+  "privacy",
+  "terms",
   "siteSettings",
   "home",
   "about",

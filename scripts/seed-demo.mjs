@@ -57,7 +57,7 @@ export function mergeFixed(document, item) {
   const same = (a, b) => a.alias === b.alias && (a.culture ?? null) === (b.culture ?? null);
   const replace = valuesOf(item).filter((demo) => {
     const current = document.values.find((x) => same(x, demo));
-    return !current || isEmpty(current.value) || isSample(current.value);
+    return !current || isEmpty(current.value) || isSample(current.value) || item.force?.includes(demo.alias);
   });
   const changed = replace.filter((demo) => {
     const current = document.values.find((x) => same(x, demo));
