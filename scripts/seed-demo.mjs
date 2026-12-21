@@ -50,7 +50,7 @@ export function createBody(node, { withLater }) {
 }
 
 const isEmpty = (v) => v === undefined || v === null || v === "" || (Array.isArray(v) && v.length === 0);
-const isSample = (v) => /MẪU|SAMPLE|Demo — chưa xác nhận/.test(JSON.stringify(v ?? ""));
+const isSample = (v) => /MẪU|SAMPLE/.test(JSON.stringify(v ?? ""));
 
 /** Trộn phần demo vào node cố định: thay ô trống hoặc còn chữ mẫu/demo; null khi không đổi gì. */
 export function mergeFixed(document, item) {
@@ -85,11 +85,12 @@ export function ticketSql(config) {
     `IF NOT EXISTS (SELECT 1 FROM ticketing.TicketEvents WHERE ContentKey='${key}') BEGIN ` +
     `INSERT ticketing.TicketEvents (ContentKey, SalesEnabled, OpenFromUtc, CloseAtUtc, MaxPerBooking, PaymentNoteVi, PaymentNoteEn, CreatedUtc, UpdatedUtc) ` +
     `VALUES ('${key}', ${config.sales ? 1 : 0}, ${open}, NULL, ${Number(config.maxPerBooking)}, ${text(config.noteVi)}, ${text(config.noteEn)}, SYSUTCDATETIME(), SYSUTCDATETIME()); ` +
-    `DECLARE @id int = SCOPE_IDENTITY(); ${tiers} END;`
+    `SET @id = SCOPE_IDENTITY(); ${tiers} END;`
   );
 }
 
-export const ticketScript = (configs) => `SET XACT_ABORT ON; BEGIN TRAN; ${configs.map(ticketSql).join(" ")} COMMIT;`;
+export const ticketScript = (configs) =>
+  `SET XACT_ABORT ON; BEGIN TRAN; DECLARE @id int; ${configs.map(ticketSql).join(" ")} COMMIT;`;
 
 async function publish(api, id, type) {
   const cultures = invariantTypes.has(type) ? [null] : [vi, en];

@@ -41,13 +41,23 @@ export const qa = (questionVi, questionEn, answerVi, answerEn) => ({
 });
 
 /** Node demo tạo mới. parent: khóa node demo, hoặc "fixed:<khóa>" cho node cấu trúc cố định. */
-export const make = (key, parent, type, nameVi, nameEn, slug, { shared = {}, localized = {} } = {}) => ({
-  key,
-  parent,
-  type,
-  nameVi,
-  nameEn,
-  slug,
-  shared,
-  localized: { heroTitle: [nameVi, nameEn], ...localized },
-});
+const AGE_LIMITS = { "Từ 12 tuổi": ["Từ 12 tuổi", "From age 12"], "Mọi lứa tuổi": ["Mọi lứa tuổi", "All ages"] };
+
+export const make = (key, parent, type, nameVi, nameEn, slug, { shared: allShared = {}, localized = {} } = {}) => {
+  // "ageLimit" là ô theo ngôn ngữ: đổi giá trị đơn thành cặp [vi, en].
+  const { ageLimit, ...shared } = allShared;
+  if (ageLimit) localized = { ageLimit: AGE_LIMITS[ageLimit], ...localized };
+  return {
+    key,
+    parent,
+    type,
+    nameVi,
+    nameEn,
+    slug,
+    shared,
+    localized: {
+      ...(["eventPage", "articlePage", "albumPage"].includes(type) ? { heroTitle: [nameVi, nameEn] } : {}),
+      ...localized,
+    },
+  };
+};

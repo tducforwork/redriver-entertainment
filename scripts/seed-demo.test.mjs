@@ -158,5 +158,6 @@ test("SQL vé: khóa theo ContentKey, thoát dấu nháy, giao dịch", () => {
   assert.match(sql, /IF NOT EXISTS \(SELECT 1 FROM ticketing\.TicketEvents WHERE ContentKey=/);
   assert.ok(sql.includes("d''Artagnan"));
   assert.ok(sql.startsWith("SET XACT_ABORT ON; BEGIN TRAN;") && sql.endsWith("COMMIT;"));
+  assert.equal((ticketScript(DEMO_TICKETS).match(/DECLARE @id/g) ?? []).length, 1);
   assert.equal((sql.match(/INSERT ticketing\.TicketTiers/g) ?? []).length, DEMO_TICKETS[0].tiers.length);
 });

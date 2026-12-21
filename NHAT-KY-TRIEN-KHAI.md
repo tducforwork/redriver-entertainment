@@ -4,7 +4,7 @@
 
 - **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Phase 8 đã duyệt; bắt đầu Phase 9, đã viết spec và plan, chờ người dùng duyệt.
 - **Phase đang thực hiện:** Phase 9 Đang làm (nhánh `phase-9`; spec và plan đã duyệt 21/12/2026). Phase 8 đã duyệt, đã đẩy `phase-8`. Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
-- **Task đang làm:** P09-T01 (nội dung demo); T04, T05 xong; T02 hoàn thành kỹ thuật; T06 mới có công cụ.
+- **Task đang làm:** P09-T03 (chính sách nháp); T04, T05 xong; T01, T02 hoàn thành kỹ thuật; T06 mới có công cụ.
 - **Kết quả mới nhất:** Khách đặt vé trên trang sự kiện (VI, EN, có hoặc không script), nhân viên quản lý đơn ở `/quan-ly-ve`; xem [biên bản](docs/phase-8/bien-ban-kiem-tra.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
 - **Tiếp theo:** người dùng duyệt [spec](docs/superpowers/specs/2026-12-21-phase-9-noi-dung-seo-design.md) và [plan](docs/superpowers/plans/2026-12-21-phase-9-noi-dung-seo.md) Phase 9; đưa `phase-5`, `phase-6`, `phase-7` vào `main`. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
@@ -529,10 +529,10 @@ Gamuda; việc này thuộc P09-T01/T02, chưa bắt đầu. Xem mục 4, nhật
 
 - [ ] **P09-T01 — Nhập nội dung**
   - Công việc: Trang cố định, không gian, sự kiện, bài cũ còn giá trị (giữ ngày xuất bản), album; tiếng Việt trước, sau đó bản dịch tiếng Anh đã hiệu đính.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Hoàn thành kỹ thuật — chờ nội dung/duyệt. Bộ demo (22 node mới, 12 trang cố định được điền chữ, hạng vé cho 3 sự kiện) đã ghi vào database dev, xuất bản hai ngôn ngữ, 31 node MẪU đã chuyển vào thùng rác. Nội dung thật, bản dịch Anh đã hiệu đính và bài cũ có giá trị chờ công ty (DL-04, 07, 11–15, 23).
+  - Bằng chứng: [Nội dung demo](docs/phase-9/noi-dung-demo.md); `node --test` 148 đạt; `check-seo` 56 URL 0 lỗi; `check-redirects` 57 lượt 0 lỗi; `check-release-content` 56 trang 0 dấu hiệu MẪU; alt đúng ngôn ngữ ở /vi, /en; JSON-LD `offers` từ hạng vé.
+  - Tồn đọng: Nội dung thật và bản dịch hiệu đính; nhập bài cũ (cần duyệt nguồn); thẻ sự kiện ở danh sách còn hiện "Sắp mở bán" dù trang chi tiết đang mở đặt chỗ (Phase 8, chưa sửa); chưa thử đặt vé thật với SMTP giả trong phase này (không ghi thêm đơn vé vào database).
 - [ ] **P09-T02 — Hoàn thiện Media**
   - Công việc: Ảnh nén, chú thích, văn bản thay thế, điểm lấy nét.
   - Trạng thái: Đang làm.
@@ -1434,6 +1434,18 @@ Người dùng đồng ý trong chat ghi hai việc vào database development (n
 - **Kiểm tra:** đọc lại ảnh `demo-stage-wide`: alt VI/EN, điểm lấy nét, kích thước, phục vụ HTTP 200; thư mục có 14 ảnh. Kiểm tra alt trên trang chưa làm được vì chưa có trang dùng ảnh demo (làm ở P09-T01).
 - **Lưu ý:** database dev đã có thêm 15 mục Media (1 thư mục + 14 ảnh); xóa bằng `clean-dev-data.mjs` (thư mục `Demo` nằm trong danh sách).
 - **Tiếp theo:** P09-T01 (nội dung demo).
+
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 9 — P09-T01 Nội dung demo (đã ghi database dev)
+
+Người dùng đồng ý trong chat ghi demo và chuyển node MẪU vào thùng rác (khôi phục được).
+
+- **Đã làm:** `seed-demo.mjs` (xem trước theo mặc định) và nội dung trong `scripts/demo-content/`; chạy `--execute --replace-samples`: 22 node demo, 12 trang cố định điền chữ, hạng vé cho 3 sự kiện qua `sqlcmd`, xuất bản, 31 node MẪU vào thùng rác.
+- **Lỗi gặp khi chạy và cách sửa:** loại dữ liệu (không có ô `heroTitle`) bị từ chối → chỉ thêm tiêu đề cho trang; ô `ageLimit` theo ngôn ngữ nhưng khai báo dùng chung → đổi thành cặp VI/EN; SQL khai báo `@id` nhiều lần → khai báo một lần; số liệu cố định hiện lại ở lần xem trước vì chuỗi "Demo — chưa xác nhận" bị coi là chữ mẫu → chỉ coi MẪU/SAMPLE là thay được. Lần chạy lỗi dừng giữa chừng không để lại dữ liệu hỏng (chạy lại bỏ qua phần đã có).
+- **Quyết định của người thực hiện:** không tạo đối tác (không có logo thật, không đặt tên thương hiệu giả); nghệ sĩ là tên giả định không trùng người thật, không có ảnh; sự kiện chưa mở bán dùng `OpenFromUtc` tương lai để thử trạng thái "mở bán sau"; không thử đặt vé thật để khỏi ghi thêm đơn vé vào database (đã thử ở Phase 8).
+- **Phát hiện (Phase 8, chưa sửa):** thẻ sự kiện ở danh sách/trang chủ/trang không gian hiện "Sắp mở bán" cho sự kiện đặt vé trên website dù trang chi tiết hiện "Đang mở đặt chỗ"; nguyên nhân: thẻ không hỏi `TicketCatalog`. Đề xuất sửa riêng (đưa trạng thái bán vào bốn nơi dựng thẻ, có test) trước khi công bố.
+- **File:** [seed-demo.mjs](scripts/seed-demo.mjs), [demo-content](scripts/demo-content), [seed-demo.test.mjs](scripts/seed-demo.test.mjs), [demo-manifest.mjs](scripts/demo-manifest.mjs), [noi-dung-demo.md](docs/phase-9/noi-dung-demo.md).
+- **Kiểm tra đã chạy:** `node --test` 148; `check-seo` 0 lỗi; `check-redirects` 0 lỗi; `check-release-content` 0 dấu hiệu MẪU; xem trang chủ, chi tiết sự kiện, danh sách ở màn hình hẹp.
+- **Tiếp theo:** P09-T03 (chính sách bảo mật và điều khoản nháp), rồi kiểm tra tổng và báo cáo cuối phase.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
