@@ -2,31 +2,31 @@
 
 ## 1. Tổng quan mới nhất
 
-- **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Phase 8 đã duyệt; bắt đầu Phase 9, đã viết spec và plan, chờ người dùng duyệt.
-- **Phase đang thực hiện:** Phase 9 Đang làm (nhánh `phase-9`; spec và plan đã duyệt 21/12/2026). Phase 8 đã duyệt, đã đẩy `phase-8`. Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
-- **Task đang làm:** Kiểm thử tổng Phase 9; T04, T05 xong; T01, T02, T03 hoàn thành kỹ thuật; T06 mới có công cụ.
-- **Kết quả mới nhất:** Khách đặt vé trên trang sự kiện (VI, EN, có hoặc không script), nhân viên quản lý đơn ở `/quan-ly-ve`; xem [biên bản](docs/phase-8/bien-ban-kiem-tra.md).
+- **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Phase 9 xong phần kỹ thuật, chờ người dùng duyệt và công ty giao nội dung thật.
+- **Phase đang thực hiện:** Phase 9 Hoàn thành kỹ thuật — chờ nội dung/duyệt (nhánh `phase-9`, chưa đẩy). Phase 8 đã duyệt, đã đẩy `phase-8`. Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
+- **Task đang làm:** Không có task đang chạy; T04, T05 xong; T01, T02, T03 hoàn thành kỹ thuật — chờ nội dung/duyệt; T06 mới có công cụ (chưa xóa thật).
+- **Kết quả mới nhất:** Website có chuyển URL cũ, sitemap, canonical, hreflang, JSON-LD, bộ nội dung demo hai ngôn ngữ và bản nháp chính sách; xem [báo cáo Phase 9](#bao-cao-phase-9).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
-- **Tiếp theo:** người dùng duyệt [spec](docs/superpowers/specs/2026-12-21-phase-9-noi-dung-seo-design.md) và [plan](docs/superpowers/plans/2026-12-21-phase-9-noi-dung-seo.md) Phase 9; đưa `phase-5`, `phase-6`, `phase-7` vào `main`. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
+- **Tiếp theo:** người dùng duyệt Phase 9; đưa `phase-5` đến `phase-9` vào `main`; công ty giao nội dung thật, ảnh và chính sách đã duyệt ([danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md)); Phase 10 ở phiên riêng sau khi người dùng duyệt.
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Hoàn thành website:** 37/74 task.
 
 ### Bảng tổng hợp
 
-| Phase                                            | Trạng thái                               | Task hoàn thành | Kết quả chính                                                | Tồn đọng                                    |
-| ------------------------------------------------ | ---------------------------------------- | --------------: | ------------------------------------------------------------ | ------------------------------------------- |
-| 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Bị chặn                                  |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ   | T04, T05 chờ công ty; T06 chờ đầu mối duyệt |
-| 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành                               |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt  | Logo, ảnh, nội dung thật chờ công ty        |
-| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Hoàn thành                               |             7/7 | Solution, script, format, build, CI, hướng dẫn local         | Không có                                    |
-| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Hoàn thành                               |             6/6 | Cấu trúc CMS, ngôn ngữ, quyền, uSync                         | Không có                                    |
-| 4 — Giao diện chung và trang mẫu Sự kiện         | Hoàn thành                               |             6/6 | Giao diện chung, trang Chi tiết sự kiện                      | Không có                                    |
-| 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/5 | Bốn loại trang giới thiệu chạy từ CMS                        | Nội dung thật; chờ người dùng duyệt         |
-| 6 — Sự kiện, Tin tức và Thư viện ảnh             | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Danh sách Sự kiện, Tin tức, bài viết, Thư viện chạy từ CMS   | Nội dung thật; chờ người dùng duyệt         |
-| 7 — Liên hệ và form tư vấn                       | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Form tư vấn, hàng đợi email, mục Tư vấn trong Backoffice     | Số hotline, SMTP thật; chờ người dùng duyệt |
-| 8 — Module đặt vé bản khung                      | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             7/7 | Phương án A cho khu quản lý; schema `ticketing` và migration | Chưa làm T03–T07                            |
-| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Đang làm                                 |             2/6 | Chuyển URL cũ (T05), SEO (T04) xong                          | Chưa làm T01–T03; T06 mới có công cụ        |
-| 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu                             |             0/6 | Chưa có                                                      | Chưa thực hiện                              |
-| 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu                             |             0/7 | Chưa có                                                      | Chưa thực hiện                              |
+| Phase                                            | Trạng thái                               | Task hoàn thành | Kết quả chính                                                | Tồn đọng                                      |
+| ------------------------------------------------ | ---------------------------------------- | --------------: | ------------------------------------------------------------ | --------------------------------------------- |
+| 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Bị chặn                                  |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ   | T04, T05 chờ công ty; T06 chờ đầu mối duyệt   |
+| 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành                               |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt  | Logo, ảnh, nội dung thật chờ công ty          |
+| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Hoàn thành                               |             7/7 | Solution, script, format, build, CI, hướng dẫn local         | Không có                                      |
+| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Hoàn thành                               |             6/6 | Cấu trúc CMS, ngôn ngữ, quyền, uSync                         | Không có                                      |
+| 4 — Giao diện chung và trang mẫu Sự kiện         | Hoàn thành                               |             6/6 | Giao diện chung, trang Chi tiết sự kiện                      | Không có                                      |
+| 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/5 | Bốn loại trang giới thiệu chạy từ CMS                        | Nội dung thật; chờ người dùng duyệt           |
+| 6 — Sự kiện, Tin tức và Thư viện ảnh             | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Danh sách Sự kiện, Tin tức, bài viết, Thư viện chạy từ CMS   | Nội dung thật; chờ người dùng duyệt           |
+| 7 — Liên hệ và form tư vấn                       | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Form tư vấn, hàng đợi email, mục Tư vấn trong Backoffice     | Số hotline, SMTP thật; chờ người dùng duyệt   |
+| 8 — Module đặt vé bản khung                      | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             7/7 | Phương án A cho khu quản lý; schema `ticketing` và migration | Chưa làm T03–T07                              |
+| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             2/6 | Chuyển URL (T05), SEO (T04) xong; demo, ảnh, chính sách nháp | Nội dung thật, ảnh, chính sách duyệt; T06 xóa |
+| 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu                             |             0/6 | Chưa có                                                      | Chưa thực hiện                                |
+| 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu                             |             0/7 | Chưa có                                                      | Chưa thực hiện                                |
 
 ## 2. Quy tắc cập nhật và đối soát
 
@@ -518,9 +518,9 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 
 ### Phase 9 — Nội dung thật, SEO và chuyển dữ liệu
 
-**Trạng thái:** Đang làm.  
+**Trạng thái:** Hoàn thành kỹ thuật — chờ nội dung/duyệt.  
 **Bắt đầu:** 21/12/2026 (Asia/Bangkok, UTC+07:00).  
-**Kết thúc:** Chưa có.  
+**Kết thúc:** 21/12/2026 (phần kỹ thuật).  
 **Mục tiêu:** Website đủ nội dung được duyệt, sẵn sàng lập chỉ mục.  
 **Phụ thuộc:** Phase 5, 6, 7 và 8.  
 **Tiêu chí:** [Xem kế hoạch Phase 9](KE-HOACH-TRIEN-KHAI.md#phase-9).  
@@ -562,7 +562,7 @@ Gamuda; việc này thuộc P09-T01/T02, chưa bắt đầu. Xem mục 4, nhật
   - Trạng thái: Đang làm.
   - Kết quả: Đã có công cụ `clean-dev-data.mjs` (xem trước theo mặc định, chặn ngoài development) và `check-release-content.mjs` (kiểm tra trước phát hành), danh sách dùng chung `demo-manifest.mjs`, hướng dẫn [dọn dữ liệu](docs/van-hanh/don-du-lieu-phat-trien.md). Theo spec, phase này chưa chạy xóa thật (chạy khi có nội dung thật và người dùng đồng ý).
   - Bằng chứng: `node --test` 13 test mới đạt (8 + 5); xem trước trên database dev: 31 node MẪU, 0 dòng ở các bảng đơn/tư vấn/thư, 10 tài khoản thử đã vô hiệu hóa; `check-release-content` trên website dev: 62/78 trang còn dấu hiệu MẪU/SAMPLE (đúng kỳ vọng khi chưa dọn).
-  - Tồn đọng: Chạy `--execute` và thêm khóa node demo vào manifest ở P09-T01; ghi kết quả lần chạy thật khi có nội dung thật. Task chưa đánh dấu hoàn thành vì chưa xóa thật.
+  - Tồn đọng: Khóa node demo đã có trong manifest (P09-T01). Chạy `clean-dev-data.mjs --execute` khi công ty giao nội dung thật và người dùng đồng ý; ghi kết quả lần chạy thật. Task chưa đánh dấu hoàn thành vì chưa xóa thật; `check-release-content` chỉ bắt được MẪU và ô chờ, không nhận ra chữ demo đã viết như thật.
 
 <a id="phase-10"></a>
 
@@ -1456,6 +1456,41 @@ Người dùng đồng ý trong chat nhập uSync nhãn mới và điền hai tr
 - **Quyết định của người thực hiện:** không thêm mã DL mới vì các ô đều thuộc DL-03, 20, 21, 28; chính sách hủy/đổi vé nằm trong điều khoản; căn cứ pháp lý để ô chờ pháp chế thay vì tự trích dẫn điều luật.
 - **Kiểm tra đã chạy:** Core 279, Ticketing 160; `node --test` 150; `lint:razor` đạt; `check-usync` đạt; `check-seo` 56 URL 0 lỗi; `check-release-content` báo 4 trang có ô chờ (đúng kỳ vọng); xem trang VI ở màn hình thường.
 - **Tiếp theo:** kiểm thử tổng và báo cáo cuối Phase 9.
+
+<a id="bao-cao-phase-9"></a>
+
+#### Báo cáo kết thúc Phase 9 — Nội dung, SEO và chuyển dữ liệu
+
+- Thời gian bắt đầu: 21/12/2026 (Asia/Bangkok, UTC+07:00).
+- Thời gian kết thúc: 21/12/2026 (Asia/Bangkok, UTC+07:00), phần kỹ thuật.
+- Trạng thái: Hoàn thành kỹ thuật — chờ nội dung/duyệt.
+
+**Đã làm:** P09-T01 đến T06: chuyển URL cũ (301/410), SEO (canonical, hreflang, Open Graph, sitemap, robots, JSON-LD), công cụ dọn dữ liệu và kiểm tra trước phát hành, ảnh demo nén kèm alt VI/EN và điểm lấy nét (thêm hai ô alt vào loại Image), bộ nội dung demo hai ngôn ngữ (22 node mới, 14 trang cố định điền chữ, hạng vé cho 3 sự kiện, địa điểm tầng 6 Sông Hồng Gamuda), bản nháp chính sách bảo mật và điều khoản, phần hiển thị nội dung cho trang chính sách.
+
+**Đạt được:** Địa chỉ cũ chuyển đúng sang trang mới; mọi trang có canonical, hreflang vi/en/x-default, thẻ chia sẻ, sitemap 56 URL và JSON-LD sự kiện/bài viết (giá lấy từ hạng vé thật); `robots.txt` chặn toàn bộ ở môi trường không phải Production. Database dev có đủ nội dung để xem toàn bộ trang ở cả hai ngôn ngữ; 31 node MẪU đã vào thùng rác. Nhánh `phase-9` tách từ `phase-8`, chưa đẩy lên.
+
+| Nội dung kiểm tra                       | Cách kiểm tra                          | Kết quả       | Bằng chứng                                                               |
+| --------------------------------------- | -------------------------------------- | ------------- | ------------------------------------------------------------------------ |
+| Build Release, test C#                  | `dotnet build`, `dotnet test`          | Đạt           | 0 cảnh báo; Core 279, Ticketing 160                                      |
+| Script, định dạng, theo dõi             | `npm run check`, `node --test`         | Đạt           | 150 test script; `check-tracking` 74 task                                |
+| Chuyển URL cũ                           | `check-redirects.mjs` trên website dev | Đạt           | 19 dòng, 57 lượt, 0 lỗi; [kết quả](docs/phase-9/kiem-tra-chuyen-url.md)  |
+| SEO                                     | `check-seo.mjs` trên website dev       | Đạt           | 56 URL 0 lỗi; [kết quả](docs/phase-9/kiem-tra-seo.md)                    |
+| Alt ảnh đúng ngôn ngữ, JSON-LD `offers` | curl `/vi`, `/en`                      | Đạt           | [Nội dung demo](docs/phase-9/noi-dung-demo.md)                           |
+| Trang chính sách hiển thị               | Trình duyệt, curl                      | Đạt           | [Chính sách chờ duyệt](docs/phase-9/chinh-sach-cho-duyet.md)             |
+| `check-release-content`                 | Quét sitemap                           | Báo 4 trang   | Chỉ ô chờ công ty ở chính sách; chữ demo không đánh dấu nên không bị bắt |
+| Production robots, `PublicBaseUrl` thật | Chạy thử                               | Chưa kiểm tra | Chỉ test đơn vị; cần tên miền (DL-09), Phase 11                          |
+| Đặt vé thật với SMTP giả                | Thử tay                                | Chưa chạy     | Không ghi thêm đơn vé; đã thử ở Phase 8                                  |
+| Lighthouse, trình đọc màn hình          | Công cụ                                | Chưa kiểm tra | Phase 10                                                                 |
+
+**Rà code (tự rà, không có reviewer độc lập):** không thấy lỗi quan trọng sau khi sửa các lỗi gặp khi chạy (ghi trong nhật ký từng task). Lỗi nhỏ chưa sửa: thẻ sự kiện ở danh sách, trang chủ và trang không gian còn nhãn "Sắp mở bán" dù trang chi tiết đang mở đặt chỗ (đã ghi từ Phase 8); canonical của trang phân trang về trang không tham số; ảnh chia sẻ dự phòng là logo, chưa có ảnh 1200×630.
+
+**Thay đổi so với kế hoạch:** thêm hai ô `altTextVi`, `altTextEn` vào loại Image (người dùng chọn); thêm view cho trang chính sách và nhãn `Policy.Updated`; `/` chuyển 301 thay vì 302; khóa `Seo:PublicBaseUrl` riêng; T06 chỉ làm công cụ, không xóa thật; T01–T03 không đánh dấu Hoàn thành vì thiếu nội dung và duyệt. Baseline 74 task không đổi.
+
+**Tồn đọng và cần quyết định:** công ty giao nội dung thật, bản dịch Anh hiệu đính, quyền dùng ảnh (DL-23) và ảnh mới cho Phòng VIP, Quầy bar, thiết bị; điền và duyệt chính sách (DL-03, 20, 21, 28); đối tác công bố (DL-22); xác nhận bỏ 8 bài cũ (DL-25); tên miền (DL-09). Khi có nội dung thật: chạy `clean-dev-data.mjs` (xem trước rồi `--execute` sau khi được đồng ý), nhập nội dung thật, chạy `check-release-content.mjs`. Cần quyết định có sửa nhãn thẻ sự kiện trước phát hành không.
+
+**Xem tại:** website dev `https://localhost:44397` (`/vi/`, `/en/`, `/vi/events/new-year-gala/`, `/vi/privacy/`); [nội dung demo](docs/phase-9/noi-dung-demo.md), [chính sách chờ duyệt](docs/phase-9/chinh-sach-cho-duyet.md), [kiểm tra SEO](docs/phase-9/kiem-tra-seo.md), [kiểm tra chuyển URL](docs/phase-9/kiem-tra-chuyen-url.md), [dọn dữ liệu](docs/van-hanh/don-du-lieu-phat-trien.md).
+
+**Bước tiếp theo:** người dùng duyệt Phase 9; Phase 10 ở phiên riêng.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
