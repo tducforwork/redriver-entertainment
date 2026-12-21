@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using RedRiver.Entertainment.Ticketing;
+using RedRiver.Entertainment.Ticketing.Mail;
 using RedRiver.Entertainment.Ticketing.Model;
+using RedRiver.Entertainment.Ticketing.Services;
 using Umbraco.Cms.Core.Composing;
 using Umbraco.Cms.Core.DependencyInjection;
 
@@ -16,6 +18,12 @@ public sealed class TicketingComposer : IComposer
         string? connection = builder.Config.GetConnectionString("umbracoDbDSN");
         builder.Services.AddDbContextFactory<TicketingDbContext>(options =>
             options.UseTicketing(connection ?? string.Empty));
+        builder.Services.AddSingleton<IBookingMailSettings, BookingMailSettings>();
+        builder.Services.AddSingleton<IBookingMailer, BookingMailer>();
+        builder.Services.AddSingleton<IBookingService>(provider => new BookingService(
+            provider.GetRequiredService<IDbContextFactory<TicketingDbContext>>(),
+            provider.GetRequiredService<IBookingMailer>()));
+        builder.Services.AddSingleton<ITicketCatalog, TicketCatalog>();
         builder.Services.AddSingleton<TicketingDatabaseState>();
         builder.Services.AddHostedService<TicketingMigrator>();
     }

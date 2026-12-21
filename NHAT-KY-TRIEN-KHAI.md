@@ -4,12 +4,12 @@
 
 - **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Người dùng duyệt spec và plan Phase 8; xong P08-T01, T02.
 - **Phase đang thực hiện:** Phase 8 Đang làm (nhánh `phase-8`). Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
-- **Task đang làm:** P08-T05 (soạn email) rồi P08-T04, T06, T07.
+- **Task đang làm:** P08-T04 (endpoint đặt vé và trang công khai), rồi T06, T07.
 - **Kết quả mới nhất:** Trang Liên hệ và form tư vấn gửi được, lưu trước rồi gửi email qua hàng đợi, có mục Tư vấn trong Backoffice; xem [biên bản](docs/phase-7/bien-ban-kiem-tra.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
 - **Tiếp theo:** P08-T03; đưa `phase-5`, `phase-6`, `phase-7` vào `main`. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
-- **Hoàn thành website:** 31/74 task.
+- **Hoàn thành website:** 32/74 task.
 
 ### Bảng tổng hợp
 
@@ -23,7 +23,7 @@
 | 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/5 | Bốn loại trang giới thiệu chạy từ CMS                        | Nội dung thật; chờ người dùng duyệt         |
 | 6 — Sự kiện, Tin tức và Thư viện ảnh             | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Danh sách Sự kiện, Tin tức, bài viết, Thư viện chạy từ CMS   | Nội dung thật; chờ người dùng duyệt         |
 | 7 — Liên hệ và form tư vấn                       | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Form tư vấn, hàng đợi email, mục Tư vấn trong Backoffice     | Số hotline, SMTP thật; chờ người dùng duyệt |
-| 8 — Module đặt vé bản khung                      | Đang làm                                 |             3/7 | Phương án A cho khu quản lý; schema `ticketing` và migration | Chưa làm T03–T07                            |
+| 8 — Module đặt vé bản khung                      | Đang làm                                 |             4/7 | Phương án A cho khu quản lý; schema `ticketing` và migration | Chưa làm T03–T07                            |
 | 9 — Nội dung thật, SEO và chuyển dữ liệu         | Chưa bắt đầu                             |             0/6 | Chưa có                                                      | Chưa thực hiện                              |
 | 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu                             |             0/6 | Chưa có                                                      | Chưa thực hiện                              |
 | 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu                             |             0/7 | Chưa có                                                      | Chưa thực hiện                              |
@@ -495,12 +495,12 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
   - Kết quả: Chưa có.
   - Bằng chứng: Chưa có.
   - Tồn đọng: Chưa thực hiện.
-- [ ] **P08-T05 — Email xác nhận và thông báo**
+- [x] **P08-T05 — Email xác nhận và thông báo**
   - Công việc: Email cho khách theo ngôn ngữ đặt (VI/EN) và cho người phụ trách (VI) qua hàng đợi dùng chung; mẫu email có mã đơn, chi tiết và hướng dẫn thanh toán.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Hoàn thành.
+  - Kết quả: Thư đơn vé: thư khách theo ngôn ngữ của đơn (mã đơn, dòng vé, tổng, hướng dẫn thanh toán, liên kết xác nhận có mã truy cập) và thư nội bộ tiếng Việt (Reply-To là email khách hợp lệ, không chứa mã truy cập); xếp hàng cùng giao dịch với đơn qua `BookingService`; cấu hình `Ticketing` đã vào `appsettings`.
+  - Bằng chứng: `dotnet test` Ticketing 131 đạt (14 test thư mới: hai ngôn ngữ, mã hóa HTML, chống xuống dòng trong tiêu đề, giới hạn tiêu đề, không người nhận, không có địa chỉ gốc).
+  - Tồn đọng: Thử gửi thật qua SMTP giả cổng 2525 làm ở P08-T07 cùng thử trình duyệt (cần endpoint P08-T04); nội dung thư chờ duyệt văn phong.
 - [ ] **P08-T06 — Xây khu quản lý `/quan-ly-ve`**
   - Công việc: Cấu hình bán vé và hạng vé, danh sách và chi tiết đơn, đổi trạng thái có lịch sử, xuất CSV, thống kê nhanh; phân quyền
   - Trạng thái: Chưa làm.
@@ -1287,6 +1287,17 @@ Thời điểm: 21/12/2026. Task: P08-T03.
 - Kiểm tra đã chạy: 117 test Ticketing đạt; concurrency chạy ba lần liên tiếp đạt.
 - Kiểm tra chưa chạy: trên bảng `rrEmailOutbox` thật của Umbraco (bảng thử tạo tay cùng cột); sẽ kiểm ở P08-T04 trên database dev.
 - Tiếp theo: P08-T05 (soạn email), rồi P08-T04.
+
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 8 — P08-T05 Email đơn vé
+
+Thời điểm: 21/12/2026. Task: P08-T05 (làm trước P08-T04 vì dịch vụ đặt vé cần bộ soạn thư).
+
+- Công việc thực hiện: `BookingMail`, `BookingMailer`, `IBookingMailSettings`; `BookingMailSettings` ở Web đọc `Ticketing:Recipients:Orders`, `PublicBaseUrl`, `StaffBaseUrl` bằng `IOptionsMonitor`; đăng ký dịch vụ ở `TicketingComposer`; cấu hình mặc định `AcceptBookings=false`, bật ở `appsettings.Development.json` với địa chỉ `example.com`.
+- Quyết định: thư khách có liên kết xác nhận chỉ khi có địa chỉ gốc hợp lệ http(s); nếu không chỉ có mã đơn. Soạn thư lỗi không làm mất đơn.
+- File thay đổi: [Mail](src/RedRiver.Entertainment.Ticketing/Mail), [BookingMailSettings.cs](src/RedRiver.Entertainment.Web/Ticketing/BookingMailSettings.cs), [TicketingComposer.cs](src/RedRiver.Entertainment.Web/Ticketing/TicketingComposer.cs), appsettings.
+- Kiểm tra đã chạy: 131 test Ticketing đạt; build không cảnh báo.
+- Kiểm tra chưa chạy: gửi qua SMTP giả (P08-T07).
+- Tiếp theo: P08-T04.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 

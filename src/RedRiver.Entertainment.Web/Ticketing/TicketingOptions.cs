@@ -17,7 +17,10 @@ public sealed class TicketingOptions
 
     public RecipientsSection Recipients { get; set; } = new();
 
-    /// <summary>Địa chỉ gốc của website cho liên kết trong email nhân viên (ví dụ <c>https://localhost:44397</c>).</summary>
+    /// <summary>Địa chỉ gốc công khai cho liên kết trong thư khách (ví dụ <c>https://localhost:44397</c>); trống thì dùng <see cref="StaffBaseUrl"/>.</summary>
+    public string? PublicBaseUrl { get; set; }
+
+    /// <summary>Địa chỉ gốc cho liên kết mở khu quản lý trong thư nhân viên.</summary>
     public string? StaffBaseUrl { get; set; }
 
     public sealed class RecipientsSection
