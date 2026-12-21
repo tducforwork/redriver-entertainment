@@ -79,3 +79,41 @@ test("swipeStep: vuốt trái sang ảnh sau, vuốt phải về ảnh trước,
   assert.equal(swipeStep(-60, 5, 1.5), 0);
   assert.equal(swipeStep(-60, 5, 1), 1);
 });
+
+test("booking subtotal: nhiều hạng, số lượng 0, giá 0, dữ liệu sai", async () => {
+  const { subtotal } = await load("booking");
+  assert.equal(subtotal([]), 0);
+  assert.equal(
+    subtotal([
+      { price: 350000, quantity: 2 },
+      { price: 100000, quantity: 3 },
+      { price: 999, quantity: 0 },
+    ]),
+    1000000,
+  );
+  assert.equal(subtotal([{ price: 0, quantity: 4 }]), 0);
+  assert.equal(
+    subtotal([
+      { price: 100, quantity: -1 },
+      { price: 100, quantity: 1.5 },
+      { price: Number.NaN, quantity: 1 },
+    ]),
+    0,
+  );
+});
+
+test("booking checkBooking: cùng quy tắc máy chủ", async () => {
+  const { checkBooking } = await load("booking");
+  const ok = { name: "A", phone: "0912 345 678", email: "a@b.vn", note: "", consent: true, quantities: [1, 0] };
+  assert.deepEqual(checkBooking(ok, 10), {});
+  assert.equal(checkBooking({ ...ok, quantities: [0, 0] }, 10).tickets, "required");
+  assert.equal(checkBooking({ ...ok, quantities: [6, 5] }, 10).tickets, "range");
+  assert.equal(checkBooking({ ...ok, quantities: [-1] }, 10).tickets, "range");
+  assert.equal(checkBooking({ ...ok, phone: "123" }, 10).phone, "short");
+  assert.equal(checkBooking({ ...ok, phone: "abc12345678" }, 10).phone, "format");
+  assert.equal(checkBooking({ ...ok, email: "a@b" }, 10).email, "format");
+  assert.equal(checkBooking({ ...ok, email: "" }, 10).email, "required");
+  assert.equal(checkBooking({ ...ok, consent: false }, 10).consent, "required");
+  assert.equal(checkBooking({ ...ok, name: "x".repeat(101) }, 10).name, "long");
+  assert.equal(checkBooking({ ...ok, note: "x".repeat(1001) }, 10).note, "long");
+});

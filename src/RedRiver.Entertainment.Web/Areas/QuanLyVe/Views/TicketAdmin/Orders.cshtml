@@ -1,0 +1,110 @@
+@model OrdersModel
+@{
+    ViewData["Title"] = "Đơn vé";
+    BookingFilter filter = Model.Filter;
+    string Query(int? page = null)
+    {
+        IEnumerable<string> parts = filter
+        .ToQuery()
+        .Select(p => $"{Uri.EscapeDataString(p.Key)}={Uri.EscapeDataString(p.Value)}");
+        if (page is { } number)
+        {
+            parts = parts.Append($"page={number}");
+        }
+
+        string text = string.Join('&', parts);
+        return text.Length == 0 ? string.Empty : "?" + text;
+    }
+
+    string EventName(EventRow row) => row.Info?.Title ?? row.Summary.ContentKey.ToString();
+    string Day(DateOnly? day) => day?.ToString("yyyy-MM-dd") ?? string.Empty;
+}
+<h1>Đơn vé</h1>
+<form method="get" action="/quan-ly-ve/don" class="qlv-filter">
+    <label>
+        Sự kiện
+        <select class="field" name="event">
+            <option value="">Tất cả</option>
+            @foreach (EventRow row in Model.Events)
+            {
+                <option value="@row.Summary.Id" selected="@(filter.EventId == row.Summary.Id)">
+                    @EventName(row)
+                </option>
+            }
+        </select>
+    </label>
+    <label>
+        Trạng thái
+        <select class="field" name="status">
+            <option value="">Tất cả</option>
+            @foreach (BookingStatus status in Enum.GetValues<BookingStatus>())
+            {
+                <option value="@status" selected="@(filter.Status == status)">
+                    @AdminText.Status(status)
+                </option>
+            }
+        </select>
+    </label>
+    <label>
+        Từ ngày
+        <input class="field" type="date" name="from" value="@Day(filter.From)" />
+    </label>
+    <label>
+        Đến ngày
+        <input class="field" type="date" name="to" value="@Day(filter.To)" />
+    </label>
+    <label>
+        Tìm mã, điện thoại, email, tên
+        <input class="field" type="search" name="q" value="@filter.Search" maxlength="100" />
+    </label>
+    <button class="btn" type="submit">Lọc</button>
+    <a class="btn btn--secondary" href="/quan-ly-ve/xuat-csv@(Query())">Xuất CSV theo bộ lọc</a>
+</form>
+<p>@Model.Page.Total đơn · trang @Model.Page.Page/@Model.Page.Pages</p>
+<table class="qlv-table">
+    <thead>
+        <tr>
+            <th scope="col">Mã đơn</th>
+            <th scope="col">Thời điểm</th>
+            <th scope="col">Sự kiện</th>
+            <th scope="col">Khách</th>
+            <th scope="col">Vé</th>
+            <th scope="col">Tạm tính</th>
+            <th scope="col">Trạng thái</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (BookingRow row in Model.Page.Rows)
+        {
+            <tr>
+                <th scope="row"><a href="/quan-ly-ve/don/@row.Id">@row.Code</a></th>
+                <td>@AdminText.Time(row.CreatedUtc)</td>
+                <td>@Model.Titles.GetValueOrDefault(row.EventContentKey)</td>
+                <td>
+                    @row.Name
+                    <br />
+                    <small>@row.Phone · @row.Email</small>
+                </td>
+                <td>@row.Tickets</td>
+                <td>@AdminText.Money(row.Total)</td>
+                <td>@AdminText.Status(Enum.Parse<BookingStatus>(row.Status))</td>
+            </tr>
+        }
+        @if (Model.Page.Rows.Count == 0)
+        {
+            <tr>
+                <td colspan="7">Không có đơn nào khớp bộ lọc.</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<nav class="qlv-pager" aria-label="Phân trang">
+    @if (Model.Page.Page > 1)
+    {
+        <a href="/quan-ly-ve/don@(Query(Model.Page.Page - 1))">← Trang trước</a>
+    }
+    @if (Model.Page.Page < Model.Page.Pages)
+    {
+        <a href="/quan-ly-ve/don@(Query(Model.Page.Page + 1))">Trang sau →</a>
+    }
+</nav>

@@ -1,6 +1,7 @@
 // Điểm vào script của giao diện. Module chép nguyên văn từ redriverco (commit d8fdd6e); module riêng của website sự kiện
 // thêm ở dưới. Nội dung trang vẫn đọc được khi script không chạy.
 import { initAnchors } from "./anchors";
+import { initBooking } from "./booking";
 import { initContact } from "./contact";
 import { initCopy } from "./copy";
 import { initCountdowns } from "./countdown";
@@ -27,5 +28,6 @@ initCopy();
 initMap();
 initMapOnDemand();
 initContact();
+initBooking();
 initMotion();
 initCountdowns();

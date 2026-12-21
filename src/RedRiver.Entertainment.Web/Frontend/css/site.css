@@ -39,6 +39,8 @@
 @import "./components/event-tabs.css";
 @import "./pages/home-entertainment.css";
 @import "./pages/event.css";
+@import "./pages/booking.css";
+@import "./pages/quan-ly-ve.css";
 @import "./pages/spaces.css";
 @import "./pages/events-list.css";
 @import "./pages/gallery.css";

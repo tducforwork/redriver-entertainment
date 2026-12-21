@@ -54,6 +54,31 @@ public class EventRulesTests
         Assert.Equal(expected, state.Block);
     }
 
+    [Theory]
+    [InlineData(BookingPhase.Soon, TicketBadge.Soon)]
+    [InlineData(BookingPhase.Open, TicketBadge.Open)]
+    [InlineData(BookingPhase.SoldOut, TicketBadge.SoldOut)]
+    [InlineData(BookingPhase.Closed, TicketBadge.Closed)]
+    public void Booking_phase_replaces_contact_block_in_website_mode(BookingPhase phase, TicketBadge badge)
+    {
+        EventState state = EventRules.WithBooking(At(_start.AddDays(-1), "Đặt chỗ trên website"), "Đặt chỗ trên website", phase);
+        Assert.Equal(TicketBlock.Booking, state.Block);
+        Assert.Equal(badge, state.Badge);
+        Assert.False(state.IsPast);
+    }
+
+    [Fact]
+    public void Booking_phase_never_changes_past_other_modes_or_unconfigured_events()
+    {
+        EventState past = At(_end, "Đặt chỗ trên website");
+        Assert.Equal(past, EventRules.WithBooking(past, "Đặt chỗ trên website", BookingPhase.Open));
+        EventState external = At(_start.AddDays(-1), "Liên kết ngoài", url: "https://ve.example/x");
+        Assert.Equal(external, EventRules.WithBooking(external, "Liên kết ngoài", BookingPhase.Open));
+        EventState website = At(_start.AddDays(-1), "Đặt chỗ trên website");
+        Assert.Equal(website, EventRules.WithBooking(website, "Đặt chỗ trên website", null));
+        Assert.Equal(TicketBlock.Contact, website.Block);
+    }
+
     [Fact]
     public void Website_booking_shows_soon_and_contact_until_phase_8()
     {

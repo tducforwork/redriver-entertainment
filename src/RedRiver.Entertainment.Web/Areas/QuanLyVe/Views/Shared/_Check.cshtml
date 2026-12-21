@@ -1,0 +1,6 @@
+@model Check
+<label class="qlv-check">
+    <input type="hidden" name="@Model.Name" value="false" />
+    <input type="checkbox" name="@Model.Name" value="true" checked="@Model.Checked" disabled="@Model.Disabled" />
+    @Model.Label
+</label>

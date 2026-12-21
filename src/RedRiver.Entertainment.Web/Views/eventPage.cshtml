@@ -1,10 +1,32 @@
 @using RedRiver.Entertainment.Web.Models
 @inherits UmbracoViewPage<EventPage>
+@using Microsoft.Extensions.Options
+@using RedRiver.Entertainment.Ticketing.Services
+@using RedRiver.Entertainment.Web.Ticketing
 @inject SiteContextFactory SiteFactory
+@inject ITicketCatalog Catalog
+@inject IOptionsMonitor<TicketingOptions> TicketingSettings
 @{
     Layout = "layout.cshtml";
     SiteContext site = SiteFactory.Create(Model);
-    EventPageView view = EventPageViewFactory.Create(Model, site, DateTimeOffset.UtcNow);
+    DateTimeOffset now = DateTimeOffset.UtcNow;
+    // Chỉ sự kiện chọn "Đặt chỗ trên website" khi máy chủ đang nhận đơn mới tra cấu hình bán vé; lỗi cơ sở dữ liệu
+    // không làm hỏng trang: khối vé quay về nút liên hệ của Phase 5.
+    TicketCatalogView? sales = null;
+    if (TicketingSettings.CurrentValue.AcceptBookings && EventResolver.For(Model) is { } bookable)
+    {
+        try
+        {
+            sales = await Catalog.GetAsync(bookable, now, Context.RequestAborted);
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            sales = null;
+        }
+    }
+
+    string? resultCode = Context.Request.Query[BookingController.ResultParameter];
+    EventPageView view = EventPageViewFactory.Create(Model, site, now, sales, resultCode);
     string culture = site.Culture;
     string When(DateTimeOffset value) => EventDates.Full(value, culture);
 
