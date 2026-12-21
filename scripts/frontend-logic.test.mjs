@@ -76,4 +76,6 @@ test("swipeStep: vuốt trái sang ảnh sau, vuốt phải về ảnh trước,
   assert.equal(swipeStep(60, 5), -1);
   assert.equal(swipeStep(30, 0), 0);
   assert.equal(swipeStep(50, 80), 0);
+  assert.equal(swipeStep(-60, 5, 1.5), 0);
+  assert.equal(swipeStep(-60, 5, 1), 1);
 });

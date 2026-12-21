@@ -14,7 +14,9 @@ public sealed record NewsQuery(string? Category, string? Search, int Page)
         string text = search?.Trim() ?? string.Empty;
         if (text.Length > MaxSearchLength)
         {
-            text = text[..MaxSearchLength];
+            // Không cắt giữa cặp thay thế (emoji): Normalize ném lỗi với chuỗi Unicode không hợp lệ.
+            int length = char.IsHighSurrogate(text[MaxSearchLength - 1]) ? MaxSearchLength - 1 : MaxSearchLength;
+            text = text[..length];
         }
 
         return new NewsQuery(

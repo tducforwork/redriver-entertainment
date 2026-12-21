@@ -57,9 +57,3 @@
     opacity: 0.5;
   }
 }
-
-/* Vuốt ngang trên ảnh lớn không kéo trang hay kéo ảnh. */
-.lightbox img {
-  touch-action: pan-y pinch-zoom;
-  -webkit-user-drag: none;
-}

@@ -65,7 +65,7 @@ function setUp(gallery: HTMLElement, items: HTMLAnchorElement[]): void {
   });
   image.addEventListener("pointerup", (event) => {
     if (!start || items.length < 2) return;
-    const step = swipeStep(event.clientX - start.x, event.clientY - start.y);
+    const step = swipeStep(event.clientX - start.x, event.clientY - start.y, window.visualViewport?.scale ?? 1);
     start = null;
     if (step) show(index + step);
   });

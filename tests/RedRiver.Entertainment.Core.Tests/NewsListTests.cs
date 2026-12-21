@@ -28,6 +28,14 @@ public class NewsListTests
     }
 
     [Fact]
+    public void Search_cut_never_leaves_a_lone_surrogate()
+    {
+        NewsQuery query = NewsQuery.Parse(null, new string('a', 99) + "😀", null);
+        Assert.Equal(99, query.Search!.Length);
+        Assert.NotEmpty(SearchText.Tokens(query.Search));
+    }
+
+    [Fact]
     public void Query_url_keeps_order_and_omits_page_one()
     {
         NewsQuery query = NewsQuery.Parse("knowledge", "a b", "2");
