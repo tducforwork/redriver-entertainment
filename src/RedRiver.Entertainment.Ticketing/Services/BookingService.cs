@@ -17,24 +17,24 @@ public sealed class BookingService(
 {
     private readonly Func<string> _newCode = codeSource ?? BookingCode.Generate;
 
-    private const int MaxAttempts = 5;
-    private const string CodeIndex = "IX_Bookings_Code";
-    private const string KeyIndex = "IX_Bookings_SubmissionKey";
+    private const int _maxAttempts = 5;
+    private const string _codeIndex = "IX_Bookings_Code";
+    private const string _keyIndex = "IX_Bookings_SubmissionKey";
 
     public async Task<BookingResult> CreateAsync(
         EventRef evt, BookingDraft draft, DateTimeOffset now, CancellationToken cancellationToken)
     {
-        for (int attempt = 0; attempt < MaxAttempts; attempt++)
+        for (int attempt = 0; attempt < _maxAttempts; attempt++)
         {
             try
             {
                 return await AttemptAsync(evt, draft, now, cancellationToken);
             }
-            catch (DbUpdateException exception) when (IsUnique(exception, CodeIndex))
+            catch (DbUpdateException exception) when (IsUnique(exception, _codeIndex))
             {
                 // Hai đơn ở hai sự kiện khác nhau sinh trùng mã: bỏ giao dịch, sinh mã khác.
             }
-            catch (DbUpdateException exception) when (IsUnique(exception, KeyIndex))
+            catch (DbUpdateException exception) when (IsUnique(exception, _keyIndex))
             {
                 // Hai lượt gửi cùng key gặp nhau: lượt sau trả lại đơn của lượt trước.
                 await using TicketingDbContext db = await contexts.CreateDbContextAsync(cancellationToken);

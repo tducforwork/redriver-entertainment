@@ -4,12 +4,12 @@
 
 - **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Người dùng duyệt spec và plan Phase 8; xong P08-T01, T02.
 - **Phase đang thực hiện:** Phase 8 Đang làm (nhánh `phase-8`). Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
-- **Task đang làm:** P08-T04 (endpoint đặt vé và trang công khai), rồi T06, T07.
+- **Task đang làm:** P08-T06 (khu quản lý vé), rồi T07.
 - **Kết quả mới nhất:** Trang Liên hệ và form tư vấn gửi được, lưu trước rồi gửi email qua hàng đợi, có mục Tư vấn trong Backoffice; xem [biên bản](docs/phase-7/bien-ban-kiem-tra.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
 - **Tiếp theo:** P08-T03; đưa `phase-5`, `phase-6`, `phase-7` vào `main`. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
-- **Hoàn thành website:** 32/74 task.
+- **Hoàn thành website:** 33/74 task.
 
 ### Bảng tổng hợp
 
@@ -23,7 +23,7 @@
 | 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/5 | Bốn loại trang giới thiệu chạy từ CMS                        | Nội dung thật; chờ người dùng duyệt         |
 | 6 — Sự kiện, Tin tức và Thư viện ảnh             | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Danh sách Sự kiện, Tin tức, bài viết, Thư viện chạy từ CMS   | Nội dung thật; chờ người dùng duyệt         |
 | 7 — Liên hệ và form tư vấn                       | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Form tư vấn, hàng đợi email, mục Tư vấn trong Backoffice     | Số hotline, SMTP thật; chờ người dùng duyệt |
-| 8 — Module đặt vé bản khung                      | Đang làm                                 |             4/7 | Phương án A cho khu quản lý; schema `ticketing` và migration | Chưa làm T03–T07                            |
+| 8 — Module đặt vé bản khung                      | Đang làm                                 |             5/7 | Phương án A cho khu quản lý; schema `ticketing` và migration | Chưa làm T03–T07                            |
 | 9 — Nội dung thật, SEO và chuyển dữ liệu         | Chưa bắt đầu                             |             0/6 | Chưa có                                                      | Chưa thực hiện                              |
 | 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu                             |             0/6 | Chưa có                                                      | Chưa thực hiện                              |
 | 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu                             |             0/7 | Chưa có                                                      | Chưa thực hiện                              |
@@ -489,12 +489,12 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
   - Kết quả: Quy tắc thuần (trạng thái bán, chuyển trạng thái đơn, mã đơn, kiểm tra form, tổng tiền) và `BookingService` tạo đơn trong một giao dịch khóa hạng vé; không bán vượt, gửi lặp cùng key trả lại đơn cũ, thư xếp hàng cùng giao dịch; `TicketCatalog` đọc cấu hình và vé còn.
   - Bằng chứng: `dotnet test` Ticketing 117 đạt, không bỏ qua, gồm 19 test tích hợp trên SQL Server LocalDB (50 yêu cầu song song vào hạng 10 vé; hai hạng thứ tự ngược; 12 lượt cùng key); chạy lại ba lần ổn định.
   - Tồn đọng: Soạn thư thật ở P08-T05 (hiện `NullBookingMailer`); chưa nối vào Web (P08-T04).
-- [ ] **P08-T04 — Form đặt vé và trang xác nhận**
+- [x] **P08-T04 — Form đặt vé và trang xác nhận**
   - Công việc: Khối vé theo trạng thái, form giữ chỗ, tạm tính, trang xác nhận có token; chống spam như form tư vấn.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Hoàn thành.
+  - Kết quả: Khách đặt vé trên trang sự kiện: khối vé hiện bốn trạng thái (sắp mở, đang mở, hết vé, đã đóng) hai ngôn ngữ; form đặt vé chạy có và không có script; `POST /{vi|en}/events/{slug}/booking` theo thứ tự công tắc, tần suất, 64 KB, antiforgery, kiểm tra form, trường mồi, dịch vụ; trang xác nhận `GET /{vi|en}/booking/{mã}?t=` chỉ mở với đúng mã và token (sai một trong hai đều 404 như nhau, noindex, no-store, no-referrer).
+  - Bằng chứng: Test: Core 213, Ticketing 132 (gồm `BookingLookup`), `frontend-logic` 8 đạt. Thử trên máy dev với dữ liệu MẪU: đặt thành công qua giao diện và chuyển sang trang xác nhận; JSON 201/400/409 đúng; bẫy trả 201 không lưu; thiếu antiforgery 400; sai token 404; hai thư xếp hàng, SMTP dev chưa cấu hình nên thư báo `SocketException` và thử lại, đơn vẫn lưu.
+  - Tồn đọng: Chưa chụp ảnh và thử tắt script, màn hình hẹp, bàn phím, 429, SMTP giả (làm ở P08-T07). Thẻ sự kiện ở trang danh sách vẫn hiện nhãn Phase 5 "Sắp mở bán" cho sự kiện chế độ website. Form không script khi lỗi quay về trang sự kiện kèm thông báo, không giữ dữ liệu đã gõ.
 - [x] **P08-T05 — Email xác nhận và thông báo**
   - Công việc: Email cho khách theo ngôn ngữ đặt (VI/EN) và cho người phụ trách (VI) qua hàng đợi dùng chung; mẫu email có mã đơn, chi tiết và hướng dẫn thanh toán.
   - Trạng thái: Hoàn thành.
@@ -1298,6 +1298,18 @@ Thời điểm: 21/12/2026. Task: P08-T05 (làm trước P08-T04 vì dịch vụ
 - Kiểm tra đã chạy: 131 test Ticketing đạt; build không cảnh báo.
 - Kiểm tra chưa chạy: gửi qua SMTP giả (P08-T07).
 - Tiếp theo: P08-T04.
+
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 8 — P08-T04 Form đặt vé và trang xác nhận
+
+Thời điểm: 21/12/2026. Task: P08-T04.
+
+- Công việc thực hiện: `EventRules.WithBooking` và `BookingPhase` ở Core (hành vi Phase 5 giữ nguyên khi không có cấu hình bán); `EventResolver`, `BookingController`, `BookingConfirmationController` (trang ảo Umbraco, gắn Trang chủ để dùng layout), `BookingRateLimiter` (bộ đếm riêng); `BookingLookup` (so sánh mã truy cập thời gian hằng); khối vé `BookingPanel`, `booking.ts`, `booking.css`; 38 mục Dictionary mới cùng 4 nhóm cha (`Ticket.*`, `TicketStatus.Closed`, `BookingMsg.*`, `BookingErr.*`, `BookingConfirm.*`, `BookingStatus.*`); mở rộng `frontend-logic` và `EventRulesTests`.
+- Quyết định: nhập Dictionary vào database dev bằng cấu hình tạm `uSync__Settings__ImportAtStartup=Settings` trong `.claude/launch.json` (file cục bộ, không vào Git), đúng quy trình uSync, không sửa tay database. Khối vé tra cấu hình bán chỉ khi `Ticketing:AcceptBookings` bật; lỗi cơ sở dữ liệu thì trang quay về nút liên hệ.
+- Dữ liệu thử đã ghi vào `RedRiverEntDev` (đã được người dùng đồng ý, dọn ở P08-T07): một cấu hình bán cho sự kiện MẪU "Đặt chỗ trên website", hai hạng MẪU, hai đơn MẪU, bốn thư trong hàng đợi.
+- File thay đổi: [Site/EventPageView.cs](src/RedRiver.Entertainment.Web/Site/EventPageView.cs), [Ticketing](src/RedRiver.Entertainment.Web/Ticketing), [Views](src/RedRiver.Entertainment.Web/Views), [Frontend](src/RedRiver.Entertainment.Web/Frontend), [Dictionary](src/RedRiver.Entertainment.Web/uSync/v17/Dictionary).
+- Kiểm tra đã chạy: test và thử giao diện như bảng bằng chứng; build Release không cảnh báo; format sạch.
+- Kiểm tra chưa chạy: ảnh chụp, tắt script, màn hình hẹp, bàn phím, 429, SMTP giả (P08-T07).
+- Tiếp theo: P08-T06.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 

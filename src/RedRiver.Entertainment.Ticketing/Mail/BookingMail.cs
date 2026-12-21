@@ -29,7 +29,7 @@ public static class BookingMail
     public const string CustomerKind = "booking-customer";
     public const string StaffKind = "booking-staff";
 
-    private const int SubjectLimit = 150;
+    private const int _subjectLimit = 150;
 
     private static readonly CultureInfo _vi = CultureInfo.GetCultureInfo("vi-VN");
     private static readonly CultureInfo _en = CultureInfo.GetCultureInfo("en-US");
@@ -191,7 +191,7 @@ public static class BookingMail
         string.Join(' ', new string([.. value.Where(c => !char.IsControl(c) || char.IsWhiteSpace(c))])
             .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
 
-    private static string Truncate(string subject) => subject.Length > SubjectLimit ? subject[..SubjectLimit] : subject;
+    private static string Truncate(string subject) => subject.Length > _subjectLimit ? subject[.._subjectLimit] : subject;
 
     private static string Html(
         string heading,

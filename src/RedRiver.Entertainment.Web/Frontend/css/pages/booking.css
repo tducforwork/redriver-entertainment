@@ -1,0 +1,81 @@
+/* Form đặt vé trong khối vé. Dùng lại .contact-field, .contact-error, .contact-status, .contact-submit của form tư vấn. */
+.booking-form {
+  display: grid;
+  gap: var(--rr-space-5);
+}
+
+.booking-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.booking-form legend {
+  margin-bottom: var(--rr-space-3);
+  padding: 0;
+  font-weight: 600;
+}
+
+.booking-qty {
+  width: 5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.booking-tier-row {
+  display: grid;
+  gap: var(--rr-space-2) var(--rr-space-4);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.booking-subtotal {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--rr-space-4);
+  padding-top: var(--rr-space-3);
+  border-top: var(--rr-rule) solid var(--line);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.booking-extra {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.booking-confirm {
+  display: grid;
+  gap: var(--rr-space-5);
+  max-width: 40rem;
+}
+
+.booking-confirm dl {
+  display: grid;
+  gap: var(--rr-space-3);
+  margin: 0;
+}
+
+.booking-confirm dt {
+  font-size: var(--rr-size-caption);
+  color: var(--text-muted);
+}
+
+.booking-confirm dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.booking-code {
+  font-family: var(--rr-font-display);
+  font-size: var(--rr-size-h2);
+  letter-spacing: 0.08em;
+}
+
+.booking-tier-row .ticket-tier__price {
+  display: block;
+}

@@ -1,0 +1,86 @@
+@using RedRiver.Entertainment.Ticketing.Mail
+@using RedRiver.Entertainment.Ticketing.Model
+@using RedRiver.Entertainment.Ticketing.Services
+@using RedRiver.Entertainment.Web.Ticketing
+@inherits UmbracoViewPage
+@inject SiteContextFactory SiteFactory
+@{
+    Layout = "layout.cshtml";
+    SiteContext site = SiteFactory.Create(Model);
+    BookingConfirmationView view = (BookingConfirmationView)Context.Items[BookingConfirmationController.ItemKey]!;
+    BookingView? booking = view.Booking;
+    bool vi = view.Culture != "en";
+    string Describe(SnapshotLine line)
+    {
+        string name = vi ? line.TierNameVi : line.TierNameEn;
+        return $"{name} × {line.Quantity} — {BookingMail.Money(line.UnitPrice * line.Quantity, vi)}";
+    }
+
+    string Dict(string key) => Umbraco.GetDictionaryValue(key) ?? string.Empty;
+}
+@if (booking is null)
+{
+    <partial name="Partials/Layout/NotFound" model="site" />
+}
+@if (booking is not null)
+{
+    string? written = vi ? booking.PaymentNoteVi : booking.PaymentNoteEn;
+    string payment = string.IsNullOrWhiteSpace(written) ? Dict("BookingConfirm.PaymentDefault") : written;
+    <section class="section">
+        <div class="wrap booking-confirm">
+            <p class="caption muted">@Dict("BookingConfirm.Heading")</p>
+            <h1>@Dict("BookingConfirm.Heading")</h1>
+            <p>@Dict("BookingConfirm.Code")</p>
+            <p class="booking-code">@booking.Code</p>
+            <dl>
+                @if (view.EventTitle is not null)
+                {
+                    <div>
+                        <dt>@Dict("BookingConfirm.Event")</dt>
+                        <dd>
+                            @if (view.EventUrl is not null)
+                            {
+                                <a href="@view.EventUrl">@view.EventTitle</a>
+                            }
+                            @if (view.EventUrl is null)
+                            {
+                                @view.EventTitle
+                            }
+                        </dd>
+                    </div>
+                }
+                <div>
+                    <dt>@Dict("BookingConfirm.Status")</dt>
+                    <dd>@Dict($"BookingStatus.{booking.Status}")</dd>
+                </div>
+                <div>
+                    <dt>@Dict("BookingConfirm.Tickets")</dt>
+                    <dd>
+                        <ul>
+                            @foreach (SnapshotLine line in booking.Lines)
+                            {
+                                <li>@Describe(line)</li>
+                            }
+                        </ul>
+                    </dd>
+                </div>
+                <div>
+                    <dt>@Dict("BookingConfirm.Total")</dt>
+                    <dd>@BookingMail.Money(booking.Total, vi)</dd>
+                </div>
+                <div>
+                    <dt>@Dict("BookingConfirm.Payment")</dt>
+                    <dd>@payment</dd>
+                </div>
+            </dl>
+            <p class="caption muted">@Dict("Ticket.NotETicket")</p>
+            <p class="caption muted">@Dict("BookingConfirm.Keep")</p>
+            @if (view.EventUrl is not null)
+            {
+                <div class="actions">
+                    <a class="btn btn--secondary" href="@view.EventUrl">@Dict("BookingConfirm.Back")</a>
+                </div>
+            }
+        </div>
+    </section>
+}

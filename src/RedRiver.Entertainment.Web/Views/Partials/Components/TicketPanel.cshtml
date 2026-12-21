@@ -1,3 +1,7 @@
+@using RedRiver.Entertainment.Ticketing.Rules
+@using RedRiver.Entertainment.Ticketing.Mail
+@using RedRiver.Entertainment.Ticketing.Services
+@using RedRiver.Entertainment.Web.Ticketing
 @inherits UmbracoViewPage<TicketPanelView>
 @{
     TicketBlock block = Model.State.Block;
@@ -37,6 +41,10 @@
             <div class="actions">
                 <a class="btn" href="@Model.ContactUrl">@Umbraco.GetDictionaryValue("Button.EnquireNow")</a>
             </div>
+        }
+        @if (block == TicketBlock.Booking && Model.Booking is { } booking)
+        {
+            <partial name="Partials/Components/BookingPanel" model="(Model, booking)" />
         }
     </div>
 </aside>

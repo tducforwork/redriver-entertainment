@@ -264,3 +264,29 @@ public class BookingServiceTests(SqlFixture sql) : IClassFixture<SqlFixture>
         Assert.Equal(SalesState.Ended, (await catalog.GetAsync(evt, evt.Start.AddHours(1), default))!.State);
     }
 }
+
+public class BookingLookupTests(SqlFixture sql) : IClassFixture<SqlFixture>
+{
+    [SqlFact]
+    public async Task Finds_with_right_code_and_token_and_hides_wrong_ones_identically()
+    {
+        EventRef evt = Event();
+        int[] tiers = await SeedAsync(sql.Factory, evt, [("A", 100_000, 10, true)]);
+        BookingResult made = await new BookingService(sql.Factory, new TwoMailsMailer())
+            .CreateAsync(evt, Draft(null, new BookingLine(tiers[0], 2)), Now, default);
+        BookingLookup lookup = new(sql.Factory);
+
+        BookingView? ok = await lookup.FindAsync(made.Code, made.Token, default);
+
+        Assert.NotNull(ok);
+        Assert.Equal(200_000, ok.Total);
+        Assert.Equal(evt.ContentKey, ok.EventContentKey);
+        Assert.Equal("MẪU A", Assert.Single(ok.Lines).TierNameVi);
+        Assert.Null(await lookup.FindAsync(made.Code, new string('x', 22), default));
+        Assert.Null(await lookup.FindAsync("RRE-ZZZZZZ", made.Token, default));
+        Assert.Null(await lookup.FindAsync(made.Code, made.Token![..21], default));
+        Assert.Null(await lookup.FindAsync("rre-zzzzzz", made.Token, default));
+        Assert.Null(await lookup.FindAsync(null, null, default));
+        Assert.Null(await lookup.FindAsync("' OR 1=1 --", made.Token, default));
+    }
+}

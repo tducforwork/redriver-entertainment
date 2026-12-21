@@ -1,5 +1,7 @@
 using RedRiver.Entertainment.Core.Events;
 using RedRiver.Entertainment.Core.Site;
+using RedRiver.Entertainment.Ticketing.Rules;
+using RedRiver.Entertainment.Ticketing.Services;
 using RedRiver.Entertainment.Web.Models;
 using Umbraco.Cms.Core.Models.PublishedContent;
 using Umbraco.Cms.Core.Strings;
@@ -14,8 +16,19 @@ public sealed record ArtistView(string Name, string? Role, string? Bio, ImageVie
 
 public sealed record FaqView(string Question, IHtmlEncodedString? Answer);
 
-/// <summary>Khối vé. Chỉ dựng khi có gì để hiện.</summary>
-public sealed record TicketPanelView(EventState State, string? ContactUrl, string? EventListUrl);
+/// <summary>Dữ liệu form đặt vé của một sự kiện: bảng hạng vé, địa chỉ gửi và mã kết quả của lượt gửi không script.</summary>
+public sealed record BookingPanelView(
+    TicketCatalogView Sales,
+    string PostUrl,
+    string LanguageCode,
+    string? ResultCode);
+
+/// <summary>Khối vé. Chỉ dựng khi có gì để hiện. <see cref="Booking"/> khác null khi khối là Đặt vé.</summary>
+public sealed record TicketPanelView(
+    EventState State,
+    string? ContactUrl,
+    string? EventListUrl,
+    BookingPanelView? Booking = null);
 
 /// <summary>Toàn bộ dữ liệu trang Chi tiết sự kiện, đã lọc theo trạng thái xuất bản và thời điểm hiện tại.</summary>
 public sealed record EventPageView(
@@ -39,11 +52,20 @@ public sealed record EventPageView(
 /// <summary>Dựng <see cref="EventPageView"/> (thiết kế Phase 4 mục 6).</summary>
 public static class EventPageViewFactory
 {
-    public static EventPageView Create(EventPage page, SiteContext site, DateTimeOffset now)
+    /// <param name="sales">Cấu hình bán vé (null khi tắt nhận đơn hoặc sự kiện chưa cấu hình): khi đó giữ hành vi Phase 5.</param>
+    /// <param name="resultCode">Mã kết quả của lượt gửi không script, từ chuỗi truy vấn.</param>
+    public static EventPageView Create(
+        EventPage page, SiteContext site, DateTimeOffset now, TicketCatalogView? sales = null, string? resultCode = null)
     {
         string culture = site.Culture;
         DateTimeOffset? start = EventRules.Local(page.StartAt);
         EventState? state = Evaluate(page, start, now);
+        BookingPhase? phase = Phase(sales);
+        if (state is not null)
+        {
+            state = EventRules.WithBooking(state, page.TicketMode, phase);
+        }
+
         AlbumPage? album = state?.IsPast == true ? Published<AlbumPage>(page.Album, culture) : null;
         IReadOnlyList<GalleryItemView> items = album is null ? [] : ContentViews.Gallery(album.Gallery);
 
@@ -67,7 +89,7 @@ public static class EventPageViewFactory
             ContentViews.Faq(page.Faq),
             items,
             items.Count > 0 && SiteContextFactory.IsRoutable(album!, culture) ? album!.Url(culture) : null,
-            ToTickets(page, state, site),
+            ToTickets(page, state, site, state?.Block == TicketBlock.Booking ? sales : null, resultCode),
             Others(page, culture, now));
     }
 
@@ -104,7 +126,17 @@ public static class EventPageViewFactory
                     page.ShowCountdown),
                 now);
 
-    private static TicketPanelView? ToTickets(EventPage page, EventState? state, SiteContext site)
+    private static BookingPhase? Phase(TicketCatalogView? sales) => sales?.State switch
+    {
+        SalesState.Soon => BookingPhase.Soon,
+        SalesState.Open => BookingPhase.Open,
+        SalesState.SoldOut => BookingPhase.SoldOut,
+        SalesState.Closed => BookingPhase.Closed,
+        _ => null,
+    };
+
+    private static TicketPanelView? ToTickets(
+        EventPage page, EventState? state, SiteContext site, TicketCatalogView? sales, string? resultCode)
     {
         if (state is null || state.Block == TicketBlock.Hidden)
         {
@@ -119,6 +151,16 @@ public static class EventPageViewFactory
         string? listUrl = list is not null && SiteContextFactory.IsRoutable(list, site.Culture)
             ? list.Url(site.Culture)
             : null;
+
+        if (state.Block == TicketBlock.Booking && sales is not null)
+        {
+            string language = site.LanguageCode;
+            return new TicketPanelView(
+                state,
+                contact,
+                listUrl,
+                new BookingPanelView(sales, $"/{language}/events/{slug}/booking", language, resultCode));
+        }
 
         // Khối liên hệ mà chưa có trang Liên hệ thì không còn gì để hiện.
         return state.Block == TicketBlock.Contact && contact is null

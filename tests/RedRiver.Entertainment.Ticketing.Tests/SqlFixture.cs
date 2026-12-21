@@ -7,7 +7,7 @@ namespace RedRiver.Entertainment.Ticketing.Tests;
 /// <summary>Test tích hợp chạy trên SQL Server LocalDB: mỗi lớp test có một database tạm, xóa khi xong.</summary>
 public sealed class SqlFixture : IAsyncLifetime
 {
-    private const string Server = @"Server=(localdb)\MSSQLLocalDB;Integrated Security=true;TrustServerCertificate=true;Connect Timeout=10";
+    private const string _server = @"Server=(localdb)\MSSQLLocalDB;Integrated Security=true;TrustServerCertificate=true;Connect Timeout=10";
 
     private static readonly Lazy<bool> _available = new(Probe);
 
@@ -15,7 +15,7 @@ public sealed class SqlFixture : IAsyncLifetime
 
     public static bool Available => _available.Value;
 
-    public string ConnectionString => $"{Server};Database={_database}";
+    public string ConnectionString => $"{_server};Database={_database}";
 
     public IDbContextFactory<TicketingDbContext> Factory { get; private set; } = null!;
 
@@ -23,7 +23,7 @@ public sealed class SqlFixture : IAsyncLifetime
     {
         try
         {
-            using SqlConnection connection = new(Server + ";Database=master");
+            using SqlConnection connection = new(_server + ";Database=master");
             connection.Open();
             return true;
         }
@@ -77,7 +77,7 @@ public sealed class SqlFixture : IAsyncLifetime
 
     private static async Task ExecuteMasterAsync(string sql)
     {
-        await using SqlConnection connection = new(Server + ";Database=master");
+        await using SqlConnection connection = new(_server + ";Database=master");
         await connection.OpenAsync();
         await using SqlCommand command = new(sql, connection);
         await command.ExecuteNonQueryAsync();

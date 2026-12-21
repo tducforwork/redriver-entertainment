@@ -1,0 +1,230 @@
+@using System.Text.Json
+@using RedRiver.Entertainment.Ticketing.Rules
+@using RedRiver.Entertainment.Ticketing.Mail
+@using RedRiver.Entertainment.Ticketing.Services
+@using RedRiver.Entertainment.Web.Ticketing
+@inherits UmbracoViewPage<(TicketPanelView Panel, BookingPanelView Booking)>
+@{
+    TicketPanelView panel = Model.Panel;
+    BookingPanelView booking = Model.Booking;
+    TicketCatalogView sales = booking.Sales;
+    bool vi = booking.LanguageCode != "en";
+    string Dict(string key) => Umbraco.GetDictionaryValue(key) ?? string.Empty;
+    string Name(TierView tier) => vi ? tier.NameVi : tier.NameEn;
+    string? Description(TierView tier) => vi ? tier.DescriptionVi : tier.DescriptionEn;
+    string QuantityLabel(TierView tier) => $"{Dict("Form.Quantity")}: {Name(tier)}";
+    string Price(long amount) => BookingMail.Money(amount, vi);
+    bool open = sales.State == SalesState.Open;
+    string state = sales.State switch
+    {
+        SalesState.Soon => "soon",
+        SalesState.Open => "open",
+        SalesState.SoldOut => "soldout",
+        _ => "closed",
+    };
+    Dictionary<string, string> messages = [];
+    string[] codes = ["success", "ok", "invalid", "sold-out", "closed", "not-open", "too-many", "rate"];
+    foreach (string code in codes.Concat(["request", "token", "save", "network"]))
+    {
+        messages[$"msg.{code}"] = Dict($"BookingMsg.{code}");
+    }
+
+    messages["sending"] = Dict("Form.Sending");
+    messages["name.required"] = Dict("Form.NameRequired");
+    messages["name.long"] = Dict("BookingErr.long");
+    messages["phone.required"] = Dict("Form.PhoneRequired");
+    foreach (string code in new[] { "format", "short", "long" })
+    {
+        messages[$"phone.{code}"] = Dict("BookingErr.phone");
+        messages[$"email.{code}"] = Dict("Form.EmailInvalid");
+    }
+
+    messages["email.required"] = Dict("Form.EmailInvalid");
+    messages["note.long"] = Dict("BookingErr.long");
+    messages["consent.required"] = Dict("Form.ConsentRequired");
+    messages["tickets.required"] = Dict("Form.ChooseTicket");
+    messages["tickets.range"] = Dict("BookingErr.range");
+    messages["key.required"] = Dict("BookingMsg.request");
+    string? asked = booking.ResultCode;
+    string? resultCode = asked is not null && messages.ContainsKey($"msg.{asked}") ? asked : null;
+    bool resultOk = resultCode is "ok" or "success";
+    string? Opens()
+    {
+        if (sales.OpenFromUtc is not { } utc)
+        {
+            return null;
+        }
+
+        DateTimeOffset local = new DateTimeOffset(DateTime.SpecifyKind(utc, DateTimeKind.Utc))
+        .ToOffset(TimeSpan.FromHours(7));
+        return EventDates.Full(local, vi ? "vi-VN" : "en-US");
+    }
+}
+<div
+    class="ticket-booking"
+    data-ticket-state="@state"
+    data-booking
+    data-messages="@JsonSerializer.Serialize(messages)"
+    data-max="@sales.MaxPerBooking"
+    data-locale="@(vi ? "vi-VN" : "en-US")"
+    data-unit="@(vi ? " ₫" : "")"
+    data-prefix="@(vi ? "" : "VND ")">
+    <div
+        class="contact-status @(resultOk ? "contact-status--ok" : "contact-status--error")"
+        data-status
+        tabindex="-1"
+        role="alert"
+        hidden="@(resultCode is null)">
+        <p>@(resultCode is null ? null : messages[$"msg.{resultCode}"])</p>
+        <ul>
+        </ul>
+    </div>
+    @if (sales.State == SalesState.Soon)
+    {
+        <p class="ticket-block__note">
+            @(Opens() is { } from
+            ? string.Format(Dict("Ticket.SoonNote"), from)
+            : Dict("Ticket.SoonNoDate"))
+        </p>
+    }
+    @if (sales.State == SalesState.SoldOut)
+    {
+        <p class="ticket-block__note">@Dict("Ticket.SoldOutNote")</p>
+    }
+    @if (sales.State == SalesState.Closed)
+    {
+        <p class="ticket-block__note">@Dict("Ticket.ClosedNote")</p>
+    }
+    @if (!open)
+    {
+        <ul class="ticket-tiers">
+            @foreach (TierView tier in sales.Tiers)
+            {
+                <li class="ticket-tier @(tier.Available ? null : "ticket-tier--soldout")">
+                    <p class="ticket-tier__name">@Name(tier)</p>
+                    <span class="ticket-tier__price">@Price(tier.Price)</span>
+                    @if (Description(tier) is { Length: > 0 } text)
+                    {
+                        <p class="ticket-tier__desc">@text</p>
+                    }
+                    @if (sales.State != SalesState.Closed)
+                    {
+                        <p class="ticket-tier__stock">@Dict(tier.Available ? "Ticket.InStock" : "Ticket.OutOfStock")</p>
+                    }
+                </li>
+            }
+        </ul>
+        @if (sales.State is SalesState.SoldOut or SalesState.Closed && panel.ContactUrl is not null)
+        {
+            <div class="actions">
+                <a class="btn btn--secondary" href="@panel.ContactUrl">@Dict("Button.EnquireNow")</a>
+            </div>
+        }
+    }
+    @if (open)
+    {
+        <form class="booking-form" method="post" action="@booking.PostUrl">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="key" value="@Guid.NewGuid()" />
+            <div class="booking-extra" aria-hidden="true">
+                <label for="booking-extra">Extra</label>
+                <input id="booking-extra" name="rrExtra" tabindex="-1" autocomplete="off" />
+            </div>
+            <fieldset>
+                <legend>@Dict("Form.TicketsStep")</legend>
+                <ul class="ticket-tiers">
+                    @foreach (TierView tier in sales.Tiers)
+                    {
+                        <li class="ticket-tier @(tier.Available ? null : "ticket-tier--soldout")">
+                            <div class="booking-tier-row" style="grid-column: 1 / -1">
+                                <div>
+                                    <label class="ticket-tier__name" for="booking-qty-@tier.Id">@Name(tier)</label>
+                                    <span class="ticket-tier__price">@Price(tier.Price)</span>
+                                </div>
+                                @if (tier.Available)
+                                {
+                                    <input
+                                        class="field booking-qty"
+                                        id="booking-qty-@tier.Id"
+                                        name="@(BookingController.TicketPrefix)@tier.Id"
+                                        type="number"
+                                        inputmode="numeric"
+                                        min="0"
+                                        max="@Math.Min(sales.MaxPerBooking, tier.Remaining)"
+                                        value="0"
+                                        data-price="@tier.Price"
+                                        aria-label="@QuantityLabel(tier)" />
+                                }
+                                @if (!tier.Available)
+                                {
+                                    <span class="ticket-tier__stock">@Dict("Ticket.OutOfStock")</span>
+                                }
+                            </div>
+                            @if (Description(tier) is { Length: > 0 } text)
+                            {
+                                <p class="ticket-tier__desc">@text</p>
+                            }
+                        </li>
+                    }
+                </ul>
+                <p class="caption muted">@string.Format(Dict("Ticket.MaxPerBooking"), sales.MaxPerBooking)</p>
+                <p class="contact-error" id="booking-tickets-error"></p>
+                <p class="booking-subtotal">
+                    <span>@Dict("Form.Subtotal")</span>
+                    <span data-total>@Price(0)</span>
+                </p>
+            </fieldset>
+            <fieldset class="contact-fields">
+                <legend>@Dict("Form.DetailsStep")</legend>
+                <div class="contact-field contact-field--wide">
+                    <label for="booking-name">@Dict("Form.FullName") *</label>
+                    <input class="field" id="booking-name" name="name" maxlength="100" autocomplete="name" required />
+                    <p class="contact-error" id="booking-name-error"></p>
+                </div>
+                <div class="contact-field">
+                    <label for="booking-phone">@Dict("Form.Phone") *</label>
+                    <input
+                        class="field"
+                        id="booking-phone"
+                        name="phone"
+                        type="tel"
+                        inputmode="tel"
+                        maxlength="30"
+                        autocomplete="tel"
+                        required />
+                    <p class="contact-error" id="booking-phone-error"></p>
+                </div>
+                <div class="contact-field">
+                    <label for="booking-email">@Dict("Form.EmailForConfirmation") *</label>
+                    <input
+                        class="field"
+                        id="booking-email"
+                        name="email"
+                        type="email"
+                        maxlength="254"
+                        autocomplete="email"
+                        required />
+                    <p class="contact-error" id="booking-email-error"></p>
+                </div>
+                <div class="contact-field contact-field--wide">
+                    <label for="booking-note">@Dict("Form.Note")</label>
+                    <textarea class="field" id="booking-note" name="note" rows="3" maxlength="1000"></textarea>
+                    <p class="contact-error" id="booking-note-error"></p>
+                </div>
+                <div class="contact-field contact-field--wide">
+                    <label class="contact-consent">
+                        <input type="checkbox" id="booking-consent" name="consent" value="true" required />
+                        <span>@Dict("Form.Consent")</span>
+                    </label>
+                    <p class="contact-error" id="booking-consent-error"></p>
+                </div>
+            </fieldset>
+            @if (!string.IsNullOrWhiteSpace(vi ? sales.PaymentNoteVi : sales.PaymentNoteEn))
+            {
+                <p class="caption muted">@(vi ? sales.PaymentNoteVi : sales.PaymentNoteEn)</p>
+            }
+            <p class="caption muted">@Dict("Ticket.NotETicket")</p>
+            <button class="btn contact-submit" type="submit">@Dict("Form.SendBooking")</button>
+        </form>
+    }
+</div>

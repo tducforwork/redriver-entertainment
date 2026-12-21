@@ -10,6 +10,15 @@ public enum TicketMode
     External,
 }
 
+/// <summary>Trạng thái bán vé trên website do mô-đun đặt vé tính; Core chỉ nhận kết quả, không biết cơ sở dữ liệu.</summary>
+public enum BookingPhase
+{
+    Soon,
+    Open,
+    SoldOut,
+    Closed,
+}
+
 public enum NoTicketDisplay
 {
     Hidden,
@@ -23,6 +32,9 @@ public enum TicketBadge
     NoTicket,
     Soon,
     External,
+    Open,
+    SoldOut,
+    Closed,
 }
 
 public enum TicketBlock
@@ -32,6 +44,7 @@ public enum TicketBlock
     FreeEntry,
     Contact,
     External,
+    Booking,
 }
 
 /// <summary>Giá trị chế độ vé, khi không bán vé là chuỗi của hai dropdown trong CMS.</summary>
@@ -62,6 +75,30 @@ public static class EventRules
     /// <summary>Giờ nhập trong CMS là giờ Việt Nam; trường trống (giá trị mặc định) trả null.</summary>
     public static DateTimeOffset? Local(DateTime value) =>
         value == default ? null : new DateTimeOffset(DateTime.SpecifyKind(value, DateTimeKind.Unspecified), _vietnam);
+
+    /// <summary>Sự kiện chọn chế độ "Đặt chỗ trên website".</summary>
+    public static bool IsWebsiteMode(string? ticketMode) => ticketMode == _websiteMode;
+
+    /// <summary>
+    /// Khi sự kiện có cấu hình bán vé: khối đặt vé thay cho nút liên hệ của Phase 5 và nhãn theo trạng thái bán.
+    /// Sự kiện đã diễn ra, chế độ khác hoặc không có cấu hình thì giữ nguyên.
+    /// </summary>
+    public static EventState WithBooking(EventState state, string? ticketMode, BookingPhase? phase)
+    {
+        if (state.IsPast || phase is null || !IsWebsiteMode(ticketMode))
+        {
+            return state;
+        }
+
+        TicketBadge badge = phase switch
+        {
+            BookingPhase.Open => TicketBadge.Open,
+            BookingPhase.SoldOut => TicketBadge.SoldOut,
+            BookingPhase.Closed => TicketBadge.Closed,
+            _ => TicketBadge.Soon,
+        };
+        return state with { Badge = badge, Block = TicketBlock.Booking };
+    }
 
     public static EventState Evaluate(EventInput input, DateTimeOffset now)
     {
