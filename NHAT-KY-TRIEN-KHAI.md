@@ -4,7 +4,7 @@
 
 - **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Phase 8 đã duyệt; bắt đầu Phase 9, đã viết spec và plan, chờ người dùng duyệt.
 - **Phase đang thực hiện:** Phase 9 Đang làm (nhánh `phase-9`; spec và plan đã duyệt 21/12/2026). Phase 8 đã duyệt, đã đẩy `phase-8`. Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
-- **Task đang làm:** P09-T06 (công cụ dọn dữ liệu); P09-T04, T05 đã xong.
+- **Task đang làm:** P09-T02 (Media demo); P09-T04, T05 xong, P09-T06 mới có công cụ.
 - **Kết quả mới nhất:** Khách đặt vé trên trang sự kiện (VI, EN, có hoặc không script), nhân viên quản lý đơn ở `/quan-ly-ve`; xem [biên bản](docs/phase-8/bien-ban-kiem-tra.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
 - **Tiếp theo:** người dùng duyệt [spec](docs/superpowers/specs/2026-12-21-phase-9-noi-dung-seo-design.md) và [plan](docs/superpowers/plans/2026-12-21-phase-9-noi-dung-seo.md) Phase 9; đưa `phase-5`, `phase-6`, `phase-7` vào `main`. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
@@ -24,7 +24,7 @@
 | 6 — Sự kiện, Tin tức và Thư viện ảnh             | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Danh sách Sự kiện, Tin tức, bài viết, Thư viện chạy từ CMS   | Nội dung thật; chờ người dùng duyệt         |
 | 7 — Liên hệ và form tư vấn                       | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Form tư vấn, hàng đợi email, mục Tư vấn trong Backoffice     | Số hotline, SMTP thật; chờ người dùng duyệt |
 | 8 — Module đặt vé bản khung                      | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             7/7 | Phương án A cho khu quản lý; schema `ticketing` và migration | Chưa làm T03–T07                            |
-| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Đang làm                                 |             2/6 | Chuyển URL cũ (T05), SEO (T04) xong                          | Chưa làm T01–T03, T06                       |
+| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Đang làm                                 |             2/6 | Chuyển URL cũ (T05), SEO (T04) xong                          | Chưa làm T01–T03; T06 mới có công cụ        |
 | 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu                             |             0/6 | Chưa có                                                      | Chưa thực hiện                              |
 | 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu                             |             0/7 | Chưa có                                                      | Chưa thực hiện                              |
 
@@ -559,10 +559,10 @@ Gamuda; việc này thuộc P09-T01/T02, chưa bắt đầu. Xem mục 4, nhật
   - Tồn đọng: Đích `/vi/spaces/bar`, `/vi/spaces/vip-rooms` đang là trang MẪU (nội dung ở P09-T01); chưa thử trên Staging/Production.
 - [ ] **P09-T06 — Dọn dữ liệu phát triển**
   - Công việc: Xóa nội dung mẫu, đơn thử, tư vấn thử, tài khoản thử.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Đã có công cụ `clean-dev-data.mjs` (xem trước theo mặc định, chặn ngoài development) và `check-release-content.mjs` (kiểm tra trước phát hành), danh sách dùng chung `demo-manifest.mjs`, hướng dẫn [dọn dữ liệu](docs/van-hanh/don-du-lieu-phat-trien.md). Theo spec, phase này chưa chạy xóa thật (chạy khi có nội dung thật và người dùng đồng ý).
+  - Bằng chứng: `node --test` 13 test mới đạt (8 + 5); xem trước trên database dev: 31 node MẪU, 0 dòng ở các bảng đơn/tư vấn/thư, 10 tài khoản thử đã vô hiệu hóa; `check-release-content` trên website dev: 62/78 trang còn dấu hiệu MẪU/SAMPLE (đúng kỳ vọng khi chưa dọn).
+  - Tồn đọng: Chạy `--execute` và thêm khóa node demo vào manifest ở P09-T01; ghi kết quả lần chạy thật khi có nội dung thật. Task chưa đánh dấu hoàn thành vì chưa xóa thật.
 
 <a id="phase-10"></a>
 
@@ -1401,6 +1401,18 @@ Thời điểm: 21/12/2026. Task: P09-T04.
 - **Kiểm tra đã chạy:** `dotnet test` Core 271, Ticketing 160; `node --test scripts/*.test.mjs` 114; `check-seo.mjs` trên bản Release (Development): 78 URL, 0 không đạt; `npm run format:check`, `lint:razor`, `check:tracking` đạt.
 - **Kiểm tra chưa chạy:** nhánh Production của robots chạy thật; `offers` từ hạng vé thật (chưa có hạng vé ở database dev); kiểm tra bằng công cụ xác thực JSON-LD ngoài mạng (không gửi dữ liệu ra ngoài).
 - **Tiếp theo:** P09-T06 (công cụ dọn dữ liệu và kiểm tra trước phát hành).
+
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 9 — P09-T06 Công cụ dọn dữ liệu và kiểm tra trước phát hành
+
+Thời điểm: 21/12/2026. Task: P09-T06 (phần công cụ; chưa chạy xóa thật theo spec).
+
+- **Công việc:** `scripts/demo-manifest.mjs` (danh sách dùng chung, `nodeId` xuất từ `seed-noi-dung.mjs`), `scripts/clean-dev-data.mjs`, `scripts/check-release-content.mjs`, test, [hướng dẫn](docs/van-hanh/don-du-lieu-phat-trien.md).
+- **Quyết định:** node cố định (Trang chủ, Giới thiệu…) không xóa vì website thật dùng lại cấu trúc đó; xóa node chỉ chuyển vào thùng rác mặc định (khôi phục được); bảng đơn/tư vấn xóa toàn bộ dòng vì database development chỉ có dữ liệu thử, trong một giao dịch và chỉ sau `--execute`; tài khoản thử chỉ liệt kê (Umbraco không cho xóa tài khoản đã đăng nhập); ô chờ công ty dùng dạng `[chờ công ty: …]` để máy dò được.
+- **Xem trước đã chạy (chỉ đọc, qua Management API và sqlcmd, không in dữ liệu khách):** 31 node MẪU còn tồn tại; các bảng `ticketing.*`, `rrConsultRequest`, `rrEmailOutbox` đều 0 dòng; 10 tài khoản thử. Không ghi gì vào database.
+- **Lưu ý môi trường:** công cụ Bash của phiên không thấy LocalDB đang chạy (báo Stopped, không khởi động được); chạy các script cần LocalDB từ công cụ PowerShell hoặc terminal của người dùng.
+- **Kiểm tra đã chạy:** `node --test` cho hai script mới đạt; `check-release-content` trên website dev: 78 trang, 62 còn dấu hiệu MẪU/SAMPLE (đúng kỳ vọng).
+- **Chưa chạy:** `clean-dev-data.mjs --execute` (cố ý, chờ nội dung thật và đồng ý của người dùng); `check-release-content.mjs --api` (cần đăng nhập Backoffice; làm cùng P09-T01).
+- **Tiếp theo:** P09-T02 (Media demo, chạy xem trước).
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
