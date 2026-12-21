@@ -402,7 +402,11 @@ liệu đơn không lộ qua URL đoán được.
 ### Phase 9 — Nội dung thật, SEO và chuyển dữ liệu
 
 **Mục tiêu:** Website đủ nội dung được duyệt, sẵn sàng lập chỉ mục.  
-**Phụ thuộc:** Phase 5, 6, 7 và 8.
+**Phụ thuộc:** Phase 5, 6, 7 và 8.  
+**Bước chuẩn bị (người dùng chọn 21/12/2026):** trước khi có nội dung thật, dựng ở môi trường development một bộ nội dung
+demo giống thật (chữ và ảnh đa dạng, VI/EN) để xem và duyệt giao diện. Bộ này thuộc P09-T01 và P09-T02, chỉ nằm trong
+database development, không đưa lên staging hoặc production, không tính là nội dung thật, và bị xóa ở P09-T06. Địa điểm
+dùng cho bộ demo: tầng 6 Sông Hồng Gamuda. Phần đặt vé của bộ demo (hạng vé, giá) làm sau Phase 8.
 
 #### P09-T01 — Nhập nội dung
 

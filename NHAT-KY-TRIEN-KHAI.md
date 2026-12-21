@@ -523,7 +523,9 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 **Kết thúc:** Chưa có.  
 **Mục tiêu:** Website đủ nội dung được duyệt, sẵn sàng lập chỉ mục.  
 **Phụ thuộc:** Phase 5, 6, 7 và 8.  
-**Tiêu chí:** [Xem kế hoạch Phase 9](KE-HOACH-TRIEN-KHAI.md#phase-9).
+**Tiêu chí:** [Xem kế hoạch Phase 9](KE-HOACH-TRIEN-KHAI.md#phase-9).  
+**Ghi chú chuẩn bị (21/12/2026):** người dùng yêu cầu dựng nội dung demo giống thật ở development, địa điểm tầng 6 Sông Hồng
+Gamuda; việc này thuộc P09-T01/T02, chưa bắt đầu. Xem mục 4, nhật ký 21/12/2026 — Phase 9 — Ghi nhận yêu cầu.
 
 - [ ] **P09-T01 — Nhập nội dung**
   - Công việc: Trang cố định, không gian, sự kiện, bài cũ còn giá trị (giữ ngày xuất bản), album; tiếng Việt trước, sau đó bản dịch tiếng Anh đã hiệu đính.
@@ -1233,6 +1235,16 @@ thật sau proxy ở Phase 11.
 Người dùng đã xem và duyệt Phase 7 ("done phase 7"). Phase vẫn chờ nội dung thật (hotline, địa điểm, SMTP). Nhánh `phase-7`
 chưa đẩy lên; `phase-5`, `phase-6`, `phase-7` chưa gộp vào `main`.
 
+### 21/12/2026 04:08 (Asia/Bangkok, UTC+07:00) — Phase 9 — Ghi nhận yêu cầu (chưa bắt đầu Phase 9)
+
+- **Nguyên nhân khiến website trông trống:** Phase 5–7 mới xong phần kỹ thuật; nội dung và ảnh thật nằm ở Phase 9 (P09-T01, T02). Cây trang mẫu dùng chữ “MẪU” và một ảnh chung (`san-khau-bieu-dien.jpg`) trong `scripts/seed-noi-dung.mjs`.
+- **Quyết định của người dùng trong chat:** địa điểm là **tầng 6 Sông Hồng Gamuda**; dựng nội dung demo giống dữ liệu thật để xem và thực hiện ở Phase 9.
+- **Phạm vi ghi nhận:** bộ demo chỉ ở development, không đưa lên staging/production, không tính là nội dung thật, bị xóa ở P09-T06. Phần đặt vé của bộ demo làm sau Phase 8 (Phase 9 phụ thuộc Phase 8, hiện “Chưa bắt đầu”).
+- **Giới hạn:** quyết định địa điểm chỉ dùng cho demo; DL-04 vẫn chờ công ty xác nhận. Quyền dùng ảnh website cũ (DL-23) chưa có nên chưa dùng ảnh cũ ngoài development.
+- **Đã làm:** chỉ cập nhật tài liệu ([kế hoạch](KE-HOACH-TRIEN-KHAI.md#phase-9), mục Phase 9 trong nhật ký). Chưa sửa mã, chưa tạo nội dung, chưa chạy seed.
+- **Kiểm tra:** `node scripts/check-tracking.mjs` ĐẠT: 12 phase, 74 task, 28 hoàn thành; `npx prettier --write` cho hai file tài liệu.
+- **Tiếp theo:** người dùng cho lệnh bắt đầu Phase 9 (phiên riêng); khi đó viết đặc tả, rà phụ thuộc Phase 8 và chọn ảnh.
+
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
 ### Mẫu phiên làm việc
@@ -1275,8 +1287,9 @@ Task: [mã và tên].
 
 ## 6. Lịch sử thay đổi phạm vi và kết luận
 
-| Thời điểm                                     | Thay đổi                                                                             | Ảnh hưởng baseline              | Lý do/nguồn                                  |
-| --------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------- | -------------------------------------------- |
-| 18/12/2026 (Asia/Bangkok, UTC+07:00)          | Khởi tạo theo dõi                                                                    | 74 task, 12 phase; 0 hoàn thành | Người dùng yêu cầu làm theo khuôn redriverco |
-| 18/12/2026 11:48:12 (Asia/Bangkok, UTC+07:00) | Thêm tiếng Anh từ bản đầu (CR-001): URL `/vi`, `/en`, nội dung và email hai ngôn ngữ | Không đổi baseline 74 task      | Yêu cầu người dùng trong chat 18/12/2026     |
-| 19/12/2026 (Asia/Bangkok, UTC+07:00)          | Câu hỏi thường gặp thành khối trong trang; nhóm “Tiếp nhận tư vấn” tạo ở Phase 7     | Không đổi baseline 74 task      | Người dùng duyệt thiết kế Phase 3            |
+| Thời điểm                                     | Thay đổi                                                                                      | Ảnh hưởng baseline              | Lý do/nguồn                                  |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------- | -------------------------------------------- |
+| 18/12/2026 (Asia/Bangkok, UTC+07:00)          | Khởi tạo theo dõi                                                                             | 74 task, 12 phase; 0 hoàn thành | Người dùng yêu cầu làm theo khuôn redriverco |
+| 18/12/2026 11:48:12 (Asia/Bangkok, UTC+07:00) | Thêm tiếng Anh từ bản đầu (CR-001): URL `/vi`, `/en`, nội dung và email hai ngôn ngữ          | Không đổi baseline 74 task      | Yêu cầu người dùng trong chat 18/12/2026     |
+| 19/12/2026 (Asia/Bangkok, UTC+07:00)          | Câu hỏi thường gặp thành khối trong trang; nhóm “Tiếp nhận tư vấn” tạo ở Phase 7              | Không đổi baseline 74 task      | Người dùng duyệt thiết kế Phase 3            |
+| 21/12/2026 04:08 (Asia/Bangkok, UTC+07:00)    | Phase 9 có bước chuẩn bị: nội dung demo giống thật ở development (P09-T01/T02), xóa ở P09-T06 | Không đổi baseline 74 task      | Yêu cầu người dùng trong chat 21/12/2026     |
