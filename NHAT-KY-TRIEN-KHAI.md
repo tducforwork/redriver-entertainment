@@ -2,14 +2,14 @@
 
 ## 1. Tổng quan mới nhất
 
-- **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Người dùng duyệt Phase 7.
-- **Phase đang thực hiện:** Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
-- **Task đang làm:** Chưa có.
+- **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Người dùng duyệt spec và plan Phase 8; xong P08-T01.
+- **Phase đang thực hiện:** Phase 8 Đang làm (nhánh `phase-8`). Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
+- **Task đang làm:** P08-T02 là bước tiếp theo (chưa bắt đầu).
 - **Kết quả mới nhất:** Trang Liên hệ và form tư vấn gửi được, lưu trước rồi gửi email qua hàng đợi, có mục Tư vấn trong Backoffice; xem [biên bản](docs/phase-7/bien-ban-kiem-tra.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
-- **Tiếp theo:** đưa `phase-5`, `phase-6`, `phase-7` vào `main`; Phase 8 ở phiên riêng. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
+- **Tiếp theo:** P08-T02; đưa `phase-5`, `phase-6`, `phase-7` vào `main`. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
-- **Hoàn thành website:** 28/74 task.
+- **Hoàn thành website:** 29/74 task.
 
 ### Bảng tổng hợp
 
@@ -23,7 +23,7 @@
 | 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/5 | Bốn loại trang giới thiệu chạy từ CMS                       | Nội dung thật; chờ người dùng duyệt         |
 | 6 — Sự kiện, Tin tức và Thư viện ảnh             | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Danh sách Sự kiện, Tin tức, bài viết, Thư viện chạy từ CMS  | Nội dung thật; chờ người dùng duyệt         |
 | 7 — Liên hệ và form tư vấn                       | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Form tư vấn, hàng đợi email, mục Tư vấn trong Backoffice    | Số hotline, SMTP thật; chờ người dùng duyệt |
-| 8 — Module đặt vé bản khung                      | Chưa bắt đầu                             |             0/7 | Chưa có                                                     | Chưa thực hiện                              |
+| 8 — Module đặt vé bản khung                      | Đang làm                                 |             1/7 | Chọn phương án A cho khu quản lý (P08-T01)                  | Chưa làm T02–T07                            |
 | 9 — Nội dung thật, SEO và chuyển dữ liệu         | Chưa bắt đầu                             |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
 | 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu                             |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
 | 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu                             |             0/7 | Chưa có                                                     | Chưa thực hiện                              |
@@ -464,19 +464,19 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 
 ### Phase 8 — Module đặt vé bản khung
 
-**Trạng thái:** Chưa bắt đầu.  
-**Bắt đầu:** Chưa có.  
+**Trạng thái:** Đang làm.  
+**Bắt đầu:** 21/12/2026 (Asia/Bangkok, UTC+07:00).  
 **Kết thúc:** Chưa có.  
 **Mục tiêu:** Khách giữ chỗ được trên trang sự kiện; nhân viên xử lý đơn ở `/quan-ly-ve`; không bán vượt.  
 **Phụ thuộc:** Phase 6 (trang sự kiện) và Phase 7 (hàng đợi email).  
 **Tiêu chí:** [Xem kế hoạch Phase 8](KE-HOACH-TRIEN-KHAI.md#phase-8).
 
-- [ ] **P08-T01 — Thử xác thực khu quản lý bằng tài khoản Backoffice**
+- [x] **P08-T01 — Thử xác thực khu quản lý bằng tài khoản Backoffice**
   - Công việc: Thử Area MVC `/quan-ly-ve` dùng đăng nhập và nhóm quyền Backoffice Umbraco 17; nếu không ổn định, chuyển phương án mục “Đặt
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Hoàn thành.
+  - Kết quả: Chọn phương án A: Area MVC dùng cookie Backoffice, chính sách đọc nhóm từ database, người thiếu quyền nhận 403; không sửa lõi, không thêm gói.
+  - Bằng chứng: [Biên bản thử](docs/phase-8/thu-xac-thuc.md); `dotnet test --filter TicketAccess` 12 đạt.
+  - Tồn đọng: Chưa thử đăng nhập bằng giao diện trình duyệt rồi quay lại trang, và cookie hết hạn tự nhiên.
 - [ ] **P08-T02 — Mô hình dữ liệu và migration EF Core**
   - Công việc: Bảng `TicketEvents`, `TicketTiers`, `Bookings`, `BookingItems`, `BookingEvents` trong schema `ticketing`; migration chạy khi
   - Trạng thái: Chưa làm.
@@ -1250,6 +1250,18 @@ chưa đẩy lên; `phase-5`, `phase-6`, `phase-7` chưa gộp vào `main`.
 Người dùng chọn làm Phase 8 trước Phase 9 (Phase 9 phụ thuộc Phase 8). Tạo nhánh `phase-8` từ `phase-7` (chưa đẩy, chưa gộp).
 Người dùng duyệt thiết kế tóm tắt (“ok”); viết [spec](docs/superpowers/specs/2026-12-21-phase-8-dat-ve-design.md) và
 [plan](docs/superpowers/plans/2026-12-21-phase-8-dat-ve.md), chờ duyệt. Chưa bắt đầu task P08; chưa sửa mã.
+
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 8 — P08-T01 Thử xác thực khu quản lý
+
+Thời điểm: 21/12/2026. Task: P08-T01.
+
+- Công việc thực hiện: thử Area MVC `/quan-ly-ve` dùng đăng nhập Backoffice Umbraco 17 với tài khoản quản trị và ba tài khoản MẪU (Biên tập viên, Xem đơn vé, Quản lý vé; tạo sau khi người dùng đồng ý, đã xóa).
+- Kết quả đạt được: **chọn phương án A.** Cookie Backoffice đăng nhập được ở route ngoài `/umbraco` khi chính sách chỉ định scheme `UmbracoBackOffice`; `CurrentUser` của `IBackOfficeSecurityAccessor` là null ở route này nên chính sách tự tra người dùng và nhóm từ database. Người thiếu quyền nhận 403 (mặc định bị đưa về trang đăng nhập). Đổi nhóm, vô hiệu hóa, đăng xuất có hiệu lực ngay, kể cả phát lại cookie cũ.
+- File thay đổi: [TicketAccess.cs](src/RedRiver.Entertainment.Core/Security/TicketAccess.cs), [TicketAccessTests.cs](tests/RedRiver.Entertainment.Core.Tests/TicketAccessTests.cs), [TicketAccessPolicy.cs](src/RedRiver.Entertainment.Web/Areas/QuanLyVe/TicketAccessPolicy.cs), [biên bản](docs/phase-8/thu-xac-thuc.md). Route thử đã xóa.
+- Kiểm tra đã chạy: `dotnet test` bộ Core (TicketAccess 12 đạt); thử HTTP theo bảng trong biên bản.
+- Kiểm tra chưa chạy: đăng nhập bằng giao diện trình duyệt rồi quay lại trang (không nhập mật khẩu vào trình duyệt); cookie hết hạn tự nhiên.
+- Tồn đọng: 10 tài khoản `thu-*` đã vô hiệu hóa còn ở database dev từ các phase trước, chưa đụng tới.
+- Tiếp theo: P08-T02 (mô hình dữ liệu và migration EF Core).
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
