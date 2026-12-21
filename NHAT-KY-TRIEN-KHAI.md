@@ -2,12 +2,12 @@
 
 ## 1. Tổng quan mới nhất
 
-- **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Người dùng duyệt spec và plan Phase 8; xong P08-T01, T02.
-- **Phase đang thực hiện:** Phase 8 Hoàn thành kỹ thuật — chờ nội dung/duyệt (nhánh `phase-8`). Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
-- **Task đang làm:** Không; chờ người dùng duyệt Phase 8.
+- **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Phase 8 đã duyệt; bắt đầu Phase 9, đã viết spec và plan, chờ người dùng duyệt.
+- **Phase đang thực hiện:** Phase 9 Đang thực hiện (nhánh `phase-9`, chờ duyệt spec và plan). Phase 8 đã duyệt, đã đẩy `phase-8`. Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
+- **Task đang làm:** Không; chờ người dùng duyệt spec và plan Phase 9 (chưa bắt đầu P09-T01 đến T06, chưa sửa mã).
 - **Kết quả mới nhất:** Khách đặt vé trên trang sự kiện (VI, EN, có hoặc không script), nhân viên quản lý đơn ở `/quan-ly-ve`; xem [biên bản](docs/phase-8/bien-ban-kiem-tra.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
-- **Tiếp theo:** người dùng duyệt Phase 8, Phase 9 ở phiên riêng; đưa `phase-5`, `phase-6`, `phase-7` vào `main`. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
+- **Tiếp theo:** người dùng duyệt [spec](docs/superpowers/specs/2026-12-21-phase-9-noi-dung-seo-design.md) và [plan](docs/superpowers/plans/2026-12-21-phase-9-noi-dung-seo.md) Phase 9; đưa `phase-5`, `phase-6`, `phase-7` vào `main`. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Hoàn thành website:** 35/74 task.
 
@@ -24,7 +24,7 @@
 | 6 — Sự kiện, Tin tức và Thư viện ảnh             | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Danh sách Sự kiện, Tin tức, bài viết, Thư viện chạy từ CMS   | Nội dung thật; chờ người dùng duyệt         |
 | 7 — Liên hệ và form tư vấn                       | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Form tư vấn, hàng đợi email, mục Tư vấn trong Backoffice     | Số hotline, SMTP thật; chờ người dùng duyệt |
 | 8 — Module đặt vé bản khung                      | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             7/7 | Phương án A cho khu quản lý; schema `ticketing` và migration | Chưa làm T03–T07                            |
-| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Chưa bắt đầu                             |             0/6 | Chưa có                                                      | Chưa thực hiện                              |
+| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Đang làm                                 |             0/6 | Spec và plan, chờ duyệt                                      | Chưa làm T01–T06                            |
 | 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu                             |             0/6 | Chưa có                                                      | Chưa thực hiện                              |
 | 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu                             |             0/7 | Chưa có                                                      | Chưa thực hiện                              |
 
@@ -518,8 +518,8 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 
 ### Phase 9 — Nội dung thật, SEO và chuyển dữ liệu
 
-**Trạng thái:** Chưa bắt đầu.  
-**Bắt đầu:** Chưa có.  
+**Trạng thái:** Đang làm.  
+**Bắt đầu:** 21/12/2026 (Asia/Bangkok, UTC+07:00).  
 **Kết thúc:** Chưa có.  
 **Mục tiêu:** Website đủ nội dung được duyệt, sẵn sàng lập chỉ mục.  
 **Phụ thuộc:** Phase 5, 6, 7 và 8.  
@@ -1367,6 +1367,15 @@ xuất CSV cắt 5000 dòng không cảnh báo; tra quyền hai lần mỗi yêu
 ### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 8 — Người dùng duyệt
 
 Người dùng duyệt Phase 8 trong chat và yêu cầu đẩy nhánh `phase-8` lên `origin`. Phase 9 chưa bắt đầu.
+
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 9 — Bắt đầu
+
+Người dùng duyệt Phase 8 và ra lệnh bắt đầu Phase 9 ("ok" cho hướng thiết kế tóm tắt). Tạo nhánh `phase-9` từ `phase-8` (chưa đẩy). Rà phụ thuộc: Phase 5–8 đã xong và đã duyệt; Phase 5–7 chưa gộp vào `main`.
+
+- **Đã làm:** viết [spec](docs/superpowers/specs/2026-12-21-phase-9-noi-dung-seo-design.md) và [plan](docs/superpowers/plans/2026-12-21-phase-9-noi-dung-seo.md). Chưa bắt đầu task P09, chưa sửa mã, chưa ghi vào database.
+- **Phát hiện khi rà:** nội dung thật và quyền dùng ảnh (DL-23) vẫn chờ công ty, nên T01/T02/T03 chỉ đạt Hoàn thành kỹ thuật — chờ nội dung/duyệt; T04 (SEO), T05 (chuyển URL) làm hoàn chỉnh; T06 chỉ làm công cụ (xem trước), không xóa bộ demo trong phase này. Hiện chỉ có `robots.txt` chặn toàn bộ và `SeoHead` cơ bản; chưa có sitemap, canonical, hreflang, JSON-LD.
+- **Kiểm tra:** chưa chạy mã (chỉ tài liệu); `node scripts/check-tracking.mjs` và `npx prettier --write` cho tài liệu.
+- **Tiếp theo:** người dùng duyệt spec và plan; sau đó Task 0 (mốc `dotnet test`) rồi T05, T04.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
