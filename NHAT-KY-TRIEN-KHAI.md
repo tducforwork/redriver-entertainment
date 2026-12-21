@@ -4,7 +4,7 @@
 
 - **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Phase 8 đã duyệt; bắt đầu Phase 9, đã viết spec và plan, chờ người dùng duyệt.
 - **Phase đang thực hiện:** Phase 9 Đang làm (nhánh `phase-9`; spec và plan đã duyệt 21/12/2026). Phase 8 đã duyệt, đã đẩy `phase-8`. Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
-- **Task đang làm:** P09-T03 (chính sách nháp); T04, T05 xong; T01, T02 hoàn thành kỹ thuật; T06 mới có công cụ.
+- **Task đang làm:** Kiểm thử tổng Phase 9; T04, T05 xong; T01, T02, T03 hoàn thành kỹ thuật; T06 mới có công cụ.
 - **Kết quả mới nhất:** Khách đặt vé trên trang sự kiện (VI, EN, có hoặc không script), nhân viên quản lý đơn ở `/quan-ly-ve`; xem [biên bản](docs/phase-8/bien-ban-kiem-tra.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
 - **Tiếp theo:** người dùng duyệt [spec](docs/superpowers/specs/2026-12-21-phase-9-noi-dung-seo-design.md) và [plan](docs/superpowers/plans/2026-12-21-phase-9-noi-dung-seo.md) Phase 9; đưa `phase-5`, `phase-6`, `phase-7` vào `main`. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
@@ -539,12 +539,12 @@ Gamuda; việc này thuộc P09-T01/T02, chưa bắt đầu. Xem mục 4, nhật
   - Kết quả: Hoàn thành kỹ thuật — chờ nội dung/duyệt (ảnh thật chờ DL-23). Loại Image có thêm `altTextVi`/`altTextEn` (đã nhập uSync vào database dev), `ImageView` lấy alt theo ngôn ngữ trang; 14 ảnh demo (từ ảnh cũ mức A, nén 128 MB → 4,5 MB, bỏ EXIF) đã tải vào thư mục Media `Demo` kèm alt VI/EN và điểm lấy nét; chú thích VI/EN nằm trong bảng ảnh để dùng ở khối thư viện và banner (P09-T01).
   - Bằng chứng: `dotnet test` Core 279, Ticketing 160 đạt; `node --test` 137 đạt; uSync nhập "8 handlers, processed 350 items, 1 changes"; tải ảnh "Đã tạo 14 ảnh"; đọc lại một ảnh qua Management API: alt VI và EN, điểm lấy nét (0,5; 0,55), tệp 2400×1600 288 KB phục vụ HTTP 200; thư mục `Demo` có 14 ảnh.
   - Tồn đọng: Alt hiển thị đúng ngôn ngữ trên trang kiểm tra ở P09-T01 (khi trang dùng ảnh demo); ảnh thật và quyền dùng ảnh (DL-23) chờ công ty; ảnh chia sẻ 1200×630 chuyên dụng chờ ảnh duyệt.
-- [ ] **P09-T03 — Hoàn thiện chính sách**
-  - Công việc: Bảo mật (gồm dữ liệu đặt vé), điều khoản, chính sách hủy/đổi vé; công ty duyệt.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+- [ ] **P09-T03 — Chính sách và điều khoản**
+  - Công việc: Chính sách bảo mật (gồm dữ liệu đặt vé), điều khoản sử dụng, chính sách hủy/đổi vé; chờ người duyệt pháp lý.
+  - Trạng thái: Đang làm.
+  - Kết quả: Hoàn thành kỹ thuật — chờ nội dung/duyệt. Bản nháp VI/EN của chính sách bảo mật và điều khoản (hủy/đổi vé nằm trong điều khoản mục 5) đã hiển thị ở `/vi`, `/en`; mọi chỗ công ty phải điền là ô `[chờ công ty: …]`. Đã thêm phần hiển thị nội dung cho trang chính sách (trước chỉ có banner).
+  - Bằng chứng: [Chính sách chờ duyệt](docs/phase-9/chinh-sach-cho-duyet.md); `node --test` 150 đạt; trang có ngày cập nhật, mục lục, ô chờ ở hai ngôn ngữ; `check-release-content` báo đúng 4 trang còn ô chờ.
+  - Tồn đọng: Công ty và pháp chế điền và duyệt (DL-03, DL-20, DL-21, DL-28); hiệu đính bản Anh (DL-26). Không tuyên bố đã duyệt.
 - [x] **P09-T04 — Thiết lập SEO**
   - Công việc: Metadata, canonical, sitemap, robots, ảnh chia sẻ, JSON-LD Organization/BreadcrumbList/Article/Event.
   - Trạng thái: Hoàn thành.
@@ -1446,6 +1446,16 @@ Người dùng đồng ý trong chat ghi demo và chuyển node MẪU vào thùn
 - **File:** [seed-demo.mjs](scripts/seed-demo.mjs), [demo-content](scripts/demo-content), [seed-demo.test.mjs](scripts/seed-demo.test.mjs), [demo-manifest.mjs](scripts/demo-manifest.mjs), [noi-dung-demo.md](docs/phase-9/noi-dung-demo.md).
 - **Kiểm tra đã chạy:** `node --test` 148; `check-seo` 0 lỗi; `check-redirects` 0 lỗi; `check-release-content` 0 dấu hiệu MẪU; xem trang chủ, chi tiết sự kiện, danh sách ở màn hình hẹp.
 - **Tiếp theo:** P09-T03 (chính sách bảo mật và điều khoản nháp), rồi kiểm tra tổng và báo cáo cuối phase.
+
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 9 — P09-T03 Chính sách nháp (đã ghi database dev)
+
+Người dùng đồng ý trong chat nhập uSync nhãn mới và điền hai trang chính sách vào database dev.
+
+- **Phát hiện:** `policyPage.cshtml` chỉ dựng banner; `body` và `updatedOn` chưa hiển thị ở bất kỳ trang nào (kể cả Phase 5). Đã thêm `PolicyPageView`, view hiển thị (ngày, mục lục từ 3 mục, thân bài) và nhãn `Policy.Updated` (VI/EN, uSync).
+- **Đã làm:** soạn nháp theo dữ liệu hệ thống thật sự thu thập (form tư vấn Phase 7, đặt vé Phase 8, không cookie quảng cáo/phân tích); ô công ty phải điền theo dạng `[chờ công ty: …]` / `[pending company: …]`; điền vào `privacy`, `terms` qua `seed-demo.mjs` (ô `force` cho ngày cập nhật), xuất bản.
+- **Quyết định của người thực hiện:** không thêm mã DL mới vì các ô đều thuộc DL-03, 20, 21, 28; chính sách hủy/đổi vé nằm trong điều khoản; căn cứ pháp lý để ô chờ pháp chế thay vì tự trích dẫn điều luật.
+- **Kiểm tra đã chạy:** Core 279, Ticketing 160; `node --test` 150; `lint:razor` đạt; `check-usync` đạt; `check-seo` 56 URL 0 lỗi; `check-release-content` báo 4 trang có ô chờ (đúng kỳ vọng); xem trang VI ở màn hình thường.
+- **Tiếp theo:** kiểm thử tổng và báo cáo cuối Phase 9.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
