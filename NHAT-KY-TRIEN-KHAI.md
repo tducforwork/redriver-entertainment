@@ -1164,6 +1164,13 @@ banner theo spec thay vì đầu trang của bộ mẫu.
 Người dùng duyệt Phase 6 (“Duyệt Phase 6”). Phase vẫn chờ nội dung thật. Nhánh `phase-6` chưa đẩy lên, pull request 3
 (Phase 5) chưa gộp.
 
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 7 — Bắt đầu
+
+Người dùng yêu cầu làm Phase 7. Tạo nhánh `phase-7` từ `phase-6` (chưa đẩy, chưa gộp). Người dùng duyệt thiết kế tóm
+tắt (“Duyệt, viết spec”); viết [spec](docs/superpowers/specs/2026-12-21-phase-7-lien-he-tu-van-design.md), chờ duyệt.
+Nguồn sao chép dự kiến: redriverco commit `9a80ed4`, `Consult/` ở `RedRiver.Core` và `RedRiver.Web`. Chưa bắt đầu task
+P07.
+
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
 ### Mẫu phiên làm việc
