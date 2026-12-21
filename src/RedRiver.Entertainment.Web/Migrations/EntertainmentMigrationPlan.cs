@@ -1,4 +1,5 @@
 using RedRiver.Entertainment.Core.Security;
+using RedRiver.Entertainment.Web.Consult;
 using Umbraco.Cms.Core;
 using Umbraco.Cms.Core.Models.Membership;
 using Umbraco.Cms.Core.Packaging;
@@ -18,7 +19,9 @@ public sealed class EntertainmentMigrationPlan : PackageMigrationPlan
     {
     }
 
-    protected override void DefinePlan() => To<CreateEditorialUserGroups>("rre-user-groups-1");
+    protected override void DefinePlan() =>
+        To<CreateEditorialUserGroups>("rre-user-groups-1")
+            .To<CreateConsultTables>("rre-consult-1");
 }
 
 // Tạo bốn nhóm theo EditorialRoles; nhóm đã có thì giữ nguyên.
@@ -64,5 +67,29 @@ public sealed class CreateEditorialUserGroups(
                 throw new InvalidOperationException($"Không tạo được nhóm {role.Alias}: {result.Status}");
             }
         }
+    }
+}
+
+// Bảng yêu cầu tư vấn, hàng đợi thư dùng chung và cấu hình người nhận. Bảng đã có thì giữ nguyên.
+public sealed class CreateConsultTables(IMigrationContext context) : AsyncMigrationBase(context)
+{
+    protected override Task MigrateAsync()
+    {
+        if (!TableExists(ConsultRequestRow.Name))
+        {
+            Create.Table<ConsultRequestRow>().Do();
+        }
+
+        if (!TableExists(EmailOutboxRow.Name))
+        {
+            Create.Table<EmailOutboxRow>().Do();
+        }
+
+        if (!TableExists(ConsultSettingsRow.Name))
+        {
+            Create.Table<ConsultSettingsRow>().Do();
+        }
+
+        return Task.CompletedTask;
     }
 }
