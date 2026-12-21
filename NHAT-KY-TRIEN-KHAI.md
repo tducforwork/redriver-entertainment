@@ -1245,6 +1245,12 @@ chưa đẩy lên; `phase-5`, `phase-6`, `phase-7` chưa gộp vào `main`.
 - **Kiểm tra:** `node scripts/check-tracking.mjs` ĐẠT: 12 phase, 74 task, 28 hoàn thành; `npx prettier --write` cho hai file tài liệu.
 - **Tiếp theo:** người dùng cho lệnh bắt đầu Phase 9 (phiên riêng); khi đó viết đặc tả, rà phụ thuộc Phase 8 và chọn ảnh.
 
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 8 — Bắt đầu
+
+Người dùng chọn làm Phase 8 trước Phase 9 (Phase 9 phụ thuộc Phase 8). Tạo nhánh `phase-8` từ `phase-7` (chưa đẩy, chưa gộp).
+Người dùng duyệt thiết kế tóm tắt (“ok”); viết [spec](docs/superpowers/specs/2026-12-21-phase-8-dat-ve-design.md) và
+[plan](docs/superpowers/plans/2026-12-21-phase-8-dat-ve.md), chờ duyệt. Chưa bắt đầu task P08; chưa sửa mã.
+
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
 ### Mẫu phiên làm việc
