@@ -346,7 +346,8 @@ for (let n = 1; n <= 11; n++)
 
 add("sample-album-empty", "gallery", "albumPage", "MẪU Album rỗng", "SAMPLE Empty album", {
   slug: "sample-album-empty",
-  shared: { albumDate: "2026-01-01 00:00:00" },
+  media: ["sample-album-cover"],
+  shared: { albumDate: "2026-01-01 00:00:00", coverImage: image("sample-album-cover", "album-empty:cover") },
   localized: hero("MẪU Album rỗng", "SAMPLE Empty album"),
 });
 
