@@ -2,12 +2,12 @@
 
 ## 1. Tổng quan mới nhất
 
-- **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Phase 6 xong phần kỹ thuật.
+- **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Người dùng duyệt Phase 6.
 - **Phase đang thực hiện:** Phase 6 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
 - **Task đang làm:** Chưa có.
 - **Kết quả mới nhất:** Sự kiện, Tin tức, bài viết, Thư viện ảnh và album chạy từ CMS hai ngôn ngữ; xem [biên bản](docs/phase-6/bien-ban-kiem-tra.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
-- **Tiếp theo:** người dùng duyệt Phase 6 và gộp pull request 3; sau đó Phase 7 ở phiên riêng. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
+- **Tiếp theo:** đưa `phase-5` và `phase-6` vào `main`; Phase 7 ở phiên riêng. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Hoàn thành website:** 28/74 task.
 
@@ -1157,7 +1157,12 @@ banner theo spec thay vì đầu trang của bộ mẫu.
 
 **Nội dung cần người dùng xem:** http://localhost:5180/vi/events/, /vi/news/, /vi/news/sample-news-11/, /vi/gallery/.
 
-**Bước tiếp theo:** người dùng duyệt Phase 6; sau đó Phase 7 ở phiên riêng. Sau triển khai phải dựng lại chỉ mục Examine.
+**Bước tiếp theo:** Phase 7 ở phiên riêng sau khi đưa nhánh vào `main`. Sau triển khai phải dựng lại chỉ mục Examine.
+
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 6 — Được duyệt
+
+Người dùng duyệt Phase 6 (“Duyệt Phase 6”). Phase vẫn chờ nội dung thật. Nhánh `phase-6` chưa đẩy lên, pull request 3
+(Phase 5) chưa gộp.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
