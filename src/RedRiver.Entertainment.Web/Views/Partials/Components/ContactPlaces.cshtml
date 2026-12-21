@@ -1,0 +1,53 @@
+@inherits UmbracoViewPage<ContactPageView>
+@{
+    string mapTitle = Umbraco.GetDictionaryValue("Contact.MapTitle") ?? string.Empty;
+}
+<section class="section" id="places">
+    <div class="wrap">
+        <div class="section__head">
+            <h2>@Umbraco.GetDictionaryValue("Contact.Places")</h2>
+        </div>
+        <ul class="grid grid--3 contact-places">
+            @foreach (ContactPlace place in Model.Places)
+            {
+                <li>
+                    <h3>@place.Name</h3>
+                    @if (place.Address is not null)
+                    {
+                        <p>@place.Address</p>
+                    }
+                    @if (place.MapLink is not null)
+                    {
+                        <p>
+                            <a class="btn btn--secondary" href="@place.MapLink" target="_blank" rel="noopener">
+                                @Umbraco.GetDictionaryValue("Contact.OpenMap")
+                            </a>
+                        </p>
+                    }
+                </li>
+            }
+        </ul>
+        @if (Model.MapEmbed is not null)
+        {
+            @* Bản đồ chỉ tải khi nhấn nút: địa chỉ nằm ở data-src, không có iframe trong HTML ban đầu. *@
+            <div class="contact-map" data-map-demand>
+                <p>
+                    <button
+                        class="btn btn--secondary"
+                        type="button"
+                        data-map-load
+                        aria-controls="contact-map-frame"
+                        hidden>
+                        @Model.MapLabel
+                    </button>
+                </p>
+                <div
+                    id="contact-map-frame"
+                    tabindex="-1"
+                    data-src="@Model.MapEmbed"
+                    data-title="@mapTitle"
+                    hidden></div>
+            </div>
+        }
+    </div>
+</section>

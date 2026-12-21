@@ -27,6 +27,9 @@ public static partial class ContactLinks
     public static string? Topic(string? chosen, string? fallback) =>
         new[] { chosen?.Trim(), fallback }.FirstOrDefault(IsTopic);
 
+    /// <summary>Mã chủ đề hợp lệ: chữ thường, số, gạch nối, tối đa 80 ký tự.</summary>
+    public static bool IsTopicCode(string? topic) => IsTopic(topic);
+
     private static bool IsTopic(string? topic) => topic is { Length: <= 80 } && Slug().IsMatch(topic);
 
     [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*$")]

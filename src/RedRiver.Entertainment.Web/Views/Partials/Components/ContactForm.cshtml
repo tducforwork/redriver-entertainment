@@ -1,0 +1,105 @@
+@inherits UmbracoViewPage<ContactPageView>
+@using RedRiver.Entertainment.Core.Consult
+@using RedRiver.Entertainment.Web.Consult
+@{
+    ContactFormView form = Model.Form!;
+    ConsultInput input = form.Input;
+    string? need = form.Error("need");
+    string? message = form.Error("message");
+    string? consent = form.Error("consent");
+}
+<div class="contact-form" data-contact data-messages="@form.Messages" data-count="@form.Count">
+    <h2>@Umbraco.GetDictionaryValue("Contact.SendEnquiry")</h2>
+    <p class="muted">@Umbraco.GetDictionaryValue("Contact.RequiredHint")</p>
+    <div
+        class="contact-status @form.StatusClass"
+        data-status
+        tabindex="-1"
+        role="alert"
+        hidden="@(form.StatusText is null)">
+        <p>@form.StatusText</p>
+        <ul>
+            @foreach (ContactSummaryLine line in form.Summary)
+            {
+                <li><a href="#@line.FieldId">@line.Message</a></li>
+            }
+        </ul>
+    </div>
+    @if (Model.HotlineUrl is not null)
+    {
+        <p class="contact-hotline" data-hotline hidden="@(!form.ShowHotline)">
+            <a class="btn btn--secondary" href="@Model.HotlineUrl">@Model.Hotline</a>
+        </p>
+    }
+    @using (Html.BeginUmbracoForm<ContactSurfaceController>("Submit", null, new { @class = "contact-fields" }))
+    {
+        @* BeginUmbracoForm tự chèn mã chống giả mạo; chèn thêm sẽ thành hai trường cùng tên và bị từ chối. *@
+        <input type="hidden" name="culture" value="@form.Culture" />
+        <input type="hidden" name="source" value="@form.Source" />
+        <input type="hidden" name="key" value="@form.Key" />
+        <div class="contact-extra" aria-hidden="true">
+            <label for="contact-extra">Extra</label>
+            <input id="contact-extra" name="rrExtra" tabindex="-1" autocomplete="off" />
+        </div>
+        <partial name="Partials/Components/ContactField" model="form.Name" />
+        <partial name="Partials/Components/ContactField" model="form.Organisation" />
+        <partial name="Partials/Components/ContactField" model="form.Email" />
+        <partial name="Partials/Components/ContactField" model="form.Phone" />
+        <div class="contact-field contact-field--wide">
+            <label for="contact-need">@Umbraco.GetDictionaryValue("Contact.Need") *</label>
+            <select
+                class="field"
+                id="contact-need"
+                name="need"
+                required
+                aria-invalid="@(need is null ? null : "true")"
+                aria-describedby="@(need is null ? null : "contact-need-error")">
+                <option value="">@Umbraco.GetDictionaryValue("Contact.Choose")</option>
+                @foreach (ContactOption option in form.Needs)
+                {
+                    <option value="@option.Code" selected="@option.Selected">@option.Label</option>
+                }
+            </select>
+            <p class="contact-error" id="contact-need-error">@need</p>
+        </div>
+        <partial name="Partials/Components/ContactField" model="form.Topic" />
+        <partial name="Partials/Components/ContactField" model="form.PreferredDate" />
+        <partial name="Partials/Components/ContactField" model="form.Guests" />
+        <div class="contact-field contact-field--wide">
+            <label for="contact-message">@Umbraco.GetDictionaryValue("Contact.Message") *</label>
+            <textarea
+                class="field"
+                id="contact-message"
+                name="message"
+                rows="6"
+                maxlength="2000"
+                required
+                aria-invalid="@(message is null ? null : "true")"
+                aria-describedby="@(message is null ? null : "contact-message-error")">@input.Message</textarea>
+            <p class="contact-error" id="contact-message-error">@message</p>
+            <p class="caption muted" data-counter hidden></p>
+        </div>
+        <div class="contact-field contact-field--wide">
+            <label class="contact-consent">
+                <input
+                    type="checkbox"
+                    id="contact-consent"
+                    name="consent"
+                    value="true"
+                    checked="@input.Consent"
+                    required
+                    aria-invalid="@(consent is null ? null : "true")"
+                    aria-describedby="@(consent is null ? null : "contact-consent-error")" />
+                <span>@Umbraco.GetDictionaryValue("Contact.Consent")</span>
+            </label>
+            @if (form.PrivacyUrl is not null)
+            {
+                <p><a href="@form.PrivacyUrl">@Umbraco.GetDictionaryValue("Footer.Privacy")</a></p>
+            }
+            <p class="contact-error" id="contact-consent-error">@consent</p>
+        </div>
+        <div class="contact-field contact-field--wide">
+            <button class="btn contact-submit" type="submit">@Umbraco.GetDictionaryValue("Contact.Submit")</button>
+        </div>
+    }
+</div>

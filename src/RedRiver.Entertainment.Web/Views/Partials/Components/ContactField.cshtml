@@ -1,0 +1,19 @@
+@inherits UmbracoViewPage<ContactFieldView>
+<div class="contact-field @(Model.Wide ? "contact-field--wide" : null)">
+    <label for="contact-@Model.Name">@Model.Caption</label>
+    <input
+        class="field"
+        id="contact-@Model.Name"
+        name="@Model.Name"
+        type="@Model.Type"
+        value="@Model.Value"
+        maxlength="@Model.MaxLength"
+        min="@Model.Min"
+        max="@Model.Max"
+        inputmode="@Model.InputMode"
+        autocomplete="@Model.Autocomplete"
+        required="@Model.Required"
+        aria-invalid="@(Model.Error is null ? null : "true")"
+        aria-describedby="@(Model.Error is null ? null : $"contact-{Model.Name}-error")" />
+    <p class="contact-error" id="contact-@Model.Name-error">@Model.Error</p>
+</div>

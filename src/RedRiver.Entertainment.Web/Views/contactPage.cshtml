@@ -1,8 +1,68 @@
-@inherits UmbracoViewPage<IPublishedContent>
+@inherits UmbracoViewPage<ContactPage>
+@using Microsoft.Extensions.Options
+@using RedRiver.Entertainment.Core.Consult
+@using RedRiver.Entertainment.Web.Consult
+@using Umbraco.Cms.Core.Models.PublishedContent
+@using Umbraco.Extensions
 @inject SiteContextFactory SiteFactory
+@inject IOptionsMonitor<ConsultOptions> Consult
+@inject TimeProvider Clock
 @{
     Layout = "layout.cshtml";
-    BannerView banner = BannerView.For(Model, SiteFactory.Create(Model));
+    SiteContext site = SiteFactory.Create(Model);
+    IEnumerable<IPublishedContent> topicPages =
+    site.Home is null ? [] : ContactPageView.TopicPages(site.Home, site.Culture);
+    ContactQuery query = new(
+    Context.Request.Query["need"],
+    Context.Request.Query["topic"],
+    Context.Request.Headers.Referer,
+    Context.Request.Host.Value ?? string.Empty);
+    IntakeResult? outcome = Context.Items[ContactSurfaceController.ResultKey] as IntakeResult;
+    bool posted = outcome is not null && Context.Request.HasFormContentType;
+    // Cờ "đã nhận" của lượt trước có thể còn nếu trình duyệt không theo chuyển hướng; lượt đang lỗi thì bỏ qua.
+    ContactAttempt attempt = new(
+    TempData[ContactSurfaceController.SentKey] is true && outcome is null,
+    outcome,
+    posted ? ConsultIntake.Read(Context.Request.Form) : null);
+    DateOnly today = DateOnly.FromDateTime(Clock.GetUtcNow().UtcDateTime.AddHours(7));
+    ContactPageView view = new(
+    Model,
+    site,
+    key => Umbraco.GetDictionaryValue(key),
+    query,
+    topicPages,
+    Consult.CurrentValue.AcceptSubmissions,
+    attempt,
+    today);
+    string layout = view.Form is not null && view.HasInfo ? "split split--4-8 split--top" : "contact-single";
 }
-@* Nội dung trang dựng ở Phase 5–7; hiện chỉ có banner để menu dùng được. *@
-<partial name="Partials/Components/PageBanner" model="banner" />
+<section class="section section--warm contact-page">
+    <div class="wrap">
+        <partial name="Partials/Layout/Breadcrumb" model="view.Site" />
+        <header class="contact-page__head">
+            <h1>@view.Title</h1>
+            @if (view.Intro is not null)
+            {
+                <p class="lead">@view.Intro</p>
+            }
+        </header>
+        @if (view.ClosedNotice is not null)
+        {
+            <p class="contact-status contact-status--error" role="alert">@view.ClosedNotice</p>
+        }
+        <div class="@layout">
+            @if (view.HasInfo)
+            {
+                <partial name="Partials/Components/ContactInfo" model="view" />
+            }
+            @if (view.Form is not null)
+            {
+                <partial name="Partials/Components/ContactForm" model="view" />
+            }
+        </div>
+    </div>
+</section>
+@if (view.Places.Count > 0)
+{
+    <partial name="Partials/Components/ContactPlaces" model="view" />
+}
