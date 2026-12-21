@@ -1,3 +1,4 @@
+using RedRiver.Entertainment.Core.Site;
 using RedRiver.Entertainment.Web.Models;
 using Umbraco.Cms.Core;
 using Umbraco.Cms.Core.Models.PublishedContent;
@@ -6,7 +7,8 @@ using Umbraco.Extensions;
 namespace RedRiver.Entertainment.Web.Site;
 
 /// <summary>Dựng <see cref="SiteContext"/> từ cây nội dung. Chỉ liên kết trang có template và đã xuất bản.</summary>
-public sealed class SiteContextFactory(IPublishedContentQuery content, IVariationContextAccessor variation)
+public sealed class SiteContextFactory(IPublishedContentQuery content, IVariationContextAccessor variation,
+    IHttpContextAccessor http)
 {
     private static readonly (string Culture, string Label)[] _languages = [("vi-VN", "VI"), ("en-US", "EN")];
 
@@ -26,7 +28,7 @@ public sealed class SiteContextFactory(IPublishedContentQuery content, IVariatio
             Menu = [.. sections.Where(page => page is not (ContactPage or PolicyPage)).Select(page => ToItem(page, current, culture)).OfType<NavItem>()],
             Contact = ToLink(sections.OfType<ContactPage>().FirstOrDefault(), current, culture),
             Policies = [.. sections.OfType<PolicyPage>().Select(page => ToLink(page, current, culture)).OfType<NavLink>()],
-            Languages = [.. _languages.Select(language => ToLanguage(language, current, home, culture))],
+            Languages = [.. _languages.Select(language => ToLanguage(language, current, home, culture, ListQuery(current)))],
             Breadcrumbs = [.. current.AncestorsOrSelf().Reverse().Select(page => new Crumb(
                 page.Name(culture),
                 page.Id != current.Id && IsRoutable(page, culture) ? page.Url(culture) : null,
@@ -37,6 +39,12 @@ public sealed class SiteContextFactory(IPublishedContentQuery content, IVariatio
     // Trang mục cha bị gỡ xuất bản thì trang con vẫn “published” nhưng không còn đường dẫn (URL là “#”).
     public static bool IsRoutable(IPublishedContent page, string culture) =>
         page.TemplateId > 0 && page.IsPublished(culture) && page.Url(culture) != "#";
+
+    // Trang danh sách giữ bộ lọc khi đổi ngôn ngữ; mã trong URL giống nhau ở hai ngôn ngữ.
+    private string ListQuery(IPublishedContent current) =>
+        current is EventListPage or NewsListPage && http.HttpContext is { } context
+            ? QueryUrl.Keep(context.Request.Query.Select(pair => KeyValuePair.Create(pair.Key, pair.Value.ToString())))
+            : string.Empty;
 
     private static NavLink? ToLink(IPublishedContent? page, IPublishedContent current, string culture) =>
         page is null || !IsRoutable(page, culture)
@@ -63,11 +71,12 @@ public sealed class SiteContextFactory(IPublishedContentQuery content, IVariatio
         (string Culture, string Label) language,
         IPublishedContent current,
         HomePage? home,
-        string activeCulture)
+        string activeCulture,
+        string query)
     {
         // Chưa có bản ở ngôn ngữ kia thì về trang chủ ngôn ngữ đó.
         string url = IsRoutable(current, language.Culture)
-            ? current.Url(language.Culture)
+            ? current.Url(language.Culture) + query
             : home?.Url(language.Culture) ?? "/";
         string code = language.Culture.Split('-')[0].ToLowerInvariant();
         bool active = string.Equals(language.Culture, activeCulture, StringComparison.OrdinalIgnoreCase);

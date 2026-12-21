@@ -1,8 +1,98 @@
-@inherits UmbracoViewPage<IPublishedContent>
+@using RedRiver.Entertainment.Web.Models
+@inherits UmbracoViewPage<ArticlePage>
 @inject SiteContextFactory SiteFactory
 @{
     Layout = "layout.cshtml";
-    BannerView banner = BannerView.For(Model, SiteFactory.Create(Model));
+    SiteContext site = SiteFactory.Create(Model);
+    ArticlePageView view = ArticlePageView.Create(Model, site);
+    string date = ViewDates.Short(view.Date);
+    string isoDate = view.Date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
 }
-@* Nội dung trang dựng ở Phase 5–7; hiện chỉ có banner để menu dùng được. *@
-<partial name="Partials/Components/PageBanner" model="banner" />
+<article class="section article-page">
+    <div class="wrap article">
+        <partial name="Partials/Layout/Breadcrumb" model="site" />
+        <header>
+            <p class="meta">
+                @if (view.CategoryKey is not null)
+                {
+                    <span class="article__category">@Umbraco.GetDictionaryValue(view.CategoryKey) ·</span>
+                }
+                @if (view.Date != default)
+                {
+                    <time datetime="@isoDate">@date</time>
+                }
+            </p>
+            <h1>@view.Title</h1>
+            @if (view.Summary is not null)
+            {
+                <p class="lead">@view.Summary</p>
+            }
+        </header>
+        @if (view.Cover is not null)
+        {
+            <div class="article__cover">
+                <figure class="media" style="--ratio: 16 / 9">
+                    <img
+                        src="@view.Cover.Url"
+                        width="@view.Cover.Width"
+                        height="@view.Cover.Height"
+                        alt="@view.Cover.Alt" />
+                </figure>
+            </div>
+        }
+        @if (view.Body.ShowContents)
+        {
+            <nav class="toc" aria-labelledby="toc-title">
+                <h2 class="toc__title" id="toc-title">@Umbraco.GetDictionaryValue("News.Contents")</h2>
+                <ol>
+                    @foreach (Heading heading in view.Body.Headings)
+                    {
+                        <li class="toc__level-@heading.Level"><a href="#@heading.Id">@heading.Text</a></li>
+                    }
+                </ol>
+            </nav>
+        }
+        <div class="prose">@Html.Raw(view.Body.Html)</div>
+        @if (view.Images.Count > 0)
+        {
+            <partial name="Partials/Components/GalleryGrid" model="view.Images" />
+        }
+        <p class="copy">
+            <button type="button" class="btn btn--secondary" data-copy="@view.ShareUrl" hidden>
+                @Umbraco.GetDictionaryValue("Button.CopyLink")
+            </button>
+            <span role="status" data-done="@Umbraco.GetDictionaryValue("News.Copied")"></span>
+        </p>
+        @if (view.Event is not null || view.Space is not null)
+        {
+            <section class="article__sectors">
+                <ul>
+                    @if (view.Event is not null)
+                    {
+                        <li><a class="link" href="@view.Event.Url">@view.Event.Title</a></li>
+                    }
+                    @if (view.Space is not null)
+                    {
+                        <li><a class="link" href="@view.Space.Url">@view.Space.Title</a></li>
+                    }
+                </ul>
+            </section>
+        }
+    </div>
+</article>
+@if (view.Related.Count > 0)
+{
+    <section class="section section--warm article__related" id="related">
+        <div class="wrap">
+            <div class="section__head">
+                <h2>@Umbraco.GetDictionaryValue("News.Related")</h2>
+            </div>
+            <div class="grid grid--3">
+                @foreach (NewsCardView card in view.Related)
+                {
+                    <partial name="Partials/Components/NewsCard" model="card" />
+                }
+            </div>
+        </div>
+    </section>
+}

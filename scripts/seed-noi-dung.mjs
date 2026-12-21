@@ -310,6 +310,47 @@ add("sample-article", "news", "articlePage", "MẪU Bài viết", "SAMPLE Articl
   },
 });
 
+// Phase 6: đủ dữ liệu để thử phân trang, bộ lọc loại, ba nhóm tin và album rỗng.
+add("event-type-gala", "data-event-types", "eventType", "MẪU Tiệc", "SAMPLE Gala", {
+  localized: { displayName: ["Tiệc", "Gala"] },
+});
+for (let n = 1; n <= 6; n++)
+  addEvent(`sample-event-${n}`, `sample-event-${n}`, `MẪU Sự kiện ${n}`, `SAMPLE Event ${n}`, `2027-05-${10 + n}`, {
+    ticketMode: ["Không bán vé"],
+    eventType: doc(n % 2 ? "event-type-gala" : "event-type"),
+  });
+addEvent("sample-event-today", "sample-today", "MẪU Sự kiện trong ngày", "SAMPLE Today", "2026-12-19", {
+  ticketMode: ["Không bán vé"],
+});
+
+const newsGroups = ["Hoạt động", "Sự kiện đã tổ chức", "Kiến thức tổ chức sự kiện"];
+const toc = (...titles) => titles.map((title) => `<h2>${title}</h2><p>MẪU — đoạn thử.</p>`).join("");
+for (let n = 1; n <= 11; n++)
+  add(`sample-news-${n}`, "news", "articlePage", `MẪU Tin số ${n}`, `SAMPLE Story ${n}`, {
+    slug: `sample-news-${n}`,
+    poster: "sample-poster",
+    shared: {
+      publishedOn: `2026-11-${10 + n} 00:00:00`,
+      category: [newsGroups[n % 3]],
+      ...(n === 11 ? { relatedEvent: doc("sample-event-past") } : {}),
+    },
+    localized: {
+      ...hero(`MẪU Tin số ${n}`, `SAMPLE Story ${n}`),
+      summary: ["MẪU — đêm nhạc dành cho khách mời.", "SAMPLE — a concert for guests."],
+      body: [
+        { markup: toc("MẪU Chọn không gian", "MẪU Lên chương trình", "MẪU Đặt lịch"), blocks: null },
+        { markup: toc("SAMPLE Pick a space", "SAMPLE Plan the show", "SAMPLE Book"), blocks: null },
+      ],
+    },
+  });
+
+add("sample-album-empty", "gallery", "albumPage", "MẪU Album rỗng", "SAMPLE Empty album", {
+  slug: "sample-album-empty",
+  media: ["sample-album-cover"],
+  shared: { albumDate: "2026-01-01 00:00:00", coverImage: image("sample-album-cover", "album-empty:cover") },
+  localized: hero("MẪU Album rỗng", "SAMPLE Empty album"),
+});
+
 add("siteSettings", null, "siteSettings", "Cấu hình website", "Website settings", {
   shared: { brandName: "Red River Entertainment" },
 });

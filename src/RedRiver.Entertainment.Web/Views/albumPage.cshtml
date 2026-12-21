@@ -1,8 +1,42 @@
-@inherits UmbracoViewPage<IPublishedContent>
+@using RedRiver.Entertainment.Web.Models
+@inherits UmbracoViewPage<AlbumPage>
 @inject SiteContextFactory SiteFactory
 @{
     Layout = "layout.cshtml";
-    BannerView banner = BannerView.For(Model, SiteFactory.Create(Model));
+    SiteContext site = SiteFactory.Create(Model);
+    BannerView banner = BannerView.For(Model, site);
+    AlbumPageView view = AlbumPageView.Create(Model, site);
 }
-@* Nội dung trang dựng ở Phase 5–7; hiện chỉ có banner để menu dùng được. *@
 <partial name="Partials/Components/PageBanner" model="banner" />
+<section class="section is-dark gallery-page">
+    <div class="wrap">
+        <div class="album-head">
+            @if (view.Date != default)
+            {
+                <p class="meta">
+                    @ViewDates.Short(view.Date)
+                </p>
+            }
+            @if (view.Event is not null)
+            {
+                <p><a class="link" href="@view.Event.Url">@view.Event.Title</a></p>
+            }
+        </div>
+        @if (view.Items.Count > 0)
+        {
+            <partial name="Partials/Components/GalleryGrid" model="view.Items" />
+        }
+        @if (view.Items.Count == 0)
+        {
+            <div class="empty-state">
+                <h2>@Umbraco.GetDictionaryValue("Gallery.EmptyAlbum")</h2>
+            </div>
+        }
+        @if (view.GalleryUrl is not null)
+        {
+            <p class="more">
+                <a class="link" href="@view.GalleryUrl">@Umbraco.GetDictionaryValue("Button.BackToGallery")</a>
+            </p>
+        }
+    </div>
+</section>

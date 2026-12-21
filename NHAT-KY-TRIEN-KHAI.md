@@ -2,12 +2,12 @@
 
 ## 1. Tổng quan mới nhất
 
-- **Cập nhật:** 19/12/2026 (Asia/Bangkok, UTC+07:00). Người dùng duyệt Phase 4.
-- **Phase đang thực hiện:** Phase 5, đã có plan, chưa bắt đầu task. Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
+- **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Người dùng duyệt Phase 6.
+- **Phase đang thực hiện:** Phase 6 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
 - **Task đang làm:** Chưa có.
-- **Kết quả mới nhất:** Giao diện chung hai ngôn ngữ và trang Chi tiết sự kiện từ CMS; xem [biên bản](docs/phase-4/bien-ban-kiem-tra.md).
+- **Kết quả mới nhất:** Sự kiện, Tin tức, bài viết, Thư viện ảnh và album chạy từ CMS hai ngôn ngữ; xem [biên bản](docs/phase-6/bien-ban-kiem-tra.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
-- **Tiếp theo:** người dùng xem [plan Phase 5](docs/superpowers/plans/2026-12-19-phase-5-trang-gioi-thieu.md) và chọn cách chạy. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
+- **Tiếp theo:** đưa `phase-5` và `phase-6` vào `main`; Phase 7 ở phiên riêng. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Hoàn thành website:** 28/74 task.
 
@@ -21,7 +21,7 @@
 | 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Hoàn thành                               |             6/6 | Cấu trúc CMS, ngôn ngữ, quyền, uSync                        | Không có                                    |
 | 4 — Giao diện chung và trang mẫu Sự kiện         | Hoàn thành                               |             6/6 | Giao diện chung, trang Chi tiết sự kiện                     | Không có                                    |
 | 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/5 | Bốn loại trang giới thiệu chạy từ CMS                       | Nội dung thật; chờ người dùng duyệt         |
-| 6 — Sự kiện, Tin tức và Thư viện ảnh             | Chưa bắt đầu                             |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
+| 6 — Sự kiện, Tin tức và Thư viện ảnh             | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Danh sách Sự kiện, Tin tức, bài viết, Thư viện chạy từ CMS  | Nội dung thật; chờ người dùng duyệt         |
 | 7 — Liên hệ và form tư vấn                       | Chưa bắt đầu                             |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
 | 8 — Module đặt vé bản khung                      | Chưa bắt đầu                             |             0/7 | Chưa có                                                     | Chưa thực hiện                              |
 | 9 — Nội dung thật, SEO và chuyển dữ liệu         | Chưa bắt đầu                             |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
@@ -368,49 +368,49 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 
 ### Phase 6 — Sự kiện, Tin tức và Thư viện ảnh
 
-**Trạng thái:** Chưa bắt đầu.  
-**Bắt đầu:** Chưa có.  
-**Kết thúc:** Chưa có.  
+**Trạng thái:** Hoàn thành kỹ thuật — chờ nội dung/duyệt.  
+**Bắt đầu:** 19/12/2026 (Asia/Bangkok, UTC+07:00).  
+**Kết thúc:** 21/12/2026 (phần kỹ thuật).  
 **Mục tiêu:** Nội dung động hoạt động đầy đủ.  
 **Phụ thuộc:** Phase 4.  
 **Tiêu chí:** [Xem kế hoạch Phase 6](KE-HOACH-TRIEN-KHAI.md#phase-6).
 
 - [ ] **P06-T01 — Xây danh sách Sự kiện**
   - Công việc: Tab Sắp diễn ra/Đã tổ chức, lọc theo loại, phân trang, trạng thái lưu trong URL.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Tab Sắp diễn ra/Đã tổ chức tự chuyển theo giờ kết thúc, lọc loại khi có từ hai loại, 9 thẻ mỗi trang, tham số trong URL.
+  - Bằng chứng: [Biên bản Phase 6](docs/phase-6/bien-ban-kiem-tra.md).
+  - Tồn đọng: Nội dung sự kiện thật (DL-05, DL-06).
 - [ ] **P06-T02 — Xây danh sách Tin tức**
   - Công việc: Bài nổi bật, lọc nhóm, tìm kiếm, phân trang.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Bài nổi bật, lọc ba nhóm, tìm có và không dấu, 9 bài mỗi trang, tham số trong URL.
+  - Bằng chứng: [Biên bản Phase 6](docs/phase-6/bien-ban-kiem-tra.md).
+  - Tồn đọng: Bài viết thật và nhóm tin chốt lại.
 - [ ] **P06-T03 — Xây bài viết chi tiết**
   - Công việc: Mục lục, sao chép liên kết, bài liên quan, liên kết sự kiện/không gian.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Mục lục từ ba tiêu đề, sao chép liên kết, ba bài liên quan, liên kết sự kiện và không gian.
+  - Bằng chứng: [Biên bản Phase 6](docs/phase-6/bien-ban-kiem-tra.md).
+  - Tồn đọng: Nội dung bài thật.
 - [ ] **P06-T04 — Cấu hình Examine**
   - Công việc: Chỉ mục tin đã xuất bản, tiếng Việt có dấu và không dấu.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Chỉ mục công khai thêm trường chữ bỏ dấu theo ngôn ngữ; chỉ bài xuất bản mới tìm ra.
+  - Bằng chứng: [Biên bản Phase 6](docs/phase-6/bien-ban-kiem-tra.md).
+  - Tồn đọng: Dựng lại chỉ mục sau khi triển khai thật (Phase 11).
 - [ ] **P06-T05 — Xây Thư viện ảnh**
   - Công việc: Danh sách album, album, lightbox, gắn album với sự kiện.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Danh sách album nền tối, album, hộp ảnh lớn có vuốt ngang, album liên kết sự kiện, album rỗng.
+  - Bằng chứng: [Biên bản Phase 6](docs/phase-6/bien-ban-kiem-tra.md).
+  - Tồn đọng: Ảnh thật; thử vuốt trên điện thoại thật (Phase 10).
 - [ ] **P06-T06 — Kiểm tra nội dung động**
   - Công việc: Sự kiện qua ngày tự chuyển tab; lọc, tìm, phân trang, nút quay lại; album rỗng.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Kiểm tra bằng nội dung mẫu: qua ngày, lọc, tìm, phân trang, bản nháp, album rỗng, hai ngôn ngữ.
+  - Bằng chứng: [Biên bản Phase 6](docs/phase-6/bien-ban-kiem-tra.md).
+  - Tồn đọng: Ma trận kích thước, trình đọc màn hình, tắt script (Phase 10); ảnh chụp chưa lưu.
 
 <a id="phase-7"></a>
 
@@ -1107,6 +1107,62 @@ http://localhost:5180/vi/spaces/.
 ### 19/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 5 — Được duyệt
 
 Người dùng duyệt Phase 5 và yêu cầu tạo pull request (“Duyệt, tạo PR”). Phase vẫn chờ nội dung thật.
+
+### 19/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 6 — Bắt đầu
+
+Người dùng yêu cầu làm Phase 6. Tạo nhánh `phase-6` từ `phase-5` (pull request 3 đã đạt kiểm tra, chưa gộp). Người dùng
+duyệt thiết kế tóm tắt (“Duyệt, viết spec”); viết
+[spec](docs/superpowers/specs/2026-12-19-phase-6-noi-dung-dong-design.md), chờ duyệt. Chưa bắt đầu task P06.
+
+Người dùng duyệt spec (“Duyệt, viết plan”); viết
+[plan](docs/superpowers/plans/2026-12-19-phase-6-noi-dung-dong.md) 6 task, chờ chọn cách chạy.
+
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 6 — Triển khai và rà soát
+
+#### Báo cáo kết thúc Phase 6 — Sự kiện, Tin tức và Thư viện ảnh
+
+- Thời gian bắt đầu: 19/12/2026 (Asia/Bangkok, UTC+07:00).
+- Thời gian kết thúc: 21/12/2026 (Asia/Bangkok, UTC+07:00), phần kỹ thuật.
+- Trạng thái: Hoàn thành kỹ thuật — chờ nội dung/duyệt.
+
+**Công việc đã hoàn thành (kỹ thuật):** P06-T01 đến T06. Task còn để "Đang làm" vì thiếu nội dung thật và chờ duyệt.
+
+**Kết quả đạt được:** Danh sách Sự kiện, danh sách Tin tức có tìm kiếm, bài viết, Thư viện ảnh và album chạy từ CMS ở hai
+ngôn ngữ, dùng nội dung mẫu. Nhánh `phase-6` tách từ `phase-5`, chưa đẩy lên. Mã chép có chọn lọc từ redriverco commit
+`9a80ed4` (`NewsList`, `NewsQuery`, `SearchText`, `ArticleOutline`, `NewsSearch`).
+
+| Nội dung kiểm tra                      | Cách kiểm tra                  | Kết quả       | Bằng chứng                                    |
+| -------------------------------------- | ------------------------------ | ------------- | --------------------------------------------- |
+| Format, lint, test, build              | `npm run check`, `dotnet test` | Đạt           | 100 test Core, 6 test giao diện; biên bản     |
+| Lọc, tìm, phân trang, tham số lạ       | Trình duyệt, VI và EN          | Đạt           | [Biên bản](docs/phase-6/bien-ban-kiem-tra.md) |
+| Bản nháp không lộ, loại bị gỡ          | Management API                 | Đạt           | Biên bản                                      |
+| Vuốt ảnh trên điện thoại thật          | Thử tay                        | Chưa kiểm tra | Phase 10                                      |
+| Ma trận kích thước, trình đọc màn hình | Thử tay                        | Chưa kiểm tra | Phase 10                                      |
+| CI, staging, production                | Chạy thử                       | Chưa kiểm tra | Đẩy nhánh; Phase 11                           |
+
+**Rà soát độc lập:** không có lỗi nghiêm trọng. Hai lỗi quan trọng đã sửa kèm test: tìm kiếm bị cắt giữa emoji gây lỗi 500;
+vuốt ngang khi đang phóng to đổi ảnh thay vì cuộn. Lỗi nhỏ chưa sửa:
+
+- Đổi ngôn ngữ làm mất bộ lọc nếu khóa viết hoa (`?TAB=past`) hoặc lặp khóa.
+- Tiêu đề H2/H3 trong bài mất thuộc tính (căn giữa) vì bộ dựng mục lục thay cả thẻ.
+- Danh sách sự kiện và lưới tin thiếu H2 (nhảy từ H1 sang H3); nhóm tin chưa bọc `nav` có nhãn; tab "Sắp diễn ra" ghi
+  `aria-current` kể cả khi đang ở trang 2.
+- Id tiêu đề chưa tránh `footer-nav`, `mega-{id}`.
+- "Bỏ lọc" ở Sự kiện cũng đưa về tab Sắp diễn ra.
+- Tìm kiếm giới hạn 500 kết quả; phân trang liệt kê mọi số trang.
+
+**Thay đổi so với kế hoạch:** thêm 12 nhãn Dictionary (`Pager.*`, `Event.NoneMatch`, `News.All`, `News.Copied`,
+`News.SearchDown`, `News.Category.*`); bài nổi bật lấy bài mới nhất khi chưa chọn; trang danh sách album và album giữ
+banner theo spec thay vì đầu trang của bộ mẫu.
+
+**Nội dung cần người dùng xem:** http://localhost:5180/vi/events/, /vi/news/, /vi/news/sample-news-11/, /vi/gallery/.
+
+**Bước tiếp theo:** Phase 7 ở phiên riêng sau khi đưa nhánh vào `main`. Sau triển khai phải dựng lại chỉ mục Examine.
+
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 6 — Được duyệt
+
+Người dùng duyệt Phase 6 (“Duyệt Phase 6”). Phase vẫn chờ nội dung thật. Nhánh `phase-6` chưa đẩy lên, pull request 3
+(Phase 5) chưa gộp.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 

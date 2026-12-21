@@ -1,8 +1,123 @@
-@inherits UmbracoViewPage<IPublishedContent>
+@using RedRiver.Entertainment.Web.Models
+@using Microsoft.AspNetCore.Http
+@inherits UmbracoViewPage<NewsListPage>
 @inject SiteContextFactory SiteFactory
+@inject NewsSearch Search
 @{
     Layout = "layout.cshtml";
-    BannerView banner = BannerView.For(Model, SiteFactory.Create(Model));
+    SiteContext site = SiteFactory.Create(Model);
+    BannerView banner = BannerView.For(Model, site);
+    NewsListPageView view = NewsListPageView.Create(
+    Model,
+    site,
+    Context.Request.Query,
+    Search,
+    key => Umbraco.GetDictionaryValue(key) ?? string.Empty);
+    string searchLabel = Umbraco.GetDictionaryValue("News.Search") ?? string.Empty;
 }
-@* Nội dung trang dựng ở Phase 5–7; hiện chỉ có banner để menu dùng được. *@
 <partial name="Partials/Components/PageBanner" model="banner" />
+<section class="section news-page">
+    <div class="wrap">
+        @if (view.Lead is not null)
+        {
+            <p class="lead">@view.Lead</p>
+        }
+        @if (view.Featured is not null)
+        {
+            <a class="news-featured" href="@view.Featured.Url">
+                <div>
+                    @if (view.Featured.Image is not null)
+                    {
+                        <figure class="media" style="--ratio: 3 / 2">
+                            <img
+                                src="@view.Featured.Image.Url"
+                                width="@view.Featured.Image.Width"
+                                height="@view.Featured.Image.Height"
+                                alt="@view.Featured.Image.Alt" />
+                        </figure>
+                    }
+                    @if (view.Featured.Image is null)
+                    {
+                        <figure class="media media--empty" style="--ratio: 3 / 2"></figure>
+                    }
+                </div>
+                <div class="news-featured__text">
+                    <p class="news-featured__label">@Umbraco.GetDictionaryValue("News.Featured")</p>
+                    <h2>@view.Featured.Title</h2>
+                    <p class="meta">
+                        @if (view.FeaturedCategory is not null)
+                        {
+                            <span>@view.FeaturedCategory ·</span>
+                        }
+                        @ViewDates.Short(view.Featured.Date)
+                    </p>
+                    <p>@view.Featured.Summary</p>
+                </div>
+            </a>
+        }
+        @if (view.HasArticles || view.Query.HasFilter)
+        {
+            <div class="news-filter">
+                <ul class="news-filter__tabs">
+                    @foreach (FilterLink category in view.Categories)
+                    {
+                        <li>
+                            <a href="@category.Url" aria-current="@category.AriaCurrent">
+                                @category.Label
+                            </a>
+                        </li>
+                    }
+                </ul>
+                <form class="news-filter__form" method="get" action="@view.BaseUrl" role="search">
+                    @if (view.Query.Category is not null)
+                    {
+                        <input type="hidden" name="category" value="@view.Query.Category" />
+                    }
+                    <label class="visually-hidden" for="news-q">@searchLabel</label>
+                    <input
+                        class="field"
+                        id="news-q"
+                        type="search"
+                        name="q"
+                        maxlength="100"
+                        value="@view.Query.Search"
+                        placeholder="@searchLabel" />
+                    <button class="btn btn--secondary" type="submit">
+                        @Umbraco.GetDictionaryValue("Button.Search")
+                    </button>
+                </form>
+            </div>
+        }
+        @if (view.SearchDown)
+        {
+            <div class="news-empty" role="status">
+                <p>@Umbraco.GetDictionaryValue("News.SearchDown")</p>
+            </div>
+        }
+        @if (!view.SearchDown && view.Cards.Count == 0 && (view.Query.HasFilter || !view.HasArticles))
+        {
+            <div class="news-empty">
+                <p>@Umbraco.GetDictionaryValue("News.NoResults")</p>
+                @if (view.Query.HasFilter)
+                {
+                    <a class="btn btn--secondary" href="@view.BaseUrl">
+                        @Umbraco.GetDictionaryValue("Button.ClearFilters")
+                    </a>
+                }
+            </div>
+        }
+        @if (view.Cards.Count > 0)
+        {
+            <div class="grid grid--3 news-grid">
+                @foreach (NewsCardView card in view.Cards)
+                {
+                    <partial name="Partials/Components/NewsCard" model="card" />
+                }
+            </div>
+        }
+        @if (view.Pager is not null)
+        {
+            <partial name="Partials/Components/Pager" model="view.Pager" />
+        }
+    </div>
+</section>
