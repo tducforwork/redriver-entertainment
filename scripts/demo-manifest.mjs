@@ -19,11 +19,47 @@ export const MARKERS = [
   { name: "ô chờ công ty", pattern: PLACEHOLDER },
 ];
 
-/** Khóa node do bộ demo tạo mới (xóa được). Điền ở P09-T01. */
-export const DEMO_NODE_KEYS = [];
+/** Khóa node do bộ demo tạo mới (xóa được). Khớp danh sách trong demo-content/nodes.mjs (có test). */
+export const DEMO_NODE_KEYS = [
+  "type-concert",
+  "type-gala",
+  "type-conference",
+  "location",
+  "artist-gio-mua",
+  "artist-hong-ha",
+  "artist-song-do",
+  "event-new-year-gala",
+  "event-acoustic-night",
+  "event-spring-concert",
+  "event-open-day",
+  "event-corporate-gala",
+  "event-autumn-night",
+  "article-autumn",
+  "article-winter-guide",
+  "article-new-stage-lighting",
+  "article-banquet-checklist",
+  "article-new-year-prep",
+  "article-bar-menu",
+  "album-autumn",
+  "album-gala",
+  "album-banquet",
+];
 
-/** Khóa node cố định mà bộ demo chỉ điền chữ (không xóa; công ty thay bằng nội dung thật). Điền ở P09-T01. */
-export const DEMO_FILLED_KEYS = [];
+/** Khóa node cố định mà bộ demo chỉ điền chữ (không xóa; công ty thay bằng nội dung thật). Khớp demo-content/fixed.mjs (có test). */
+export const DEMO_FILLED_KEYS = [
+  "siteSettings",
+  "home",
+  "about",
+  "spaces",
+  "grand-hall",
+  "vip-rooms",
+  "bar",
+  "equipment",
+  "events",
+  "news",
+  "gallery",
+  "contact",
+];
 
 export const demoNodeId = (key) => nodeId(`demo:${key}`);
 
