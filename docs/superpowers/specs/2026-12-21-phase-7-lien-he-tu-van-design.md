@@ -50,18 +50,18 @@ bỏ ghi chú duyệt và thuộc tính `data-vi`/`data-en`.
 
 ### 4.1. Trường
 
-| Trường           | Bắt buộc      | Ghi chú                                                                                        |
-| ---------------- | ------------- | ---------------------------------------------------------------------------------------------- |
-| Họ tên           | Có            | Tối đa 100 ký tự                                                                               |
-| Tổ chức          | Không         | Tối đa 150                                                                                     |
-| Email            | Một trong hai | Phải hợp lệ nếu có; cần ít nhất email hoặc điện thoại                                          |
-| Điện thoại       | Một trong hai | 8–15 chữ số, cho phép `+`, khoảng trắng, `.`, `-`, `()`                                        |
-| Nhu cầu          | Có            | Một trong sáu mã: `hall`, `vip-room`, `full-event`, `performance`, `ticket-support`, `general` |
-| Chủ đề           | Không         | Tối đa 150; thường được điền sẵn                                                               |
-| Ngày dự kiến     | Không         | Ngày `yyyy-MM-dd`, không sớm hơn hôm nay (Asia/Bangkok), không quá 5 năm                       |
-| Số khách dự kiến | Không         | Số nguyên 1–100000                                                                             |
-| Nội dung         | Có            | 10–2000 ký tự                                                                                  |
-| Đồng ý           | Có            | Hộp chọn, có liên kết Chính sách bảo mật                                                       |
+| Trường           | Bắt buộc      | Ghi chú                                                                                |
+| ---------------- | ------------- | -------------------------------------------------------------------------------------- |
+| Họ tên           | Có            | Tối đa 100 ký tự                                                                       |
+| Tổ chức          | Không         | Tối đa 150                                                                             |
+| Email            | Một trong hai | Phải hợp lệ nếu có; cần ít nhất email hoặc điện thoại                                  |
+| Điện thoại       | Một trong hai | 8–15 chữ số, cho phép `+`, khoảng trắng, `.`, `-`, `()`                                |
+| Nhu cầu          | Có            | Một trong sáu mã: `hall`, `vip`, `full-service`, `artist`, `ticket-support`, `general` |
+| Chủ đề           | Không         | Tối đa 150; thường được điền sẵn                                                       |
+| Ngày dự kiến     | Không         | Ngày `yyyy-MM-dd`, không sớm hơn hôm nay (Asia/Bangkok), không quá 5 năm               |
+| Số khách dự kiến | Không         | Số nguyên 1–100000                                                                     |
+| Nội dung         | Có            | 10–2000 ký tự                                                                          |
+| Đồng ý           | Có            | Hộp chọn, có liên kết Chính sách bảo mật                                               |
 
 Ẩn: ngôn ngữ (`vi`/`en`, lấy từ trang, kiểm tra), trang nguồn (đường dẫn trong site, bỏ chuỗi truy vấn), mã chống gửi trùng
 (`key`, Guid sinh khi mở trang), trường mồi (`trap`, trống).
@@ -72,18 +72,19 @@ Mã nhu cầu và nhãn hai ngôn ngữ là danh sách cố định ở `Core` (
 ### 4.2. Xử lý một lượt gửi
 
 Thứ tự như redriverco `ConsultIntake`: công tắc nhận yêu cầu → giới hạn tần suất → giới hạn kích thước (64 KB) và kiểu form
-→ chống giả mạo (antiforgery) → trường mồi → kiểm tra dữ liệu → lưu và xếp hàng email.
+→ chống giả mạo (antiforgery) → kiểm tra dữ liệu → lưu và xếp hàng email (trường mồi xử lý ngay trong bước kiểm tra).
 
-- `POST /api/contact` trả JSON cho script (`201` với `{ ok: true }`, `400` kèm lỗi theo trường `required|long|format`,
-  `403`, `413`, `429`, `503`); form HTML thường cũng gửi được tới `ContactSurfaceController` khi tắt script và quay lại
+- `POST /api/contact` trả JSON cho script (`201` với `{ ok: true }`, `400` kèm lỗi theo trường `required|long|short|format|range` hoặc mã `token` khi thiếu mã chống giả mạo,
+  `413`, `429`, `503`); form HTML thường cũng gửi được tới `ContactSurfaceController` khi tắt script và quay lại
   trang với lỗi hoặc xác nhận.
 - Công tắc `Consult:AcceptSubmissions` mặc định **tắt**; bật rõ ràng ở từng môi trường.
 - Giới hạn tần suất theo IP: 10 lượt / 10 phút (cấu hình). Đặt sau reverse proxy phải dùng địa chỉ thật đã cấu hình.
-- Trường mồi có giá trị: trả thành công giả, không lưu. Không báo cho bên gửi biết mình bị bắt.
+- Trường mồi có giá trị: trả thành công như bình thường, lưu với trạng thái Spam và không gửi email. Không báo cho bên
+  gửi biết mình bị bắt.
 - Mã chống gửi trùng: cùng `key` thì trả thành công, không tạo bản ghi thứ hai (chỉ mục duy nhất ở bảng). Cùng nội dung từ
   `key` khác trong 10 phút (băm nội dung) cũng bị gộp.
-- Làm sạch: bỏ ký tự điều khiển, chuẩn hóa xuống dòng, không chấp nhận xuống dòng trong trường một dòng (chống chèn
-  tiêu đề email).
+- Làm sạch: bỏ ký tự điều khiển, chuẩn hóa xuống dòng, gộp xuống dòng trong trường một dòng thành khoảng trắng (chống
+  chèn tiêu đề email), không từ chối.
 - Log chỉ ghi id yêu cầu, mã kết quả, loại lỗi. Không ghi tên, email, điện thoại, nội dung.
 
 ## 5. Bảng, migration và hàng đợi email (P07-T04)

@@ -78,7 +78,8 @@ public sealed class ContactPageView
             Form = new ContactFormView(culture, input, PrivacyUrl(site), attempt, Label, today);
         }
 
-        ClosedNotice = Form is null && attempt.Result is not null ? Label("Contact.Status.closed") : null;
+        // Công tắc tắt thì không có form: luôn nói rõ lý do và để lại hotline, email ở khối thông tin.
+        ClosedNotice = Form is null ? Label("Contact.Status.closed") : null;
     }
 
     public SiteContext Site { get; }
