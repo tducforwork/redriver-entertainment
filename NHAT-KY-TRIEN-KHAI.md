@@ -2,31 +2,31 @@
 
 ## 1. Tổng quan mới nhất
 
-- **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Người dùng duyệt spec và plan Phase 8; xong P08-T01.
+- **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Người dùng duyệt spec và plan Phase 8; xong P08-T01, T02.
 - **Phase đang thực hiện:** Phase 8 Đang làm (nhánh `phase-8`). Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
-- **Task đang làm:** P08-T02 là bước tiếp theo (chưa bắt đầu).
+- **Task đang làm:** P08-T03 là bước tiếp theo (chưa bắt đầu).
 - **Kết quả mới nhất:** Trang Liên hệ và form tư vấn gửi được, lưu trước rồi gửi email qua hàng đợi, có mục Tư vấn trong Backoffice; xem [biên bản](docs/phase-7/bien-ban-kiem-tra.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
-- **Tiếp theo:** P08-T02; đưa `phase-5`, `phase-6`, `phase-7` vào `main`. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
+- **Tiếp theo:** P08-T03; đưa `phase-5`, `phase-6`, `phase-7` vào `main`. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
-- **Hoàn thành website:** 29/74 task.
+- **Hoàn thành website:** 30/74 task.
 
 ### Bảng tổng hợp
 
-| Phase                                            | Trạng thái                               | Task hoàn thành | Kết quả chính                                               | Tồn đọng                                    |
-| ------------------------------------------------ | ---------------------------------------- | --------------: | ----------------------------------------------------------- | ------------------------------------------- |
-| 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Bị chặn                                  |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ  | T04, T05 chờ công ty; T06 chờ đầu mối duyệt |
-| 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành                               |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt | Logo, ảnh, nội dung thật chờ công ty        |
-| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Hoàn thành                               |             7/7 | Solution, script, format, build, CI, hướng dẫn local        | Không có                                    |
-| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Hoàn thành                               |             6/6 | Cấu trúc CMS, ngôn ngữ, quyền, uSync                        | Không có                                    |
-| 4 — Giao diện chung và trang mẫu Sự kiện         | Hoàn thành                               |             6/6 | Giao diện chung, trang Chi tiết sự kiện                     | Không có                                    |
-| 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/5 | Bốn loại trang giới thiệu chạy từ CMS                       | Nội dung thật; chờ người dùng duyệt         |
-| 6 — Sự kiện, Tin tức và Thư viện ảnh             | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Danh sách Sự kiện, Tin tức, bài viết, Thư viện chạy từ CMS  | Nội dung thật; chờ người dùng duyệt         |
-| 7 — Liên hệ và form tư vấn                       | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Form tư vấn, hàng đợi email, mục Tư vấn trong Backoffice    | Số hotline, SMTP thật; chờ người dùng duyệt |
-| 8 — Module đặt vé bản khung                      | Đang làm                                 |             1/7 | Chọn phương án A cho khu quản lý (P08-T01)                  | Chưa làm T02–T07                            |
-| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Chưa bắt đầu                             |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
-| 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu                             |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
-| 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu                             |             0/7 | Chưa có                                                     | Chưa thực hiện                              |
+| Phase                                            | Trạng thái                               | Task hoàn thành | Kết quả chính                                                | Tồn đọng                                    |
+| ------------------------------------------------ | ---------------------------------------- | --------------: | ------------------------------------------------------------ | ------------------------------------------- |
+| 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Bị chặn                                  |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ   | T04, T05 chờ công ty; T06 chờ đầu mối duyệt |
+| 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành                               |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt  | Logo, ảnh, nội dung thật chờ công ty        |
+| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Hoàn thành                               |             7/7 | Solution, script, format, build, CI, hướng dẫn local         | Không có                                    |
+| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Hoàn thành                               |             6/6 | Cấu trúc CMS, ngôn ngữ, quyền, uSync                         | Không có                                    |
+| 4 — Giao diện chung và trang mẫu Sự kiện         | Hoàn thành                               |             6/6 | Giao diện chung, trang Chi tiết sự kiện                      | Không có                                    |
+| 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/5 | Bốn loại trang giới thiệu chạy từ CMS                        | Nội dung thật; chờ người dùng duyệt         |
+| 6 — Sự kiện, Tin tức và Thư viện ảnh             | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Danh sách Sự kiện, Tin tức, bài viết, Thư viện chạy từ CMS   | Nội dung thật; chờ người dùng duyệt         |
+| 7 — Liên hệ và form tư vấn                       | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Form tư vấn, hàng đợi email, mục Tư vấn trong Backoffice     | Số hotline, SMTP thật; chờ người dùng duyệt |
+| 8 — Module đặt vé bản khung                      | Đang làm                                 |             2/7 | Phương án A cho khu quản lý; schema `ticketing` và migration | Chưa làm T03–T07                            |
+| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Chưa bắt đầu                             |             0/6 | Chưa có                                                      | Chưa thực hiện                              |
+| 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu                             |             0/6 | Chưa có                                                      | Chưa thực hiện                              |
+| 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu                             |             0/7 | Chưa có                                                      | Chưa thực hiện                              |
 
 ## 2. Quy tắc cập nhật và đối soát
 
@@ -477,12 +477,12 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
   - Kết quả: Chọn phương án A: Area MVC dùng cookie Backoffice, chính sách đọc nhóm từ database, người thiếu quyền nhận 403; không sửa lõi, không thêm gói.
   - Bằng chứng: [Biên bản thử](docs/phase-8/thu-xac-thuc.md); `dotnet test --filter TicketAccess` 12 đạt.
   - Tồn đọng: Chưa thử đăng nhập bằng giao diện trình duyệt rồi quay lại trang, và cookie hết hạn tự nhiên.
-- [ ] **P08-T02 — Mô hình dữ liệu và migration EF Core**
+- [x] **P08-T02 — Mô hình dữ liệu và migration EF Core**
   - Công việc: Bảng `TicketEvents`, `TicketTiers`, `Bookings`, `BookingItems`, `BookingEvents` trong schema `ticketing`; migration chạy khi
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Hoàn thành.
+  - Kết quả: Năm bảng trong schema `ticketing` (EF Core 10.0.12), migration `InitialTicketing` chạy khi khởi động và có script SQL idempotent; `rrEmailOutbox` được ánh xạ nhưng loại khỏi migration.
+  - Bằng chứng: `dotnet test` Ticketing 14 đạt (cấu hình model, migration); build Release 0 cảnh báo; bảng và 6 ràng buộc CHECK có trong `RedRiverEntDev`; [quy trình schema](docs/van-hanh/quy-trinh-schema.md).
+  - Tồn đọng: Chưa chạy trên SQL Server để thử hành vi khóa và ràng buộc (test tích hợp ở P08-T03); chưa thử trên Staging/Production.
 - [ ] **P08-T03 — Dịch vụ giữ chỗ chống bán vượt**
   - Công việc: Tính vé còn, tạo đơn trong giao dịch có khóa, kiểm tra thời gian mở bán, mã đơn, mã chống gửi trùng; test đặt đồng thời.
   - Trạng thái: Chưa làm.
@@ -1262,6 +1262,19 @@ Thời điểm: 21/12/2026. Task: P08-T01.
 - Kiểm tra chưa chạy: đăng nhập bằng giao diện trình duyệt rồi quay lại trang (không nhập mật khẩu vào trình duyệt); cookie hết hạn tự nhiên.
 - Tồn đọng: 10 tài khoản `thu-*` đã vô hiệu hóa còn ở database dev từ các phase trước, chưa đụng tới.
 - Tiếp theo: P08-T02 (mô hình dữ liệu và migration EF Core).
+
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 8 — P08-T02 Mô hình dữ liệu và migration
+
+Thời điểm: 21/12/2026. Task: P08-T02.
+
+- Công việc thực hiện: thêm EF Core vào `Ticketing`; viết năm thực thể, `TicketingDbContext` (schema `ticketing`), migration `InitialTicketing`, `TicketingComposer`, `TicketingMigrator` (chạy migration khi Umbraco ở `Run`), `TicketingOptions`, `TicketingDatabaseState`; dự án công cụ `tools/TicketingDesign` cho `dotnet-ef`; mục 5 tài liệu schema.
+- Kết quả đạt được: chạy website ở dev, log `Đặt vé: cơ sở dữ liệu đã sẵn sàng`; năm bảng, `ticketing.__EFMigrationsHistory` và sáu ràng buộc CHECK có trong `RedRiverEntDev`; `dbo.rrEmailOutbox` còn nguyên (15 cột, 0 dòng), cột trùng ánh xạ.
+- Quyết định kỹ thuật: (1) EF Core ghim `10.0.12` trùng bản Umbraco kéo; (2) gói `Microsoft.EntityFrameworkCore.Design` không vào `Ticketing` hay Web mà ở `tools/TicketingDesign` (ngoài solution), vì nó kéo thêm gói phụ thuộc; (3) `System.Security.Cryptography.Pkcs` ghim `10.0.13` (bản Umbraco đã kéo vào Web) vì SqlClient kéo bản `9.0.11` có cảnh báo lỗ hổng NU1902/NU1903, mà Release coi cảnh báo là lỗi; (4) tiền là `bigint`, trạng thái lưu chữ, giờ `datetime2` UTC, tên hạng và đơn giá sao chép vào `BookingItems`; (5) khóa ngoại `Restrict` để không xóa hạng đã có đơn.
+- File thay đổi: [Directory.Packages.props](Directory.Packages.props), [dotnet-tools.json](dotnet-tools.json), [Ticketing/Model](src/RedRiver.Entertainment.Ticketing/Model), [Ticketing/Migrations](src/RedRiver.Entertainment.Ticketing/Migrations), [Web/Ticketing](src/RedRiver.Entertainment.Web/Ticketing), [tools/TicketingDesign](tools/TicketingDesign), [ModelTests.cs](tests/RedRiver.Entertainment.Ticketing.Tests/ModelTests.cs), `packages.lock.json` của Ticketing, Web và test.
+- Kiểm tra đã chạy: `dotnet test` toàn solution Release (Core 208, Ticketing 14 đạt); build Release 0 cảnh báo; `dotnet restore --locked-mode`; `format.ps1 -Check`; `check:usync`; truy vấn `sys.tables`, `sys.check_constraints`, `sys.columns` ở dev; sinh script idempotent (192 dòng, không có `rrEmailOutbox`).
+- Kiểm tra chưa chạy: hành vi khóa hàng, ràng buộc CHECK bị vi phạm, chèn vào `rrEmailOutbox` bằng EF (test tích hợp P08-T03); chạy migration trên database trống thứ hai.
+- Tồn đọng: migration sinh bằng công cụ cần `dotnet format` ngay sau khi sinh (ghi trong tài liệu schema).
+- Tiếp theo: P08-T03 (quy tắc và dịch vụ giữ chỗ).
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 

@@ -1,3 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Đặt vé (mục 4.7 kế hoạch website). Không tham chiếu CMS (test DependencyTests); EF Core thêm ở Phase 8. -->
+  <!-- Đặt vé (mục 4.7 kế hoạch website). Không tham chiếu CMS (test DependencyTests). -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
+  </ItemGroup>
 </Project>

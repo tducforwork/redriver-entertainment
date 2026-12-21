@@ -56,3 +56,37 @@ Chưa kiểm chứng vì chưa có máy chủ (Phase 11).
 5. Trang chủ → Culture and Hostnames: thêm `/vi` (vi-VN) và `/en` (en-US). Script seed chỉ làm việc này trên máy local.
 6. Đặt `Umbraco:CMS:WebRouting:UmbracoApplicationUrl` và SMTP để người duyệt nhận thông báo.
 7. Tài khoản thật chỉ gán vào `rrReviewer`, `rrEditor`, `rrTicketManager`, `rrTicketViewer` hoặc `admin`.
+
+## 5. Cơ sở dữ liệu đặt vé (Phase 8)
+
+Module đặt vé dùng EF Core, schema SQL `ticketing` trong cùng database của Umbraco (chuỗi kết nối `umbracoDbDSN`). Bảng
+`ticketing.__EFMigrationsHistory` ghi trạng thái migration, tách khỏi Umbraco. Bảng `dbo.rrEmailOutbox` (hàng đợi thư của
+Phase 7) do Umbraco migration `rre-consult-1` tạo; module đặt vé chỉ ghi vào đó, **migration đặt vé không bao giờ tạo hay sửa
+bảng này**.
+
+**Khi chạy:** website tự chạy migration ở lần khởi động có Umbraco ở trạng thái `Run` (log `Đặt vé: cơ sở dữ liệu đã sẵn
+sàng`); lỗi thì thử lại sau 5 giây và không làm dừng website. Endpoint đặt vé trả 503 cho đến khi xong.
+
+**Thêm migration** (máy phát triển; công cụ `dotnet-ef` ghim trong `dotnet-tools.json`, dự án `tools/TicketingDesign` nằm
+ngoài solution để gói EF Core Design không vào website):
+
+```powershell
+dotnet tool restore
+dotnet ef migrations add <TenMigration> --project src/RedRiver.Entertainment.Ticketing --startup-project tools/TicketingDesign --output-dir Migrations
+dotnet format src/RedRiver.Entertainment.Ticketing
+```
+
+Chạy `dotnet format` ngay sau khi sinh để file sinh ra đạt kiểm tra kiểu mã. Đọc file migration: không được có lệnh với
+`rrEmailOutbox` (test `MigrationTests` kiểm). Commit migration cùng `TicketingDbContextModelSnapshot.cs`.
+
+**Script SQL cho triển khai** (idempotent, chạy lại an toàn, không mở kết nối khi sinh):
+
+```powershell
+dotnet ef migrations script --idempotent --project src/RedRiver.Entertainment.Ticketing --startup-project tools/TicketingDesign --output ticketing-schema.sql
+```
+
+Staging/Production: website tự migrate khi khởi động; script này dùng khi DBA cần xem hoặc áp tay trước (Phase 11). Sao lưu
+database trước khi áp. Không xóa schema `ticketing` trên môi trường đã có đơn.
+
+**Nâng EF Core:** giữ trùng phiên bản `Microsoft.EntityFrameworkCore.*` mà Umbraco đang kéo (xem
+`Directory.Packages.props`); nâng cùng Umbraco và ghi vào nhật ký.

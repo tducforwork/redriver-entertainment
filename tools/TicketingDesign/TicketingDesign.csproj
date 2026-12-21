@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Dự án công cụ (ngoài solution, không build trong CI, không đi vào bản phát hành): chỉ để dotnet-ef sinh migration
+    cho Ticketing. Giữ gói EF Core Design ra khỏi Ticketing và Web vì nó kéo thêm nhiều gói phụ thuộc.
+    Dùng: xem docs/van-hanh/quy-trinh-schema.md mục "Đặt vé".
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\RedRiver.Entertainment.Ticketing\RedRiver.Entertainment.Ticketing.csproj" />
+  </ItemGroup>
+</Project>
