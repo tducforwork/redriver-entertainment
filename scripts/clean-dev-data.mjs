@@ -42,7 +42,7 @@ export function buildPlan({ nodes, existingIds, counts, users }) {
 
 export function describe(plan) {
   const lines = [`Node cần xóa: ${plan.nodes.length}`];
-  for (const kind of ["mẫu", "demo"]) {
+  for (const kind of ["mẫu", "demo", "media demo"]) {
     const group = plan.nodes.filter((node) => node.kind === kind);
     if (group.length) lines.push(`  - ${kind}: ${group.length}`);
   }
@@ -56,13 +56,13 @@ export function describe(plan) {
 export async function deleteNodes(api, plan, { permanent }) {
   let moved = 0;
   for (const node of plan.nodes) {
-    const response = await api.request("DELETE", `/document/${node.id}`);
+    const response = await api.request("DELETE", `/${node.area}/${node.id}`);
     // 404: đã bị xóa cùng node cha; coi như xong.
     if (response.status !== 200 && response.status !== 404)
       throw new Error(`Không xóa được node ${node.kind} ${node.label}: HTTP ${response.status}`);
     moved++;
     if (permanent) {
-      const bin = await api.request("DELETE", `/recycle-bin/document/${node.id}`);
+      const bin = await api.request("DELETE", `/recycle-bin/${node.area}/${node.id}`);
       if (bin.status !== 200 && bin.status !== 404)
         throw new Error(`Không xóa hẳn được node ${node.label}: HTTP ${bin.status}`);
     }
@@ -124,7 +124,7 @@ async function main() {
   const nodes = deletableNodes();
   const existingIds = new Set();
   for (const node of nodes)
-    if ((await api.request("GET", `/document/${node.id}`)).status === 200) existingIds.add(node.id);
+    if ((await api.request("GET", `/${node.area}/${node.id}`)).status === 200) existingIds.add(node.id);
 
   const pipe = resolveLocalDbPipe();
   const counts = parseCounts(sqlcmd(pipe, database, countQuery()));

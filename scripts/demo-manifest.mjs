@@ -27,14 +27,18 @@ export const DEMO_FILLED_KEYS = [];
 
 export const demoNodeId = (key) => nodeId(`demo:${key}`);
 
+/** Thư mục Media "Demo" (xóa thư mục là xóa mọi ảnh demo bên trong). */
+export const demoMediaFolderId = () => nodeId("media:demo:folder");
+
 /** Node "MẪU" của Phase 3–8: nội dung thử, tên bắt đầu bằng "MẪU"; node cấu trúc cố định không có tiền tố này. */
 export const sampleNodes = () => SEED_NODES.filter((node) => node.nameVi.startsWith("MẪU"));
 
 /** Mọi node có thể xóa: MẪU + demo tạo mới. */
 export function deletableNodes() {
   return [
-    ...sampleNodes().map((node) => ({ id: node.id, label: node.nameVi, kind: "mẫu" })),
-    ...DEMO_NODE_KEYS.map((key) => ({ id: demoNodeId(key), label: key, kind: "demo" })),
+    ...sampleNodes().map((node) => ({ id: node.id, label: node.nameVi, kind: "mẫu", area: "document" })),
+    ...DEMO_NODE_KEYS.map((key) => ({ id: demoNodeId(key), label: key, kind: "demo", area: "document" })),
+    { id: demoMediaFolderId(), label: DEMO_MEDIA_FOLDER, kind: "media demo", area: "media" },
   ];
 }
 

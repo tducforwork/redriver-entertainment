@@ -52,7 +52,7 @@ export async function crawl(base, fetchImpl = fetch) {
 export async function remainingNodes(api) {
   const left = [];
   for (const node of deletableNodes()) {
-    if ((await api.request("GET", `/document/${node.id}`)).status === 200) left.push(node);
+    if ((await api.request("GET", `/${node.area}/${node.id}`)).status === 200) left.push(node);
   }
   return left;
 }

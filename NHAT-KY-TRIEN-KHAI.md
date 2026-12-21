@@ -535,10 +535,10 @@ Gamuda; việc này thuộc P09-T01/T02, chưa bắt đầu. Xem mục 4, nhật
   - Tồn đọng: Chưa thực hiện.
 - [ ] **P09-T02 — Hoàn thiện Media**
   - Công việc: Ảnh nén, chú thích, văn bản thay thế, điểm lấy nét.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Mã đã xong, chưa ghi vào database dev: thêm hai ô `altTextVi`/`altTextEn` vào loại Image (uSync và model), `ImageView` tự lấy alt theo ngôn ngữ trang; bảng 14 ảnh demo (alt VI/EN, chú thích, điểm lấy nét) từ ảnh cũ mức A (không có người nhận diện được); script nén `prepare-demo-images.ps1` (15 ảnh gốc 128 MB → 4,7 MB) và `seed-demo-media.mjs` (xem trước theo mặc định).
+  - Bằng chứng: `dotnet test` Core 279, Ticketing 160 đạt; `node --test` 137 đạt; `check-usync` đạt; xem trước: 14 ảnh (4,5 MB) sẽ tải vào thư mục Media `Demo`.
+  - Tồn đọng: Chờ người dùng đồng ý để nhập uSync (ô alt) và tải ảnh vào database dev; sau đó kiểm tra alt hiển thị đúng ngôn ngữ ở `/vi` và `/en`. Ảnh dùng được chỉ ở development (DL-23).
 - [ ] **P09-T03 — Hoàn thiện chính sách**
   - Công việc: Bảo mật (gồm dữ liệu đặt vé), điều khoản, chính sách hủy/đổi vé; công ty duyệt.
   - Trạng thái: Chưa làm.
@@ -1413,6 +1413,18 @@ Thời điểm: 21/12/2026. Task: P09-T06 (phần công cụ; chưa chạy xóa 
 - **Kiểm tra đã chạy:** `node --test` cho hai script mới đạt; `check-release-content` trên website dev: 78 trang, 62 còn dấu hiệu MẪU/SAMPLE (đúng kỳ vọng).
 - **Chưa chạy:** `clean-dev-data.mjs --execute` (cố ý, chờ nội dung thật và đồng ý của người dùng); `check-release-content.mjs --api` (cần đăng nhập Backoffice; làm cùng P09-T01).
 - **Tiếp theo:** P09-T02 (Media demo, chạy xem trước).
+
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 9 — P09-T02 Media demo (mã xong, chờ đồng ý ghi database)
+
+Thời điểm: 21/12/2026. Task: P09-T02.
+
+- **Phát hiện:** loại Media `Image` chỉ có tệp và kích thước, không có ô văn bản thay thế (alt); mọi ảnh trên trang đang render alt rỗng. Điểm lấy nét đã có sẵn trong Image Cropper; chú thích đã có ở banner và khối thư viện. Kế hoạch yêu cầu alt cho mỗi ảnh, nên đã hỏi người dùng.
+- **Quyết định của người dùng (chat):** thêm hai ô `altTextVi`, `altTextEn` vào loại Image qua uSync và cho `ImageView` tự lấy alt theo ngôn ngữ trang. Không thêm loại trang, không đổi baseline 74 task.
+- **Quyết định của người thực hiện:** thiếu alt ở một ngôn ngữ thì dùng alt ngôn ngữ còn lại (đọc được còn hơn rỗng); alt do nơi gọi truyền vào (ví dụ tên nghệ sĩ) vẫn ưu tiên; ngôn ngữ lấy từ `CultureInfo.CurrentUICulture` của yêu cầu (kiểm tra thực tế sau khi nhập alt); chọn 14 ảnh từ ảnh cũ mức A, bỏ ảnh có người nhận diện được (mức B) và một ảnh trùng gần như nguyên; chỉ có ảnh sân khấu, hội trường và bàn tiệc, nên các không gian Quầy bar, Phòng VIP, Thiết bị dùng ảnh gần nghĩa và alt mô tả đúng cảnh trong ảnh (không gọi sai thành quầy bar); công cụ nén dùng System.Drawing có sẵn, không thêm gói.
+- **File:** [AltText.cs](src/RedRiver.Entertainment.Core/Site/AltText.cs), [ComponentViews.cs](src/RedRiver.Entertainment.Web/Site/ComponentViews.cs), [image.config](src/RedRiver.Entertainment.Web/uSync/v17/MediaTypes/image.config), [Image.generated.cs](src/RedRiver.Entertainment.Web/Models/Generated/Image.generated.cs), [demo-images.json](scripts/demo-images.json), [demo-images.mjs](scripts/demo-images.mjs), [prepare-demo-images.ps1](scripts/prepare-demo-images.ps1), [seed-demo-media.mjs](scripts/seed-demo-media.mjs); `demo-manifest`, `clean-dev-data` và `check-release-content` xử lý thêm thư mục Media `Demo`.
+- **Kiểm tra đã chạy:** Core 279, Ticketing 160; `node --test` 137; `check-usync`, `lint:razor`, format đạt; xem trước tải ảnh (chỉ đọc).
+- **Chưa chạy:** nhập uSync vào database dev và tải ảnh (chờ đồng ý ngay trước khi chạy); kiểm tra alt trên trang.
+- **Tiếp theo:** sau khi được đồng ý: nhập uSync, tải ảnh, kiểm tra alt; rồi P09-T01.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 

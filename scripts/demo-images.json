@@ -1,0 +1,170 @@
+[
+  {
+    "key": "stage-chandelier",
+    "source": "2026-12-03-day-du/tai-nguyen/082-home-1.jpg",
+    "altVi": "Hội trường có sân khấu ánh sáng xanh tím, đèn chùm treo trần và các bàn tiệc phía trước",
+    "altEn": "Hall with a blue and violet lit stage, ceiling chandeliers and banquet tables in front",
+    "captionVi": "Sân khấu và đèn chùm",
+    "captionEn": "The stage and chandeliers",
+    "focal": {
+      "left": 0.55,
+      "top": 0.5
+    }
+  },
+  {
+    "key": "stage-wide",
+    "source": "2026-12-03-day-du/tai-nguyen/083-home-2.jpg",
+    "altVi": "Toàn cảnh sân khấu rộng với dàn đèn chùm tia xanh và hai nghệ sĩ biểu diễn",
+    "altEn": "Wide view of the stage under beams of blue light with two performers",
+    "captionVi": "Toàn cảnh sân khấu",
+    "captionEn": "A wide view of the stage",
+    "focal": {
+      "left": 0.5,
+      "top": 0.55
+    }
+  },
+  {
+    "key": "stage-performer",
+    "source": "2026-12-03-day-du/tai-nguyen/084-home-3.jpg",
+    "altVi": "Nghệ sĩ hát trên sân khấu có màn hình LED, sàn phản chiếu ánh đèn đỏ",
+    "altEn": "A singer on a stage with LED screens and red light reflected on the floor",
+    "captionVi": "Nghệ sĩ biểu diễn trên sân khấu",
+    "captionEn": "A performer on stage",
+    "focal": {
+      "left": 0.5,
+      "top": 0.5
+    }
+  },
+  {
+    "key": "banquet-tables-a",
+    "source": "2026-12-03-day-du/tai-nguyen/085-home-4.jpg",
+    "altVi": "Bàn tiệc với nước ép, hoa hồng đỏ, nến và đĩa trái cây khô",
+    "altEn": "Banquet table with juice dispensers, red roses, candles and dried fruit platters",
+    "captionVi": "Bàn tiệc trang trí hoa và nến",
+    "captionEn": "A banquet table with flowers and candles",
+    "focal": {
+      "left": 0.55,
+      "top": 0.45
+    }
+  },
+  {
+    "key": "stage-lighting",
+    "source": "2026-12-03-day-du/tai-nguyen/088-bg-event.jpg",
+    "altVi": "Sân khấu biểu diễn với nhiều chùm đèn màu đỏ, xanh và tím",
+    "altEn": "Stage with many red, blue and violet light beams",
+    "captionVi": "Hệ thống ánh sáng sân khấu",
+    "captionEn": "The stage lighting",
+    "focal": {
+      "left": 0.5,
+      "top": 0.5
+    }
+  },
+  {
+    "key": "hall-banquet-a",
+    "source": "2026-12-03-day-du/tai-nguyen/089-bg-reserve.jpg",
+    "altVi": "Hội trường tiệc nhiều bàn tròn, sân khấu và màn hình ở phía xa",
+    "altEn": "Banquet hall with round tables and a stage with screens in the distance",
+    "captionVi": "Hội trường tiệc",
+    "captionEn": "The banquet hall",
+    "focal": {
+      "left": 0.5,
+      "top": 0.5
+    }
+  },
+  {
+    "key": "banquet-tables-b",
+    "source": "2026-12-03-day-du/tai-nguyen/090-bg-serve.jpg",
+    "altVi": "Bàn tiệc với rượu vang hồng, hoa tulip, nến và đĩa hạt, trái cây khô",
+    "altEn": "Banquet table with rosé wine, tulips, candles and platters of nuts and dried fruit",
+    "captionVi": "Bàn tiệc ẩm thực",
+    "captionEn": "A banquet table with food and drinks",
+    "focal": {
+      "left": 0.45,
+      "top": 0.55
+    }
+  },
+  {
+    "key": "stage-banner",
+    "source": "2026-12-03-day-du/tai-nguyen/092-banner.jpg",
+    "altVi": "Sân khấu tối với ánh đèn đỏ và xanh, hai nghệ sĩ đứng giữa sân khấu",
+    "altEn": "A dark stage with red and blue lights and two performers at the centre",
+    "captionVi": "Sân khấu biểu diễn",
+    "captionEn": "The performance stage",
+    "focal": {
+      "left": 0.5,
+      "top": 0.6
+    }
+  },
+  {
+    "key": "banquet-tables-c",
+    "source": "2026-12-03-day-du/tai-nguyen/093-img-1.jpg",
+    "altVi": "Bàn tiệc với hoa hồng đỏ, nến và các đĩa món nhẹ",
+    "altEn": "Banquet table with red roses, candles and small plates",
+    "captionVi": "Bàn tiệc với hoa hồng đỏ",
+    "captionEn": "A banquet table with red roses",
+    "focal": {
+      "left": 0.6,
+      "top": 0.35
+    }
+  },
+  {
+    "key": "table-decor",
+    "source": "2026-12-03-day-du/tai-nguyen/095-img-3.jpg",
+    "altVi": "Lọ hoa hồng đỏ và hai cây nến cao trên bàn tiệc",
+    "altEn": "A vase of red roses and two tall candles on a banquet table",
+    "captionVi": "Trang trí bàn tiệc",
+    "captionEn": "Banquet table decoration",
+    "focal": {
+      "left": 0.5,
+      "top": 0.75
+    }
+  },
+  {
+    "key": "stage-services",
+    "source": "2026-12-03-day-du/tai-nguyen/097-banner.jpg",
+    "altVi": "Sân khấu với chùm đèn xanh tỏa ra từ trần",
+    "altEn": "Stage with blue light beams fanning out from the ceiling",
+    "captionVi": "Ánh sáng sân khấu",
+    "captionEn": "Stage lighting",
+    "focal": {
+      "left": 0.5,
+      "top": 0.5
+    }
+  },
+  {
+    "key": "stage-news",
+    "source": "2026-12-03-day-du/tai-nguyen/100-banner.jpg",
+    "altVi": "Nghệ sĩ biểu diễn trước màn hình LED hoa hồng đỏ",
+    "altEn": "A performer in front of red rose LED screens",
+    "captionVi": "Buổi biểu diễn trên sân khấu",
+    "captionEn": "A show on the stage",
+    "focal": {
+      "left": 0.5,
+      "top": 0.55
+    }
+  },
+  {
+    "key": "hall-banquet-b",
+    "source": "2026-12-03-day-du/tai-nguyen/104-lj9a53191-5263568.jpg",
+    "altVi": "Hội trường tiệc bàn tròn phủ khăn đen, ghế thắt nơ đỏ và đèn chùm",
+    "altEn": "Banquet hall with black-covered round tables, red-bow chairs and chandeliers",
+    "captionVi": "Hội trường tiệc bàn tròn",
+    "captionEn": "A banquet hall with round tables",
+    "focal": {
+      "left": 0.5,
+      "top": 0.65
+    }
+  },
+  {
+    "key": "stage-show",
+    "source": "2026-12-03-day-du/tai-nguyen/105-lj9a4921-1-7225799.jpg",
+    "altVi": "Sân khấu có khung giàn đèn, màn hình LED và bậc thang hai bên",
+    "altEn": "Stage with a lighting truss, LED screens and steps on both sides",
+    "captionVi": "Sân khấu có giàn đèn",
+    "captionEn": "A stage with a lighting truss",
+    "focal": {
+      "left": 0.5,
+      "top": 0.5
+    }
+  }
+]

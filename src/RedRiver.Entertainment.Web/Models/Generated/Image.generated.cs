@@ -50,6 +50,20 @@ namespace RedRiver.Entertainment.Web.Models
 		// properties
 
 		///<summary>
+		/// Alt text (English)
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[ImplementPropertyType("altTextEn")]
+		public virtual string AltTextEn => this.Value<string>(_publishedValueFallback, "altTextEn");
+
+		///<summary>
+		/// Văn bản thay thế (Tiếng Việt)
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[ImplementPropertyType("altTextVi")]
+		public virtual string AltTextVi => this.Value<string>(_publishedValueFallback, "altTextVi");
+
+		///<summary>
 		/// File size
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]

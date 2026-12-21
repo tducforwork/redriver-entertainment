@@ -70,7 +70,7 @@ test("đọc số lượng từ sqlcmd", () => {
 test("deleteNodes: chuyển vào thùng rác, --permanent xóa hẳn, lỗi lạ dừng lại", async () => {
   const calls = [];
   const api = { request: async (method, url) => (calls.push(`${method} ${url}`), { status: 200 }) };
-  const plan = { nodes: [{ id: "a", label: "A", kind: "mẫu" }] };
+  const plan = { nodes: [{ id: "a", label: "A", kind: "mẫu", area: "document" }] };
   assert.equal(await deleteNodes(api, plan, { permanent: false }), 1);
   assert.deepEqual(calls, ["DELETE /document/a"]);
   calls.length = 0;
@@ -87,4 +87,13 @@ test("pipeFrom đọc named pipe, trống khi LocalDB đang dừng", async () =>
     "np:\\\\.\\pipe\\LOCALDB#X\\tsql\\query",
   );
   assert.equal(pipeFrom("State: Stopped\r\nInstance pipe name: \r\n"), null);
+});
+
+test("thư mục Media Demo nằm trong danh sách xóa và dùng đường dẫn media", async () => {
+  const folder = deletableNodes().find((node) => node.area === "media");
+  assert.equal(folder.label, "Demo");
+  const calls = [];
+  const api = { request: async (method, url) => (calls.push(`${method} ${url}`), { status: 200 }) };
+  await deleteNodes(api, { nodes: [folder] }, { permanent: true });
+  assert.deepEqual(calls, [`DELETE /media/${folder.id}`, `DELETE /recycle-bin/media/${folder.id}`]);
 });
