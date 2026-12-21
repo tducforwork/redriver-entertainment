@@ -1,4 +1,5 @@
 using RedRiver.Entertainment.Core;
+using RedRiver.Entertainment.Web.Site;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
@@ -34,8 +35,11 @@ if (DeploymentPolicy.PreventIndexing(app.Environment.EnvironmentName))
 
 app.MapHealthChecks("/health/live");
 
-// Tên miền gốc chuyển về trang chủ tiếng Việt (mục 2.2); giữ chuỗi truy vấn.
-app.MapGet("/", (HttpRequest request) => Results.Redirect($"/vi/{request.QueryString}"));
+// URL của website cũ: 301 theo bảng Phase 0, /login trả 410 (P09-T05). Chạy trước Umbraco.
+app.UseMiddleware<LegacyRedirectMiddleware>();
+
+// Tên miền gốc chuyển về trang chủ tiếng Việt (mục 2.2), 301 theo bảng Phase 0; giữ chuỗi truy vấn.
+app.MapGet("/", (HttpRequest request) => Results.Redirect($"/vi/{request.QueryString}", permanent: true));
 
 app.UseUmbraco()
     .WithMiddleware(u =>

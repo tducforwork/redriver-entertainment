@@ -3,13 +3,13 @@
 ## 1. Tổng quan mới nhất
 
 - **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Phase 8 đã duyệt; bắt đầu Phase 9, đã viết spec và plan, chờ người dùng duyệt.
-- **Phase đang thực hiện:** Phase 9 Đang thực hiện (nhánh `phase-9`, chờ duyệt spec và plan). Phase 8 đã duyệt, đã đẩy `phase-8`. Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
-- **Task đang làm:** Không; chờ người dùng duyệt spec và plan Phase 9 (chưa bắt đầu P09-T01 đến T06, chưa sửa mã).
+- **Phase đang thực hiện:** Phase 9 Đang làm (nhánh `phase-9`; spec và plan đã duyệt 21/12/2026). Phase 8 đã duyệt, đã đẩy `phase-8`. Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
+- **Task đang làm:** P09-T04 (SEO); P09-T05 đã xong.
 - **Kết quả mới nhất:** Khách đặt vé trên trang sự kiện (VI, EN, có hoặc không script), nhân viên quản lý đơn ở `/quan-ly-ve`; xem [biên bản](docs/phase-8/bien-ban-kiem-tra.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
 - **Tiếp theo:** người dùng duyệt [spec](docs/superpowers/specs/2026-12-21-phase-9-noi-dung-seo-design.md) và [plan](docs/superpowers/plans/2026-12-21-phase-9-noi-dung-seo.md) Phase 9; đưa `phase-5`, `phase-6`, `phase-7` vào `main`. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
-- **Hoàn thành website:** 35/74 task.
+- **Hoàn thành website:** 36/74 task.
 
 ### Bảng tổng hợp
 
@@ -24,7 +24,7 @@
 | 6 — Sự kiện, Tin tức và Thư viện ảnh             | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Danh sách Sự kiện, Tin tức, bài viết, Thư viện chạy từ CMS   | Nội dung thật; chờ người dùng duyệt         |
 | 7 — Liên hệ và form tư vấn                       | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Form tư vấn, hàng đợi email, mục Tư vấn trong Backoffice     | Số hotline, SMTP thật; chờ người dùng duyệt |
 | 8 — Module đặt vé bản khung                      | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             7/7 | Phương án A cho khu quản lý; schema `ticketing` và migration | Chưa làm T03–T07                            |
-| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Đang làm                                 |             0/6 | Spec và plan, chờ duyệt                                      | Chưa làm T01–T06                            |
+| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Đang làm                                 |             1/6 | Chuyển URL cũ (T05) xong; spec và plan đã duyệt              | Chưa làm T01–T04, T06                       |
 | 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu                             |             0/6 | Chưa có                                                      | Chưa thực hiện                              |
 | 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu                             |             0/7 | Chưa có                                                      | Chưa thực hiện                              |
 
@@ -551,12 +551,12 @@ Gamuda; việc này thuộc P09-T01/T02, chưa bắt đầu. Xem mục 4, nhật
   - Kết quả: Chưa có.
   - Bằng chứng: Chưa có.
   - Tồn đọng: Chưa thực hiện.
-- [ ] **P09-T05 — Chuyển URL cũ**
+- [x] **P09-T05 — Chuyển URL cũ**
   - Công việc: 301 theo bảng Phase 0; `/login` trả 410; kiểm tra từng URL.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Hoàn thành.
+  - Kết quả: Hàm thuần `LegacyRedirects.Resolve` (Core) và middleware chạy trước Umbraco; 18 dòng 301, `/login` 410 (kèm `noindex`), gốc `/` đổi 302 → 301; không phân biệt hoa/thường, bỏ dấu `/` cuối và chuỗi truy vấn.
+  - Bằng chứng: `dotnet test` Core 248, Ticketing 160 đều đạt (Core thêm 35 test chuyển hướng); `node --test scripts/check-redirects.test.mjs` 5 đạt; `check-redirects.mjs` trên website dev: 19 dòng × 3 cách thử = 57 lượt, 0 không đạt, đích 301 đều trả 200 — [kết quả](docs/phase-9/kiem-tra-chuyen-url.md).
+  - Tồn đọng: Đích `/vi/spaces/bar`, `/vi/spaces/vip-rooms` đang là trang MẪU (nội dung ở P09-T01); chưa thử trên Staging/Production.
 - [ ] **P09-T06 — Dọn dữ liệu phát triển**
   - Công việc: Xóa nội dung mẫu, đơn thử, tư vấn thử, tài khoản thử.
   - Trạng thái: Chưa làm.
@@ -1376,6 +1376,19 @@ Người dùng duyệt Phase 8 và ra lệnh bắt đầu Phase 9 ("ok" cho hư�
 - **Phát hiện khi rà:** nội dung thật và quyền dùng ảnh (DL-23) vẫn chờ công ty, nên T01/T02/T03 chỉ đạt Hoàn thành kỹ thuật — chờ nội dung/duyệt; T04 (SEO), T05 (chuyển URL) làm hoàn chỉnh; T06 chỉ làm công cụ (xem trước), không xóa bộ demo trong phase này. Hiện chỉ có `robots.txt` chặn toàn bộ và `SeoHead` cơ bản; chưa có sitemap, canonical, hreflang, JSON-LD.
 - **Kiểm tra:** chưa chạy mã (chỉ tài liệu); `node scripts/check-tracking.mjs` và `npx prettier --write` cho tài liệu.
 - **Tiếp theo:** người dùng duyệt spec và plan; sau đó Task 0 (mốc `dotnet test`) rồi T05, T04.
+
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 9 — P09-T05 Chuyển URL cũ
+
+Thời điểm: 21/12/2026. Task: P09-T05. Người dùng duyệt spec và plan Phase 9 ("Duyệt, bắt đầu").
+
+- **Mốc ban đầu:** `dotnet test` Core 213, Ticketing 160 đều đạt (cần nạp `scripts/Initialize-Environment.ps1` để dùng SDK 10.0.404; máy chỉ có 11.0.100 ở đường dẫn mặc định).
+- **Công việc:** bảng chuyển URL Phase 0 thành mã; kiểm tra bằng script trên website chạy thật.
+- **File:** [LegacyRedirects.cs](src/RedRiver.Entertainment.Core/Site/LegacyRedirects.cs), [LegacyRedirectMiddleware.cs](src/RedRiver.Entertainment.Web/Site/LegacyRedirectMiddleware.cs), [Program.cs](src/RedRiver.Entertainment.Web/Program.cs), [LegacyRedirectsTests.cs](tests/RedRiver.Entertainment.Core.Tests/LegacyRedirectsTests.cs), [check-redirects.mjs](scripts/check-redirects.mjs) và test, [kết quả kiểm tra](docs/phase-9/kiem-tra-chuyen-url.md).
+- **Quyết định:** gốc `/` đổi từ 302 sang 301 vì bảng Phase 0 ghi 301 (trình duyệt có thể ghi nhớ chuyển hướng); `check-redirects.mjs` đọc thẳng bảng trong tài liệu Phase 0, còn test C# giữ một bản sao độc lập, hai nơi đối chiếu nhau qua lần chạy trên website; `redirectRecord` (CMS) chưa dùng, để dành cho 301 thêm sau phát hành.
+- **Kiểm tra đã chạy:** `dotnet test` Core 248, Ticketing 160 đạt; `node --test` cho script đạt; `check-redirects.mjs` trên bản Release ở môi trường Development: 0/57 lượt không đạt.
+- **Kiểm tra chưa chạy:** Staging/Production (chưa có); `npm run check` đầy đủ chạy ở cuối phase.
+- **Format:** `scripts/format.ps1` và prettier cho file mới/sửa.
+- **Tiếp theo:** P09-T04 (SEO).
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
