@@ -1176,6 +1176,58 @@ task, chờ duyệt và chọn cách chạy. Khi viết plan phát hiện spec m
 (`ContactLinks.NeedCode`: `hall`, `vip`, `full-service`, `artist`, `ticket-support`, `general`); plan dùng mã đang có và
 spec sẽ được sửa ở cuối phase.
 
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 7 — Triển khai và rà soát
+
+#### Báo cáo kết thúc Phase 7 — Liên hệ và form tư vấn
+
+- Thời gian bắt đầu: 21/12/2026 (Asia/Bangkok, UTC+07:00).
+- Thời gian kết thúc: 21/12/2026 (Asia/Bangkok, UTC+07:00), phần kỹ thuật.
+- Trạng thái: Hoàn thành kỹ thuật — chờ nội dung/duyệt.
+
+**Đã làm:** P07-T01 đến T06. Task còn để "Đang làm" vì thiếu nội dung thật (hotline, địa điểm, SMTP thật) và chờ duyệt.
+
+**Đạt được:** Khách gửi yêu cầu tư vấn ở trang Liên hệ (VI, EN, có hoặc không script). Yêu cầu được lưu trước, email gửi
+sau qua hàng đợi dùng chung (thử lại 1, 5, 30 phút); email lỗi không làm mất yêu cầu. Nhân viên xử lý ở mục "Tư vấn"
+trong Backoffice (nhóm `rrConsult`), Biên tập viên và Người duyệt không thấy và bị 403. Nhánh `phase-7` tách từ
+`phase-6`, chưa đẩy lên. Mã chép có chọn lọc từ redriverco commit `9a80ed4`: `Consult/` (kiểm tra form, người nhận,
+bộ lọc, thư HTML), `Mail/` (hàng đợi, thử lại), `ConsultManagementController`, `ConsultAccessPolicy`,
+`CreateConsultAccess`, giao diện `Backoffice/consult`, script `contact.ts`. Khác redriverco: không có xóa, không có
+cấu hình SMTP trong Backoffice (SMTP chỉ ở cấu hình máy chủ), thêm ngày và số khách dự kiến, tab Người nhận.
+
+| Nội dung kiểm tra                      | Cách kiểm tra                    | Kết quả       | Bằng chứng                                    |
+| -------------------------------------- | -------------------------------- | ------------- | --------------------------------------------- |
+| Format, lint, test, build              | `npm run check`, `dotnet test`   | Đạt           | 196 test Core, 1 Ticketing, 101 script        |
+| Form, lỗi trường VI/EN, gửi lặp, mồi   | Trình duyệt, API, `curl`         | Đạt           | [Biên bản](docs/phase-7/bien-ban-kiem-tra.md) |
+| Tần suất, 64 KB, antiforgery, công tắc | API, hai tiến trình              | Đạt           | Biên bản                                      |
+| SMTP tắt rồi bật, hai worker           | SMTP giả, hai tiến trình         | Đạt           | Biên bản                                      |
+| Quyền Backoffice (bốn nhóm)            | Management API, ba tài khoản MẪU | Đạt           | Biên bản                                      |
+| Giao diện Backoffice trên trình duyệt  | Thử tay                          | Chưa kiểm tra | Cần đăng nhập quản trị; Phase 10              |
+| Email thật qua SMTP máy chủ            | Chạy thử                         | Chưa kiểm tra | Phase 11                                      |
+| Trình đọc màn hình, điện thoại thật    | Thử tay                          | Chưa kiểm tra | Phase 10                                      |
+
+**Rà soát độc lập (Opus):** không có lỗi nghiêm trọng, một lỗi quan trọng đã sửa phần chữ (cảnh báo thiếu người nhận
+nói sai "email đang chờ"); chưa làm gửi lại tự soạn thư cho yêu cầu đến lúc chưa có người nhận. Lỗi nhỏ chưa sửa:
+
+- Giới hạn 64 KB chỉ chặn khi có `Content-Length` (gửi chunked đến giới hạn Kestrel).
+- Cập nhật kết quả gửi thư không kiểm tra worker còn giữ khóa; gửi quá 5 phút có thể gửi trùng.
+- Nút "Gửi lại" bật ở mọi trạng thái thư, kể cả đã gửi.
+- Cảnh báo email lỗi chỉ đếm theo bộ lọc hiện tại.
+- Gộp trùng khớp cả dòng Spam: khách bị trình quản lý mật khẩu điền trường mồi gửi lại trong 10 phút vẫn không có email.
+- Log "đã nhận" ghi id không tồn tại khi gửi trùng.
+- Giới hạn tần suất chia theo từng địa chỉ IPv6 /128; lỗi nhập cũng tính vào hạn.
+- Liên kết `mailto:` trong thư nhân viên chưa mã hóa `?`, `&`, `=` trong email khách.
+
+**Thay đổi so với kế hoạch:** spec mục 4.1, 4.2 sửa cho khớp mã nhu cầu và hành vi trường mồi thật; thêm 33 nhãn Dictionary
+(`Contact.*`); `npm i @umbraco-cms/backoffice` kéo thêm các gói phụ thuộc; thêm bước migration `rre-consult-2`.
+
+**Tồn đọng và cần quyết định:** dữ liệu thử ở dev chưa dọn (20 yêu cầu MẪU, 19 thư, ba tài khoản MẪU đã vô hiệu hóa,
+Umbraco không cho xóa tài khoản đã đăng nhập); cần số hotline, giờ tiếp nhận, địa điểm thật; cấu hình SMTP và địa chỉ IP
+thật sau proxy ở Phase 11.
+
+**Xem tại:** http://localhost:5180/vi/contact/ và /en/contact/ (chạy local), mục Tư vấn trong Backoffice.
+
+**Bước tiếp theo:** người dùng duyệt Phase 7 và quyết định dọn dữ liệu thử; Phase 8 ở phiên riêng.
+
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
 ### Mẫu phiên làm việc
