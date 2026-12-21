@@ -2,12 +2,12 @@
 
 ## 1. Tổng quan mới nhất
 
-- **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Người dùng duyệt Phase 6.
-- **Phase đang thực hiện:** Phase 6 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
+- **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Người dùng duyệt Phase 7.
+- **Phase đang thực hiện:** Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
 - **Task đang làm:** Chưa có.
-- **Kết quả mới nhất:** Sự kiện, Tin tức, bài viết, Thư viện ảnh và album chạy từ CMS hai ngôn ngữ; xem [biên bản](docs/phase-6/bien-ban-kiem-tra.md).
+- **Kết quả mới nhất:** Trang Liên hệ và form tư vấn gửi được, lưu trước rồi gửi email qua hàng đợi, có mục Tư vấn trong Backoffice; xem [biên bản](docs/phase-7/bien-ban-kiem-tra.md).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
-- **Tiếp theo:** đưa `phase-5` và `phase-6` vào `main`; Phase 7 ở phiên riêng. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
+- **Tiếp theo:** đưa `phase-5`, `phase-6`, `phase-7` vào `main`; Phase 8 ở phiên riêng. Song song người dùng nêu đầu mối duyệt và gửi công ty [danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Hoàn thành website:** 28/74 task.
 
@@ -22,7 +22,7 @@
 | 4 — Giao diện chung và trang mẫu Sự kiện         | Hoàn thành                               |             6/6 | Giao diện chung, trang Chi tiết sự kiện                     | Không có                                    |
 | 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/5 | Bốn loại trang giới thiệu chạy từ CMS                       | Nội dung thật; chờ người dùng duyệt         |
 | 6 — Sự kiện, Tin tức và Thư viện ảnh             | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Danh sách Sự kiện, Tin tức, bài viết, Thư viện chạy từ CMS  | Nội dung thật; chờ người dùng duyệt         |
-| 7 — Liên hệ và form tư vấn                       | Chưa bắt đầu                             |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
+| 7 — Liên hệ và form tư vấn                       | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Form tư vấn, hàng đợi email, mục Tư vấn trong Backoffice    | Số hotline, SMTP thật; chờ người dùng duyệt |
 | 8 — Module đặt vé bản khung                      | Chưa bắt đầu                             |             0/7 | Chưa có                                                     | Chưa thực hiện                              |
 | 9 — Nội dung thật, SEO và chuyển dữ liệu         | Chưa bắt đầu                             |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
 | 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu                             |             0/6 | Chưa có                                                     | Chưa thực hiện                              |
@@ -416,49 +416,49 @@ Chạy `node scripts/check-tracking.mjs` từ thư mục dự án sau mỗi lầ
 
 ### Phase 7 — Liên hệ và form tư vấn
 
-**Trạng thái:** Chưa bắt đầu.  
-**Bắt đầu:** Chưa có.  
-**Kết thúc:** Chưa có.  
+**Trạng thái:** Hoàn thành kỹ thuật — chờ nội dung/duyệt.  
+**Bắt đầu:** 21/12/2026 (Asia/Bangkok, UTC+07:00).  
+**Kết thúc:** 21/12/2026 (phần kỹ thuật).  
 **Mục tiêu:** Tiếp nhận yêu cầu tư vấn đầy đủ, tái dùng module của redriverco.  
 **Phụ thuộc:** Phase 3 và 4.  
 **Tiêu chí:** [Xem kế hoạch Phase 7](KE-HOACH-TRIEN-KHAI.md#phase-7).
 
 - [ ] **P07-T01 — Xây trang Liên hệ**
   - Công việc: Theo mục 3.8 kế hoạch website; bản đồ tải khi nhấn.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Trang Liên hệ có khối thông tin, form tư vấn (nhu cầu, ngày dự kiến, số khách), danh sách địa điểm; bản đồ chỉ tải khi nhấn; chủ đề và nhu cầu điền sẵn từ liên kết; gửi được cả khi tắt script.
+  - Bằng chứng: [Biên bản Phase 7](docs/phase-7/bien-ban-kiem-tra.md).
+  - Tồn đọng: Số hotline, giờ tiếp nhận, địa điểm và bản đồ thật (nội dung); thông báo "gọi hotline" chưa kèm số.
 - [ ] **P07-T02 — Tạo endpoint POST /api/contact**
   - Công việc: Sao chép từ redriverco, đổi “Lĩnh vực” thành “Nhu cầu”, thêm ngày và số khách dự kiến.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: `POST /api/contact` trả 201, 400, 413, 429, 503; form thường qua `ContactSurfaceController`; nhu cầu, ngày, số khách mới so với redriverco.
+  - Bằng chứng: [Biên bản Phase 7](docs/phase-7/bien-ban-kiem-tra.md).
+  - Tồn đọng: Thử SMTP thật (Phase 11).
 - [ ] **P07-T03 — Kiểm tra và chống spam**
   - Công việc: Kiểm tra máy chủ, chống giả mạo, giới hạn tần suất, trường ẩn, mã chống gửi trùng.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Thứ tự công tắc, tần suất, kích thước, mã chống giả mạo, kiểm tra; trường mồi lưu Spam không gửi thư; gộp gửi lặp theo `key` và mã băm nội dung.
+  - Bằng chứng: [Biên bản Phase 7](docs/phase-7/bien-ban-kiem-tra.md).
+  - Tồn đọng: Đặt sau reverse proxy phải cấu hình địa chỉ IP thật (Phase 11).
 - [ ] **P07-T04 — Tạo bảng, migration và hàng đợi email**
   - Công việc: Bảng tư vấn, bảng email chờ gửi dùng chung cho đặt vé, worker thử lại ba lần.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Bảng yêu cầu, hàng đợi email dùng chung (`rrEmailOutbox`), cấu hình người nhận; worker thử lại 1, 5, 30 phút; hai tiến trình không gửi trùng; yêu cầu lưu trước khi gửi thư.
+  - Bằng chứng: [Biên bản Phase 7](docs/phase-7/bien-ban-kiem-tra.md).
+  - Tồn đọng: SMTP thật; Phase 8 dùng lại hàng đợi.
 - [ ] **P07-T05 — Xây quản lý Tư vấn trong Backoffice**
   - Công việc: Xem, lọc, đổi trạng thái; nhóm quyền; cấu hình người nhận theo nhu cầu.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Mục Tư vấn (nhóm `rrConsult`): xem, lọc theo ngày, nhu cầu, trạng thái, email lỗi, tìm; đổi trạng thái kèm ghi chú; gửi lại; sửa người nhận. Không có xóa. Biên tập viên và Người duyệt bị 403.
+  - Bằng chứng: [Biên bản Phase 7](docs/phase-7/bien-ban-kiem-tra.md).
+  - Tồn đọng: Chưa thử giao diện trong trình duyệt (cần đăng nhập quản trị); ba tài khoản thử đã vô hiệu hóa nhưng chưa xóa được.
 - [ ] **P07-T06 — Kiểm thử tích hợp tư vấn**
   - Công việc: Chỉ email, chỉ điện thoại, dữ liệu sai, gửi lặp, spam, lỗi SMTP.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Ma trận thử form, endpoint, hàng đợi, hai worker, SMTP tắt rồi bật, công tắc, quyền, log; ghi trong biên bản. Phát hiện và sửa thông báo khi công tắc tắt.
+  - Bằng chứng: [Biên bản Phase 7](docs/phase-7/bien-ban-kiem-tra.md).
+  - Tồn đọng: Trình đọc màn hình, điện thoại thật (Phase 10); dọn dữ liệu thử ở dev chờ người dùng đồng ý.
 
 <a id="phase-8"></a>
 
@@ -1163,6 +1163,75 @@ banner theo spec thay vì đầu trang của bộ mẫu.
 
 Người dùng duyệt Phase 6 (“Duyệt Phase 6”). Phase vẫn chờ nội dung thật. Nhánh `phase-6` chưa đẩy lên, pull request 3
 (Phase 5) chưa gộp.
+
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 7 — Bắt đầu
+
+Người dùng yêu cầu làm Phase 7. Tạo nhánh `phase-7` từ `phase-6` (chưa đẩy, chưa gộp). Người dùng duyệt thiết kế tóm
+tắt (“Duyệt, viết spec”); viết [spec](docs/superpowers/specs/2026-12-21-phase-7-lien-he-tu-van-design.md), chờ duyệt.
+Nguồn sao chép dự kiến: redriverco commit `9a80ed4`, `Consult/` ở `RedRiver.Core` và `RedRiver.Web`. Chưa bắt đầu task
+P07.
+
+Người dùng duyệt spec (“Duyệt, viết plan”); viết [plan](docs/superpowers/plans/2026-12-21-phase-7-lien-he-tu-van.md) 7
+task, chờ duyệt và chọn cách chạy. Khi viết plan phát hiện spec mục 4.1 ghi mã nhu cầu khác mã đang dùng trên liên kết
+(`ContactLinks.NeedCode`: `hall`, `vip`, `full-service`, `artist`, `ticket-support`, `general`); plan dùng mã đang có và
+spec sẽ được sửa ở cuối phase.
+
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 7 — Triển khai và rà soát
+
+#### Báo cáo kết thúc Phase 7 — Liên hệ và form tư vấn
+
+- Thời gian bắt đầu: 21/12/2026 (Asia/Bangkok, UTC+07:00).
+- Thời gian kết thúc: 21/12/2026 (Asia/Bangkok, UTC+07:00), phần kỹ thuật.
+- Trạng thái: Hoàn thành kỹ thuật — chờ nội dung/duyệt.
+
+**Đã làm:** P07-T01 đến T06. Task còn để "Đang làm" vì thiếu nội dung thật (hotline, địa điểm, SMTP thật) và chờ duyệt.
+
+**Đạt được:** Khách gửi yêu cầu tư vấn ở trang Liên hệ (VI, EN, có hoặc không script). Yêu cầu được lưu trước, email gửi
+sau qua hàng đợi dùng chung (thử lại 1, 5, 30 phút); email lỗi không làm mất yêu cầu. Nhân viên xử lý ở mục "Tư vấn"
+trong Backoffice (nhóm `rrConsult`), Biên tập viên và Người duyệt không thấy và bị 403. Nhánh `phase-7` tách từ
+`phase-6`, chưa đẩy lên. Mã chép có chọn lọc từ redriverco commit `9a80ed4`: `Consult/` (kiểm tra form, người nhận,
+bộ lọc, thư HTML), `Mail/` (hàng đợi, thử lại), `ConsultManagementController`, `ConsultAccessPolicy`,
+`CreateConsultAccess`, giao diện `Backoffice/consult`, script `contact.ts`. Khác redriverco: không có xóa, không có
+cấu hình SMTP trong Backoffice (SMTP chỉ ở cấu hình máy chủ), thêm ngày và số khách dự kiến, tab Người nhận.
+
+| Nội dung kiểm tra                      | Cách kiểm tra                    | Kết quả       | Bằng chứng                                    |
+| -------------------------------------- | -------------------------------- | ------------- | --------------------------------------------- |
+| Format, lint, test, build              | `npm run check`, `dotnet test`   | Đạt           | 196 test Core, 1 Ticketing, 101 script        |
+| Form, lỗi trường VI/EN, gửi lặp, mồi   | Trình duyệt, API, `curl`         | Đạt           | [Biên bản](docs/phase-7/bien-ban-kiem-tra.md) |
+| Tần suất, 64 KB, antiforgery, công tắc | API, hai tiến trình              | Đạt           | Biên bản                                      |
+| SMTP tắt rồi bật, hai worker           | SMTP giả, hai tiến trình         | Đạt           | Biên bản                                      |
+| Quyền Backoffice (bốn nhóm)            | Management API, ba tài khoản MẪU | Đạt           | Biên bản                                      |
+| Giao diện Backoffice trên trình duyệt  | Thử tay                          | Chưa kiểm tra | Cần đăng nhập quản trị; Phase 10              |
+| Email thật qua SMTP máy chủ            | Chạy thử                         | Chưa kiểm tra | Phase 11                                      |
+| Trình đọc màn hình, điện thoại thật    | Thử tay                          | Chưa kiểm tra | Phase 10                                      |
+
+**Rà soát độc lập (Opus):** không có lỗi nghiêm trọng, một lỗi quan trọng đã sửa phần chữ (cảnh báo thiếu người nhận
+nói sai "email đang chờ"); chưa làm gửi lại tự soạn thư cho yêu cầu đến lúc chưa có người nhận. Lỗi nhỏ chưa sửa:
+
+- Giới hạn 64 KB chỉ chặn khi có `Content-Length` (gửi chunked đến giới hạn Kestrel).
+- Cập nhật kết quả gửi thư không kiểm tra worker còn giữ khóa; gửi quá 5 phút có thể gửi trùng.
+- Nút "Gửi lại" bật ở mọi trạng thái thư, kể cả đã gửi.
+- Cảnh báo email lỗi chỉ đếm theo bộ lọc hiện tại.
+- Gộp trùng khớp cả dòng Spam: khách bị trình quản lý mật khẩu điền trường mồi gửi lại trong 10 phút vẫn không có email.
+- Log "đã nhận" ghi id không tồn tại khi gửi trùng.
+- Giới hạn tần suất chia theo từng địa chỉ IPv6 /128; lỗi nhập cũng tính vào hạn.
+- Liên kết `mailto:` trong thư nhân viên chưa mã hóa `?`, `&`, `=` trong email khách.
+
+**Thay đổi so với kế hoạch:** spec mục 4.1, 4.2 sửa cho khớp mã nhu cầu và hành vi trường mồi thật; thêm 33 nhãn Dictionary
+(`Contact.*`); `npm i @umbraco-cms/backoffice` kéo thêm các gói phụ thuộc; thêm bước migration `rre-consult-2`.
+
+**Tồn đọng và cần quyết định:** dữ liệu thử ở dev đã dọn sau khi người dùng đồng ý (yêu cầu, thư, cấu hình người nhận và ba
+tài khoản MẪU xóa bằng SQL vì Umbraco không cho xóa tài khoản đã đăng nhập); cần số hotline, giờ tiếp nhận, địa điểm thật; cấu hình SMTP và địa chỉ IP
+thật sau proxy ở Phase 11.
+
+**Xem tại:** http://localhost:5180/vi/contact/ và /en/contact/ (chạy local), mục Tư vấn trong Backoffice.
+
+**Bước tiếp theo:** người dùng duyệt Phase 7; Phase 8 ở phiên riêng.
+
+### 21/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 7 — Được duyệt
+
+Người dùng đã xem và duyệt Phase 7 ("done phase 7"). Phase vẫn chờ nội dung thật (hotline, địa điểm, SMTP). Nhánh `phase-7`
+chưa đẩy lên; `phase-5`, `phase-6`, `phase-7` chưa gộp vào `main`.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 

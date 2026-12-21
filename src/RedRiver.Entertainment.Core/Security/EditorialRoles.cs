@@ -32,6 +32,9 @@ public sealed record EditorialRole(
 // Nhóm “Tiếp nhận tư vấn” thêm ở Phase 7 cùng mục “Tư vấn”.
 public static class EditorialRoles
 {
+    /// <summary>Alias khu vực “Tư vấn” trong Backoffice; trùng alias section trong umbraco-package.json.</summary>
+    public const string ConsultSection = "RedRiver.Entertainment.Section.Consult";
+
     private static readonly string[] _sections = ["content", "media"];
 
     private static readonly string[] _draft =
@@ -70,5 +73,9 @@ public static class EditorialRoles
 
     public static readonly EditorialRole TicketViewer = new("rrTicketViewer", "Xem đơn vé", "icon-eye", [], []);
 
-    public static IReadOnlyList<EditorialRole> All { get; } = [Editor, Reviewer, TicketManager, TicketViewer];
+    // Chỉ xem và xử lý yêu cầu tư vấn: không có khu vực nội dung, media, không quyền tài liệu.
+    public static readonly EditorialRole Consult =
+        new("rrConsult", "Tiếp nhận tư vấn", "icon-message", [ConsultSection], []);
+
+    public static IReadOnlyList<EditorialRole> All { get; } = [Editor, Reviewer, TicketManager, TicketViewer, Consult];
 }

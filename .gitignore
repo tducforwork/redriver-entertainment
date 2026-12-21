@@ -48,6 +48,7 @@ node_modules/
 src/RedRiver.Entertainment.Web/wwwroot/dist/
 # Sinh bởi scripts/build-assets.mjs.
 src/RedRiver.Entertainment.Web/wwwroot/assets/
+src/RedRiver.Entertainment.Web/wwwroot/App_Plugins/RedRiverEntertainmentConsult/
 
 # ---- Hệ điều hành ----
 Thumbs.db

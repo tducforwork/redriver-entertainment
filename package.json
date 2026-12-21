@@ -22,15 +22,16 @@
     "test:scripts": "node --test scripts/*.test.mjs",
     "build:assets": "node scripts/build-assets.mjs",
     "build:assets:prod": "node scripts/build-assets.mjs --minify",
-    "check:ts": "tsc -p src/RedRiver.Entertainment.Web/Frontend/tsconfig.json",
+    "check:ts": "tsc -p src/RedRiver.Entertainment.Web/Frontend/tsconfig.json && tsc -p src/RedRiver.Entertainment.Web/Backoffice/tsconfig.json",
     "check": "npm run format:check && npm run lint:razor && npm run test:scripts && npm run check:usync && npm run check:tracking && npm run check:phase-0 && npm run check:design && npm run check:ts && npm run check:ts:prototype"
   },
   "devDependencies": {
     "@prettier/plugin-xml": "3.4.2",
+    "@umbraco-cms/backoffice": "17.8.2",
     "esbuild": "^0.28.2",
     "prettier": "3.6.2",
-    "typescript": "^7.0.2",
-    "sql-formatter": "15.10.0"
+    "sql-formatter": "15.10.0",
+    "typescript": "^7.0.2"
   },
   "engines": {
     "node": ">=24.11.1"

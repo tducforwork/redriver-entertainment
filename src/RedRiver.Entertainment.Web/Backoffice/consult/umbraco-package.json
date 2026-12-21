@@ -1,0 +1,58 @@
+{
+  "name": "RedRiver.Entertainment.Consult",
+  "version": "1.0.0",
+  "extensions": [
+    {
+      "type": "section",
+      "alias": "RedRiver.Entertainment.Section.Consult",
+      "name": "Tư vấn",
+      "weight": 150,
+      "meta": {
+        "label": "Tư vấn",
+        "pathname": "tu-van"
+      },
+      "conditions": [
+        {
+          "alias": "Umb.Condition.SectionUserPermission",
+          "match": "RedRiver.Entertainment.Section.Consult"
+        }
+      ]
+    },
+    {
+      "type": "dashboard",
+      "alias": "RedRiver.Entertainment.Dashboard.ConsultRequests",
+      "name": "Yêu cầu tư vấn",
+      "element": "/App_Plugins/RedRiverEntertainmentConsult/consult.js",
+      "elementName": "rre-consult-dashboard",
+      "weight": 10,
+      "meta": {
+        "label": "Yêu cầu",
+        "pathname": "yeu-cau"
+      },
+      "conditions": [
+        {
+          "alias": "Umb.Condition.SectionAlias",
+          "match": "RedRiver.Entertainment.Section.Consult"
+        }
+      ]
+    },
+    {
+      "type": "dashboard",
+      "alias": "RedRiver.Entertainment.Dashboard.ConsultRecipients",
+      "name": "Người nhận email tư vấn",
+      "element": "/App_Plugins/RedRiverEntertainmentConsult/recipients.js",
+      "elementName": "rre-consult-recipients",
+      "weight": 5,
+      "meta": {
+        "label": "Người nhận",
+        "pathname": "nguoi-nhan"
+      },
+      "conditions": [
+        {
+          "alias": "Umb.Condition.SectionAlias",
+          "match": "RedRiver.Entertainment.Section.Consult"
+        }
+      ]
+    }
+  ]
+}

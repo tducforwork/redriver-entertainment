@@ -15,6 +15,14 @@ public static partial class WebLinks
             : null;
     }
 
+    /// <summary>Đường dẫn của một địa chỉ cùng host (kể cả cổng), bỏ chuỗi truy vấn; khác host trả null.</summary>
+    public static string? LocalPath(string? url, string host) =>
+        Uri.TryCreate(url, UriKind.Absolute, out Uri? uri)
+        && (uri.Scheme == Uri.UriSchemeHttps || uri.Scheme == Uri.UriSchemeHttp)
+        && string.Equals(uri.Authority, host, StringComparison.OrdinalIgnoreCase)
+            ? uri.AbsolutePath
+            : null;
+
     public static string? Phone(string? number)
     {
         if (string.IsNullOrWhiteSpace(number))
