@@ -87,12 +87,11 @@ Việc này gộp vào kiểm tra Backoffice ở Phase 10.
   có form.
 - Thông báo "gọi hotline" chưa kèm số vì nội dung mẫu chưa có số hotline: cần nội dung thật.
 
-## 6. Dữ liệu thử còn lại ở dev
+## 6. Dọn dữ liệu thử ở dev
 
-Database `RedRiverEntDev`: 20 yêu cầu MẪU (1 Spam), 19 thư (17 đã gửi), ba tài khoản MẪU đã vô hiệu hóa
-(`mau.bientap@…`, `mau.nguoiduyet@…`, `mau.tuvan@…`; Umbraco không cho xóa tài khoản đã đăng nhập, chỉ vô hiệu hóa).
-Cấu hình người nhận mẫu `@example.com` đã lưu qua Backoffice và trùng với `appsettings.Development.json`. Chưa dọn: chờ
-người dùng đồng ý (xóa dữ liệu thử ở dev).
+Sau khi người dùng đồng ý (21/12/2026), đã xóa trong một giao dịch ở `RedRiverEntDev`: 20 yêu cầu MẪU, 19 thư, dòng cấu hình
+người nhận lưu khi thử, ba tài khoản MẪU cùng dòng liên quan (nhóm, đăng nhập, nhật ký). Kiểm tra lại: 0 yêu cầu, 0 thư,
+0 cấu hình, 0 tài khoản MẪU.
 
 ## 7. Chưa kiểm tra
 

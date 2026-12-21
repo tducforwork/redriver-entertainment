@@ -1220,13 +1220,13 @@ nói sai "email đang chờ"); chưa làm gửi lại tự soạn thư cho yêu 
 **Thay đổi so với kế hoạch:** spec mục 4.1, 4.2 sửa cho khớp mã nhu cầu và hành vi trường mồi thật; thêm 33 nhãn Dictionary
 (`Contact.*`); `npm i @umbraco-cms/backoffice` kéo thêm các gói phụ thuộc; thêm bước migration `rre-consult-2`.
 
-**Tồn đọng và cần quyết định:** dữ liệu thử ở dev chưa dọn (20 yêu cầu MẪU, 19 thư, ba tài khoản MẪU đã vô hiệu hóa,
-Umbraco không cho xóa tài khoản đã đăng nhập); cần số hotline, giờ tiếp nhận, địa điểm thật; cấu hình SMTP và địa chỉ IP
+**Tồn đọng và cần quyết định:** dữ liệu thử ở dev đã dọn sau khi người dùng đồng ý (yêu cầu, thư, cấu hình người nhận và ba
+tài khoản MẪU xóa bằng SQL vì Umbraco không cho xóa tài khoản đã đăng nhập); cần số hotline, giờ tiếp nhận, địa điểm thật; cấu hình SMTP và địa chỉ IP
 thật sau proxy ở Phase 11.
 
 **Xem tại:** http://localhost:5180/vi/contact/ và /en/contact/ (chạy local), mục Tư vấn trong Backoffice.
 
-**Bước tiếp theo:** người dùng duyệt Phase 7 và quyết định dọn dữ liệu thử; Phase 8 ở phiên riêng.
+**Bước tiếp theo:** người dùng duyệt Phase 7; Phase 8 ở phiên riêng.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
