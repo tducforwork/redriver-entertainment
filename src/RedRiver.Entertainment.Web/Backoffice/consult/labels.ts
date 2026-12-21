@@ -25,7 +25,8 @@ export const emailStates: Record<string, string> = {
 
 export const warnings: Record<string, string> = {
   smtp: "Máy chủ chưa cấu hình gửi email (SMTP). Yêu cầu vẫn được lưu, email đang chờ. Liên hệ quản trị hệ thống.",
-  recipients: "Chưa khai báo email nhận chung (tab “Người nhận”). Email đang chờ.",
+  recipients:
+    "Chưa khai báo email nhận chung (tab “Người nhận”). Yêu cầu vẫn được lưu nhưng không có email thông báo: xem danh sách yêu cầu.",
   failed: "Có yêu cầu gửi email thông báo bị lỗi. Dùng bộ lọc “Email lỗi” để xem và gửi lại.",
 };
 
