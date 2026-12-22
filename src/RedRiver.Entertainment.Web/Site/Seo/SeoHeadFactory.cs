@@ -24,7 +24,7 @@ public sealed record SeoHeadView(
 
 public sealed class SeoHeadFactory(IOptionsMonitor<SeoOptions> options, IHttpContextAccessor http)
 {
-    private const string _fallbackImage = "/assets/brand/redriver-logo-stacked.png";
+    private const string _fallbackImage = "/assets/brand/redriver-entertainment-logo.png";
 
     private static readonly (string Culture, string Code, string Locale)[] _languages =
         [("vi-VN", "vi", "vi_VN"), ("en-US", "en", "en_US")];

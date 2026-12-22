@@ -33,7 +33,8 @@ public sealed record EventListPageView(
         SiteContext site,
         IQueryCollection request,
         DateTimeOffset now,
-        string pageLabel)
+        string pageLabel,
+        IReadOnlyDictionary<int, BookingPhase>? phases = null)
     {
         string culture = site.Culture;
         string baseUrl = page.Url(culture);
@@ -78,7 +79,7 @@ public sealed record EventListPageView(
                     query.Type == type.Code))]
                 : [],
             [.. paged.Items
-                .Select(item => EventPageViewFactory.ToCard(byId[item.Id], culture, now))
+                .Select(item => EventPageViewFactory.ToCard(byId[item.Id], culture, now, phases))
                 .OfType<EventCardView>()],
             PagerView.From(paged, number => query.Url(baseUrl, number), pageLabel),
             site.Contact?.Url);

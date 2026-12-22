@@ -16,6 +16,8 @@
                             }
                             <img
                                 src="@hero.Image.Url"
+                                srcset="@hero.Image.SrcSet"
+                                sizes="@(hero.Image.SrcSet is null ? null : "100vw")"
                                 width="@hero.Image.Width"
                                 height="@hero.Image.Height"
                                 alt=""

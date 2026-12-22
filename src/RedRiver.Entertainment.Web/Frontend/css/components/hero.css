@@ -117,3 +117,12 @@
     min-height: 100svh;
   }
 }
+
+/* Điện thoại: thêm lớp tối đều để chữ nhỏ (ngày giờ, địa điểm, nhãn đếm ngược) đạt 4,5:1 (WCAG 1.4.3). */
+@media (max-width: 47.99rem) {
+  .hero::after {
+    background:
+      linear-gradient(rgb(10 11 10 / 25%), rgb(10 11 10 / 25%)), linear-gradient(rgb(10 11 10 / 35%), transparent 35%),
+      radial-gradient(60% 55% at 50% 52%, rgb(10 11 10 / 55%), rgb(10 11 10 / 20%));
+  }
+}

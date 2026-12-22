@@ -2,16 +2,19 @@
 @using Microsoft.AspNetCore.Http
 @inherits UmbracoViewPage<EventListPage>
 @inject SiteContextFactory SiteFactory
+@inject RedRiver.Entertainment.Web.Ticketing.EventCardPhases CardPhases
 @{
     Layout = "layout.cshtml";
     SiteContext site = SiteFactory.Create(Model);
     BannerView banner = BannerView.For(Model, site);
+    DateTimeOffset now = DateTimeOffset.UtcNow;
     EventListPageView view = EventListPageView.Create(
     Model,
     site,
     Context.Request.Query,
-    DateTimeOffset.UtcNow,
-    Umbraco.GetDictionaryValue("Pager.Label") ?? string.Empty);
+    now,
+    Umbraco.GetDictionaryValue("Pager.Label") ?? string.Empty,
+    await CardPhases.LoadAsync(ContentViews.Events(site), now, Context.RequestAborted));
     bool noneUpcoming = !view.Query.Past && view.Query.Type is null;
     string? upcomingCurrent = view.Query.Past ? null : "page";
     string? pastCurrent = view.Query.Past ? "page" : null;

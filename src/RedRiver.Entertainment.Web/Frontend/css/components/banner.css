@@ -147,3 +147,12 @@
 .section__lead + .section {
   padding-top: var(--rr-space-6);
 }
+
+/* Điện thoại: chữ nằm khắp ảnh nên phủ thêm một lớp tối đều để dòng chữ nhỏ đạt 4,5:1 (WCAG 1.4.3). */
+@media (max-width: 47.99rem) {
+  .page-hero::after {
+    background:
+      linear-gradient(rgb(10 11 10 / 28%), rgb(10 11 10 / 28%)), linear-gradient(transparent 30%, rgb(10 11 10 / 72%)),
+      linear-gradient(90deg, rgb(10 11 10 / 45%), transparent 70%);
+  }
+}

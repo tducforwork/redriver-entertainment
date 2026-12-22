@@ -95,4 +95,8 @@ public interface ITicketCatalog
 {
     /// <summary>Null khi sự kiện chưa có cấu hình bán vé.</summary>
     Task<TicketCatalogView?> GetAsync(EventRef evt, DateTimeOffset now, CancellationToken cancellationToken);
+
+    /// <summary>Trạng thái bán của nhiều sự kiện trong một lần tra (cho thẻ sự kiện); sự kiện chưa có cấu hình bán vé không có trong kết quả.</summary>
+    Task<IReadOnlyDictionary<Guid, SalesState>> GetStatesAsync(
+        IReadOnlyCollection<EventRef> events, DateTimeOffset now, CancellationToken cancellationToken);
 }

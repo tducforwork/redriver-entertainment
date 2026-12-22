@@ -6,6 +6,7 @@
 @inject SiteContextFactory SiteFactory
 @inject RedRiver.Entertainment.Web.Site.Seo.SeoHeadFactory Seo
 @inject ITicketCatalog Catalog
+@inject RedRiver.Entertainment.Web.Ticketing.EventCardPhases CardPhases
 @inject IOptionsMonitor<TicketingOptions> TicketingSettings
 @{
     Layout = "layout.cshtml";
@@ -27,7 +28,13 @@
     }
 
     string? resultCode = Context.Request.Query[BookingController.ResultParameter];
-    EventPageView view = EventPageViewFactory.Create(Model, site, now, sales, resultCode);
+    EventPageView view = EventPageViewFactory.Create(
+    Model,
+    site,
+    now,
+    sales,
+    resultCode,
+    await CardPhases.LoadAsync(EventPageViewFactory.Siblings(Model), now, Context.RequestAborted));
     RedRiver.Entertainment.Web.Site.Seo.SeoStructuredData.ForEvent(Context, Seo, Model, site, view);
     string culture = site.Culture;
     string When(DateTimeOffset value) => EventDates.Full(value, culture);

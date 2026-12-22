@@ -39,6 +39,15 @@
   color: var(--text);
 }
 
+/* Liên kết dạng `.more a` (chữ tối trên nền sáng) phải đổi sang chữ sáng trong vùng tối (WCAG 1.4.3). */
+.is-dark .more a {
+  color: var(--text);
+}
+
+.is-dark .more a:hover {
+  color: var(--accent);
+}
+
 .is-dark :focus-visible {
   outline-color: var(--focus);
   box-shadow: 0 0 0 5px var(--surface);

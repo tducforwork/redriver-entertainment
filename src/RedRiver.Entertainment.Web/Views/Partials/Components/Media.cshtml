@@ -2,6 +2,13 @@
 @if (Model is not null)
 {
     <figure class="media" style="--ratio: 1.5">
-        <img src="@Model.Url" width="@Model.Width" height="@Model.Height" alt="@Model.Alt" fetchpriority="high" />
+        <img
+            src="@Model.Url"
+            srcset="@Model.SrcSet"
+            sizes="@(Model.SrcSet is null ? null : "100vw")"
+            width="@Model.Width"
+            height="@Model.Height"
+            alt="@Model.Alt"
+            fetchpriority="high" />
     </figure>
 }

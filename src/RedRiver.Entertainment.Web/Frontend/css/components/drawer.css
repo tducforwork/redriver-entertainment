@@ -35,7 +35,7 @@
 
 /* Logo trong menu chỉ để nhận diện, nhỏ hơn logo chân trang để menu không bị đẩy xuống. */
 .drawer__top .logo--stacked img {
-  width: 5rem;
+  width: 9rem;
 }
 
 .drawer nav a,

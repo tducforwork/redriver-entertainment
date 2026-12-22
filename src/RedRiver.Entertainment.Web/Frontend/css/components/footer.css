@@ -57,7 +57,7 @@
 /* Logo gọn trong khung trắng bo nhẹ; câu giới thiệu và tên pháp lý dịu hơn các liên kết. */
 .footer .logo {
   display: inline-block;
-  width: 7.5rem;
+  width: 12rem;
   margin-bottom: var(--rr-space-4);
   overflow: hidden;
   border: 0;

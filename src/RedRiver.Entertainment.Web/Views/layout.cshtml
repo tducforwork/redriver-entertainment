@@ -4,7 +4,12 @@
     Layout = null;
     SiteContext site = SiteFactory.Create(Model);
     bool notFound = Context.Items.ContainsKey(NotFoundContentFinder.Flag);
-    string bodyClass = notFound
+    // Header trong suốt phủ lên ảnh chỉ dành cho trang có banner/hero. Trang không có banner (Liên hệ, bài tin,
+    // xác nhận đơn, 404) dùng header trắng, nếu không header che breadcrumb và tiêu đề (WCAG 2.4.11).
+    bool solidHeader = notFound
+    || Model is ArticlePage or ContactPage
+    || Context.Items.ContainsKey(RedRiver.Entertainment.Web.Ticketing.BookingConfirmationController.ItemKey);
+    string bodyClass = solidHeader
     ? string.Empty
     : Model switch
     {

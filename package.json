@@ -23,12 +23,18 @@
     "build:assets": "node scripts/build-assets.mjs",
     "build:assets:prod": "node scripts/build-assets.mjs --minify",
     "check:ts": "tsc -p src/RedRiver.Entertainment.Web/Frontend/tsconfig.json && tsc -p src/RedRiver.Entertainment.Web/Backoffice/tsconfig.json",
-    "check": "npm run format:check && npm run lint:razor && npm run test:scripts && npm run check:usync && npm run check:tracking && npm run check:phase-0 && npm run check:design && npm run check:ts && npm run check:ts:prototype"
+    "check": "npm run format:check && npm run lint:razor && npm run test:scripts && npm run check:usync && npm run check:tracking && npm run check:phase-0 && npm run check:design && npm run check:ts && npm run check:ts:prototype",
+    "test:e2e": "playwright test -c tests/e2e/playwright.config.mjs",
+    "perf:lighthouse": "node scripts/run-lighthouse.mjs",
+    "check:a11y": "node scripts/check-a11y.mjs"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@prettier/plugin-xml": "3.4.2",
     "@umbraco-cms/backoffice": "17.8.2",
+    "axe-core": "^4.14.1",
     "esbuild": "^0.28.2",
+    "lighthouse": "^13.9.1",
     "prettier": "3.6.2",
     "sql-formatter": "15.10.0",
     "typescript": "^7.0.2"

@@ -55,7 +55,12 @@ public static class EventPageViewFactory
     /// <param name="sales">Cấu hình bán vé (null khi tắt nhận đơn hoặc sự kiện chưa cấu hình): khi đó giữ hành vi Phase 5.</param>
     /// <param name="resultCode">Mã kết quả của lượt gửi không script, từ chuỗi truy vấn.</param>
     public static EventPageView Create(
-        EventPage page, SiteContext site, DateTimeOffset now, TicketCatalogView? sales = null, string? resultCode = null)
+        EventPage page,
+        SiteContext site,
+        DateTimeOffset now,
+        TicketCatalogView? sales = null,
+        string? resultCode = null,
+        IReadOnlyDictionary<int, BookingPhase>? cardPhases = null)
     {
         string culture = site.Culture;
         DateTimeOffset? start = EventRules.Local(page.StartAt);
@@ -90,14 +95,20 @@ public static class EventPageViewFactory
             items,
             items.Count > 0 && SiteContextFactory.IsRoutable(album!, culture) ? album!.Url(culture) : null,
             ToTickets(page, state, site, state?.Block == TicketBlock.Booking ? sales : null, resultCode),
-            Others(page, culture, now));
+            Others(page, culture, now, cardPhases));
     }
 
     /// <summary>Thẻ sự kiện; null khi trang chưa truy cập được hoặc chưa có giờ bắt đầu.</summary>
-    public static EventCardView? ToCard(EventPage page, string culture, DateTimeOffset now)
+    public static EventCardView? ToCard(
+        EventPage page, string culture, DateTimeOffset now, IReadOnlyDictionary<int, BookingPhase>? phases = null)
     {
         DateTimeOffset? start = EventRules.Local(page.StartAt);
         EventState? state = Evaluate(page, start, now);
+        if (state is not null && phases is not null && phases.TryGetValue(page.Id, out BookingPhase phase))
+        {
+            state = EventRules.WithBooking(state, page.TicketMode, phase);
+        }
+
         if (start is null || state is null || !SiteContextFactory.IsRoutable(page, culture))
         {
             return null;
@@ -126,7 +137,10 @@ public static class EventPageViewFactory
                     page.ShowCountdown),
                 now);
 
-    private static BookingPhase? Phase(TicketCatalogView? sales) => sales?.State switch
+    private static BookingPhase? Phase(TicketCatalogView? sales) => PhaseOf(sales?.State);
+
+    /// <summary>Trạng thái bán của Ticketing sang giai đoạn đặt chỗ; null khi chưa cấu hình, tắt bán hoặc đã kết thúc.</summary>
+    public static BookingPhase? PhaseOf(SalesState? state) => state switch
     {
         SalesState.Soon => BookingPhase.Soon,
         SalesState.Open => BookingPhase.Open,
@@ -168,15 +182,19 @@ public static class EventPageViewFactory
             : new TicketPanelView(state, contact, listUrl);
     }
 
-    private static IReadOnlyList<EventCardView> Others(EventPage page, string culture, DateTimeOffset now)
+    /// <summary>Các sự kiện anh em cùng danh sách (nguồn của mục "sự kiện khác" và của tra cứu trạng thái bán).</summary>
+    public static IEnumerable<EventPage> Siblings(EventPage page) =>
+        page.AncestorOrSelf<EventListPage>()?.Children().OfType<EventPage>() ?? [];
+
+    private static IReadOnlyList<EventCardView> Others(
+        EventPage page, string culture, DateTimeOffset now, IReadOnlyDictionary<int, BookingPhase>? phases)
     {
-        IEnumerable<EventPage> siblings = page.AncestorOrSelf<EventListPage>()?.Children().OfType<EventPage>() ?? [];
         return [.. EventRules.Upcoming(
-                siblings.Where(other => other.Id != page.Id && SiteContextFactory.IsRoutable(other, culture)),
+                Siblings(page).Where(other => other.Id != page.Id && SiteContextFactory.IsRoutable(other, culture)),
                 other => EventRules.Local(other.StartAt),
                 other => EventRules.Local(other.EndAt),
                 now)
-            .Select(other => ToCard(other, culture, now))
+            .Select(other => ToCard(other, culture, now, phases))
             .OfType<EventCardView>()];
     }
 

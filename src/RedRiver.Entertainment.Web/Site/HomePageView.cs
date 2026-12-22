@@ -43,15 +43,16 @@ public static class HomePageViewFactory
         SiteContext site,
         DateTimeOffset now,
         string ctaTitle,
-        string ctaLabel)
+        string ctaLabel,
+        IReadOnlyDictionary<int, BookingPhase>? phases = null)
     {
         string culture = site.Culture;
         IReadOnlyList<EventPage> events = ContentViews.Events(site);
 
         return new HomePageView(
-            Hero(page, site, events, now),
+            Hero(page, site, events, now, phases),
             [.. EventRules.Upcoming(events, Start, End, now)
-                .Select(item => EventPageViewFactory.ToCard(item, culture, now))
+                .Select(item => EventPageViewFactory.ToCard(item, culture, now, phases))
                 .OfType<EventCardView>()],
             About(page, site),
             ContentViews.SpaceTiles(site),
@@ -71,10 +72,11 @@ public static class HomePageViewFactory
         HomePage page,
         SiteContext site,
         IReadOnlyList<EventPage> events,
-        DateTimeOffset now)
+        DateTimeOffset now,
+        IReadOnlyDictionary<int, BookingPhase>? phases)
     {
         EventPage? featured = EventRules.Featured(events, item => item.Featured, Start, End, now);
-        EventCardView? card = featured is null ? null : EventPageViewFactory.ToCard(featured, site.Culture, now);
+        EventCardView? card = featured is null ? null : EventPageViewFactory.ToCard(featured, site.Culture, now, phases);
         DateTimeOffset? countdown = featured is null
             ? null
             : EventPageViewFactory.Evaluate(featured, Start(featured), now)?.CountdownTo;

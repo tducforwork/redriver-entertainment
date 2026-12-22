@@ -2,31 +2,31 @@
 
 ## 1. Tổng quan mới nhất
 
-- **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Phase 9 xong phần kỹ thuật, chờ người dùng duyệt và công ty giao nội dung thật.
-- **Phase đang thực hiện:** Phase 9 Hoàn thành kỹ thuật — chờ nội dung/duyệt (nhánh `phase-9`, chưa đẩy). Phase 8 đã duyệt, đã đẩy `phase-8`. Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
-- **Task đang làm:** Không có task đang chạy; T04, T05 xong; T01, T02, T03 hoàn thành kỹ thuật — chờ nội dung/duyệt; T06 mới có công cụ (chưa xóa thật).
-- **Kết quả mới nhất:** Website có chuyển URL cũ, sitemap, canonical, hreflang, JSON-LD, bộ nội dung demo hai ngôn ngữ và bản nháp chính sách; xem [báo cáo Phase 9](#bao-cao-phase-9).
+- **Cập nhật:** 22/12/2026 (Asia/Bangkok, UTC+07:00). Phase 10 xong phần kỹ thuật, chờ người dùng duyệt nghiệm thu (nhánh `phase-10`, chưa đẩy); Phase 9 xong phần kỹ thuật, chờ công ty giao nội dung thật.
+- **Phase đang thực hiện:** Phase 10 Hoàn thành kỹ thuật — chờ nội dung/duyệt (22/12/2026; T01 đến T06 hoàn thành kỹ thuật). Phase 9 Hoàn thành kỹ thuật — chờ nội dung/duyệt (nhánh `phase-9`, chưa đẩy). Phase 8 đã duyệt, đã đẩy `phase-8`. Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
+- **Task đang làm:** Không có task đang chạy; P10-T01 đến T06 hoàn thành kỹ thuật — chờ nội dung/duyệt (ô duyệt nghiệm thu để trống).
+- **Kết quả mới nhất:** Ma trận chức năng, e2e 4 trình duyệt, responsive, WCAG 2.2 AA tự động, Lighthouse 12/12 trang đạt, migration và sao lưu diễn tập đạt ở dev; sổ tồn đọng, biên bản nghiệm thu và gói RC dựng xong, **1 dòng Không đạt (nội dung mẫu, chờ công ty)**; xem [báo cáo Phase 10](#bao-cao-phase-10). Trước đó: [báo cáo Phase 9](#bao-cao-phase-9).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
-- **Tiếp theo:** người dùng duyệt Phase 9; đưa `phase-5` đến `phase-9` vào `main`; công ty giao nội dung thật, ảnh và chính sách đã duyệt ([danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md)); Phase 10 ở phiên riêng sau khi người dùng duyệt.
+- **Tiếp theo:** người dùng duyệt Phase 10 ([biên bản nghiệm thu](docs/phase-10/bien-ban-nghiem-thu.md), quyết định tag `rc-1`, chọn tồn đọng chuyển Phase 11); đưa `phase-5` đến `phase-10` vào `main`; công ty giao nội dung thật, ảnh và chính sách đã duyệt ([danh sách dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md)); Phase 11 ở phiên riêng sau khi người dùng duyệt.
 - **Nội dung cần người dùng xem:** [Bộ duyệt Phase 1](docs/phase-1/README.md), [bộ mẫu bấm được](docs/phase-1/prototype/index.html); [chuyển URL và dữ liệu chờ](docs/phase-0/chuyen-url-va-du-lieu-cho.md).
 - **Hoàn thành website:** 37/74 task.
 
 ### Bảng tổng hợp
 
-| Phase                                            | Trạng thái                               | Task hoàn thành | Kết quả chính                                                | Tồn đọng                                      |
-| ------------------------------------------------ | ---------------------------------------- | --------------: | ------------------------------------------------------------ | --------------------------------------------- |
-| 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Bị chặn                                  |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ   | T04, T05 chờ công ty; T06 chờ đầu mối duyệt   |
-| 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành                               |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt  | Logo, ảnh, nội dung thật chờ công ty          |
-| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Hoàn thành                               |             7/7 | Solution, script, format, build, CI, hướng dẫn local         | Không có                                      |
-| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Hoàn thành                               |             6/6 | Cấu trúc CMS, ngôn ngữ, quyền, uSync                         | Không có                                      |
-| 4 — Giao diện chung và trang mẫu Sự kiện         | Hoàn thành                               |             6/6 | Giao diện chung, trang Chi tiết sự kiện                      | Không có                                      |
-| 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/5 | Bốn loại trang giới thiệu chạy từ CMS                        | Nội dung thật; chờ người dùng duyệt           |
-| 6 — Sự kiện, Tin tức và Thư viện ảnh             | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Danh sách Sự kiện, Tin tức, bài viết, Thư viện chạy từ CMS   | Nội dung thật; chờ người dùng duyệt           |
-| 7 — Liên hệ và form tư vấn                       | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Form tư vấn, hàng đợi email, mục Tư vấn trong Backoffice     | Số hotline, SMTP thật; chờ người dùng duyệt   |
-| 8 — Module đặt vé bản khung                      | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             7/7 | Phương án A cho khu quản lý; schema `ticketing` và migration | Chưa làm T03–T07                              |
-| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             2/6 | Chuyển URL (T05), SEO (T04) xong; demo, ảnh, chính sách nháp | Nội dung thật, ảnh, chính sách duyệt; T06 xóa |
-| 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu                             |             0/6 | Chưa có                                                      | Chưa thực hiện                                |
-| 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu                             |             0/7 | Chưa có                                                      | Chưa thực hiện                                |
+| Phase                                            | Trạng thái                               | Task hoàn thành | Kết quả chính                                                                                                                                   | Tồn đọng                                      |
+| ------------------------------------------------ | ---------------------------------------- | --------------: | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Bị chặn                                  |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ                                                                                      | T04, T05 chờ công ty; T06 chờ đầu mối duyệt   |
+| 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành                               |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt                                                                                     | Logo, ảnh, nội dung thật chờ công ty          |
+| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Hoàn thành                               |             7/7 | Solution, script, format, build, CI, hướng dẫn local                                                                                            | Không có                                      |
+| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Hoàn thành                               |             6/6 | Cấu trúc CMS, ngôn ngữ, quyền, uSync                                                                                                            | Không có                                      |
+| 4 — Giao diện chung và trang mẫu Sự kiện         | Hoàn thành                               |             6/6 | Giao diện chung, trang Chi tiết sự kiện                                                                                                         | Không có                                      |
+| 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/5 | Bốn loại trang giới thiệu chạy từ CMS                                                                                                           | Nội dung thật; chờ người dùng duyệt           |
+| 6 — Sự kiện, Tin tức và Thư viện ảnh             | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Danh sách Sự kiện, Tin tức, bài viết, Thư viện chạy từ CMS                                                                                      | Nội dung thật; chờ người dùng duyệt           |
+| 7 — Liên hệ và form tư vấn                       | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Form tư vấn, hàng đợi email, mục Tư vấn trong Backoffice                                                                                        | Số hotline, SMTP thật; chờ người dùng duyệt   |
+| 8 — Module đặt vé bản khung                      | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             7/7 | Phương án A cho khu quản lý; schema `ticketing` và migration                                                                                    | Chưa làm T03–T07                              |
+| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             2/6 | Chuyển URL (T05), SEO (T04) xong; demo, ảnh, chính sách nháp                                                                                    | Nội dung thật, ảnh, chính sách duyệt; T06 xóa |
+| 10 — Kiểm thử tổng thể và nghiệm thu             | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | T01–T06 đã làm; ma trận, e2e, responsive, truy cập, hiệu năng, migration, sao lưu đạt ở dev; sổ tồn đọng, biên bản nghiệm thu, gói RC dựng xong | Chờ người dùng duyệt nghiệm thu               |
+| 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu                             |             0/7 | Chưa có                                                                                                                                         | Chưa thực hiện                                |
 
 ## 2. Quy tắc cập nhật và đối soát
 
@@ -568,49 +568,49 @@ Gamuda; việc này thuộc P09-T01/T02, chưa bắt đầu. Xem mục 4, nhật
 
 ### Phase 10 — Kiểm thử tổng thể và nghiệm thu
 
-**Trạng thái:** Chưa bắt đầu.  
-**Bắt đầu:** Chưa có.  
-**Kết thúc:** Chưa có.  
+**Trạng thái:** Hoàn thành kỹ thuật — chờ nội dung/duyệt.  
+**Bắt đầu:** 22/12/2026 01:34 (Asia/Bangkok, UTC+07:00).  
+**Kết thúc:** 22/12/2026 (Asia/Bangkok, UTC+07:00), phần kỹ thuật.  
 **Mục tiêu:** Bản phát hành đạt kiểm thử và được nghiệm thu.  
 **Phụ thuộc:** Phase 9.  
 **Tiêu chí:** [Xem kế hoạch Phase 10](KE-HOACH-TRIEN-KHAI.md#phase-10).
 
 - [ ] **P10-T01 — Lập và chạy ma trận chức năng**
   - Công việc: Theo tiêu chuẩn hoàn thành mục 5.4 kế hoạch website, gồm luồng đặt vé và tư vấn.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Hoàn thành kỹ thuật — chờ nội dung/duyệt. Ma trận 38 dòng gắn câu mục 5.4; 25 ca e2e Playwright đạt (Chromium đủ 25; Edge, Firefox, WebKit mỗi trình duyệt 19 ca, 5 ca ghi dữ liệu chỉ ở Chromium); `check-redirects` và `check-seo` đạt; lỗi nhãn thẻ sự kiện đã sửa có test. 1 dòng Không đạt (chính sách, điều khoản còn ô chờ công ty) và 7 dòng Chưa kiểm tra (Backoffice, `/quan-ly-ve` theo quyền, email thật, HTTPS, nền tối, ghi chú phát hành).
+  - Bằng chứng: [Ma trận chức năng](docs/phase-10/ma-tran-chuc-nang.md), [cách chạy](docs/van-hanh/chay-kiem-thu.md); `tests/e2e/*.spec.mjs`; Core 279, Ticketing 162 đạt.
+  - Tồn đọng: Kiểm tay Backoffice và `/quan-ly-ve` theo quyền (ghi vào database dev, chờ người dùng đồng ý); email thật cần SMTP; chính sách, điều khoản chờ công ty; dữ liệu thử trong dev chưa dọn.
 - [ ] **P10-T02 — Kiểm tra responsive/trình duyệt**
   - Công việc: 360, 390, 768, 1024, 1440, 1920px; Chrome, Edge, Firefox, Safari; zoom 200%; WCAG 2.2 AA.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Hoàn thành kỹ thuật — chờ nội dung/duyệt. 14 trang × 8 kích thước (6 mốc, zoom 200% = 640 px, reflow 320 px) × Chromium, Edge, Firefox, WebKit: 122 ca đạt, 0 lỗi, 6 ca Edge bỏ qua có chủ đích; axe-core WCAG 2.2 AA 56 URL × 2 viewport: 0 vi phạm sau sửa (trước: 12 `serious`); 5 trạng thái tương tác, tương phản chữ trên ảnh hero, thứ tự Tab/focus/không bị che, vùng chạm 24 px đều đạt. Đã sửa 4 lỗi (tương phản liên kết album nền tối, chữ nhỏ trên hero điện thoại, header che nội dung ở trang không banner, ô đồng ý 22 px).
+  - Bằng chứng: [Biên bản responsive](docs/phase-10/kiem-tra-responsive-trinh-duyet.md), [biên bản truy cập](docs/phase-10/kiem-tra-truy-cap.md), [danh sách thử tay](docs/phase-10/danh-sach-thu-tay.md); `tests/e2e/responsive.spec.mjs`, `tests/e2e/a11y.spec.mjs`, `scripts/check-a11y.mjs` (+4 test); ảnh chụp 322 tệp ở `artifacts/phase-10/screens/` (ngoài Git).
+  - Tồn đọng: Safari macOS/iPhone, vuốt ảnh trên điện thoại thật, NVDA/VoiceOver, duyệt mắt nền tối: Chưa kiểm tra (không có thiết bị); WCAG 2.2.2 (hero tự đổi cảnh, hotline lắc) chờ chủ sản phẩm quyết vì kế hoạch ghi "animation luôn chạy".
 - [ ] **P10-T03 — Đo và tối ưu hiệu năng**
   - Công việc: Lighthouse mobile ≥ 90 trên trang chính; LCP ≤ 2,5 giây, CLS ≤ 0,1, INP ≤ 200ms.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Hoàn thành kỹ thuật — chờ nội dung/duyệt. Lighthouse mobile 12 trang, 3 lần lấy trung vị: từ 1/12 đạt lên **12/12 đạt** (Performance 97–100, LCP 1,2–2,4 giây, CLS ≤ 0,0012); INP đo bằng Playwright 24–104 ms (ngưỡng 200). Nguyên nhân là byte tải về: không nén, không cache, ảnh 1600 px cho màn hình điện thoại; đã sửa bằng nén Brotli, Cache-Control, srcset, logo WebP, chất lượng ảnh 70.
+  - Bằng chứng: [Biên bản hiệu năng](docs/phase-10/kiem-tra-hieu-nang.md) (bảng trước/sau, máy, trình duyệt, phương pháp); `scripts/run-lighthouse.mjs` (+7 test), `tests/e2e/inp.spec.mjs`; Core 298 test đạt.
+  - Tồn đọng: Số đo ở development, ảnh demo, mô phỏng 4G; đo lại trên staging/production và với ảnh thật ở Phase 11; bật nén động và cache ở IIS; font TTF nên đổi WOFF2.
 - [ ] **P10-T04 — Kiểm tra chất lượng mã và migration**
   - Công việc: Format/check, test, migration Umbraco và EF Core chạy trên database trống và database có dữ liệu.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Hoàn thành kỹ thuật — chờ nội dung/duyệt. Chất lượng mã đạt; migration đạt ở ba kịch bản, kịch bản `data` đã chạy lại khi dev có đơn vé (1 đơn, số dòng không đổi qua hai lần khởi động và script EF). Công cụ `check-migration.mjs` xem trước theo mặc định, `--execute` mới chạy thật.
+  - Bằng chứng: [Biên bản T04](docs/phase-10/kiem-tra-chat-luong-ma-migration.md); `node --test` 163; Core 279, Ticketing 162; `npm run check` đạt.
+  - Tồn đọng: Thiếu tiêu đề bảo mật toàn trang (CSP, HSTS, nosniff, chống nhúng khung): sổ tồn đọng, _Phải sửa trước công bố_, Phase 11; migration trên SQL Server thật chưa kiểm.
 - [ ] **P10-T05 — Diễn tập sao lưu và phục hồi**
   - Công việc: Database (gồm đơn vé) và Media; ghi thời gian phục hồi.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Hoàn thành kỹ thuật — chờ nội dung/duyệt. Diễn tập đạt ở development, kể cả lần chạy lại khi dev có đơn vé: bản phục hồi khớp số dòng 10 bảng, website chạy trên bản phục hồi, Media 21 tệp khớp 10/10 mẫu; tổng 10,1 giây (số tham chiếu).
+  - Bằng chứng: [Biên bản diễn tập](docs/phase-10/dien-tap-sao-luu-phuc-hoi.md), [quy trình sao lưu và phục hồi](docs/van-hanh/sao-luu-phuc-hoi.md); `node --test` 163.
+  - Tồn đọng: Dev chưa có đơn vé nên chưa kiểm đơn được phục hồi; chạy lại sau khi e2e (T01) tạo đơn thử rồi đóng task. Nơi lưu, thời hạn giữ, người chịu trách nhiệm chờ công ty; diễn tập trên hạ tầng thật ở Phase 11.
 - [ ] **P10-T06 — Nghiệm thu và chốt release candidate**
   - Công việc: Phân loại tồn đọng, người dùng nghiệm thu, đóng gói bản phát hành.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Hoàn thành kỹ thuật — chờ nội dung/duyệt. Sổ tồn đọng 19 mục (4 chặn phát hành, 9 phải xử lý trước công bố, 6 sửa sau) cộng nhóm chờ công ty; biên bản nghiệm thu đối chiếu 17 dòng mục 5.4 (1 Không đạt: nội dung mẫu chờ công ty; một số dòng Chưa kiểm tra); ghi chú phát hành `rc-1`; gói RC dựng ngoài Git và chạy thử 200. **Ô duyệt của người dùng để trống; chưa tạo tag `rc-1`.**
+  - Bằng chứng: [Sổ tồn đọng](docs/phase-10/ton-dong.md), [biên bản nghiệm thu](docs/phase-10/bien-ban-nghiem-thu.md), [ghi chú phát hành](docs/van-hanh/ghi-chu-phat-hanh.md); gói `artifacts/phase-10/rc/` (băm trong nhật ký).
+  - Tồn đọng: Người dùng duyệt nghiệm thu (bản kỹ thuật hay chờ nội dung thật), quyết định tag `rc-1`, chọn tồn đọng chuyển Phase 11.
 
 <a id="phase-11"></a>
 
@@ -1491,6 +1491,148 @@ Người dùng đồng ý trong chat nhập uSync nhãn mới và điền hai tr
 **Xem tại:** website dev `https://localhost:44397` (`/vi/`, `/en/`, `/vi/events/new-year-gala/`, `/vi/privacy/`); [nội dung demo](docs/phase-9/noi-dung-demo.md), [chính sách chờ duyệt](docs/phase-9/chinh-sach-cho-duyet.md), [kiểm tra SEO](docs/phase-9/kiem-tra-seo.md), [kiểm tra chuyển URL](docs/phase-9/kiem-tra-chuyen-url.md), [dọn dữ liệu](docs/van-hanh/don-du-lieu-phat-trien.md).
 
 **Bước tiếp theo:** người dùng duyệt Phase 9; Phase 10 ở phiên riêng.
+
+### 22/12/2026 01:34 (Asia/Bangkok, UTC+07:00) — Phase 10 — Bắt đầu
+
+Người dùng hỏi về Phase 10, duyệt hướng thiết kế tóm tắt, việc thêm `lighthouse`, `@playwright/test`, `axe-core`, duyệt spec và plan, chọn cách chạy Native. Tạo nhánh `phase-10` từ `phase-9` (chưa đẩy; spec và plan đã nằm trong lịch sử).
+
+- **Đã làm:** [spec](docs/superpowers/specs/2026-12-22-phase-10-kiem-thu-nghiem-thu-design.md), [plan](docs/superpowers/plans/2026-12-22-phase-10-kiem-thu-nghiem-thu.md); mốc ban đầu. Chưa bắt đầu task P10, chưa sửa mã, chưa ghi vào database.
+- **Mốc ban đầu (Release):** `dotnet build` 0 cảnh báo; Core 279, Ticketing 160; `node --test scripts/*.test.mjs` 150; `npm run check` đạt; `check-tracking` 74 task (37 hoàn thành). Lưu ý: cần `. ./scripts/Initialize-Environment.ps1` để dùng SDK 10.0.404 (shell mặc định chỉ thấy SDK 11).
+- **Phát hiện khi rà:** T06 không thể Hoàn thành khi nội dung thật chưa vào; T01–T03 đo trên bộ demo. Safari/iPhone thật và trình đọc màn hình chỉ làm tay được.
+- **Tiếp theo:** Task 1 (công cụ kiểm thử), rồi T04, T05, sửa nhãn thẻ sự kiện, T01, T03, T02, T06.
+
+### 22/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 10 — Công cụ kiểm thử
+
+- **Đã làm:** thêm devDependency `lighthouse` 13.9, `@playwright/test` 1.66, `axe-core` 4.14 (đúng danh sách người dùng duyệt); tải chromium, firefox, webkit vào `%LOCALAPPDATA%\ms-playwright` (thư mục này hiện 1,6 GB, gồm các bản Playwright khác nếu đã có từ trước; ngoài Git); `scripts/test-target.mjs` (`assertLocalTarget` từ chối mọi địa chỉ ngoài localhost, kể cả `localhost.evil.com` và địa chỉ có user@); `tests/e2e/playwright.config.mjs` (4 dự án: chrome, msedge, firefox, webkit; kết quả ghi vào `artifacts/`); lệnh `test:e2e`, `perf:lighthouse`, `check:a11y` (hai lệnh sau chưa có script, tạo ở Task 6 và 7); `.gitignore` thêm `test-results/`, `playwright-report/`, `*.bak`; hướng dẫn [chạy kiểm thử](docs/van-hanh/chay-kiem-thu.md).
+- **Quyết định của người thực hiện:** `.gitignore` không được Prettier format (không có parser), giữ nguyên; `esbuild` có cảnh báo `allowScripts` của npm đã có từ trước, không đổi.
+- **Kiểm tra đã chạy:** `node --test scripts/test-target.test.mjs` 3 test đạt (đã xem thất bại khi chưa có module); `npm run check` đạt.
+- **Tiếp theo:** Task 2 (P10-T04).
+
+### 22/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 10 — P10-T04 Chất lượng mã và migration
+
+Người dùng đồng ý trong chat chạy thật ba kịch bản trên LocalDB (database tạm, chỉ đọc `RedRiverEntDev`).
+
+- **Đã làm:** `scripts/check-migration.mjs` (+ test, 6): kịch bản `empty`, `data`, `script`; chỉ chấp nhận `RedRiverEntMigEmpty`, `RedRiverEntMigData`. Chạy thật cả ba: đạt. Quét bí mật, `dotnet format`, kiểm tra lỗ hổng NuGet/npm: sạch.
+- **Lỗi gặp khi chạy và cách sửa:** `COMPRESSION` không có trên LocalDB Express; restore vào thư mục tạm và dấu `/` bị lỗi 5105 (đổi sang thư mục dữ liệu mặc định, dấu `\`); **một lần báo Đạt sai** vì truy vấn thiếu `SET NOCOUNT ON` nên không đọc được số dòng (so sánh rỗng) — đã sửa, thêm `requireCounts` có test và chạy lại.
+- **Quyết định của người thực hiện:** kịch bản `empty` chỉ yêu cầu `/umbraco` không lỗi 5xx (spec ghi `/vi` 200, nhưng database trống chưa có nội dung nên không có trang `/vi`); áp script EF lên bản có dữ liệu nằm trong kịch bản `data`, kịch bản `script` chỉ dùng database trống.
+- **Phát hiện:** chưa có tiêu đề bảo mật toàn trang (CSP, HSTS, nosniff, chống nhúng khung) → sổ tồn đọng, _Phải sửa trước công bố_.
+- **File:** [check-migration.mjs](scripts/check-migration.mjs), [check-migration.test.mjs](scripts/check-migration.test.mjs), [biên bản](docs/phase-10/kiem-tra-chat-luong-ma-migration.md).
+- **Tiếp theo:** Task 3 (P10-T05 sao lưu và phục hồi); chạy lại kịch bản `data` khi dev có đơn thử.
+
+### 22/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 10 — P10-T05 Sao lưu và phục hồi
+
+Người dùng đồng ý trong chat chạy thật diễn tập (và chạy lại kịch bản `data` của T04 sau khi tách mã dùng chung).
+
+- **Đã làm:** `scripts/rehearse-backup.mjs` (+ test, 4), tách `localdb.mjs` (tiện ích LocalDB, chung với `check-migration.mjs`) và `dev-site.mjs` (chạy website trên database chỉ định); quy trình [sao lưu và phục hồi](docs/van-hanh/sao-luu-phuc-hoi.md); [biên bản diễn tập](docs/phase-10/dien-tap-sao-luu-phuc-hoi.md). Chạy thật: đạt, 9,6 giây tổng, không còn database/tệp tạm.
+- **Lỗi gặp khi chạy và cách sửa:** website chưa nghe cổng khi điều kiện "sẵn sàng" đã đúng (bản phục hồi đã có lịch sử EF) → thêm `waitHttp`.
+- **Quyết định của người thực hiện:** dùng `Compress-Archive` (có sẵn) cho Media; số đo ghi là tham chiếu ở dev; `tools/TicketingDesign/packages.lock.json` được `dotnet tool restore` cập nhật thêm tham chiếu Ticketing → Core (khai báo đã có trong dự án, lock file cũ bị lệch) và đã commit cùng T04.
+- **Kiểm tra đã chạy:** `node --test` 163; `check-migration --scenario data` chạy lại đạt; `npm run format:check` đạt.
+- **Tiếp theo:** Task 4 (sửa nhãn thẻ sự kiện), Task 5 (T01); chạy lại T04 `data` và T05 khi dev có đơn thử.
+
+### 22/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 10 — P10-T01 Sửa nhãn thẻ sự kiện
+
+Lỗi đã ghi từ Phase 8/9: thẻ sự kiện hiện "Sắp mở bán" dù trang chi tiết "Đang mở đặt chỗ".
+
+- **Nguyên nhân:** `EventPageViewFactory.ToCard` chỉ dùng `EventRules.Evaluate` (sự kiện "Đặt chỗ trên website" luôn ra `Soon`), không hỏi `TicketCatalog`.
+- **Đã làm:** thêm `ITicketCatalog.GetStatesAsync` (tra trạng thái bán của nhiều sự kiện trong một lần, dùng chung `StateOf` với `GetAsync`); `EventCardPhases` (Web) đổi sang giai đoạn đặt chỗ, trả rỗng khi tắt nhận đơn hoặc lỗi cơ sở dữ liệu (thẻ giữ nhãn Phase 5); `ToCard` nhận `phases` và áp `EventRules.WithBooking` như trang chi tiết; bốn nơi dựng thẻ (danh sách, trang chủ gồm thẻ nổi bật, trang không gian, sự kiện khác ở trang chi tiết) nhận `phases` từ view.
+- **Test:** `CatalogStatesTests` (2): hỗn hợp Mở/Sắp mở/Hết vé/Chưa cấu hình/Tắt bán khớp với tra từng sự kiện; danh sách rỗng. Đã xem thất bại (chưa có phương thức) rồi đạt. Ticketing 160 → 162.
+- **Quyết định của người thực hiện:** plan dự kiến thêm tham số `BookingPhase?` vào hàm dựng thẻ và test bằng dữ liệu thẻ; dự án Web không có test nên đặt đường test ở tầng Ticketing (tra theo lô) và dùng quy tắc `WithBooking` đã có test ở Core. Chấp nhận một lần tra theo lô mỗi trang (một truy vấn sự kiện, một truy vấn hạng vé, một truy vấn đã giữ cho mỗi sự kiện có cấu hình).
+- **Kiểm tra đã chạy:** `dotnet build` 0 cảnh báo; Core 279, Ticketing 162; `dotnet format --verify-no-changes` ba dự án; `lint:razor` đạt. Trên website dev (Release): `/vi/`, `/vi/events/`, `/en/events/`, trang không gian `grand-hall` hiện "Đang mở đặt chỗ" cho `new-year-gala`, `acoustic-night`, `spring-concert`; `customer-gala` (mở bán sau) vẫn "Sắp mở bán" cả ở thẻ và trang chi tiết; `open-day` "Không bán vé"; không lỗi server.
+- **Chưa kiểm tra:** thẻ khi database lỗi (nhánh bắt lỗi chỉ đọc mã, chưa mô phỏng).
+- **Tiếp theo:** Task 5 (ma trận chức năng và e2e).
+
+### 22/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 10 — Thay logo chính thức (yêu cầu của người dùng giữa Task 5)
+
+Người dùng gửi logo Red River Entertainment chuẩn (PNG 1336×346, nền trong) và yêu cầu thay vào website.
+
+- **Đã làm:** thêm `Frontend/brand/redriver-entertainment-logo.png` (nguồn; `wwwroot/assets` là bản build, bị bỏ qua khỏi Git); `Logo.cshtml` dùng logo này (alt "Red River Entertainment"), vẫn ưu tiên logo trong Cấu hình website nếu biên tập viên đặt; bỏ chữ phụ "Entertainment" dựng bằng CSS (logo đã có chữ) và lớp `logo--ent`, `logo__sub` ở header, chân trang, menu di động; chỉnh cỡ logo (chân trang 7,5 → 12 rem, menu 5 → 9 rem, ngăn xếp 9 → 11 rem); ảnh chia sẻ dự phòng (`SeoHeadFactory`) và ảnh nền thay thế khi thiếu ảnh (`media.css`) chuyển sang logo mới.
+- **Quyết định của người thực hiện:** giữ nguyên favicon (vẫn là logo stacked của tập đoàn) vì logo ngang không đọc được ở 16–32 px, chờ công ty cung cấp biểu tượng vuông; giữ các tệp `redriver-logo-*.png` (còn dùng cho favicon, trang mẫu thành phần và test đóng gói); không sửa bộ mẫu Phase 1 trong `docs/phase-1` (là tài liệu lịch sử, vẫn ghi "logo tạm"); DL-02 chuyển "Đã giao logo", quy định sử dụng/ghép với logo tập đoàn vẫn chờ công ty.
+- **Kiểm tra đã chạy:** `npm run build:assets`, `dotnet build` 0 cảnh báo, `lint:razor`, `format:check`; xem trang chủ trên website dev (header trắng, chân trang nền tối): logo hiện đúng, không còn `.logo__sub`.
+- **Chưa kiểm tra:** logo ở 360 px và menu di động (sẽ nằm trong T02), ảnh chia sẻ 1200×630 (logo ngang không đúng tỷ lệ — đã ghi tồn đọng cũ về ảnh chia sẻ).
+
+### 22/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 10 — P10-T01 Ma trận chức năng và kiểm thử e2e
+
+Người dùng đồng ý trong chat chạy các ca ghi vào database dev (đơn đặt chỗ và yêu cầu tư vấn bằng dữ liệu giả).
+
+- **Đã làm:** [ma trận chức năng](docs/phase-10/ma-tran-chuc-nang.md) (38 dòng, mỗi dòng gắn câu C1–C9 của mục 5.4); 6 file e2e trong `tests/e2e`: `pages` (sitemap, 404), `language`, `lists`, `booking`, `consult`, `access`; cập nhật [chay-kiem-thu.md](docs/van-hanh/chay-kiem-thu.md) (đường dẫn trình duyệt, ca ghi dữ liệu, giới hạn tốc độ); cập nhật hai biên bản T04, T05 bằng lần chạy lại có đơn vé.
+- **Kết quả chạy thật:** e2e 25 ca; `check-redirects` 57 lượt 0 lỗi; `check-seo` 56 URL 0 lỗi; `check-migration --scenario data --execute` đạt có 1 đơn vé; `rehearse-backup --execute` đạt (10,1 giây). Dev tăng: +2 đơn đặt chỗ, +3 yêu cầu tư vấn hợp lệ, thêm dòng Spam do các lượt chạy thử nhiều trình duyệt; 7 thư xếp hàng, không thư nào gửi ra ngoài.
+- **Lỗi gặp khi chạy và cách xử lý:** (1) Firefox/WebKit báo `spawn UNKNOWN` vì `%LOCALAPPDATA%\ms-playwright` nằm trong bản riêng của ứng dụng Claude Desktop → cài lại vào `C:\asp\playwright-browsers` và đặt `PLAYWRIGHT_BROWSERS_PATH` (ghi vào tài liệu); (2) thông báo thành công của form tư vấn là `role="alert"` chứ không phải `status` → sửa selector; (3) ca bẫy spam và ca không-JS chạy ở mọi trình duyệt làm chạm giới hạn 10 lượt/10 phút → chỉ chạy trên Chromium; (4) bản thử gửi trùng nội dung bị loại theo hash → thêm giá trị ngẫu nhiên vào nội dung thử.
+- **Quyết định của người thực hiện:** ca ghi dữ liệu chỉ chạy một lần trên Chromium (ghi vào dev ít nhất có thể); đặt đồng thời kiểm bằng `ConcurrencyTests` ở Ticketing (đã có 50 yêu cầu song song, không thêm ca); phần Backoffice và `/quan-ly-ve` theo quyền để kiểm tay vì cần tài khoản và ghi nội dung (đã liệt kê trong ma trận).
+- **Chưa kiểm tra:** xem 7 dòng Chưa kiểm tra và 1 dòng Không đạt trong ma trận. Dữ liệu thử trong dev chưa dọn, chờ người dùng quyết định.
+- **Tiếp theo:** Task 6 (P10-T03 hiệu năng), Task 7 (P10-T02 responsive, truy cập), Task 8 (P10-T06).
+
+### 22/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 10 — P10-T03 Hiệu năng
+
+- **Đã làm:** [`scripts/run-lighthouse.mjs`](scripts/run-lighthouse.mjs) (+7 test: trung vị, ngưỡng biên, danh sách trang): Lighthouse mobile mặc định, 3 lần mỗi trang lấy trung vị, báo cáo JSON ngoài Git, thoát mã khác 0 khi có trang không đạt, từ chối địa chỉ không phải localhost; `tests/e2e/inp.spec.mjs` đo INP bằng `PerformanceObserver`; [biên bản](docs/phase-10/kiem-tra-hieu-nang.md).
+- **Tối ưu (đo trước/sau từng lô):** (1) nén Brotli/gzip và `Cache-Control` cho `/assets`, `srcset` cho ảnh hero/banner, logo WebP 400 px (`ResponsiveImages`, `StaticCache` ở Core, 19 test mới, Core 279 → 298); (2) `srcset` cho lưới ảnh và ảnh bìa bài; (3) chất lượng ảnh cắt 75 → 70. Kết quả: 1/12 → 12/12 trang đạt.
+- **Quyết định của người thực hiện:** không nén HTML ở ứng dụng (tránh BREACH vì trang có mã chống giả mạo; để IIS lo ở Phase 11); chất lượng ảnh 70 áp cho mọi ảnh dựng qua `ImageView` (đã xem ảnh trên điện thoại, không thấy suy giảm); bỏ ca INP "chuyển ngôn ngữ" vì là liên kết thường (không có JS, chi phí là tải trang đích đã có trong Lighthouse); đổi ca INP hạng vé từ `fill()` sang bấm và gõ phím vì `fill()` không tạo sự kiện tương tác (đo ra 0 ms là vô nghĩa); `GalleryGrid` nằm trong cùng commit lô 1 nên số đo `sau1` chưa gồm nó (đã ghi trong biên bản).
+- **Chưa kiểm tra:** số đo ở staging/production và với ảnh thật (Phase 11); nén HTML.
+- **Tiếp theo:** Task 7 (P10-T02 responsive, trình duyệt, truy cập) — xem mục bên dưới.
+
+### 22/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 10 — P10-T02 Responsive, trình duyệt và truy cập
+
+- **Đã làm:** [`tests/e2e/responsive.spec.mjs`](tests/e2e/responsive.spec.mjs) (14 trang × 6 mốc + zoom 200% + reflow 320 px × 4 trình duyệt: không cuộn ngang, menu, lightbox, form tư vấn, ô số vé); [`tests/e2e/a11y.spec.mjs`](tests/e2e/a11y.spec.mjs) (axe-core trên 5 trạng thái tương tác, đo tương phản chữ trên ảnh hero bằng điểm ảnh, Tab/focus/không bị che, vùng chạm 24 px); [`scripts/check-a11y.mjs`](scripts/check-a11y.mjs) (+4 test) quét 56 URL × 2 viewport; ba tài liệu [responsive](docs/phase-10/kiem-tra-responsive-trinh-duyet.md), [truy cập](docs/phase-10/kiem-tra-truy-cap.md), [thử tay](docs/phase-10/danh-sach-thu-tay.md).
+- **Sửa theo lỗi tìm thấy:** `dark.css` (liên kết "Về thư viện ảnh" 1,12:1 → dùng `--text`); `banner.css`, `hero.css` (lớp phủ tối đều ở điện thoại cho chữ nhỏ ≥ 4,5:1); `layout.cshtml` (header trắng cho Liên hệ, bài tin, xác nhận đơn, 404, vì header trong suốt che 24–60 px nội dung); `contact.css` (ô đồng ý 24 px).
+- **Kết quả:** responsive 122 ca đạt, axe 0 vi phạm, ca tương tác 5/5, hero 2/2, bàn phím 2/2, vùng chạm 2/2; `pages language lists access` Chromium 16 đạt, không hồi quy.
+- **Quyết định của người thực hiện:** không đổi hero tự đổi cảnh và nút hotline lắc (WCAG 2.2.2) vì kế hoạch mục 1.4 ghi "animation luôn chạy"; chuyển sang sổ tồn đọng để chủ sản phẩm quyết; zoom 200% mô phỏng bằng viewport 640 px; WebKit của Playwright thay Safari ở mức bố cục, Safari thật để thử tay; Edge chỉ chạy 2 kích thước.
+- **Chưa kiểm tra:** Safari macOS/iOS, vuốt ảnh trên điện thoại thật, NVDA/VoiceOver, duyệt mắt nền tối, Backoffice và `/quan-ly-ve` ([danh sách thử tay](docs/phase-10/danh-sach-thu-tay.md)).
+- **Tiếp theo:** Task 8 (P10-T06 tồn đọng, biên bản nghiệm thu, ghi chú phát hành, gói RC) — xem mục bên dưới.
+
+### 22/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 10 — P10-T06 Tồn đọng, biên bản nghiệm thu và gói RC
+
+- **Đã làm:** [sổ tồn đọng](docs/phase-10/ton-dong.md) (TD-01 đến TD-19 + nhóm chờ công ty, mỗi mục có nguồn, đề xuất, nơi xử lý); [biên bản nghiệm thu](docs/phase-10/bien-ban-nghiem-thu.md) đối chiếu mục 5.4 và phi chức năng, **ô duyệt để trống**; [ghi chú phát hành](docs/van-hanh/ghi-chu-phat-hanh.md) cho `rc-1` (database, khóa cấu hình chỉ tên, việc tay, quay lại bản trước); cập nhật dòng C9 trong ma trận.
+- **Nguồn kế thừa:** mẫu và cách viết ghi chú phát hành theo `C:\asp\redriver-website\docs\van-hanh\ghi-chu-phat-hanh.md` (chỉ đọc, không chạy script redriverco; commit redriverco tại thời điểm đọc không ghi lại vì không có thay đổi mã bên đó).
+- **Gói RC (ngoài Git, `artifacts/phase-10/rc/`, dựng từ commit `da711e0`):** `redriver-entertainment-rc.zip` 176.280.301 byte (168,1 MB), SHA-256 `3754D6FCE478988BEC973D0F7B76C690CC9049F2226F95ACCFFE303B3D50DF3E`; `ticketing-schema.sql` 7.617 byte, SHA-256 `9B4A5393F3167017913FEC7A9347F2B155899EA489240726D8184C8C44F51DEF` (idempotent, không nhắc `rrEmailOutbox`); `usync-v17-danh-sach.txt` 353 tệp; `khoa-cau-hinh.md` chỉ tên khóa. Gói bỏ `appsettings.Development.json`; quét `Password=`, `"Password"` trong json/config của gói: 0 tệp. Chạy thử bản publish ở cổng 5191 với `Development` trên database dev: `/vi/`, `/en/`, trang sự kiện, `/vi/contact/`, `sitemap.xml`, `robots.txt` đều 200; đã dừng tiến trình và xóa bản chạy thử.
+- **Quét review focus:** `git grep` chuỗi kết nối, mật khẩu, địa chỉ email thật trong `docs/phase-10` và ghi chú phát hành: không có. Không dòng nào ghi Đạt cho mục chưa chạy.
+- **Quyết định của người thực hiện:** biên bản kết luận "đạt ở mức kỹ thuật, chưa đủ điều kiện công bố" thay vì "đạt" chung; không tạo tag `rc-1` (cần người dùng đồng ý); `deploy.md` để Phase 11; mặc định chuyển Phase 11 là TD-01 đến TD-07, TD-11, TD-13 (người dùng điều chỉnh ở ô duyệt).
+- **Chưa làm:** tag `rc-1`; không đẩy nhánh; không dọn dữ liệu thử ở dev.
+- **Tiếp theo:** Task 9 (báo cáo kết thúc Phase 10, dừng chờ duyệt).
+
+<a id="bao-cao-phase-10"></a>
+
+#### Báo cáo kết thúc Phase 10 — Kiểm thử tổng thể và nghiệm thu
+
+- Thời gian bắt đầu: 22/12/2026 01:34 (Asia/Bangkok, UTC+07:00).
+- Thời gian kết thúc: 22/12/2026 (Asia/Bangkok, UTC+07:00), phần kỹ thuật.
+- Trạng thái: Hoàn thành kỹ thuật — chờ nội dung/duyệt. Nhánh `phase-10` (16 commit từ `phase-9`, chưa đẩy).
+
+**Đã làm:** P10-T01 đến T06. Công cụ kiểm thử (`check-migration`, `rehearse-backup`, `run-lighthouse`, `check-a11y`, bộ e2e Playwright 4 trình duyệt); ma trận chức năng 38 dòng; chạy lại migration 3 kịch bản và diễn tập sao lưu (cả khi có đơn); tối ưu hiệu năng (nén, cache, `srcset`, logo WebP); responsive 14 trang × 8 kích thước × 4 trình duyệt; WCAG 2.2 AA tự động; sửa lỗi tìm thấy; sổ tồn đọng; biên bản nghiệm thu; ghi chú phát hành; gói RC ngoài Git. Thay logo chính thức theo yêu cầu người dùng.
+
+**Đạt được:** Bản kỹ thuật chạy được ở development với nội dung demo: luồng đặt chỗ và tư vấn, hai ngôn ngữ, chuyển URL cũ, SEO. Lighthouse mobile từ 1/12 lên **12/12** trang đạt (Perf 97–100, LCP 1,2–2,4 s, CLS ≤ 0,0012); INP ≤ 104 ms. axe-core 0 vi phạm trên 56 URL × 2 viewport (trước: 12 vi phạm `serious`). Đã sửa 5 lỗi thật: nhãn thẻ sự kiện sai trạng thái (chặn phát hành), tương phản liên kết nền tối, chữ nhỏ trên hero điện thoại, header che nội dung ở trang không banner, ô đồng ý 22 px.
+
+| Nội dung kiểm tra                       | Cách kiểm tra                                                                 | Kết quả           | Bằng chứng                                                                                                          |
+| --------------------------------------- | ----------------------------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Build Release, test C#                  | `dotnet build -c Release`, `dotnet test`                                      | Đạt               | 0 cảnh báo; Core 298, Ticketing 162 đạt                                                                             |
+| Script, định dạng, theo dõi             | `npm run check`, `node --test scripts/*.test.mjs`, `check-tracking`           | Đạt               | 174 test script; 12 phase, 74 task                                                                                  |
+| Ma trận chức năng, e2e                  | Playwright 25 ca × Chromium, Edge, Firefox, WebKit                            | Đạt               | [Ma trận](docs/phase-10/ma-tran-chuc-nang.md): Chromium 25, ba trình duyệt còn lại 19 + 5 ca ghi bỏ qua có chủ đích |
+| Responsive, zoom 200%, reflow           | `responsive.spec`: 14 trang × 6 mốc + 640 + 320 px                            | Đạt               | [Biên bản](docs/phase-10/kiem-tra-responsive-trinh-duyet.md): 122 ca đạt, 0 lỗi                                     |
+| WCAG 2.2 AA tự động                     | axe-core, trạng thái tương tác, tương phản chữ trên ảnh, Tab/focus, vùng chạm | Đạt               | [Biên bản](docs/phase-10/kiem-tra-truy-cap.md): 0 vi phạm sau sửa                                                   |
+| Hiệu năng                               | Lighthouse mobile 12 trang, trung vị 3 lần; INP bằng Playwright               | Đạt (development) | [Biên bản](docs/phase-10/kiem-tra-hieu-nang.md)                                                                     |
+| Migration và dữ liệu                    | 3 kịch bản: trống, có dữ liệu, script EF; chạy lại khi có đơn                 | Đạt               | [Biên bản](docs/phase-10/kiem-tra-chat-luong-ma-migration.md)                                                       |
+| Sao lưu và phục hồi                     | Diễn tập trên LocalDB, chạy lại khi có đơn                                    | Đạt (development) | [Diễn tập](docs/phase-10/dien-tap-sao-luu-phuc-hoi.md): 10 bảng khớp, Media 21 tệp, 10/10 SHA-256                   |
+| Gói RC                                  | `dotnet publish -c Release`, chạy thử 6 địa chỉ, quét bí mật                  | Đạt               | SHA-256 zip và schema trong mục P10-T06; 6 × 200; 0 tệp chứa mật khẩu                                               |
+| Nội dung thật, chính sách               | `check-release-content`                                                       | **Không đạt**     | 4 ô chờ công ty (`/vi,en/privacy/`, `/vi,en/terms/`); toàn bộ còn là demo                                           |
+| Backoffice, `/quan-ly-ve` theo vai trò  | Thử tay                                                                       | Chưa kiểm tra     | Cần tài khoản và ghi database ([TD-09, TD-10](docs/phase-10/ton-dong.md))                                           |
+| Email thật, HTTPS, staging              | Thử trên máy chủ thật                                                         | Chưa kiểm tra     | Chưa có hạ tầng (TD-01, TD-11)                                                                                      |
+| Safari/iPhone, NVDA/VoiceOver, vuốt ảnh | Thử tay trên thiết bị                                                         | Chưa kiểm tra     | [Danh sách thử tay](docs/phase-10/danh-sach-thu-tay.md), cột kết quả để trống                                       |
+
+**Đối chiếu tiêu chí hoàn thành (mục 5.4):** đạt ở mức kỹ thuật các tiêu chí định dạng, giao diện nhất quán, hai ngôn ngữ, trạng thái sự kiện, đặt chỗ không bán vượt, lưu đơn và tư vấn, URL cũ, liên kết, sao lưu và tài liệu vận hành. **Chưa đạt:** "Không còn nội dung mẫu" (chờ công ty). **Chưa kiểm tra:** cập nhật qua Backoffice, xử lý đơn theo vai trò, email thật, HTTPS, duyệt nền tối. Chi tiết 17 dòng ở [biên bản nghiệm thu](docs/phase-10/bien-ban-nghiem-thu.md).
+
+| Task chưa hoàn thành                      | Phần thiếu                                                                 | Lý do                                                                | Xử lý tiếp                                                                                |
+| ----------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| P10-T01 đến T06 (đều Hoàn thành kỹ thuật) | Các dòng Chưa kiểm tra ở trên; nội dung thật; duyệt nghiệm thu; tag `rc-1` | Thiếu thiết bị, tài khoản, hạ tầng, nội dung và duyệt của người dùng | [Sổ tồn đọng](docs/phase-10/ton-dong.md) (19 mục + nhóm chờ công ty); Phase 11 và công ty |
+
+**Thay đổi so với kế hoạch:** thêm `axe-core`, `lighthouse`, `@playwright/test` làm công cụ dev (người dùng đã duyệt); sửa nhãn thẻ sự kiện (lỗi thật, ngoài danh mục task); thay logo chính thức theo yêu cầu người dùng; thêm `StaticCache`, `ResponsiveImages`, nén Brotli/gzip cho tài nguyên tĩnh ở Core/Web để đạt LCP; chất lượng ảnh 70 toàn cục; Firefox/WebKit cài ở `C:\asp\playwright-browsers` vì thư mục mặc định bị ảo hóa; ca ghi dữ liệu e2e chỉ chạy Chromium; WCAG 2.2.2 (hero tự đổi cảnh, hotline lắc) giữ nguyên chờ chủ sản phẩm vì kế hoạch ghi "animation luôn chạy". Không đổi baseline 74 task.
+
+**Nội dung cần người dùng xem:** [Biên bản nghiệm thu](docs/phase-10/bien-ban-nghiem-thu.md) (ô duyệt để trống), [sổ tồn đọng](docs/phase-10/ton-dong.md), [ma trận chức năng](docs/phase-10/ma-tran-chuc-nang.md), [danh sách thử tay](docs/phase-10/danh-sach-thu-tay.md), [ghi chú phát hành](docs/van-hanh/ghi-chu-phat-hanh.md); website dev `http://localhost:5180` (chạy bằng `preview_start rrent`).
+
+**Quyết định của người dùng (22/12/2026, trong chat):** bỏ lượt review độc lập toàn nhánh (đã dừng reviewer, chưa có kết quả) và nghiệm thu luôn bản kỹ thuật. Vì vậy nhánh `phase-10` **chưa qua review độc lập**, chỉ có tự rà của người thực hiện. Ô duyệt trong biên bản nghiệm thu vẫn để trống cho người dùng ký; tag `rc-1` và việc chọn tồn đọng chuyển Phase 11 chưa được quyết (giữ mặc định TD-01 đến TD-07, TD-11, TD-13).
+
+**Bước tiếp theo:** người dùng duyệt Phase 10: (1) nghiệm thu bản kỹ thuật hay chờ nội dung thật; (2) có tạo tag `rc-1` không; (3) tồn đọng nào sang Phase 11; (4) quyết định WCAG 2.2.2. Sau đó Phase 11 (triển khai production) ở phiên riêng, phụ thuộc DL-09, DL-27, DL-28 từ công ty.
+
+### 22/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 10 — Tag `rc-1` và đẩy nhánh
+
+Theo yêu cầu của người dùng trong chat: tạo tag chú thích `rc-1` trên commit `dd0cace` và đẩy lên `origin` cùng nhánh `phase-10` (nhánh kéo theo các commit Phase 9 chưa đẩy). Đính chính: các chỗ ghi "chưa tạo tag `rc-1`, chưa đẩy" ở mục P10-T06, báo cáo Phase 10 và biên bản nghiệm thu là đúng tại thời điểm viết; từ lúc này tag đã có. Gói RC ngoài Git dựng từ `da711e0`, chỉ khác `dd0cace` ở tài liệu. Chưa tạo pull request, chưa gộp vào `main`.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 

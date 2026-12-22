@@ -42,37 +42,37 @@ trong dữ liệu cũ; khi triển khai, chuyển hướng bỏ tham số rồi 
 Dữ liệu công ty cần cung cấp hoặc xác nhận. Người dùng liên hệ công ty; dự án chỉ theo dõi. “Dùng cho” ghi số dòng ở [ma
 trận trang](ma-tran-trang.md) mục 2 (TR) hoặc task. Không công bố dữ liệu chưa xác nhận (kiểm kê mục 6).
 
-| Mã    | Dữ liệu cần                                                                                                       | Dùng cho                          | Người phụ trách | Hạn cần        | Trạng thái |
-| ----- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------- | --------------- | -------------- | ---------- |
-| DL-01 | Tên thương hiệu chính thức và cách viết VI/EN (RedRiver Media hay Red River Entertainment)                        | P00-T04; header, footer, SEO      | Chưa giao       | Trước Phase 1  | Chưa gửi   |
-| DL-02 | Logo riêng của mảng sự kiện, hoặc quy định ghép chữ “Entertainment” với logo Red River                            | P00-T04; P01-T03; header          | Chưa giao       | Trước Phase 1  | Chưa gửi   |
-| DL-03 | Pháp nhân sở hữu mảng sự kiện, ghi ở chân trang và chính sách                                                     | P00-T04; TR 12, 13; footer        | Chưa giao       | Trước Phase 9  | Chưa gửi   |
-| DL-04 | Địa điểm tổ chức (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda, một hay hai nơi), địa chỉ hành chính hiện hành     | P00-T04; TR 4, 11                 | Chưa giao       | Trước Phase 5  | Chưa gửi   |
-| DL-05 | Hotline riêng cho sự kiện/đặt vé, hay dùng hotline chung tập đoàn                                                 | P00-T04; header, TR 11            | Chưa giao       | Trước Phase 4  | Chưa gửi   |
-| DL-06 | Email nhận tư vấn và email nhận đơn vé (hộp thư công ty, không dùng hộp thư cá nhân)                              | P00-T04; P07-T05; P08-T05         | Chưa giao       | Trước Phase 7  | Chưa gửi   |
-| DL-07 | Giờ tiếp nhận thật của mảng sự kiện                                                                               | P00-T04; TR 11                    | Chưa giao       | Trước Phase 5  | Chưa gửi   |
-| DL-08 | Trang mạng xã hội chính thức của mảng sự kiện                                                                     | P00-T04; footer                   | Chưa giao       | Trước Phase 4  | Chưa gửi   |
-| DL-09 | Người quản lý tên miền, DNS, chứng chỉ HTTPS `redriver-entertainment.com.vn`                                      | P11-T01, P11-T03                  | Chưa giao       | Trước Phase 11 | Chưa gửi   |
-| DL-10 | Danh sách không gian chốt (tách hay gộp Quầy bar, Thiết bị & nhạc cụ) và tên tiếng Anh                            | P00-T05; TR 3–7; header menu rộng | Chưa giao       | Trước Phase 1  | Chưa gửi   |
-| DL-11 | Hội trường lớn: sức chứa (700 hay 800) theo kiểu bố trí, diện tích, kích thước sân khấu, tầng                     | P00-T05; TR 4                     | Chưa giao       | Trước Phase 5  | Chưa gửi   |
-| DL-12 | Phòng VIP: số phòng, sức chứa mỗi phòng                                                                           | P00-T05; TR 5                     | Chưa giao       | Trước Phase 5  | Chưa gửi   |
-| DL-13 | Quầy bar: vị trí, giờ phục vụ, phục vụ ngoài sự kiện hay không                                                    | P00-T05; TR 6                     | Chưa giao       | Trước Phase 5  | Chưa gửi   |
-| DL-14 | Danh mục thiết bị âm thanh, ánh sáng, màn hình LED, nhạc cụ được phép công bố                                     | P00-T05; TR 7                     | Chưa giao       | Trước Phase 5  | Chưa gửi   |
-| DL-15 | Dịch vụ công ty tự làm và thuê ngoài (trang trí, MC, ẩm thực), gói dịch vụ, điều kiện thuê                        | P00-T05; TR 3                     | Chưa giao       | Trước Phase 5  | Chưa gửi   |
-| DL-16 | Sự kiện sắp tới: tên, ngày giờ, địa điểm, chương trình, có bán vé không                                           | P00-T05; trang Sự kiện, Trang chủ | Chưa giao       | Trước Phase 9  | Chưa gửi   |
-| DL-17 | 3–6 sự kiện đã tổ chức kèm ảnh được phép dùng                                                                     | P00-T05; Trang chủ, Album         | Chưa giao       | Trước Phase 9  | Chưa gửi   |
-| DL-18 | Nghệ sĩ, khách mời được phép công bố                                                                              | P00-T05; Chi tiết sự kiện         | Chưa giao       | Trước Phase 9  | Chưa gửi   |
-| DL-19 | Hạng vé, giá, số lượng thật; cách thu tiền và xác nhận thanh toán đang áp dụng (giá Tier 1–3C cũ là dữ liệu demo) | P00-T05; Phase 8                  | Chưa giao       | Trước Phase 8  | Chưa gửi   |
-| DL-20 | Chính sách hủy/đổi vé, hạn giữ chỗ                                                                                | P09-T03; TR 13                    | Chưa giao       | Trước Phase 8  | Chưa gửi   |
-| DL-21 | Chính sách bảo mật (gồm dữ liệu đặt vé) và điều khoản sử dụng, người duyệt pháp lý                                | P09-T03; TR 12, 13                | Chưa giao       | Trước Phase 9  | Chưa gửi   |
-| DL-22 | Danh sách đối tác được công bố và quyền dùng logo (23 logo trên website cũ không dùng)                            | Trang chủ, Giới thiệu             | Chưa giao       | Trước Phase 9  | Chưa gửi   |
-| DL-23 | Quyền dùng ảnh website cũ (#82–#110) và lịch chụp ảnh mới: Phòng VIP, Quầy bar, thiết bị, sảnh, lối vào           | P09-T02; TR 4–7, 11               | Chưa giao       | Trước Phase 9  | Chưa gửi   |
-| DL-24 | File gốc video YouTube `trg6feWwnxA` trên trang chủ cũ (1 video, dùng chung với redriverco; chỉ có ID, chưa tải)  | Trang chủ                         | Chưa giao       | Trước Phase 9  | Chưa gửi   |
-| DL-25 | Xác nhận bỏ 8 bài cũ, hoặc dữ kiện thật để viết lại                                                               | P09-T01; bảng chuyển URL          | Chưa giao       | Trước Phase 9  | Chưa gửi   |
-| DL-26 | Người dịch/hiệu đính tiếng Anh; duyệt bảng thuật ngữ (kiểm kê mục 3.4)                                            | P00-T03; P09-T01                  | Chưa giao       | Trước Phase 3  | Chưa gửi   |
-| DL-27 | Người vận hành: quản trị, người duyệt, biên tập, người nhận tư vấn, quản lý vé, xem đơn vé                        | P03-T05; P07-T05; P08-T06         | Chưa giao       | Trước Phase 3  | Chưa gửi   |
-| DL-28 | Hạ tầng: Windows Server/IIS, SQL Server, SMTP cho môi trường staging và production                                | P02-T03; P11-T01                  | Chưa giao       | Trước Phase 11 | Chưa gửi   |
-| DL-29 | Đăng ký với Bộ Công Thương (nếu có) để đặt huy hiệu thật ở chân trang                                             | Footer                            | Chưa giao       | Trước Phase 9  | Chưa gửi   |
+| Mã    | Dữ liệu cần                                                                                                       | Dùng cho                          | Người phụ trách           | Hạn cần        | Trạng thái |
+| ----- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------- | ------------------------- | -------------- | ---------- |
+| DL-01 | Tên thương hiệu chính thức và cách viết VI/EN (RedRiver Media hay Red River Entertainment)                        | P00-T04; header, footer, SEO      | Chưa giao                 | Trước Phase 1  | Chưa gửi   |
+| DL-02 | Logo riêng của mảng sự kiện, hoặc quy định ghép chữ “Entertainment” với logo Red River                            | P00-T04; P01-T03; header          | Đã giao logo (22/12/2026) | Trước Phase 1  | Chưa gửi   |
+| DL-03 | Pháp nhân sở hữu mảng sự kiện, ghi ở chân trang và chính sách                                                     | P00-T04; TR 12, 13; footer        | Chưa giao                 | Trước Phase 9  | Chưa gửi   |
+| DL-04 | Địa điểm tổ chức (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda, một hay hai nơi), địa chỉ hành chính hiện hành     | P00-T04; TR 4, 11                 | Chưa giao                 | Trước Phase 5  | Chưa gửi   |
+| DL-05 | Hotline riêng cho sự kiện/đặt vé, hay dùng hotline chung tập đoàn                                                 | P00-T04; header, TR 11            | Chưa giao                 | Trước Phase 4  | Chưa gửi   |
+| DL-06 | Email nhận tư vấn và email nhận đơn vé (hộp thư công ty, không dùng hộp thư cá nhân)                              | P00-T04; P07-T05; P08-T05         | Chưa giao                 | Trước Phase 7  | Chưa gửi   |
+| DL-07 | Giờ tiếp nhận thật của mảng sự kiện                                                                               | P00-T04; TR 11                    | Chưa giao                 | Trước Phase 5  | Chưa gửi   |
+| DL-08 | Trang mạng xã hội chính thức của mảng sự kiện                                                                     | P00-T04; footer                   | Chưa giao                 | Trước Phase 4  | Chưa gửi   |
+| DL-09 | Người quản lý tên miền, DNS, chứng chỉ HTTPS `redriver-entertainment.com.vn`                                      | P11-T01, P11-T03                  | Chưa giao                 | Trước Phase 11 | Chưa gửi   |
+| DL-10 | Danh sách không gian chốt (tách hay gộp Quầy bar, Thiết bị & nhạc cụ) và tên tiếng Anh                            | P00-T05; TR 3–7; header menu rộng | Chưa giao                 | Trước Phase 1  | Chưa gửi   |
+| DL-11 | Hội trường lớn: sức chứa (700 hay 800) theo kiểu bố trí, diện tích, kích thước sân khấu, tầng                     | P00-T05; TR 4                     | Chưa giao                 | Trước Phase 5  | Chưa gửi   |
+| DL-12 | Phòng VIP: số phòng, sức chứa mỗi phòng                                                                           | P00-T05; TR 5                     | Chưa giao                 | Trước Phase 5  | Chưa gửi   |
+| DL-13 | Quầy bar: vị trí, giờ phục vụ, phục vụ ngoài sự kiện hay không                                                    | P00-T05; TR 6                     | Chưa giao                 | Trước Phase 5  | Chưa gửi   |
+| DL-14 | Danh mục thiết bị âm thanh, ánh sáng, màn hình LED, nhạc cụ được phép công bố                                     | P00-T05; TR 7                     | Chưa giao                 | Trước Phase 5  | Chưa gửi   |
+| DL-15 | Dịch vụ công ty tự làm và thuê ngoài (trang trí, MC, ẩm thực), gói dịch vụ, điều kiện thuê                        | P00-T05; TR 3                     | Chưa giao                 | Trước Phase 5  | Chưa gửi   |
+| DL-16 | Sự kiện sắp tới: tên, ngày giờ, địa điểm, chương trình, có bán vé không                                           | P00-T05; trang Sự kiện, Trang chủ | Chưa giao                 | Trước Phase 9  | Chưa gửi   |
+| DL-17 | 3–6 sự kiện đã tổ chức kèm ảnh được phép dùng                                                                     | P00-T05; Trang chủ, Album         | Chưa giao                 | Trước Phase 9  | Chưa gửi   |
+| DL-18 | Nghệ sĩ, khách mời được phép công bố                                                                              | P00-T05; Chi tiết sự kiện         | Chưa giao                 | Trước Phase 9  | Chưa gửi   |
+| DL-19 | Hạng vé, giá, số lượng thật; cách thu tiền và xác nhận thanh toán đang áp dụng (giá Tier 1–3C cũ là dữ liệu demo) | P00-T05; Phase 8                  | Chưa giao                 | Trước Phase 8  | Chưa gửi   |
+| DL-20 | Chính sách hủy/đổi vé, hạn giữ chỗ                                                                                | P09-T03; TR 13                    | Chưa giao                 | Trước Phase 8  | Chưa gửi   |
+| DL-21 | Chính sách bảo mật (gồm dữ liệu đặt vé) và điều khoản sử dụng, người duyệt pháp lý                                | P09-T03; TR 12, 13                | Chưa giao                 | Trước Phase 9  | Chưa gửi   |
+| DL-22 | Danh sách đối tác được công bố và quyền dùng logo (23 logo trên website cũ không dùng)                            | Trang chủ, Giới thiệu             | Chưa giao                 | Trước Phase 9  | Chưa gửi   |
+| DL-23 | Quyền dùng ảnh website cũ (#82–#110) và lịch chụp ảnh mới: Phòng VIP, Quầy bar, thiết bị, sảnh, lối vào           | P09-T02; TR 4–7, 11               | Chưa giao                 | Trước Phase 9  | Chưa gửi   |
+| DL-24 | File gốc video YouTube `trg6feWwnxA` trên trang chủ cũ (1 video, dùng chung với redriverco; chỉ có ID, chưa tải)  | Trang chủ                         | Chưa giao                 | Trước Phase 9  | Chưa gửi   |
+| DL-25 | Xác nhận bỏ 8 bài cũ, hoặc dữ kiện thật để viết lại                                                               | P09-T01; bảng chuyển URL          | Chưa giao                 | Trước Phase 9  | Chưa gửi   |
+| DL-26 | Người dịch/hiệu đính tiếng Anh; duyệt bảng thuật ngữ (kiểm kê mục 3.4)                                            | P00-T03; P09-T01                  | Chưa giao                 | Trước Phase 3  | Chưa gửi   |
+| DL-27 | Người vận hành: quản trị, người duyệt, biên tập, người nhận tư vấn, quản lý vé, xem đơn vé                        | P03-T05; P07-T05; P08-T06         | Chưa giao                 | Trước Phase 3  | Chưa gửi   |
+| DL-28 | Hạ tầng: Windows Server/IIS, SQL Server, SMTP cho môi trường staging và production                                | P02-T03; P11-T01                  | Chưa giao                 | Trước Phase 11 | Chưa gửi   |
+| DL-29 | Đăng ký với Bộ Công Thương (nếu có) để đặt huy hiệu thật ở chân trang                                             | Footer                            | Chưa giao                 | Trước Phase 9  | Chưa gửi   |
 
 ## Đầu mối duyệt
 
