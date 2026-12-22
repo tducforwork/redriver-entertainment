@@ -39,8 +39,10 @@ cục bộ. **Công cụ:** [rehearse-backup.mjs](../../scripts/rehearse-backup.
 
 ## Chưa kiểm tra / giới hạn
 
-- **Đơn vé:** database dev không có đơn (`Bookings` 0), nên chưa kiểm việc đơn được phục hồi nguyên vẹn. Chạy lại sau khi bộ
-  e2e ở T01 tạo đơn thử (đối chiếu số đơn và tổng kiểm tra không in dữ liệu khách).
+- **Đơn vé:** lần chạy đầu dev chưa có đơn nên chưa kiểm được đơn. **Đã chạy lại 22/12/2026** sau khi e2e (T01) tạo đơn thử
+  (người dùng đồng ý trong chat): bản nguồn có 1 đơn vé, 2 yêu cầu tư vấn, 3 thư trong hàng đợi; bản phục hồi khớp số dòng cả 10 bảng,
+  `/vi/` HTTP 200, Media 21 tệp và 10/10 mẫu khớp SHA-256. Kết quả: **Đạt**; tổng 10,1 giây (sao lưu 0,3 / kiểm 0,1 / phục hồi 0,7 /
+  website 7,4 / nén Media 1,1 / giải nén 0,6; bản lưu 23,5 MB). Chỉ đối chiếu số lượng, không đọc dữ liệu khách.
 - Dữ liệu nhỏ (23 MB, 21 tệp Media): thời gian không ngoại suy được cho dữ liệu thật; không có CDN, không mạng.
 - Chưa diễn tập trên SQL Server và máy chủ thật, chưa có nơi lưu bản sao lưu ngoài máy, chưa thử phục hồi từ máy khác (Phase 11).
 - Rollback bản mã chưa diễn tập (chưa có triển khai); chỉ ghi quy trình.

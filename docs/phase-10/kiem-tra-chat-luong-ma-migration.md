@@ -53,7 +53,9 @@ Số dòng bản sao trước khi khởi động (chỉ số lượng): `umbraco
 
 ## 4. Chưa kiểm tra / giới hạn
 
-- Database `RedRiverEntDev` hiện **không có đơn vé** (`Bookings` 0) nên chưa kiểm được việc giữ nguyên đơn khi migration
-  chạy trên dữ liệu có đơn. Chạy lại kịch bản `data` sau khi bộ e2e ở T01 tạo đơn thử (ghi ở nhật ký Task 5).
+- Lần chạy đầu dev chưa có đơn vé. **Đã chạy lại kịch bản `data` ngày 22/12/2026** sau khi e2e (T01) tạo đơn thử (người dùng đồng ý
+  trong chat): trước khi khởi động `umbracoNode` 186, `umbracoContentVersion` 169, `umbracoUser` 11, `rrConsultRequest` 2, `rrEmailOutbox` 3,
+  `TicketEvents` 3, `TicketTiers` 5, `Bookings` 1, `BookingItems` 1, `BookingEvents` 1; hai lần khởi động và áp script EF idempotent đều
+  giữ nguyên số dòng, `/vi/` HTTP 200. Kết quả: **Đạt** (có đơn vé).
 - `/vi/` chỉ kiểm không lỗi 5xx và HTTP 200, chưa so nội dung trang giữa hai lần khởi động.
 - LocalDB Express, một máy: chưa kiểm trên SQL Server thật của staging/production (Phase 11).

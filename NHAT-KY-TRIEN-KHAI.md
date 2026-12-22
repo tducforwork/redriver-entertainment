@@ -3,7 +3,7 @@
 ## 1. Tổng quan mới nhất
 
 - **Cập nhật:** 22/12/2026 (Asia/Bangkok, UTC+07:00). Phase 10 đang làm (nhánh `phase-10`); Phase 9 xong phần kỹ thuật, chờ công ty giao nội dung thật.
-- **Phase đang thực hiện:** Phase 10 Đang làm (bắt đầu 22/12/2026, chưa làm task nào). Phase 9 Hoàn thành kỹ thuật — chờ nội dung/duyệt (nhánh `phase-9`, chưa đẩy). Phase 8 đã duyệt, đã đẩy `phase-8`. Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
+- **Phase đang thực hiện:** Phase 10 Đang làm (bắt đầu 22/12/2026; T01, T04, T05 hoàn thành kỹ thuật; T02, T03, T06 chưa làm). Phase 9 Hoàn thành kỹ thuật — chờ nội dung/duyệt (nhánh `phase-9`, chưa đẩy). Phase 8 đã duyệt, đã đẩy `phase-8`. Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
 - **Task đang làm:** Không có task đang chạy; T04, T05 xong; T01, T02, T03 hoàn thành kỹ thuật — chờ nội dung/duyệt; T06 mới có công cụ (chưa xóa thật).
 - **Kết quả mới nhất:** Website có chuyển URL cũ, sitemap, canonical, hreflang, JSON-LD, bộ nội dung demo hai ngôn ngữ và bản nháp chính sách; xem [báo cáo Phase 9](#bao-cao-phase-9).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
@@ -13,20 +13,20 @@
 
 ### Bảng tổng hợp
 
-| Phase                                            | Trạng thái                               | Task hoàn thành | Kết quả chính                                                | Tồn đọng                                      |
-| ------------------------------------------------ | ---------------------------------------- | --------------: | ------------------------------------------------------------ | --------------------------------------------- |
-| 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Bị chặn                                  |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ   | T04, T05 chờ công ty; T06 chờ đầu mối duyệt   |
-| 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành                               |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt  | Logo, ảnh, nội dung thật chờ công ty          |
-| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Hoàn thành                               |             7/7 | Solution, script, format, build, CI, hướng dẫn local         | Không có                                      |
-| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Hoàn thành                               |             6/6 | Cấu trúc CMS, ngôn ngữ, quyền, uSync                         | Không có                                      |
-| 4 — Giao diện chung và trang mẫu Sự kiện         | Hoàn thành                               |             6/6 | Giao diện chung, trang Chi tiết sự kiện                      | Không có                                      |
-| 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/5 | Bốn loại trang giới thiệu chạy từ CMS                        | Nội dung thật; chờ người dùng duyệt           |
-| 6 — Sự kiện, Tin tức và Thư viện ảnh             | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Danh sách Sự kiện, Tin tức, bài viết, Thư viện chạy từ CMS   | Nội dung thật; chờ người dùng duyệt           |
-| 7 — Liên hệ và form tư vấn                       | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Form tư vấn, hàng đợi email, mục Tư vấn trong Backoffice     | Số hotline, SMTP thật; chờ người dùng duyệt   |
-| 8 — Module đặt vé bản khung                      | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             7/7 | Phương án A cho khu quản lý; schema `ticketing` và migration | Chưa làm T03–T07                              |
-| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             2/6 | Chuyển URL (T05), SEO (T04) xong; demo, ảnh, chính sách nháp | Nội dung thật, ảnh, chính sách duyệt; T06 xóa |
-| 10 — Kiểm thử tổng thể và nghiệm thu             | Đang làm                                 |             0/6 | Spec và plan đã duyệt; mốc test ban đầu đã ghi               | Chưa làm task nào                             |
-| 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu                             |             0/7 | Chưa có                                                      | Chưa thực hiện                                |
+| Phase                                            | Trạng thái                               | Task hoàn thành | Kết quả chính                                                     | Tồn đọng                                      |
+| ------------------------------------------------ | ---------------------------------------- | --------------: | ----------------------------------------------------------------- | --------------------------------------------- |
+| 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Bị chặn                                  |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ        | T04, T05 chờ công ty; T06 chờ đầu mối duyệt   |
+| 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành                               |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt       | Logo, ảnh, nội dung thật chờ công ty          |
+| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Hoàn thành                               |             7/7 | Solution, script, format, build, CI, hướng dẫn local              | Không có                                      |
+| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Hoàn thành                               |             6/6 | Cấu trúc CMS, ngôn ngữ, quyền, uSync                              | Không có                                      |
+| 4 — Giao diện chung và trang mẫu Sự kiện         | Hoàn thành                               |             6/6 | Giao diện chung, trang Chi tiết sự kiện                           | Không có                                      |
+| 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/5 | Bốn loại trang giới thiệu chạy từ CMS                             | Nội dung thật; chờ người dùng duyệt           |
+| 6 — Sự kiện, Tin tức và Thư viện ảnh             | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Danh sách Sự kiện, Tin tức, bài viết, Thư viện chạy từ CMS        | Nội dung thật; chờ người dùng duyệt           |
+| 7 — Liên hệ và form tư vấn                       | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Form tư vấn, hàng đợi email, mục Tư vấn trong Backoffice          | Số hotline, SMTP thật; chờ người dùng duyệt   |
+| 8 — Module đặt vé bản khung                      | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             7/7 | Phương án A cho khu quản lý; schema `ticketing` và migration      | Chưa làm T03–T07                              |
+| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             2/6 | Chuyển URL (T05), SEO (T04) xong; demo, ảnh, chính sách nháp      | Nội dung thật, ảnh, chính sách duyệt; T06 xóa |
+| 10 — Kiểm thử tổng thể và nghiệm thu             | Đang làm                                 |             0/6 | T01, T04, T05 đã chạy; ma trận, e2e, migration, sao lưu đạt ở dev | Còn T02, T03, T06                             |
+| 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu                             |             0/7 | Chưa có                                                           | Chưa thực hiện                                |
 
 ## 2. Quy tắc cập nhật và đối soát
 
@@ -577,10 +577,10 @@ Gamuda; việc này thuộc P09-T01/T02, chưa bắt đầu. Xem mục 4, nhật
 
 - [ ] **P10-T01 — Lập và chạy ma trận chức năng**
   - Công việc: Theo tiêu chuẩn hoàn thành mục 5.4 kế hoạch website, gồm luồng đặt vé và tư vấn.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Hoàn thành kỹ thuật — chờ nội dung/duyệt. Ma trận 38 dòng gắn câu mục 5.4; 25 ca e2e Playwright đạt (Chromium đủ 25; Edge, Firefox, WebKit mỗi trình duyệt 19 ca, 5 ca ghi dữ liệu chỉ ở Chromium); `check-redirects` và `check-seo` đạt; lỗi nhãn thẻ sự kiện đã sửa có test. 1 dòng Không đạt (chính sách, điều khoản còn ô chờ công ty) và 7 dòng Chưa kiểm tra (Backoffice, `/quan-ly-ve` theo quyền, email thật, HTTPS, nền tối, ghi chú phát hành).
+  - Bằng chứng: [Ma trận chức năng](docs/phase-10/ma-tran-chuc-nang.md), [cách chạy](docs/van-hanh/chay-kiem-thu.md); `tests/e2e/*.spec.mjs`; Core 279, Ticketing 162 đạt.
+  - Tồn đọng: Kiểm tay Backoffice và `/quan-ly-ve` theo quyền (ghi vào database dev, chờ người dùng đồng ý); email thật cần SMTP; chính sách, điều khoản chờ công ty; dữ liệu thử trong dev chưa dọn.
 - [ ] **P10-T02 — Kiểm tra responsive/trình duyệt**
   - Công việc: 360, 390, 768, 1024, 1440, 1920px; Chrome, Edge, Firefox, Safari; zoom 200%; WCAG 2.2 AA.
   - Trạng thái: Chưa làm.
@@ -596,13 +596,13 @@ Gamuda; việc này thuộc P09-T01/T02, chưa bắt đầu. Xem mục 4, nhật
 - [ ] **P10-T04 — Kiểm tra chất lượng mã và migration**
   - Công việc: Format/check, test, migration Umbraco và EF Core chạy trên database trống và database có dữ liệu.
   - Trạng thái: Đang làm.
-  - Kết quả: Chất lượng mã đạt; migration đạt ở ba kịch bản (database trống, bản sao dev có dữ liệu chạy hai lần, script EF idempotent). Công cụ `check-migration.mjs` xem trước theo mặc định.
-  - Bằng chứng: [Biên bản T04](docs/phase-10/kiem-tra-chat-luong-ma-migration.md); `node --test` 159; Core 279, Ticketing 160; `npm run check` đạt.
-  - Tồn đọng: Dev chưa có đơn vé nên chạy lại kịch bản `data` sau khi e2e (T01) tạo đơn thử rồi mới đóng task; thiếu tiêu đề bảo mật toàn trang (sang sổ tồn đọng, Phase 11).
+  - Kết quả: Hoàn thành kỹ thuật — chờ nội dung/duyệt. Chất lượng mã đạt; migration đạt ở ba kịch bản, kịch bản `data` đã chạy lại khi dev có đơn vé (1 đơn, số dòng không đổi qua hai lần khởi động và script EF). Công cụ `check-migration.mjs` xem trước theo mặc định, `--execute` mới chạy thật.
+  - Bằng chứng: [Biên bản T04](docs/phase-10/kiem-tra-chat-luong-ma-migration.md); `node --test` 163; Core 279, Ticketing 162; `npm run check` đạt.
+  - Tồn đọng: Thiếu tiêu đề bảo mật toàn trang (CSP, HSTS, nosniff, chống nhúng khung): sổ tồn đọng, _Phải sửa trước công bố_, Phase 11; migration trên SQL Server thật chưa kiểm.
 - [ ] **P10-T05 — Diễn tập sao lưu và phục hồi**
   - Công việc: Database (gồm đơn vé) và Media; ghi thời gian phục hồi.
   - Trạng thái: Đang làm.
-  - Kết quả: Diễn tập đạt ở development: database 23,3 MB sao lưu, kiểm, phục hồi sang tên khác, website chạy trên bản phục hồi; Media 21 tệp nén/giải nén khớp. Tổng 9,6 giây (số tham chiếu). Quy trình vận hành đã viết.
+  - Kết quả: Hoàn thành kỹ thuật — chờ nội dung/duyệt. Diễn tập đạt ở development, kể cả lần chạy lại khi dev có đơn vé: bản phục hồi khớp số dòng 10 bảng, website chạy trên bản phục hồi, Media 21 tệp khớp 10/10 mẫu; tổng 10,1 giây (số tham chiếu).
   - Bằng chứng: [Biên bản diễn tập](docs/phase-10/dien-tap-sao-luu-phuc-hoi.md), [quy trình sao lưu và phục hồi](docs/van-hanh/sao-luu-phuc-hoi.md); `node --test` 163.
   - Tồn đọng: Dev chưa có đơn vé nên chưa kiểm đơn được phục hồi; chạy lại sau khi e2e (T01) tạo đơn thử rồi đóng task. Nơi lưu, thời hạn giữ, người chịu trách nhiệm chờ công ty; diễn tập trên hạ tầng thật ở Phase 11.
 - [ ] **P10-T06 — Nghiệm thu và chốt release candidate**
@@ -1549,6 +1549,17 @@ Người dùng gửi logo Red River Entertainment chuẩn (PNG 1336×346, nền 
 - **Quyết định của người thực hiện:** giữ nguyên favicon (vẫn là logo stacked của tập đoàn) vì logo ngang không đọc được ở 16–32 px, chờ công ty cung cấp biểu tượng vuông; giữ các tệp `redriver-logo-*.png` (còn dùng cho favicon, trang mẫu thành phần và test đóng gói); không sửa bộ mẫu Phase 1 trong `docs/phase-1` (là tài liệu lịch sử, vẫn ghi "logo tạm"); DL-02 chuyển "Đã giao logo", quy định sử dụng/ghép với logo tập đoàn vẫn chờ công ty.
 - **Kiểm tra đã chạy:** `npm run build:assets`, `dotnet build` 0 cảnh báo, `lint:razor`, `format:check`; xem trang chủ trên website dev (header trắng, chân trang nền tối): logo hiện đúng, không còn `.logo__sub`.
 - **Chưa kiểm tra:** logo ở 360 px và menu di động (sẽ nằm trong T02), ảnh chia sẻ 1200×630 (logo ngang không đúng tỷ lệ — đã ghi tồn đọng cũ về ảnh chia sẻ).
+
+### 22/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 10 — P10-T01 Ma trận chức năng và kiểm thử e2e
+
+Người dùng đồng ý trong chat chạy các ca ghi vào database dev (đơn đặt chỗ và yêu cầu tư vấn bằng dữ liệu giả).
+
+- **Đã làm:** [ma trận chức năng](docs/phase-10/ma-tran-chuc-nang.md) (38 dòng, mỗi dòng gắn câu C1–C9 của mục 5.4); 6 file e2e trong `tests/e2e`: `pages` (sitemap, 404), `language`, `lists`, `booking`, `consult`, `access`; cập nhật [chay-kiem-thu.md](docs/van-hanh/chay-kiem-thu.md) (đường dẫn trình duyệt, ca ghi dữ liệu, giới hạn tốc độ); cập nhật hai biên bản T04, T05 bằng lần chạy lại có đơn vé.
+- **Kết quả chạy thật:** e2e 25 ca; `check-redirects` 57 lượt 0 lỗi; `check-seo` 56 URL 0 lỗi; `check-migration --scenario data --execute` đạt có 1 đơn vé; `rehearse-backup --execute` đạt (10,1 giây). Dev tăng: +2 đơn đặt chỗ, +3 yêu cầu tư vấn hợp lệ, thêm dòng Spam do các lượt chạy thử nhiều trình duyệt; 7 thư xếp hàng, không thư nào gửi ra ngoài.
+- **Lỗi gặp khi chạy và cách xử lý:** (1) Firefox/WebKit báo `spawn UNKNOWN` vì `%LOCALAPPDATA%\ms-playwright` nằm trong bản riêng của ứng dụng Claude Desktop → cài lại vào `C:\asp\playwright-browsers` và đặt `PLAYWRIGHT_BROWSERS_PATH` (ghi vào tài liệu); (2) thông báo thành công của form tư vấn là `role="alert"` chứ không phải `status` → sửa selector; (3) ca bẫy spam và ca không-JS chạy ở mọi trình duyệt làm chạm giới hạn 10 lượt/10 phút → chỉ chạy trên Chromium; (4) bản thử gửi trùng nội dung bị loại theo hash → thêm giá trị ngẫu nhiên vào nội dung thử.
+- **Quyết định của người thực hiện:** ca ghi dữ liệu chỉ chạy một lần trên Chromium (ghi vào dev ít nhất có thể); đặt đồng thời kiểm bằng `ConcurrencyTests` ở Ticketing (đã có 50 yêu cầu song song, không thêm ca); phần Backoffice và `/quan-ly-ve` theo quyền để kiểm tay vì cần tài khoản và ghi nội dung (đã liệt kê trong ma trận).
+- **Chưa kiểm tra:** xem 7 dòng Chưa kiểm tra và 1 dòng Không đạt trong ma trận. Dữ liệu thử trong dev chưa dọn, chờ người dùng quyết định.
+- **Tiếp theo:** Task 6 (P10-T03 hiệu năng), Task 7 (P10-T02 responsive, truy cập), Task 8 (P10-T06).
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 

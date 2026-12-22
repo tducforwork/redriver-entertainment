@@ -34,7 +34,13 @@ test("thiếu đồng ý và email sai: báo lỗi từng ô", async ({ page }) 
 test.describe("không JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("gửi không chọn vé: máy chủ từ chối và quay về trang với mã invalid, không tạo đơn", async ({ page }) => {
+  test("gửi không chọn vé: máy chủ từ chối và quay về trang với mã invalid, không tạo đơn", async ({
+    page,
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== "chromium",
+      "Đường xử lý nằm ở máy chủ, không phụ thuộc trình duyệt; tránh chạm giới hạn tốc độ",
+    );
     await page.goto(EVENT);
     await fill(page);
     await page.locator("#booking-consent").check();
