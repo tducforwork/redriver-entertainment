@@ -1501,6 +1501,13 @@ Người dùng hỏi về Phase 10, duyệt hướng thiết kế tóm tắt, vi
 - **Phát hiện khi rà:** T06 không thể Hoàn thành khi nội dung thật chưa vào; T01–T03 đo trên bộ demo. Safari/iPhone thật và trình đọc màn hình chỉ làm tay được.
 - **Tiếp theo:** Task 1 (công cụ kiểm thử), rồi T04, T05, sửa nhãn thẻ sự kiện, T01, T03, T02, T06.
 
+### 22/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 10 — Công cụ kiểm thử
+
+- **Đã làm:** thêm devDependency `lighthouse` 13.9, `@playwright/test` 1.66, `axe-core` 4.14 (đúng danh sách người dùng duyệt); tải chromium, firefox, webkit vào `%LOCALAPPDATA%\ms-playwright` (thư mục này hiện 1,6 GB, gồm các bản Playwright khác nếu đã có từ trước; ngoài Git); `scripts/test-target.mjs` (`assertLocalTarget` từ chối mọi địa chỉ ngoài localhost, kể cả `localhost.evil.com` và địa chỉ có user@); `tests/e2e/playwright.config.mjs` (4 dự án: chrome, msedge, firefox, webkit; kết quả ghi vào `artifacts/`); lệnh `test:e2e`, `perf:lighthouse`, `check:a11y` (hai lệnh sau chưa có script, tạo ở Task 6 và 7); `.gitignore` thêm `test-results/`, `playwright-report/`, `*.bak`; hướng dẫn [chạy kiểm thử](docs/van-hanh/chay-kiem-thu.md).
+- **Quyết định của người thực hiện:** `.gitignore` không được Prettier format (không có parser), giữ nguyên; `esbuild` có cảnh báo `allowScripts` của npm đã có từ trước, không đổi.
+- **Kiểm tra đã chạy:** `node --test scripts/test-target.test.mjs` 3 test đạt (đã xem thất bại khi chưa có module); `npm run check` đạt.
+- **Tiếp theo:** Task 2 (P10-T04).
+
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
 ### Mẫu phiên làm việc

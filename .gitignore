@@ -64,3 +64,8 @@ $RECYCLE.BIN/
 **/umbraco/Data/
 src/RedRiver.Entertainment.Web/Models/Generated/ood.flag
 **/umbraco-package-schema.json
+
+# ---- Kiểm thử (Phase 10) ----
+test-results/
+playwright-report/
+*.bak
