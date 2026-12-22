@@ -9,7 +9,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { httpStatus, startSite, stopSite, waitReady } from "./dev-site.mjs";
+import { httpStatus, startSite, stopSite, waitHttp, waitReady } from "./dev-site.mjs";
 import { ROOT, dropDatabaseSql, localDbPipe, makeSql, readCounts, restoreSql } from "./localdb.mjs";
 
 const SOURCE_DATABASE = "RedRiverEntDev";
@@ -87,6 +87,7 @@ async function execute() {
     await timed("Website khởi động trên bản phục hồi", async () => {
       child = startSite(RESTORE_DATABASE, path.join(work, "site.log"), SITE_PORT);
       await waitReady(sql, RESTORE_DATABASE, child);
+      await waitHttp(SITE_PORT, child);
       const status = await httpStatus(SITE_PORT, "/vi/");
       check("/vi/ trên bản phục hồi không lỗi 5xx", status < 500, `HTTP ${status}`);
       return `HTTP ${status}`;

@@ -601,10 +601,10 @@ Gamuda; việc này thuộc P09-T01/T02, chưa bắt đầu. Xem mục 4, nhật
   - Tồn đọng: Dev chưa có đơn vé nên chạy lại kịch bản `data` sau khi e2e (T01) tạo đơn thử rồi mới đóng task; thiếu tiêu đề bảo mật toàn trang (sang sổ tồn đọng, Phase 11).
 - [ ] **P10-T05 — Diễn tập sao lưu và phục hồi**
   - Công việc: Database (gồm đơn vé) và Media; ghi thời gian phục hồi.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Diễn tập đạt ở development: database 23,3 MB sao lưu, kiểm, phục hồi sang tên khác, website chạy trên bản phục hồi; Media 21 tệp nén/giải nén khớp. Tổng 9,6 giây (số tham chiếu). Quy trình vận hành đã viết.
+  - Bằng chứng: [Biên bản diễn tập](docs/phase-10/dien-tap-sao-luu-phuc-hoi.md), [quy trình sao lưu và phục hồi](docs/van-hanh/sao-luu-phuc-hoi.md); `node --test` 163.
+  - Tồn đọng: Dev chưa có đơn vé nên chưa kiểm đơn được phục hồi; chạy lại sau khi e2e (T01) tạo đơn thử rồi đóng task. Nơi lưu, thời hạn giữ, người chịu trách nhiệm chờ công ty; diễn tập trên hạ tầng thật ở Phase 11.
 - [ ] **P10-T06 — Nghiệm thu và chốt release candidate**
   - Công việc: Phân loại tồn đọng, người dùng nghiệm thu, đóng gói bản phát hành.
   - Trạng thái: Chưa làm.
@@ -1518,6 +1518,16 @@ Người dùng đồng ý trong chat chạy thật ba kịch bản trên LocalDB
 - **Phát hiện:** chưa có tiêu đề bảo mật toàn trang (CSP, HSTS, nosniff, chống nhúng khung) → sổ tồn đọng, _Phải sửa trước công bố_.
 - **File:** [check-migration.mjs](scripts/check-migration.mjs), [check-migration.test.mjs](scripts/check-migration.test.mjs), [biên bản](docs/phase-10/kiem-tra-chat-luong-ma-migration.md).
 - **Tiếp theo:** Task 3 (P10-T05 sao lưu và phục hồi); chạy lại kịch bản `data` khi dev có đơn thử.
+
+### 22/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 10 — P10-T05 Sao lưu và phục hồi
+
+Người dùng đồng ý trong chat chạy thật diễn tập (và chạy lại kịch bản `data` của T04 sau khi tách mã dùng chung).
+
+- **Đã làm:** `scripts/rehearse-backup.mjs` (+ test, 4), tách `localdb.mjs` (tiện ích LocalDB, chung với `check-migration.mjs`) và `dev-site.mjs` (chạy website trên database chỉ định); quy trình [sao lưu và phục hồi](docs/van-hanh/sao-luu-phuc-hoi.md); [biên bản diễn tập](docs/phase-10/dien-tap-sao-luu-phuc-hoi.md). Chạy thật: đạt, 9,6 giây tổng, không còn database/tệp tạm.
+- **Lỗi gặp khi chạy và cách sửa:** website chưa nghe cổng khi điều kiện "sẵn sàng" đã đúng (bản phục hồi đã có lịch sử EF) → thêm `waitHttp`.
+- **Quyết định của người thực hiện:** dùng `Compress-Archive` (có sẵn) cho Media; số đo ghi là tham chiếu ở dev; `tools/TicketingDesign/packages.lock.json` được `dotnet tool restore` cập nhật thêm tham chiếu Ticketing → Core (khai báo đã có trong dự án, lock file cũ bị lệch) và đã commit cùng T04.
+- **Kiểm tra đã chạy:** `node --test` 163; `check-migration --scenario data` chạy lại đạt; `npm run format:check` đạt.
+- **Tiếp theo:** Task 4 (sửa nhãn thẻ sự kiện), Task 5 (T01); chạy lại T04 `data` và T05 khi dev có đơn thử.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 

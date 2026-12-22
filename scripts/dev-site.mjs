@@ -72,3 +72,19 @@ export async function httpStatus(port, pathname) {
   const url = new URL(pathname, assertLocalTarget(`http://localhost:${port}`));
   return (await fetch(url, { redirect: "manual" })).status;
 }
+
+/** Chờ website nghe cổng và trả lời (bản phục hồi đã có lịch sử EF nên waitReady trả về ngay, trước khi Kestrel sẵn sàng). */
+export async function waitHttp(port, child, timeoutMs = 180_000) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    if (child.exitCode !== null) throw new Error(`Website thoát sớm (mã ${child.exitCode})`);
+    try {
+      await httpStatus(port, "/umbraco");
+      return;
+    } catch {
+      /* chưa nghe cổng */
+    }
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+  }
+  throw new Error("Hết thời gian chờ website nghe cổng");
+}
