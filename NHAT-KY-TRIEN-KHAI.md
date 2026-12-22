@@ -3,7 +3,7 @@
 ## 1. Tổng quan mới nhất
 
 - **Cập nhật:** 22/12/2026 (Asia/Bangkok, UTC+07:00). Phase 10 đang làm (nhánh `phase-10`); Phase 9 xong phần kỹ thuật, chờ công ty giao nội dung thật.
-- **Phase đang thực hiện:** Phase 10 Đang làm (bắt đầu 22/12/2026; T01, T03, T04, T05 hoàn thành kỹ thuật; T02, T06 chưa làm). Phase 9 Hoàn thành kỹ thuật — chờ nội dung/duyệt (nhánh `phase-9`, chưa đẩy). Phase 8 đã duyệt, đã đẩy `phase-8`. Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
+- **Phase đang thực hiện:** Phase 10 Đang làm (bắt đầu 22/12/2026; T01, T02, T03, T04, T05 hoàn thành kỹ thuật; T06 chưa làm). Phase 9 Hoàn thành kỹ thuật — chờ nội dung/duyệt (nhánh `phase-9`, chưa đẩy). Phase 8 đã duyệt, đã đẩy `phase-8`. Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
 - **Task đang làm:** Không có task đang chạy; T04, T05 xong; T01, T02, T03 hoàn thành kỹ thuật — chờ nội dung/duyệt; T06 mới có công cụ (chưa xóa thật).
 - **Kết quả mới nhất:** Website có chuyển URL cũ, sitemap, canonical, hreflang, JSON-LD, bộ nội dung demo hai ngôn ngữ và bản nháp chính sách; xem [báo cáo Phase 9](#bao-cao-phase-9).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
@@ -13,20 +13,20 @@
 
 ### Bảng tổng hợp
 
-| Phase                                            | Trạng thái                               | Task hoàn thành | Kết quả chính                                                                     | Tồn đọng                                      |
-| ------------------------------------------------ | ---------------------------------------- | --------------: | --------------------------------------------------------------------------------- | --------------------------------------------- |
-| 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Bị chặn                                  |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ                        | T04, T05 chờ công ty; T06 chờ đầu mối duyệt   |
-| 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành                               |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt                       | Logo, ảnh, nội dung thật chờ công ty          |
-| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Hoàn thành                               |             7/7 | Solution, script, format, build, CI, hướng dẫn local                              | Không có                                      |
-| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Hoàn thành                               |             6/6 | Cấu trúc CMS, ngôn ngữ, quyền, uSync                                              | Không có                                      |
-| 4 — Giao diện chung và trang mẫu Sự kiện         | Hoàn thành                               |             6/6 | Giao diện chung, trang Chi tiết sự kiện                                           | Không có                                      |
-| 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/5 | Bốn loại trang giới thiệu chạy từ CMS                                             | Nội dung thật; chờ người dùng duyệt           |
-| 6 — Sự kiện, Tin tức và Thư viện ảnh             | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Danh sách Sự kiện, Tin tức, bài viết, Thư viện chạy từ CMS                        | Nội dung thật; chờ người dùng duyệt           |
-| 7 — Liên hệ và form tư vấn                       | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Form tư vấn, hàng đợi email, mục Tư vấn trong Backoffice                          | Số hotline, SMTP thật; chờ người dùng duyệt   |
-| 8 — Module đặt vé bản khung                      | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             7/7 | Phương án A cho khu quản lý; schema `ticketing` và migration                      | Chưa làm T03–T07                              |
-| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             2/6 | Chuyển URL (T05), SEO (T04) xong; demo, ảnh, chính sách nháp                      | Nội dung thật, ảnh, chính sách duyệt; T06 xóa |
-| 10 — Kiểm thử tổng thể và nghiệm thu             | Đang làm                                 |             0/6 | T01, T03, T04, T05 đã chạy; ma trận, e2e, hiệu năng, migration, sao lưu đạt ở dev | Còn T02, T06                                  |
-| 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu                             |             0/7 | Chưa có                                                                           | Chưa thực hiện                                |
+| Phase                                            | Trạng thái                               | Task hoàn thành | Kết quả chính                                                                                | Tồn đọng                                      |
+| ------------------------------------------------ | ---------------------------------------- | --------------: | -------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| 0 — Kiểm kê website cũ và chuẩn bị dữ liệu       | Bị chặn                                  |             3/6 | Dữ liệu cũ, kiểm kê, ma trận, bảng URL, 29 mục dữ liệu chờ                                   | T04, T05 chờ công ty; T06 chờ đầu mối duyệt   |
+| 1 — Thiết kế cấu trúc trải nghiệm và hình ảnh    | Hoàn thành                               |             6/6 | Bộ mẫu 16 màn hình VI/EN, 5 tài liệu thiết kế, kiểm tra đạt                                  | Logo, ảnh, nội dung thật chờ công ty          |
+| 2 — Khởi tạo Umbraco và chuẩn hóa môi trường     | Hoàn thành                               |             7/7 | Solution, script, format, build, CI, hướng dẫn local                                         | Không có                                      |
+| 3 — Mô hình nội dung, ngôn ngữ và quản trị       | Hoàn thành                               |             6/6 | Cấu trúc CMS, ngôn ngữ, quyền, uSync                                                         | Không có                                      |
+| 4 — Giao diện chung và trang mẫu Sự kiện         | Hoàn thành                               |             6/6 | Giao diện chung, trang Chi tiết sự kiện                                                      | Không có                                      |
+| 5 — Trang chủ, Giới thiệu, Không gian & Dịch vụ  | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/5 | Bốn loại trang giới thiệu chạy từ CMS                                                        | Nội dung thật; chờ người dùng duyệt           |
+| 6 — Sự kiện, Tin tức và Thư viện ảnh             | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Danh sách Sự kiện, Tin tức, bài viết, Thư viện chạy từ CMS                                   | Nội dung thật; chờ người dùng duyệt           |
+| 7 — Liên hệ và form tư vấn                       | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Form tư vấn, hàng đợi email, mục Tư vấn trong Backoffice                                     | Số hotline, SMTP thật; chờ người dùng duyệt   |
+| 8 — Module đặt vé bản khung                      | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             7/7 | Phương án A cho khu quản lý; schema `ticketing` và migration                                 | Chưa làm T03–T07                              |
+| 9 — Nội dung thật, SEO và chuyển dữ liệu         | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             2/6 | Chuyển URL (T05), SEO (T04) xong; demo, ảnh, chính sách nháp                                 | Nội dung thật, ảnh, chính sách duyệt; T06 xóa |
+| 10 — Kiểm thử tổng thể và nghiệm thu             | Đang làm                                 |             0/6 | T01–T05 đã chạy; ma trận, e2e, responsive, truy cập, hiệu năng, migration, sao lưu đạt ở dev | Còn T06                                       |
+| 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu                             |             0/7 | Chưa có                                                                                      | Chưa thực hiện                                |
 
 ## 2. Quy tắc cập nhật và đối soát
 
@@ -583,10 +583,10 @@ Gamuda; việc này thuộc P09-T01/T02, chưa bắt đầu. Xem mục 4, nhật
   - Tồn đọng: Kiểm tay Backoffice và `/quan-ly-ve` theo quyền (ghi vào database dev, chờ người dùng đồng ý); email thật cần SMTP; chính sách, điều khoản chờ công ty; dữ liệu thử trong dev chưa dọn.
 - [ ] **P10-T02 — Kiểm tra responsive/trình duyệt**
   - Công việc: 360, 390, 768, 1024, 1440, 1920px; Chrome, Edge, Firefox, Safari; zoom 200%; WCAG 2.2 AA.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Hoàn thành kỹ thuật — chờ nội dung/duyệt. 14 trang × 8 kích thước (6 mốc, zoom 200% = 640 px, reflow 320 px) × Chromium, Edge, Firefox, WebKit: 122 ca đạt, 0 lỗi, 6 ca Edge bỏ qua có chủ đích; axe-core WCAG 2.2 AA 56 URL × 2 viewport: 0 vi phạm sau sửa (trước: 12 `serious`); 5 trạng thái tương tác, tương phản chữ trên ảnh hero, thứ tự Tab/focus/không bị che, vùng chạm 24 px đều đạt. Đã sửa 4 lỗi (tương phản liên kết album nền tối, chữ nhỏ trên hero điện thoại, header che nội dung ở trang không banner, ô đồng ý 22 px).
+  - Bằng chứng: [Biên bản responsive](docs/phase-10/kiem-tra-responsive-trinh-duyet.md), [biên bản truy cập](docs/phase-10/kiem-tra-truy-cap.md), [danh sách thử tay](docs/phase-10/danh-sach-thu-tay.md); `tests/e2e/responsive.spec.mjs`, `tests/e2e/a11y.spec.mjs`, `scripts/check-a11y.mjs` (+4 test); ảnh chụp 322 tệp ở `artifacts/phase-10/screens/` (ngoài Git).
+  - Tồn đọng: Safari macOS/iPhone, vuốt ảnh trên điện thoại thật, NVDA/VoiceOver, duyệt mắt nền tối: Chưa kiểm tra (không có thiết bị); WCAG 2.2.2 (hero tự đổi cảnh, hotline lắc) chờ chủ sản phẩm quyết vì kế hoạch ghi "animation luôn chạy".
 - [ ] **P10-T03 — Đo và tối ưu hiệu năng**
   - Công việc: Lighthouse mobile ≥ 90 trên trang chính; LCP ≤ 2,5 giây, CLS ≤ 0,1, INP ≤ 200ms.
   - Trạng thái: Đang làm.
@@ -1567,7 +1567,16 @@ Người dùng đồng ý trong chat chạy các ca ghi vào database dev (đơn
 - **Tối ưu (đo trước/sau từng lô):** (1) nén Brotli/gzip và `Cache-Control` cho `/assets`, `srcset` cho ảnh hero/banner, logo WebP 400 px (`ResponsiveImages`, `StaticCache` ở Core, 19 test mới, Core 279 → 298); (2) `srcset` cho lưới ảnh và ảnh bìa bài; (3) chất lượng ảnh cắt 75 → 70. Kết quả: 1/12 → 12/12 trang đạt.
 - **Quyết định của người thực hiện:** không nén HTML ở ứng dụng (tránh BREACH vì trang có mã chống giả mạo; để IIS lo ở Phase 11); chất lượng ảnh 70 áp cho mọi ảnh dựng qua `ImageView` (đã xem ảnh trên điện thoại, không thấy suy giảm); bỏ ca INP "chuyển ngôn ngữ" vì là liên kết thường (không có JS, chi phí là tải trang đích đã có trong Lighthouse); đổi ca INP hạng vé từ `fill()` sang bấm và gõ phím vì `fill()` không tạo sự kiện tương tác (đo ra 0 ms là vô nghĩa); `GalleryGrid` nằm trong cùng commit lô 1 nên số đo `sau1` chưa gồm nó (đã ghi trong biên bản).
 - **Chưa kiểm tra:** số đo ở staging/production và với ảnh thật (Phase 11); nén HTML.
-- **Tiếp theo:** Task 7 (P10-T02 responsive, trình duyệt, truy cập).
+- **Tiếp theo:** Task 7 (P10-T02 responsive, trình duyệt, truy cập) — xem mục bên dưới.
+
+### 22/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 10 — P10-T02 Responsive, trình duyệt và truy cập
+
+- **Đã làm:** [`tests/e2e/responsive.spec.mjs`](tests/e2e/responsive.spec.mjs) (14 trang × 6 mốc + zoom 200% + reflow 320 px × 4 trình duyệt: không cuộn ngang, menu, lightbox, form tư vấn, ô số vé); [`tests/e2e/a11y.spec.mjs`](tests/e2e/a11y.spec.mjs) (axe-core trên 5 trạng thái tương tác, đo tương phản chữ trên ảnh hero bằng điểm ảnh, Tab/focus/không bị che, vùng chạm 24 px); [`scripts/check-a11y.mjs`](scripts/check-a11y.mjs) (+4 test) quét 56 URL × 2 viewport; ba tài liệu [responsive](docs/phase-10/kiem-tra-responsive-trinh-duyet.md), [truy cập](docs/phase-10/kiem-tra-truy-cap.md), [thử tay](docs/phase-10/danh-sach-thu-tay.md).
+- **Sửa theo lỗi tìm thấy:** `dark.css` (liên kết "Về thư viện ảnh" 1,12:1 → dùng `--text`); `banner.css`, `hero.css` (lớp phủ tối đều ở điện thoại cho chữ nhỏ ≥ 4,5:1); `layout.cshtml` (header trắng cho Liên hệ, bài tin, xác nhận đơn, 404, vì header trong suốt che 24–60 px nội dung); `contact.css` (ô đồng ý 24 px).
+- **Kết quả:** responsive 122 ca đạt, axe 0 vi phạm, ca tương tác 5/5, hero 2/2, bàn phím 2/2, vùng chạm 2/2; `pages language lists access` Chromium 16 đạt, không hồi quy.
+- **Quyết định của người thực hiện:** không đổi hero tự đổi cảnh và nút hotline lắc (WCAG 2.2.2) vì kế hoạch mục 1.4 ghi "animation luôn chạy"; chuyển sang sổ tồn đọng để chủ sản phẩm quyết; zoom 200% mô phỏng bằng viewport 640 px; WebKit của Playwright thay Safari ở mức bố cục, Safari thật để thử tay; Edge chỉ chạy 2 kích thước.
+- **Chưa kiểm tra:** Safari macOS/iOS, vuốt ảnh trên điện thoại thật, NVDA/VoiceOver, duyệt mắt nền tối, Backoffice và `/quan-ly-ve` ([danh sách thử tay](docs/phase-10/danh-sach-thu-tay.md)).
+- **Tiếp theo:** Task 8 (P10-T06 tồn đọng, biên bản nghiệm thu, ghi chú phát hành, gói RC).
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 

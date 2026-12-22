@@ -91,8 +91,8 @@
 
 .contact-consent input {
   flex: none;
-  width: 1.375rem;
-  height: 1.375rem;
+  width: 1.5rem;
+  height: 1.5rem;
   margin-top: 0.15rem;
   accent-color: var(--rr-red-strong);
 }
