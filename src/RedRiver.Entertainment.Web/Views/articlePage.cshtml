@@ -36,6 +36,8 @@
                 <figure class="media" style="--ratio: 16 / 9">
                     <img
                         src="@view.Cover.Url"
+                        srcset="@view.Cover.SrcSet"
+                        sizes="@(view.Cover.SrcSet is null ? null : "(min-width: 64rem) 60rem, 100vw")"
                         width="@view.Cover.Width"
                         height="@view.Cover.Height"
                         alt="@view.Cover.Alt" />

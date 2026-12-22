@@ -9,10 +9,13 @@ namespace RedRiver.Entertainment.Web.Site;
 
 public sealed record ImageView(string Url, int Width, int Height, string Alt, string? SrcSet = null)
 {
+    /// <summary>Chất lượng JPEG/WebP khi cắt ảnh (mặc định của ImageSharp là 75): 70 giảm vài chục phần trăm dung lượng, mắt thường khó thấy.</summary>
+    public const int Quality = 70;
+
     /// <summary>Ảnh thu về bề rộng cho trước, giữ tỉ lệ; null khi chưa chọn ảnh.</summary>
     public static ImageView? From(MediaWithCrops? media, int width, string alt = "")
     {
-        if (media is null || media.GetCropUrl(width: width) is not { Length: > 0 } url)
+        if (media is null || media.GetCropUrl(width: width, quality: Quality) is not { Length: > 0 } url)
         {
             return null;
         }
@@ -25,7 +28,7 @@ public sealed record ImageView(string Url, int Width, int Height, string Alt, st
             media.Content.Value<string>("altTextVi"),
             media.Content.Value<string>("altTextEn"),
             CultureInfo.CurrentUICulture.Name);
-        string? srcSet = ResponsiveImages.SrcSet(width, sourceWidth, step => media.GetCropUrl(width: step) ?? url);
+        string? srcSet = ResponsiveImages.SrcSet(width, sourceWidth, step => media.GetCropUrl(width: step, quality: Quality) ?? url);
         return new ImageView(url, width, height, pageAlt, srcSet);
     }
 }

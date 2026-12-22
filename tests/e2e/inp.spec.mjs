@@ -42,10 +42,8 @@ test("INP: mở menu di động", async ({ page }) => {
   await measure(page, "mở menu", () => page.locator(".bar .menu-button--js").click());
 });
 
-test("INP: chuyển ngôn ngữ", async ({ page }) => {
-  await page.goto("/vi/events/new-year-gala/");
-  await measure(page, "đổi ngôn ngữ", () => page.locator('a[hreflang="en"]:visible').first().click());
-});
+// Chuyển ngôn ngữ không đo ở đây: nút là liên kết thường, bấm là chuyển trang (không có JavaScript xử lý) nên không còn trang
+// cũ để đọc số đo. Chi phí của nó là tải trang đích, đã nằm trong Lighthouse (/en/ và /en/events/...).
 
 test("INP: mở ảnh trong lightbox", async ({ page }) => {
   await page.goto("/vi/gallery/autumn-concert/");
@@ -54,9 +52,12 @@ test("INP: mở ảnh trong lightbox", async ({ page }) => {
 
 test("INP: chọn số lượng hạng vé", async ({ page }) => {
   await page.goto("/vi/events/new-year-gala/");
+  const qty = page.locator(".booking-qty").first();
+  await qty.scrollIntoViewIfNeeded();
+  // Bấm vào ô rồi gõ phím: sự kiện chuột và bàn phím thật mới được tính là tương tác (fill() không tạo ra).
   await measure(page, "chọn hạng vé", async () => {
-    const qty = page.locator(".booking-qty").first();
-    await qty.scrollIntoViewIfNeeded();
-    await qty.fill("2");
+    await qty.click();
+    await page.keyboard.press("ArrowUp");
+    await page.keyboard.press("ArrowUp");
   });
 });
