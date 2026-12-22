@@ -1529,6 +1529,18 @@ Người dùng đồng ý trong chat chạy thật diễn tập (và chạy lạ
 - **Kiểm tra đã chạy:** `node --test` 163; `check-migration --scenario data` chạy lại đạt; `npm run format:check` đạt.
 - **Tiếp theo:** Task 4 (sửa nhãn thẻ sự kiện), Task 5 (T01); chạy lại T04 `data` và T05 khi dev có đơn thử.
 
+### 22/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 10 — P10-T01 Sửa nhãn thẻ sự kiện
+
+Lỗi đã ghi từ Phase 8/9: thẻ sự kiện hiện "Sắp mở bán" dù trang chi tiết "Đang mở đặt chỗ".
+
+- **Nguyên nhân:** `EventPageViewFactory.ToCard` chỉ dùng `EventRules.Evaluate` (sự kiện "Đặt chỗ trên website" luôn ra `Soon`), không hỏi `TicketCatalog`.
+- **Đã làm:** thêm `ITicketCatalog.GetStatesAsync` (tra trạng thái bán của nhiều sự kiện trong một lần, dùng chung `StateOf` với `GetAsync`); `EventCardPhases` (Web) đổi sang giai đoạn đặt chỗ, trả rỗng khi tắt nhận đơn hoặc lỗi cơ sở dữ liệu (thẻ giữ nhãn Phase 5); `ToCard` nhận `phases` và áp `EventRules.WithBooking` như trang chi tiết; bốn nơi dựng thẻ (danh sách, trang chủ gồm thẻ nổi bật, trang không gian, sự kiện khác ở trang chi tiết) nhận `phases` từ view.
+- **Test:** `CatalogStatesTests` (2): hỗn hợp Mở/Sắp mở/Hết vé/Chưa cấu hình/Tắt bán khớp với tra từng sự kiện; danh sách rỗng. Đã xem thất bại (chưa có phương thức) rồi đạt. Ticketing 160 → 162.
+- **Quyết định của người thực hiện:** plan dự kiến thêm tham số `BookingPhase?` vào hàm dựng thẻ và test bằng dữ liệu thẻ; dự án Web không có test nên đặt đường test ở tầng Ticketing (tra theo lô) và dùng quy tắc `WithBooking` đã có test ở Core. Chấp nhận một lần tra theo lô mỗi trang (một truy vấn sự kiện, một truy vấn hạng vé, một truy vấn đã giữ cho mỗi sự kiện có cấu hình).
+- **Kiểm tra đã chạy:** `dotnet build` 0 cảnh báo; Core 279, Ticketing 162; `dotnet format --verify-no-changes` ba dự án; `lint:razor` đạt. Trên website dev (Release): `/vi/`, `/vi/events/`, `/en/events/`, trang không gian `grand-hall` hiện "Đang mở đặt chỗ" cho `new-year-gala`, `acoustic-night`, `spring-concert`; `customer-gala` (mở bán sau) vẫn "Sắp mở bán" cả ở thẻ và trang chi tiết; `open-day` "Không bán vé"; không lỗi server.
+- **Chưa kiểm tra:** thẻ khi database lỗi (nhánh bắt lỗi chỉ đọc mã, chưa mô phỏng).
+- **Tiếp theo:** Task 5 (ma trận chức năng và e2e).
+
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
 ### Mẫu phiên làm việc

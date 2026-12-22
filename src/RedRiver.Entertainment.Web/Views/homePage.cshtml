@@ -1,5 +1,6 @@
 @inherits UmbracoViewPage<IPublishedContent>
 @inject SiteContextFactory SiteFactory
+@inject RedRiver.Entertainment.Web.Ticketing.EventCardPhases CardPhases
 @{
     Layout = "layout.cshtml";
     SiteContext site = SiteFactory.Create(Model);
@@ -13,7 +14,14 @@
 }
 @if (!notFound && Model is HomePage home)
 {
-    HomePageView view = HomePageViewFactory.Create(home, site, DateTimeOffset.UtcNow, enquire, enquire);
+    DateTimeOffset now = DateTimeOffset.UtcNow;
+    HomePageView view = HomePageViewFactory.Create(
+    home,
+    site,
+    now,
+    enquire,
+    enquire,
+    await CardPhases.LoadAsync(ContentViews.Events(site), now, Context.RequestAborted));
     <partial name="Partials/Home/Hero" model="view" />
     <partial name="Partials/Home/Sections" model="view" />
 }

@@ -1,14 +1,18 @@
 @inherits UmbracoViewPage<SpacePage>
 @inject SiteContextFactory SiteFactory
+@inject RedRiver.Entertainment.Web.Ticketing.EventCardPhases CardPhases
 @{
     Layout = "layout.cshtml";
     string enquire = Umbraco.GetDictionaryValue("Button.EnquireSpace") ?? string.Empty;
+    SiteContext site = SiteFactory.Create(Model);
+    DateTimeOffset now = DateTimeOffset.UtcNow;
     SpacePageView view = SpacePageViewFactory.Create(
     Model,
-    SiteFactory.Create(Model),
-    DateTimeOffset.UtcNow,
+    site,
+    now,
     enquire,
-    enquire);
+    enquire,
+    await CardPhases.LoadAsync(ContentViews.Events(site), now, Context.RequestAborted));
 }
 <partial name="Partials/Components/PageBanner" model="view.Banner" />
 @if (view.Description is not null || view.EventTypes.Count > 0)

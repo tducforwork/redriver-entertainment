@@ -24,7 +24,8 @@ public static class SpacePageViewFactory
         SiteContext site,
         DateTimeOffset now,
         string ctaTitle,
-        string ctaLabel)
+        string ctaLabel,
+        IReadOnlyDictionary<int, BookingPhase>? phases = null)
     {
         string culture = site.Culture;
         string? slug = page.Url(culture).TrimEnd('/').Split('/').LastOrDefault();
@@ -42,7 +43,7 @@ public static class SpacePageViewFactory
                     item => EventRules.Local(item.StartAt),
                     item => EventRules.Local(item.EndAt),
                     now)
-                .Select(item => EventPageViewFactory.ToCard(item, culture, now))
+                .Select(item => EventPageViewFactory.ToCard(item, culture, now, phases))
                 .OfType<EventCardView>()],
             ContentViews.Faq(page.Faq),
             ContentViews.Cta(page, site, ctaTitle, ctaLabel, slug));
