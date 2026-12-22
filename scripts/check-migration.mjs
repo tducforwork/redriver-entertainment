@@ -36,6 +36,12 @@ export function compareCounts(before, after) {
   return diffs;
 }
 
+/** Chặn so sánh rỗng: không đọc được bảng nào thì không được báo đạt. */
+export function requireCounts(counts) {
+  if (Object.keys(counts).length === 0) throw new Error("Không đọc được số dòng của bảng nào");
+  return counts;
+}
+
 export function parseArgs(argv) {
   const index = argv.indexOf("--scenario");
   const scenario = index >= 0 ? argv[index + 1] : undefined;
@@ -81,7 +87,9 @@ const COUNT_TABLES = [
 function readCounts(sql, database) {
   const counts = {};
   for (const table of COUNT_TABLES) {
-    const exists = sql(`SELECT CASE WHEN OBJECT_ID(N'${table}') IS NULL THEN 0 ELSE 1 END`, { database });
+    const exists = sql(`SET NOCOUNT ON; SELECT CASE WHEN OBJECT_ID(N'${table}') IS NULL THEN 0 ELSE 1 END`, {
+      database,
+    });
     if (exists === "1") counts[table] = Number(sql(`SET NOCOUNT ON; SELECT COUNT_BIG(*) FROM ${table}`, { database }));
   }
   return counts;
@@ -201,16 +209,18 @@ async function runData(sql, work) {
   const database = "RedRiverEntMigData";
   assertTempDatabase(database);
   const bak = path.join(work, "source.bak").replaceAll("\\", "/");
-  sql(`BACKUP DATABASE [${SOURCE_DATABASE}] TO DISK = N'${bak}' WITH COPY_ONLY, INIT, CHECKSUM, COMPRESSION`);
+  sql(`BACKUP DATABASE [${SOURCE_DATABASE}] TO DISK = N'${bak}' WITH COPY_ONLY, INIT, CHECKSUM`);
   const files = sql(`SET NOCOUNT ON; RESTORE FILELISTONLY FROM DISK = N'${bak}'`)
     .split(/\r?\n/)
     .map((line) => line.split("|"))
     .filter((cols) => cols.length > 3);
-  const dataDir = path.join(work, "data").replaceAll("\\", "/");
-  fs.mkdirSync(dataDir, { recursive: true });
+  // Tệp dữ liệu đặt cạnh tệp mặc định của LocalDB (thư mục tạm của Windows bị từ chối: lỗi 5105).
+  const dataDir = sql(
+    "SET NOCOUNT ON; SELECT CAST(SERVERPROPERTY('InstanceDefaultDataPath') AS nvarchar(260))",
+  ).replace(/[\\/]+$/, "");
   const moves = files
     .map(
-      ([logical, , type], i) => `MOVE N'${logical}' TO N'${dataDir}/${database}_${i}.${type === "L" ? "ldf" : "mdf"}'`,
+      ([logical, , type], i) => `MOVE N'${logical}' TO N'${dataDir}\\${database}_${i}.${type === "L" ? "ldf" : "mdf"}'`,
     )
     .join(", ");
   sql(
@@ -218,7 +228,7 @@ async function runData(sql, work) {
   );
   let ok = true;
   try {
-    const before = readCounts(sql, database);
+    const before = requireCounts(readCounts(sql, database));
     console.log("Số dòng trước:", JSON.stringify(before));
     for (const round of [1, 2]) {
       const child = startSite(database, path.join(work, `data-site-${round}.log`));
@@ -234,6 +244,14 @@ async function runData(sql, work) {
       }
       await new Promise((resolve) => setTimeout(resolve, 3000));
     }
+    applyScript(database, generateScript(work));
+    const diffs = compareCounts(before, readCounts(sql, database));
+    ok =
+      checkRows(
+        "script EF idempotent áp lên bản có dữ liệu: số dòng không đổi",
+        diffs.length === 0,
+        diffs.join("; "),
+      ) && ok;
   } finally {
     sql(
       `IF DB_ID(N'${database}') IS NOT NULL BEGIN ALTER DATABASE [${database}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [${database}]; END`,
@@ -242,7 +260,7 @@ async function runData(sql, work) {
   return ok;
 }
 
-async function runScript(sql, work) {
+function generateScript(work) {
   const file = path.join(work, "ticketing-schema.sql");
   execFileSync(
     "dotnet",
@@ -260,15 +278,23 @@ async function runScript(sql, work) {
     ],
     { cwd: ROOT, stdio: "ignore" },
   );
+  return file;
+}
+
+function applyScript(database, file) {
+  assertTempDatabase(database);
+  execFileSync("sqlcmd", ["-S", localDbPipe(), "-E", "-C", "-b", "-d", database, "-i", file], { stdio: "ignore" });
+}
+
+async function runScript(sql, work) {
+  const file = generateScript(work);
   let ok = true;
-  for (const database of ["RedRiverEntMigEmpty", "RedRiverEntMigData"]) {
+  for (const database of ["RedRiverEntMigEmpty"]) {
     assertTempDatabase(database);
     sql(`IF DB_ID(N'${database}') IS NOT NULL DROP DATABASE [${database}]; CREATE DATABASE [${database}];`);
     try {
       for (const round of [1, 2]) {
-        execFileSync("sqlcmd", ["-S", localDbPipe(), "-E", "-C", "-b", "-d", database, "-i", file], {
-          stdio: "ignore",
-        });
+        applyScript(database, file);
         const tables = sql("SET NOCOUNT ON; SELECT COUNT(*) FROM sys.tables WHERE schema_id = SCHEMA_ID('ticketing')", {
           database,
         });
@@ -299,12 +325,12 @@ async function main() {
     data: [
       `BACKUP COPY_ONLY ${SOURCE_DATABASE} (chỉ đọc) sang tệp tạm`,
       "RESTORE thành RedRiverEntMigData",
-      "Khởi động website hai lần, so số dòng các bảng",
+      "Khởi động website hai lần, rồi áp script EF idempotent; so số dòng các bảng",
       "Xóa database tạm và tệp tạm",
     ],
     script: [
       "Sinh script EF idempotent",
-      "Áp hai lần lên RedRiverEntMigEmpty và RedRiverEntMigData",
+      "Áp hai lần lên RedRiverEntMigEmpty (bản có dữ liệu được kiểm ở kịch bản data)",
       "Xóa database tạm",
     ],
   }[scenario];

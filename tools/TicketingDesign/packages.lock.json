@@ -451,10 +451,14 @@
         "resolved": "9.0.11",
         "contentHash": "s8yUYuYYu+PAwvBdhLG1KyrGrk9gkYeuPxfAsXsTqqWyepwSyEw8hAaflW4nO98NG52YpYI1am2+9o+79h2RtQ=="
       },
+      "redriver.entertainment.core": {
+        "type": "Project"
+      },
       "redriver.entertainment.ticketing": {
         "type": "Project",
         "dependencies": {
           "Microsoft.EntityFrameworkCore.SqlServer": "[10.0.12, )",
+          "RedRiver.Entertainment.Core": "[1.0.0, )",
           "System.Security.Cryptography.Pkcs": "[10.0.13, )"
         }
       },

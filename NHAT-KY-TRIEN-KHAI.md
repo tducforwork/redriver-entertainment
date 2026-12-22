@@ -595,10 +595,10 @@ Gamuda; việc này thuộc P09-T01/T02, chưa bắt đầu. Xem mục 4, nhật
   - Tồn đọng: Chưa thực hiện.
 - [ ] **P10-T04 — Kiểm tra chất lượng mã và migration**
   - Công việc: Format/check, test, migration Umbraco và EF Core chạy trên database trống và database có dữ liệu.
-  - Trạng thái: Chưa làm.
-  - Kết quả: Chưa có.
-  - Bằng chứng: Chưa có.
-  - Tồn đọng: Chưa thực hiện.
+  - Trạng thái: Đang làm.
+  - Kết quả: Chất lượng mã đạt; migration đạt ở ba kịch bản (database trống, bản sao dev có dữ liệu chạy hai lần, script EF idempotent). Công cụ `check-migration.mjs` xem trước theo mặc định.
+  - Bằng chứng: [Biên bản T04](docs/phase-10/kiem-tra-chat-luong-ma-migration.md); `node --test` 159; Core 279, Ticketing 160; `npm run check` đạt.
+  - Tồn đọng: Dev chưa có đơn vé nên chạy lại kịch bản `data` sau khi e2e (T01) tạo đơn thử rồi mới đóng task; thiếu tiêu đề bảo mật toàn trang (sang sổ tồn đọng, Phase 11).
 - [ ] **P10-T05 — Diễn tập sao lưu và phục hồi**
   - Công việc: Database (gồm đơn vé) và Media; ghi thời gian phục hồi.
   - Trạng thái: Chưa làm.
@@ -1507,6 +1507,17 @@ Người dùng hỏi về Phase 10, duyệt hướng thiết kế tóm tắt, vi
 - **Quyết định của người thực hiện:** `.gitignore` không được Prettier format (không có parser), giữ nguyên; `esbuild` có cảnh báo `allowScripts` của npm đã có từ trước, không đổi.
 - **Kiểm tra đã chạy:** `node --test scripts/test-target.test.mjs` 3 test đạt (đã xem thất bại khi chưa có module); `npm run check` đạt.
 - **Tiếp theo:** Task 2 (P10-T04).
+
+### 22/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 10 — P10-T04 Chất lượng mã và migration
+
+Người dùng đồng ý trong chat chạy thật ba kịch bản trên LocalDB (database tạm, chỉ đọc `RedRiverEntDev`).
+
+- **Đã làm:** `scripts/check-migration.mjs` (+ test, 6): kịch bản `empty`, `data`, `script`; chỉ chấp nhận `RedRiverEntMigEmpty`, `RedRiverEntMigData`. Chạy thật cả ba: đạt. Quét bí mật, `dotnet format`, kiểm tra lỗ hổng NuGet/npm: sạch.
+- **Lỗi gặp khi chạy và cách sửa:** `COMPRESSION` không có trên LocalDB Express; restore vào thư mục tạm và dấu `/` bị lỗi 5105 (đổi sang thư mục dữ liệu mặc định, dấu `\`); **một lần báo Đạt sai** vì truy vấn thiếu `SET NOCOUNT ON` nên không đọc được số dòng (so sánh rỗng) — đã sửa, thêm `requireCounts` có test và chạy lại.
+- **Quyết định của người thực hiện:** kịch bản `empty` chỉ yêu cầu `/umbraco` không lỗi 5xx (spec ghi `/vi` 200, nhưng database trống chưa có nội dung nên không có trang `/vi`); áp script EF lên bản có dữ liệu nằm trong kịch bản `data`, kịch bản `script` chỉ dùng database trống.
+- **Phát hiện:** chưa có tiêu đề bảo mật toàn trang (CSP, HSTS, nosniff, chống nhúng khung) → sổ tồn đọng, _Phải sửa trước công bố_.
+- **File:** [check-migration.mjs](scripts/check-migration.mjs), [check-migration.test.mjs](scripts/check-migration.test.mjs), [biên bản](docs/phase-10/kiem-tra-chat-luong-ma-migration.md).
+- **Tiếp theo:** Task 3 (P10-T05 sao lưu và phục hồi); chạy lại kịch bản `data` khi dev có đơn thử.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 

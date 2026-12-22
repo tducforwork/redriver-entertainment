@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { SCENARIOS, assertTempDatabase, compareCounts, parseArgs } from "./check-migration.mjs";
+import { SCENARIOS, assertTempDatabase, compareCounts, parseArgs, requireCounts } from "./check-migration.mjs";
 
 test("chỉ nhận hai database tạm", () => {
   assert.doesNotThrow(() => assertTempDatabase("RedRiverEntMigEmpty"));
@@ -36,4 +36,9 @@ test("tham số: mặc định xem trước, --execute mới chạy thật", () 
   assert.throws(() => parseArgs(["--scenario", "lạ"]), /scenario/);
   assert.throws(() => parseArgs([]), /scenario/);
   assert.deepEqual(SCENARIOS, ["empty", "data", "script"]);
+});
+
+test("số dòng rỗng không được coi là đạt", () => {
+  assert.throws(() => requireCounts({}), /không đọc được/i);
+  assert.deepEqual(requireCounts({ "dbo.umbracoNode": 1 }), { "dbo.umbracoNode": 1 });
 });
