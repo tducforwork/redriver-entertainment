@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.ResponseCompression;
 using RedRiver.Entertainment.Core;
+using RedRiver.Entertainment.Core.Site;
 using RedRiver.Entertainment.Web.Site;
 using RedRiver.Entertainment.Web.Site.Seo;
 
@@ -9,6 +11,16 @@ builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, relo
 #endif
 
 builder.Services.AddHealthChecks();
+
+// Nén Brotli/gzip cho tài nguyên tĩnh (CSS, JS, font TTF, SVG). Cố ý không nén HTML và JSON: trang có mã chống giả mạo nên
+// nén qua HTTPS dễ bị tấn công BREACH; nén HTML nếu cần thì làm ở IIS (Phase 11).
+builder.Services.AddResponseCompression(options =>
+{
+    options.EnableForHttps = true;
+    options.MimeTypes = ["text/css", "text/javascript", "application/javascript", "font/ttf", "application/x-font-ttf", "image/svg+xml"];
+    options.Providers.Add<BrotliCompressionProvider>();
+    options.Providers.Add<GzipCompressionProvider>();
+});
 
 builder.CreateUmbracoBuilder()
     .AddBackOffice()
@@ -32,6 +44,24 @@ if (DeploymentPolicy.PreventIndexing(app.Environment.EnvironmentName))
         await next(context);
     });
 }
+
+app.UseResponseCompression();
+
+// Cache dài cho /assets (CSS/JS có ?v=, font, logo); xem StaticCache. Gắn header trước khi phản hồi bắt đầu.
+app.Use(async (context, next) =>
+{
+    context.Response.OnStarting(() =>
+    {
+        if (context.Response.StatusCode == StatusCodes.Status200OK
+            && StaticCache.ControlFor(context.Request.Path.Value ?? "", context.Request.Query.ContainsKey("v")) is { } control)
+        {
+            context.Response.Headers.CacheControl = control;
+        }
+
+        return Task.CompletedTask;
+    });
+    await next(context);
+});
 
 app.MapSeoEndpoints();
 

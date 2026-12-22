@@ -7,7 +7,7 @@ using Umbraco.Extensions;
 
 namespace RedRiver.Entertainment.Web.Site;
 
-public sealed record ImageView(string Url, int Width, int Height, string Alt)
+public sealed record ImageView(string Url, int Width, int Height, string Alt, string? SrcSet = null)
 {
     /// <summary>Ảnh thu về bề rộng cho trước, giữ tỉ lệ; null khi chưa chọn ảnh.</summary>
     public static ImageView? From(MediaWithCrops? media, int width, string alt = "")
@@ -25,7 +25,8 @@ public sealed record ImageView(string Url, int Width, int Height, string Alt)
             media.Content.Value<string>("altTextVi"),
             media.Content.Value<string>("altTextEn"),
             CultureInfo.CurrentUICulture.Name);
-        return new ImageView(url, width, height, pageAlt);
+        string? srcSet = ResponsiveImages.SrcSet(width, sourceWidth, step => media.GetCropUrl(width: step) ?? url);
+        return new ImageView(url, width, height, pageAlt, srcSet);
     }
 }
 

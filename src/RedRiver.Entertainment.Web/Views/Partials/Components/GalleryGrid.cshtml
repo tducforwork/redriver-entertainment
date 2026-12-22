@@ -35,6 +35,8 @@
                 <figure class="media" style="--ratio: 1.5">
                     <img
                         src="@item.Image.Url"
+                        srcset="@item.Image.SrcSet"
+                        sizes="@(item.Image.SrcSet is null ? null : "(min-width: 64rem) 25vw, 50vw")"
                         width="@item.Image.Width"
                         height="@item.Image.Height"
                         alt="@item.Image.Alt"
