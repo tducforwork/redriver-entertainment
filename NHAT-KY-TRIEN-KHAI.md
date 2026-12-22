@@ -1630,6 +1630,10 @@ Người dùng đồng ý trong chat chạy các ca ghi vào database dev (đơn
 
 **Bước tiếp theo:** người dùng duyệt Phase 10: (1) nghiệm thu bản kỹ thuật hay chờ nội dung thật; (2) có tạo tag `rc-1` không; (3) tồn đọng nào sang Phase 11; (4) quyết định WCAG 2.2.2. Sau đó Phase 11 (triển khai production) ở phiên riêng, phụ thuộc DL-09, DL-27, DL-28 từ công ty.
 
+### 22/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 10 — Tag `rc-1` và đẩy nhánh
+
+Theo yêu cầu của người dùng trong chat: tạo tag chú thích `rc-1` trên commit `dd0cace` và đẩy lên `origin` cùng nhánh `phase-10` (nhánh kéo theo các commit Phase 9 chưa đẩy). Đính chính: các chỗ ghi "chưa tạo tag `rc-1`, chưa đẩy" ở mục P10-T06, báo cáo Phase 10 và biên bản nghiệm thu là đúng tại thời điểm viết; từ lúc này tag đã có. Gói RC ngoài Git dựng từ `da711e0`, chỉ khác `dd0cace` ở tài liệu. Chưa tạo pull request, chưa gộp vào `main`.
+
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
 ### Mẫu phiên làm việc

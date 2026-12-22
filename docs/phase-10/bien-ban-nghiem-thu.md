@@ -43,7 +43,7 @@ môi trường thật hoặc ghi dữ liệu). Không dòng nào ghi Đạt ch�
 Gói dựng ngoài Git ở `artifacts/phase-10/rc/` từ commit `da711e0`: `redriver-entertainment-rc.zip` (bản `dotnet publish -c Release`, 168,1 MB nén, không có
 `appsettings.Development.json`, không có media, quét không thấy chuỗi mật khẩu), `ticketing-schema.sql` (idempotent), `usync-v17-danh-sach.txt` (353 tệp),
 `khoa-cau-hinh.md` (chỉ tên khóa). Chạy thử bản publish: `/vi/`, `/en/`, trang sự kiện, `/vi/contact/`, `sitemap.xml`, `robots.txt` đều 200.
-Băm SHA-256 ghi trong [nhật ký](../../NHAT-KY-TRIEN-KHAI.md). **Chưa tạo tag `rc-1`.**
+Băm SHA-256 ghi trong [nhật ký](../../NHAT-KY-TRIEN-KHAI.md). Tag `rc-1` tạo ngày 22/12/2026 theo yêu cầu người dùng, trên commit `dd0cace`, đã đẩy lên `origin`.
 
 ## Kết luận kỹ thuật
 
