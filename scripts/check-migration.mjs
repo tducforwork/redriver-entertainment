@@ -6,20 +6,18 @@
 //   script: `dotnet ef migrations script --idempotent` áp lên database trống và database có dữ liệu.
 // Chỉ làm việc với RedRiverEntMigEmpty, RedRiverEntMigData trên LocalDB; xóa chúng và tệp tạm khi xong.
 // Không in chuỗi kết nối, mật khẩu hay dữ liệu khách; chỉ in số lượng.
-import { execFileSync, spawn } from "node:child_process";
-import { randomBytes } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { assertLocalTarget } from "./test-target.mjs";
+import { httpStatus, startSite, stopSite, waitReady } from "./dev-site.mjs";
+import { ROOT, dropDatabaseSql, localDbPipe, makeSql, readCounts, restoreSql } from "./localdb.mjs";
 
 export const SCENARIOS = ["empty", "data", "script"];
 const TEMP_DATABASES = new Set(["RedRiverEntMigEmpty", "RedRiverEntMigData"]);
 const SOURCE_DATABASE = "RedRiverEntDev";
-const INSTANCE = "(localdb)\\MSSQLLocalDB";
 const SITE_PORT = 5192;
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 export function assertTempDatabase(name) {
   if (!TEMP_DATABASES.has(name)) throw new Error(`"${name}" không phải database tạm được phép của kiểm tra migration`);
@@ -50,117 +48,6 @@ export function parseArgs(argv) {
 }
 
 // ---- Phần chạy thật (cần LocalDB, sqlcmd, dotnet) ----
-
-function localDbPipe() {
-  const exe = fs
-    .readdirSync("C:/Program Files/Microsoft SQL Server")
-    .map((v) => `C:/Program Files/Microsoft SQL Server/${v}/Tools/Binn/SqlLocalDB.exe`)
-    .find((file) => fs.existsSync(file));
-  if (!exe) throw new Error("Không tìm thấy SqlLocalDB.exe");
-  execFileSync(exe, ["start", "MSSQLLocalDB"], { stdio: "ignore" });
-  const info = execFileSync(exe, ["info", "MSSQLLocalDB"], { encoding: "utf8" });
-  const pipe = /Instance pipe name:\s*(\S+)/.exec(info)?.[1];
-  if (!pipe) throw new Error("LocalDB chưa có named pipe");
-  return pipe;
-}
-
-function makeSql(pipe) {
-  return (query, { database = "master" } = {}) =>
-    execFileSync("sqlcmd", ["-S", pipe, "-E", "-C", "-b", "-d", database, "-h", "-1", "-W", "-s", "|", "-Q", query], {
-      encoding: "utf8",
-    }).trim();
-}
-
-const COUNT_TABLES = [
-  "dbo.umbracoNode",
-  "dbo.umbracoContentVersion",
-  "dbo.umbracoUser",
-  "dbo.rrConsultRequest",
-  "dbo.rrEmailOutbox",
-  "ticketing.TicketEvents",
-  "ticketing.TicketTiers",
-  "ticketing.Bookings",
-  "ticketing.BookingItems",
-  "ticketing.BookingEvents",
-];
-
-function readCounts(sql, database) {
-  const counts = {};
-  for (const table of COUNT_TABLES) {
-    const exists = sql(`SET NOCOUNT ON; SELECT CASE WHEN OBJECT_ID(N'${table}') IS NULL THEN 0 ELSE 1 END`, {
-      database,
-    });
-    if (exists === "1") counts[table] = Number(sql(`SET NOCOUNT ON; SELECT COUNT_BIG(*) FROM ${table}`, { database }));
-  }
-  return counts;
-}
-
-function startSite(database, log) {
-  const env = {
-    ...process.env,
-    ASPNETCORE_ENVIRONMENT: "Development",
-    ConnectionStrings__umbracoDbDSN: `Server=${INSTANCE};Database=${database};Integrated Security=true;TrustServerCertificate=true`,
-    ConnectionStrings__umbracoDbDSN_ProviderName: "Microsoft.Data.SqlClient",
-    Umbraco__CMS__Unattended__InstallUnattended: "true",
-    Umbraco__CMS__Unattended__UnattendedUserName: "Migration Check",
-    Umbraco__CMS__Unattended__UnattendedUserEmail: "migration@redriver-entertainment.local",
-    Umbraco__CMS__Unattended__UnattendedUserPassword: `Rr!9${randomBytes(18).toString("base64")}`,
-    Umbraco__CMS__Unattended__UnattendedTelemetryLevel: "Minimal",
-    Umbraco__CMS__Imaging__HMACSecretKey: randomBytes(64).toString("base64"),
-  };
-  const child = spawn(
-    "dotnet",
-    [
-      "run",
-      "--project",
-      "src/RedRiver.Entertainment.Web",
-      "-c",
-      "Release",
-      "--no-build",
-      "--no-launch-profile",
-      "--urls",
-      `http://localhost:${SITE_PORT}`,
-    ],
-    { cwd: ROOT, env, stdio: ["ignore", "pipe", "pipe"] },
-  );
-  const sink = fs.createWriteStream(log, { flags: "a" });
-  child.stdout.pipe(sink);
-  child.stderr.pipe(sink);
-  return child;
-}
-
-function stopSite(child) {
-  if (!child || child.exitCode !== null) return;
-  try {
-    execFileSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore" });
-  } catch {
-    /* đã thoát */
-  }
-}
-
-async function waitReady(sql, database, child, timeoutMs = 240_000) {
-  const start = Date.now();
-  while (Date.now() - start < timeoutMs) {
-    if (child.exitCode !== null) throw new Error(`Website thoát sớm (mã ${child.exitCode})`);
-    try {
-      const ready = sql(
-        "SET NOCOUNT ON; SELECT CASE WHEN OBJECT_ID(N'ticketing.__EFMigrationsHistory') IS NULL THEN 0 ELSE (SELECT COUNT(*) FROM ticketing.__EFMigrationsHistory) END",
-        { database },
-      );
-      if (Number(ready) > 0) return;
-    } catch {
-      /* database chưa có bảng */
-    }
-    await new Promise((resolve) => setTimeout(resolve, 3000));
-  }
-  throw new Error("Hết thời gian chờ website sẵn sàng");
-}
-
-async function httpStatus(pathname) {
-  const url = new URL(pathname, assertLocalTarget(`http://localhost:${SITE_PORT}`));
-  return (await fetch(url, { redirect: "manual" })).status;
-}
-
 function checkRows(label, ok, detail) {
   console.log(`${ok ? "ĐẠT   " : "KHÔNG ĐẠT"} ${label}${detail ? ` — ${detail}` : ""}`);
   return ok;
@@ -170,7 +57,7 @@ async function runEmpty(sql, work) {
   const database = "RedRiverEntMigEmpty";
   assertTempDatabase(database);
   sql(`IF DB_ID(N'${database}') IS NOT NULL DROP DATABASE [${database}]; CREATE DATABASE [${database}];`);
-  const child = startSite(database, path.join(work, "empty-site.log"));
+  const child = startSite(database, path.join(work, "empty-site.log"), SITE_PORT);
   let ok = true;
   try {
     await waitReady(sql, database, child);
@@ -194,13 +81,11 @@ async function runEmpty(sql, work) {
     ok = checkRows("bốn nhóm quyền rr*", groups === "4", `${groups}/4`) && ok;
     const langs = q("SELECT COUNT(*) FROM umbracoLanguage");
     ok = checkRows("có ít nhất hai ngôn ngữ (uSync Settings)", Number(langs) >= 2, `${langs}`) && ok;
-    const status = await httpStatus("/umbraco");
+    const status = await httpStatus(SITE_PORT, "/umbraco");
     ok = checkRows("/umbraco không lỗi 5xx", status < 500, `HTTP ${status}`) && ok;
   } finally {
     stopSite(child);
-    sql(
-      `IF DB_ID(N'${database}') IS NOT NULL BEGIN ALTER DATABASE [${database}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [${database}]; END`,
-    );
+    sql(dropDatabaseSql(database));
   }
   return ok;
 }
@@ -210,34 +95,19 @@ async function runData(sql, work) {
   assertTempDatabase(database);
   const bak = path.join(work, "source.bak").replaceAll("\\", "/");
   sql(`BACKUP DATABASE [${SOURCE_DATABASE}] TO DISK = N'${bak}' WITH COPY_ONLY, INIT, CHECKSUM`);
-  const files = sql(`SET NOCOUNT ON; RESTORE FILELISTONLY FROM DISK = N'${bak}'`)
-    .split(/\r?\n/)
-    .map((line) => line.split("|"))
-    .filter((cols) => cols.length > 3);
-  // Tệp dữ liệu đặt cạnh tệp mặc định của LocalDB (thư mục tạm của Windows bị từ chối: lỗi 5105).
-  const dataDir = sql(
-    "SET NOCOUNT ON; SELECT CAST(SERVERPROPERTY('InstanceDefaultDataPath') AS nvarchar(260))",
-  ).replace(/[\\/]+$/, "");
-  const moves = files
-    .map(
-      ([logical, , type], i) => `MOVE N'${logical}' TO N'${dataDir}\\${database}_${i}.${type === "L" ? "ldf" : "mdf"}'`,
-    )
-    .join(", ");
-  sql(
-    `IF DB_ID(N'${database}') IS NOT NULL DROP DATABASE [${database}]; RESTORE DATABASE [${database}] FROM DISK = N'${bak}' WITH ${moves}, REPLACE`,
-  );
+  sql(`IF DB_ID(N'${database}') IS NOT NULL DROP DATABASE [${database}]; ${restoreSql(sql, bak, database)}`);
   let ok = true;
   try {
     const before = requireCounts(readCounts(sql, database));
     console.log("Số dòng trước:", JSON.stringify(before));
     for (const round of [1, 2]) {
-      const child = startSite(database, path.join(work, `data-site-${round}.log`));
+      const child = startSite(database, path.join(work, `data-site-${round}.log`), SITE_PORT);
       try {
         await waitReady(sql, database, child);
         await new Promise((resolve) => setTimeout(resolve, 8000));
         const diffs = compareCounts(before, readCounts(sql, database));
         ok = checkRows(`lần khởi động ${round}: số dòng không đổi`, diffs.length === 0, diffs.join("; ")) && ok;
-        const status = await httpStatus("/vi/");
+        const status = await httpStatus(SITE_PORT, "/vi/");
         ok = checkRows(`lần khởi động ${round}: /vi/ không lỗi 5xx`, status < 500, `HTTP ${status}`) && ok;
       } finally {
         stopSite(child);
@@ -253,9 +123,7 @@ async function runData(sql, work) {
         diffs.join("; "),
       ) && ok;
   } finally {
-    sql(
-      `IF DB_ID(N'${database}') IS NOT NULL BEGIN ALTER DATABASE [${database}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [${database}]; END`,
-    );
+    sql(dropDatabaseSql(database));
   }
   return ok;
 }
@@ -305,9 +173,7 @@ async function runScript(sql, work) {
       });
       ok = checkRows(`${database}: script không tạo dbo.rrEmailOutbox`, outbox === "1") && ok;
     } finally {
-      sql(
-        `IF DB_ID(N'${database}') IS NOT NULL BEGIN ALTER DATABASE [${database}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [${database}]; END`,
-      );
+      sql(dropDatabaseSql(database));
     }
   }
   return ok;
