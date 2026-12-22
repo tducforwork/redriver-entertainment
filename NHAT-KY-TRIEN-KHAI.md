@@ -2,8 +2,8 @@
 
 ## 1. Tổng quan mới nhất
 
-- **Cập nhật:** 21/12/2026 (Asia/Bangkok, UTC+07:00). Phase 9 xong phần kỹ thuật, chờ người dùng duyệt và công ty giao nội dung thật.
-- **Phase đang thực hiện:** Phase 9 Hoàn thành kỹ thuật — chờ nội dung/duyệt (nhánh `phase-9`, chưa đẩy). Phase 8 đã duyệt, đã đẩy `phase-8`. Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
+- **Cập nhật:** 22/12/2026 (Asia/Bangkok, UTC+07:00). Phase 10 đang làm (nhánh `phase-10`); Phase 9 xong phần kỹ thuật, chờ công ty giao nội dung thật.
+- **Phase đang thực hiện:** Phase 10 Đang làm (bắt đầu 22/12/2026, chưa làm task nào). Phase 9 Hoàn thành kỹ thuật — chờ nội dung/duyệt (nhánh `phase-9`, chưa đẩy). Phase 8 đã duyệt, đã đẩy `phase-8`. Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
 - **Task đang làm:** Không có task đang chạy; T04, T05 xong; T01, T02, T03 hoàn thành kỹ thuật — chờ nội dung/duyệt; T06 mới có công cụ (chưa xóa thật).
 - **Kết quả mới nhất:** Website có chuyển URL cũ, sitemap, canonical, hreflang, JSON-LD, bộ nội dung demo hai ngôn ngữ và bản nháp chính sách; xem [báo cáo Phase 9](#bao-cao-phase-9).
 - **Vấn đề ảnh hưởng tiến độ:** Tên thương hiệu, địa điểm (68 Lê Văn Lương hay tầng 6 Sông Hồng Gamuda), sức chứa (700/800) mâu thuẫn; không có sự kiện, đối tác, giá vé thật (dữ liệu cũ là demo); chưa có đầu mối duyệt. Website cũ không có tiếng Anh.
@@ -25,7 +25,7 @@
 | 7 — Liên hệ và form tư vấn                       | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             0/6 | Form tư vấn, hàng đợi email, mục Tư vấn trong Backoffice     | Số hotline, SMTP thật; chờ người dùng duyệt   |
 | 8 — Module đặt vé bản khung                      | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             7/7 | Phương án A cho khu quản lý; schema `ticketing` và migration | Chưa làm T03–T07                              |
 | 9 — Nội dung thật, SEO và chuyển dữ liệu         | Hoàn thành kỹ thuật — chờ nội dung/duyệt |             2/6 | Chuyển URL (T05), SEO (T04) xong; demo, ảnh, chính sách nháp | Nội dung thật, ảnh, chính sách duyệt; T06 xóa |
-| 10 — Kiểm thử tổng thể và nghiệm thu             | Chưa bắt đầu                             |             0/6 | Chưa có                                                      | Chưa thực hiện                                |
+| 10 — Kiểm thử tổng thể và nghiệm thu             | Đang làm                                 |             0/6 | Spec và plan đã duyệt; mốc test ban đầu đã ghi               | Chưa làm task nào                             |
 | 11 — Triển khai production, bàn giao và theo dõi | Chưa bắt đầu                             |             0/7 | Chưa có                                                      | Chưa thực hiện                                |
 
 ## 2. Quy tắc cập nhật và đối soát
@@ -568,8 +568,8 @@ Gamuda; việc này thuộc P09-T01/T02, chưa bắt đầu. Xem mục 4, nhật
 
 ### Phase 10 — Kiểm thử tổng thể và nghiệm thu
 
-**Trạng thái:** Chưa bắt đầu.  
-**Bắt đầu:** Chưa có.  
+**Trạng thái:** Đang làm.  
+**Bắt đầu:** 22/12/2026 01:34 (Asia/Bangkok, UTC+07:00).  
 **Kết thúc:** Chưa có.  
 **Mục tiêu:** Bản phát hành đạt kiểm thử và được nghiệm thu.  
 **Phụ thuộc:** Phase 9.  
@@ -1491,6 +1491,15 @@ Người dùng đồng ý trong chat nhập uSync nhãn mới và điền hai tr
 **Xem tại:** website dev `https://localhost:44397` (`/vi/`, `/en/`, `/vi/events/new-year-gala/`, `/vi/privacy/`); [nội dung demo](docs/phase-9/noi-dung-demo.md), [chính sách chờ duyệt](docs/phase-9/chinh-sach-cho-duyet.md), [kiểm tra SEO](docs/phase-9/kiem-tra-seo.md), [kiểm tra chuyển URL](docs/phase-9/kiem-tra-chuyen-url.md), [dọn dữ liệu](docs/van-hanh/don-du-lieu-phat-trien.md).
 
 **Bước tiếp theo:** người dùng duyệt Phase 9; Phase 10 ở phiên riêng.
+
+### 22/12/2026 01:34 (Asia/Bangkok, UTC+07:00) — Phase 10 — Bắt đầu
+
+Người dùng hỏi về Phase 10, duyệt hướng thiết kế tóm tắt, việc thêm `lighthouse`, `@playwright/test`, `axe-core`, duyệt spec và plan, chọn cách chạy Native. Tạo nhánh `phase-10` từ `phase-9` (chưa đẩy; spec và plan đã nằm trong lịch sử).
+
+- **Đã làm:** [spec](docs/superpowers/specs/2026-12-22-phase-10-kiem-thu-nghiem-thu-design.md), [plan](docs/superpowers/plans/2026-12-22-phase-10-kiem-thu-nghiem-thu.md); mốc ban đầu. Chưa bắt đầu task P10, chưa sửa mã, chưa ghi vào database.
+- **Mốc ban đầu (Release):** `dotnet build` 0 cảnh báo; Core 279, Ticketing 160; `node --test scripts/*.test.mjs` 150; `npm run check` đạt; `check-tracking` 74 task (37 hoàn thành). Lưu ý: cần `. ./scripts/Initialize-Environment.ps1` để dùng SDK 10.0.404 (shell mặc định chỉ thấy SDK 11).
+- **Phát hiện khi rà:** T06 không thể Hoàn thành khi nội dung thật chưa vào; T01–T03 đo trên bộ demo. Safari/iPhone thật và trình đọc màn hình chỉ làm tay được.
+- **Tiếp theo:** Task 1 (công cụ kiểm thử), rồi T04, T05, sửa nhãn thẻ sự kiện, T01, T03, T02, T06.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
