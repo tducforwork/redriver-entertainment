@@ -1626,6 +1626,8 @@ Người dùng đồng ý trong chat chạy các ca ghi vào database dev (đơn
 
 **Nội dung cần người dùng xem:** [Biên bản nghiệm thu](docs/phase-10/bien-ban-nghiem-thu.md) (ô duyệt để trống), [sổ tồn đọng](docs/phase-10/ton-dong.md), [ma trận chức năng](docs/phase-10/ma-tran-chuc-nang.md), [danh sách thử tay](docs/phase-10/danh-sach-thu-tay.md), [ghi chú phát hành](docs/van-hanh/ghi-chu-phat-hanh.md); website dev `http://localhost:5180` (chạy bằng `preview_start rrent`).
 
+**Quyết định của người dùng (22/12/2026, trong chat):** bỏ lượt review độc lập toàn nhánh (đã dừng reviewer, chưa có kết quả) và nghiệm thu luôn bản kỹ thuật. Vì vậy nhánh `phase-10` **chưa qua review độc lập**, chỉ có tự rà của người thực hiện. Ô duyệt trong biên bản nghiệm thu vẫn để trống cho người dùng ký; tag `rc-1` và việc chọn tồn đọng chuyển Phase 11 chưa được quyết (giữ mặc định TD-01 đến TD-07, TD-11, TD-13).
+
 **Bước tiếp theo:** người dùng duyệt Phase 10: (1) nghiệm thu bản kỹ thuật hay chờ nội dung thật; (2) có tạo tag `rc-1` không; (3) tồn đọng nào sang Phase 11; (4) quyết định WCAG 2.2.2. Sau đó Phase 11 (triển khai production) ở phiên riêng, phụ thuộc DL-09, DL-27, DL-28 từ công ty.
 
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
