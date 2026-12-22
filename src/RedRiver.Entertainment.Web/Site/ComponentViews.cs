@@ -1,3 +1,5 @@
+using System.Globalization;
+using RedRiver.Entertainment.Core.Site;
 using RedRiver.Entertainment.Web.Models;
 using Umbraco.Cms.Core.Models;
 using Umbraco.Cms.Core.Models.PublishedContent;
@@ -18,7 +20,12 @@ public sealed record ImageView(string Url, int Width, int Height, string Alt)
         int sourceWidth = media.Content.Value<int>("umbracoWidth");
         int sourceHeight = media.Content.Value<int>("umbracoHeight");
         int height = sourceWidth > 0 ? (int)Math.Round((double)width * sourceHeight / sourceWidth) : 0;
-        return new ImageView(url, width, height, alt);
+        string pageAlt = AltText.Pick(
+            alt,
+            media.Content.Value<string>("altTextVi"),
+            media.Content.Value<string>("altTextEn"),
+            CultureInfo.CurrentUICulture.Name);
+        return new ImageView(url, width, height, pageAlt);
     }
 }
 

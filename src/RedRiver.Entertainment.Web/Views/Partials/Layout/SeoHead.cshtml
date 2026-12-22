@@ -1,16 +1,55 @@
+@using System.Globalization
+@using RedRiver.Entertainment.Web.Site.Seo
 @inherits UmbracoViewPage<SiteContext>
+@inject SeoHeadFactory Seo
 @{
     bool notFound = Context.Items.ContainsKey(NotFoundContentFinder.Flag);
+    SeoHeadView head = Seo.Build(Model, notFound);
     string title = notFound
     ? $"{Umbraco.GetDictionaryValue("State.NotFoundTitle")} | {Model.Brand}"
     : Model.Title;
 }
 <title>@title</title>
-@if (Model.Description is not null)
+@if (head.Description is not null)
 {
-    <meta name="description" content="@Model.Description" />
+    <meta name="description" content="@head.Description" />
 }
-@if (notFound || (Model.Current as ICompSeo)?.SeoNoIndex == true)
+@if (head.NoIndex)
 {
     <meta name="robots" content="noindex, nofollow" />
+}
+else
+{
+    @if (head.Canonical is not null)
+    {
+        <link rel="canonical" href="@head.Canonical" />
+        <meta property="og:url" content="@head.Canonical" />
+    }
+    @foreach (SeoAlternate alternate in head.Alternates)
+    {
+        <link rel="alternate" hreflang="@alternate.Language" href="@alternate.Url" />
+    }
+    <meta property="og:type" content="@head.OgType" />
+    <meta property="og:site_name" content="@head.SiteName" />
+    <meta property="og:title" content="@head.Title" />
+    @if (head.Description is not null)
+    {
+        <meta property="og:description" content="@head.Description" />
+    }
+    <meta property="og:locale" content="@head.Locale" />
+    @if (head.AlternateLocale is not null)
+    {
+        <meta property="og:locale:alternate" content="@head.AlternateLocale" />
+    }
+    @if (head.ImageUrl is not null)
+    {
+        <meta property="og:image" content="@head.ImageUrl" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content="@head.ImageUrl" />
+    }
+    <meta name="twitter:title" content="@head.Title" />
+    @foreach (string json in head.JsonLd)
+    {
+        @Html.Raw("<script type=\"application/ld+json\">" + json + "</script>")
+    }
 }

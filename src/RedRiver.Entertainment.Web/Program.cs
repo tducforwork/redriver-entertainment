@@ -1,4 +1,6 @@
 using RedRiver.Entertainment.Core;
+using RedRiver.Entertainment.Web.Site;
+using RedRiver.Entertainment.Web.Site.Seo;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
@@ -21,7 +23,7 @@ WebApplication app = builder.Build();
 
 await app.BootUmbracoAsync();
 
-// Chỉ Production được lập chỉ mục.
+// Chỉ Production được lập chỉ mục: các môi trường khác gửi X-Robots-Tag và robots.txt chặn hết.
 if (DeploymentPolicy.PreventIndexing(app.Environment.EnvironmentName))
 {
     app.Use(async (context, next) =>
@@ -29,13 +31,17 @@ if (DeploymentPolicy.PreventIndexing(app.Environment.EnvironmentName))
         context.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
         await next(context);
     });
-    app.MapGet("/robots.txt", () => Results.Text("User-agent: *\nDisallow: /\n", "text/plain"));
 }
+
+app.MapSeoEndpoints();
 
 app.MapHealthChecks("/health/live");
 
-// Tên miền gốc chuyển về trang chủ tiếng Việt (mục 2.2); giữ chuỗi truy vấn.
-app.MapGet("/", (HttpRequest request) => Results.Redirect($"/vi/{request.QueryString}"));
+// URL của website cũ: 301 theo bảng Phase 0, /login trả 410 (P09-T05). Chạy trước Umbraco.
+app.UseMiddleware<LegacyRedirectMiddleware>();
+
+// Tên miền gốc chuyển về trang chủ tiếng Việt (mục 2.2), 301 theo bảng Phase 0; giữ chuỗi truy vấn.
+app.MapGet("/", (HttpRequest request) => Results.Redirect($"/vi/{request.QueryString}", permanent: true));
 
 app.UseUmbraco()
     .WithMiddleware(u =>
