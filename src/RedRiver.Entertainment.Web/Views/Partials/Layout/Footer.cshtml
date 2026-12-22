@@ -1,6 +1,5 @@
 @inherits UmbracoViewPage<SiteContext>
 @{
-    ViewDataDictionary stacked = new(ViewData) { { "stacked", true } };
     SiteSettings? settings = Model.Settings;
     string? phoneLink = WebLinks.Phone(settings?.Hotline);
     string? group = WebLinks.Http(settings?.GroupUrl);
@@ -18,8 +17,8 @@
     <div class="wrap">
         <div class="footer__grid">
             <div>
-                <span class="logo logo--stacked logo--ent">
-                    <partial name="Partials/Layout/Logo" model="Model" view-data="@stacked" />
+                <span class="logo logo--stacked">
+                    <partial name="Partials/Layout/Logo" model="Model" />
                 </span>
                 @if (!string.IsNullOrWhiteSpace(settings?.LegalName))
                 {

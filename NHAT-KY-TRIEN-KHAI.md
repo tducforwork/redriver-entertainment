@@ -1541,6 +1541,15 @@ Lỗi đã ghi từ Phase 8/9: thẻ sự kiện hiện "Sắp mở bán" dù tr
 - **Chưa kiểm tra:** thẻ khi database lỗi (nhánh bắt lỗi chỉ đọc mã, chưa mô phỏng).
 - **Tiếp theo:** Task 5 (ma trận chức năng và e2e).
 
+### 22/12/2026 (Asia/Bangkok, UTC+07:00) — Phase 10 — Thay logo chính thức (yêu cầu của người dùng giữa Task 5)
+
+Người dùng gửi logo Red River Entertainment chuẩn (PNG 1336×346, nền trong) và yêu cầu thay vào website.
+
+- **Đã làm:** thêm `Frontend/brand/redriver-entertainment-logo.png` (nguồn; `wwwroot/assets` là bản build, bị bỏ qua khỏi Git); `Logo.cshtml` dùng logo này (alt "Red River Entertainment"), vẫn ưu tiên logo trong Cấu hình website nếu biên tập viên đặt; bỏ chữ phụ "Entertainment" dựng bằng CSS (logo đã có chữ) và lớp `logo--ent`, `logo__sub` ở header, chân trang, menu di động; chỉnh cỡ logo (chân trang 7,5 → 12 rem, menu 5 → 9 rem, ngăn xếp 9 → 11 rem); ảnh chia sẻ dự phòng (`SeoHeadFactory`) và ảnh nền thay thế khi thiếu ảnh (`media.css`) chuyển sang logo mới.
+- **Quyết định của người thực hiện:** giữ nguyên favicon (vẫn là logo stacked của tập đoàn) vì logo ngang không đọc được ở 16–32 px, chờ công ty cung cấp biểu tượng vuông; giữ các tệp `redriver-logo-*.png` (còn dùng cho favicon, trang mẫu thành phần và test đóng gói); không sửa bộ mẫu Phase 1 trong `docs/phase-1` (là tài liệu lịch sử, vẫn ghi "logo tạm"); DL-02 chuyển "Đã giao logo", quy định sử dụng/ghép với logo tập đoàn vẫn chờ công ty.
+- **Kiểm tra đã chạy:** `npm run build:assets`, `dotnet build` 0 cảnh báo, `lint:razor`, `format:check`; xem trang chủ trên website dev (header trắng, chân trang nền tối): logo hiện đúng, không còn `.logo__sub`.
+- **Chưa kiểm tra:** logo ở 360 px và menu di động (sẽ nằm trong T02), ảnh chia sẻ 1200×630 (logo ngang không đúng tỷ lệ — đã ghi tồn đọng cũ về ảnh chia sẻ).
+
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
 ### Mẫu phiên làm việc
