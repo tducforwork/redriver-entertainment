@@ -73,6 +73,14 @@ namespace RedRiver.Entertainment.Web.Models
 		public virtual global::Umbraco.Cms.Core.Models.Blocks.BlockListModel Gallery => this.Value<global::Umbraco.Cms.Core.Models.Blocks.BlockListModel>(_publishedValueFallback, "gallery");
 
 		///<summary>
+		/// Mô tả album: Một đến hai câu: buổi nào, có gì trong ảnh. Hiện ở thẻ album và đầu trang album.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("lead")]
+		public virtual string Lead => this.Value<string>(_publishedValueFallback, "lead");
+
+		///<summary>
 		/// Sự kiện liên quan
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]

@@ -119,3 +119,46 @@ export function getRecipients(): Promise<Reply<Recipients>> {
 export function saveRecipients(general: string, needs: Record<string, string>): Promise<Reply<Rejected>> {
   return reply(umbHttpClient.put({ ...common, url: `${root}/recipients`, body: { general, needs }, headers: json }));
 }
+
+// Máy chủ gửi thư (chỉ quản trị viên).
+const mailRoot = "/umbraco/management/api/v1/redriver/mail-settings";
+
+export type MailSecurity = "Auto" | "StartTls" | "SslOnConnect" | "None";
+
+export interface MailSettings {
+  fromBackoffice: boolean;
+  host: string | null;
+  port: number;
+  security: MailSecurity;
+  username: string | null;
+  hasPassword: boolean;
+  passwordUnreadable: boolean;
+  fromAddress: string | null;
+  fromName: string | null;
+  canSend: boolean;
+  updatedUtc: string | null;
+  updatedBy: string | null;
+  userEmail: string | null;
+}
+
+export interface MailSettingsInput {
+  host: string;
+  port: number;
+  security: MailSecurity;
+  username: string;
+  password: string;
+  fromAddress: string;
+  fromName: string;
+}
+
+export function getMailSettings(): Promise<Reply<MailSettings>> {
+  return reply(umbHttpClient.get({ ...common, url: mailRoot }));
+}
+
+export function saveMailSettings(body: MailSettingsInput): Promise<Reply<{ errors?: Record<string, string> }>> {
+  return reply(umbHttpClient.put({ ...common, url: mailRoot, body: { ...body }, headers: json }));
+}
+
+export function sendTestMail(to: string): Promise<Reply<{ ok?: boolean; code?: string | null }>> {
+  return reply(umbHttpClient.post({ ...common, url: `${mailRoot}/test`, body: { to }, headers: json }));
+}

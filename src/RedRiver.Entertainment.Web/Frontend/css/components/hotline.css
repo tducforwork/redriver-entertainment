@@ -1,6 +1,6 @@
 /*
- * Cụm nút cố định ở góc phải dưới: kênh mạng xã hội xếp dọc, dưới cùng là nút gọi hotline (lắc nhẹ định kỳ để gây
- * chú ý). Các nút tròn thẳng hàng với mép phải của nút hotline.
+ * Cụm nút cố định ở góc phải dưới: kênh mạng xã hội xếp dọc, dưới cùng là nút gọi hotline. Nút
+ * chỉ còn biểu tượng tròn, đứng yên để không che nội dung; số điện thoại đọc được ở dải trên cùng và trang Liên hệ.
  */
 
 .contact-dock {
@@ -44,17 +44,12 @@
 .hotline-fab {
   display: inline-flex;
   align-items: center;
-  gap: var(--rr-space-3);
-  padding: var(--rr-space-1) var(--rr-space-5) var(--rr-space-1) var(--rr-space-1);
+  padding: var(--rr-space-1);
   border-radius: 999px;
   background: var(--rr-red-strong);
   box-shadow: 0 6px 20px rgb(32 35 32 / 30%);
   color: var(--rr-surface);
-  font: var(--rr-weight-display) 1.25rem/1 var(--rr-font-display);
-  letter-spacing: 0.02em;
   text-decoration: none;
-  transform-origin: 50% 50%;
-  animation: hotline-shake 4s var(--rr-easing) infinite;
   transition: background-color var(--rr-motion-fast) var(--rr-easing);
 }
 
@@ -62,7 +57,6 @@
 .hotline-fab:focus-visible {
   background: var(--rr-red-deep);
   color: var(--rr-surface);
-  animation-play-state: paused;
 }
 
 .hotline-fab__icon {
@@ -74,27 +68,6 @@
   border-radius: 50%;
   background: var(--rr-surface);
   color: var(--rr-red-strong);
-}
-
-/* Lắc nhẹ khoảng 0,4 giây rồi nghỉ cho hết chu kỳ 4 giây. */
-@keyframes hotline-shake {
-  0%,
-  10%,
-  100% {
-    transform: none;
-  }
-
-  2.5% {
-    transform: rotate(-3deg);
-  }
-
-  5% {
-    transform: rotate(3deg);
-  }
-
-  7.5% {
-    transform: rotate(-1.5deg);
-  }
 }
 
 /* Màn hình nhỏ: nút mạng xã hội gọn hơn để không che nội dung. */

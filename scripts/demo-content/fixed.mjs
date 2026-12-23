@@ -17,8 +17,8 @@ export const FIXED = [
     localized: {
       address: ["Tầng 6, Sông Hồng Gamuda", "6th floor, Song Hong Gamuda"],
       defaultSeoDescription: [
-        "Không gian biểu diễn và tổ chức sự kiện tại tầng 6 Sông Hồng Gamuda: sân khấu, hội trường tiệc, âm thanh ánh sáng và đặt chỗ vé trực tuyến.",
-        "A performance and event venue on the 6th floor of Song Hong Gamuda: stage, banquet hall, sound and lighting, and online ticket booking.",
+        "Không gian biểu diễn và tổ chức sự kiện trang trọng tại tầng 6 Sông Hồng Gamuda: hội trường lớn, phòng VIP, hệ thống âm thanh, ánh sáng và dịch vụ tiệc.",
+        "A distinguished performance and event venue on the 6th floor of Song Hong Gamuda: grand hall, VIP rooms, sound and lighting, and banquet services.",
       ],
     },
   },
@@ -30,22 +30,22 @@ export const FIXED = [
       stats: blockList("blockStat", [
         fact("Sức chứa hội trường", "Hall capacity", "700 khách", "700 guests"),
         fact("Sự kiện mỗi năm", "Events a year", "60+"),
-        fact("Dàn đèn sân khấu", "Stage lighting rig", "120 đèn", "120 fixtures"),
+        fact("Hệ thống đèn sân khấu", "Stage lighting rig", "120 đèn", "120 fixtures"),
       ]),
     },
     localized: {
       brandSubtitle: [
-        "Sân khấu và hội trường cho những đêm nhạc, tiệc và sự kiện đáng nhớ.",
-        "A stage and hall for memorable concerts, galas and events.",
+        "Không gian sang trọng dành cho các đêm nhạc, yến tiệc và sự kiện trọng thể.",
+        "A distinguished setting for concerts, banquets and formal occasions.",
       ],
       aboutText: rich(
         para(
-          "Red River Entertainment vận hành không gian biểu diễn trên tầng 6 Sông Hồng Gamuda, nơi một sân khấu lớn, dàn ánh sáng và hội trường tiệc nằm chung một không gian.",
-          "Đội ngũ của chúng tôi lo từ dàn dựng, âm thanh ánh sáng đến phục vụ tiệc, để chủ nhà chỉ cần tập trung vào khách mời.",
+          "Red River Entertainment là không gian biểu diễn và tổ chức sự kiện tại tầng 6 Sông Hồng Gamuda, nơi sân khấu lớn, hệ thống ánh sáng và hội trường tiệc được bố trí hài hòa trong cùng một không gian.",
+          "Đội ngũ của chúng tôi đảm nhiệm từ khâu dàn dựng, âm thanh, ánh sáng đến phục vụ tiệc, để Quý khách an tâm đón tiếp khách mời.",
         ),
         para(
           "Red River Entertainment runs a performance venue on the 6th floor of Song Hong Gamuda, where a large stage, a lighting rig and a banquet hall share one space.",
-          "Our team handles staging, sound, lighting and catering so hosts can focus on their guests.",
+          "Our team takes care of staging, sound, lighting and catering, so that hosts may devote their full attention to their guests.",
         ),
       ),
     },
@@ -62,7 +62,7 @@ export const FIXED = [
       stats: blockList("blockStat", [
         fact("Năm hoạt động", "Years of operation", "5+"),
         fact("Sức chứa tối đa", "Maximum capacity", "700 khách", "700 guests"),
-        fact("Đêm diễn mỗi năm", "Shows a year", "40+"),
+        fact("Chương trình mỗi năm", "Shows a year", "40+"),
       ]),
     },
     localized: {
@@ -75,15 +75,24 @@ export const FIXED = [
           "We do one thing: turn a room into a place guests remember. A wide stage, professional lighting and refined banquet settings let the same space change shape for every event.",
         ),
       ),
+      // rich nhận đúng hai tham số: bản tiếng Việt rồi bản tiếng Anh.
       capability: rich(
         section(
           "Dàn dựng",
           "Sân khấu có giàn đèn, màn hình LED và lối lên xuống hai bên, phù hợp từ đêm nhạc acoustic đến chương trình lớn.",
-        ),
+        ) +
+          section(
+            "Phục vụ tiệc",
+            "Bàn tròn, bàn buffet và trang trí hoa nến theo chủ đề do đội ngũ nhà hàng và trang trí cùng thực hiện.",
+          ),
         section(
-          "Phục vụ tiệc",
-          "Bàn tròn, bàn buffet và trang trí hoa nến theo chủ đề do đội ngũ nhà hàng và trang trí cùng thực hiện.",
-        ),
+          "Staging",
+          "The stage has a lighting truss, LED screens and steps on both sides, for anything from acoustic nights to large shows.",
+        ) +
+          section(
+            "Banquet service",
+            "Round tables, buffet tables and themed flowers and candles, prepared by our restaurant and decoration teams.",
+          ),
       ),
     },
     refs: {
@@ -138,7 +147,7 @@ export const FIXED = [
       ...hero("stage-chandelier", "hall").shared,
       tileImage: pick("stage-chandelier", "hall:tile"),
       specs: blockList("blockSpec", [
-        fact("Sức chứa", "Capacity", "700 khách (tiệc ngồi bàn tròn)", "700 guests (round-table banquet)"),
+        fact("Sức chứa", "Capacity", "700 khách (tiệc bàn tròn)", "700 guests (round-table banquet)"),
         fact("Diện tích", "Area", "900 m²"),
         fact("Sân khấu", "Stage", "12 m × 8 m"),
       ]),
@@ -176,21 +185,25 @@ export const FIXED = [
         },
         {
           image: pick("stage-show", "hall:photo:3"),
-          caption: ["Sân khấu có giàn đèn", "A stage with a lighting truss"],
+          caption: ["Sân khấu chính", "The main stage"],
         },
       ]),
       faq: blockList("blockFaq", [
         {
-          question: ["Hội trường chứa được bao nhiêu khách?", "How many guests does the hall hold?"],
+          question: ["Hội trường có thể đón tiếp tối đa bao nhiêu khách?", "How many guests does the hall hold?"],
           answer: rich(
-            para("Tối đa 700 khách khi bố trí tiệc bàn tròn; sức chứa thực tế phụ thuộc cách bố trí sân khấu."),
+            para(
+              "Hội trường đón tiếp tối đa 700 khách khi bố trí tiệc bàn tròn. Sức chứa thực tế phụ thuộc vào phương án bố trí sân khấu.",
+            ),
             para("Up to 700 guests in a round-table banquet layout; actual capacity depends on the stage layout."),
           ),
         },
         {
-          question: ["Có thể mang nhà cung cấp riêng không?", "Can we bring our own suppliers?"],
+          question: ["Quý khách có thể mời nhà cung cấp riêng không?", "Can we bring our own suppliers?"],
           answer: rich(
-            para("Có thể trao đổi với đội ngũ của chúng tôi để thống nhất quy định về an toàn và thời gian dàn dựng."),
+            para(
+              "Quý khách vui lòng trao đổi trước với đội ngũ của chúng tôi để thống nhất quy định về an toàn và thời gian dàn dựng.",
+            ),
             para("Please talk to our team to agree on safety rules and set-up times."),
           ),
         },
@@ -227,8 +240,8 @@ export const FIXED = [
     localized: {
       ...hero("hall-banquet-a", "vip", "Phòng VIP", "VIP Rooms").localized,
       summary: [
-        "Phòng riêng cho tiệc nhỏ, gặp gỡ đối tác và đón khách quan trọng.",
-        "Private rooms for small dinners, partner meetings and important guests.",
+        "Không gian riêng tư dành cho tiệc thân mật, gặp gỡ đối tác và đón tiếp khách quý.",
+        "Private rooms for intimate dinners, partner meetings and receiving distinguished guests.",
       ],
       description: rich(
         para("Các phòng VIP nằm gần hội trường chính, phục vụ riêng và có thể mở rộng thành một phòng lớn."),
@@ -270,7 +283,7 @@ export const FIXED = [
     localized: {
       ...hero("stage-lighting", "equipment", "Thiết bị âm thanh, ánh sáng", "Sound and lighting equipment").localized,
       summary: [
-        "Âm thanh, ánh sáng, màn hình LED và nhạc cụ do kỹ thuật viên vận hành.",
+        "Âm thanh, ánh sáng, màn hình LED và nhạc cụ do đội ngũ kỹ thuật viên vận hành.",
         "Sound, lighting, LED screens and instruments run by our technicians.",
       ],
       description: rich(
@@ -283,27 +296,28 @@ export const FIXED = [
   },
   {
     key: "events",
-    ...hero("stage-show", "events", "Sân khấu có giàn đèn", "A stage with a lighting truss"),
+    ...hero("stage-show", "events", "Sân khấu chính", "The main stage"),
     localized: {
-      ...hero("stage-show", "events", "Sân khấu có giàn đèn", "A stage with a lighting truss").localized,
+      ...hero("stage-show", "events", "Sân khấu chính", "The main stage").localized,
       lead: [
-        "Đêm nhạc, gala và chương trình sắp diễn ra tại tầng 6 Sông Hồng Gamuda.",
-        "Concerts, galas and programmes coming up on the 6th floor of Song Hong Gamuda.",
+        "Trân trọng giới thiệu các đêm nhạc, dạ tiệc và chương trình nghệ thuật tại tầng 6 Sông Hồng Gamuda.",
+        "We are pleased to present our concerts, galas and artistic programmes on the 6th floor of Song Hong Gamuda.",
       ],
       emptyMessage: [
-        "Hiện chưa có sự kiện sắp diễn ra. Hãy quay lại sau hoặc liên hệ để đặt lịch.",
-        "No upcoming events at the moment. Check back soon or get in touch to book a date.",
+        "Hiện chưa có sự kiện sắp diễn ra. Kính mời Quý khách quay lại sau hoặc liên hệ với chúng tôi để đặt lịch.",
+        "There are no upcoming events at present. Please visit again soon or contact us to reserve a date.",
       ],
     },
   },
   {
     key: "news",
-    ...hero("stage-news", "news", "Buổi biểu diễn trên sân khấu", "A show on the stage"),
+    ...hero("stage-news", "news", "Chương trình biểu diễn trên sân khấu chính", "A performance on the main stage"),
     localized: {
-      ...hero("stage-news", "news", "Buổi biểu diễn trên sân khấu", "A show on the stage").localized,
+      ...hero("stage-news", "news", "Chương trình biểu diễn trên sân khấu chính", "A performance on the main stage")
+        .localized,
       lead: [
-        "Tin hoạt động, sự kiện đã tổ chức và kinh nghiệm chuẩn bị chương trình.",
-        "Updates, past events and tips for planning a programme.",
+        "Tin hoạt động, các sự kiện đã tổ chức và kinh nghiệm chuẩn bị chương trình.",
+        "Company news, past events and guidance on planning a programme.",
       ],
     },
     refs: { featuredArticle: docs("article-autumn") },
@@ -322,8 +336,8 @@ export const FIXED = [
     localized: {
       ...hero("hall-banquet-b", "contact", "Hội trường tiệc", "The banquet hall").localized,
       invitation: [
-        "Cho chúng tôi biết ngày, quy mô và loại chương trình; đội ngũ sẽ liên hệ lại để tư vấn.",
-        "Tell us the date, size and kind of programme and our team will get back to you.",
+        "Quý khách vui lòng cho biết thời gian, quy mô và loại chương trình. Đội ngũ của chúng tôi sẽ liên hệ lại để tư vấn.",
+        "Please tell us the date, size and type of your programme, and our team will contact you.",
       ],
     },
     refs: { locations: docs("location") },

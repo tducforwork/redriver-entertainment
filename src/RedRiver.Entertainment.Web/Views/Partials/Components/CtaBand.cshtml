@@ -5,6 +5,8 @@
         <figure class="media" style="--ratio: 2.4">
             <img
                 src="@Model.Image.Url"
+                srcset="@Model.Image.SrcSet"
+                sizes="@(Model.Image.SrcSet is null ? null : "100vw")"
                 width="@Model.Image.Width"
                 height="@Model.Image.Height"
                 alt=""

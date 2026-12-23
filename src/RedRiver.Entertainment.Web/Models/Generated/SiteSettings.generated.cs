@@ -90,12 +90,36 @@ namespace RedRiver.Entertainment.Web.Models
 		public virtual string FacebookUrl => this.Value<string>(_publishedValueFallback, "facebookUrl");
 
 		///<summary>
+		/// Google Analytics 4: mã đo lường: Dạng G-XXXXXXXXXX. Nếu đã gắn GA4 bên trong Google Tag Manager thì để trống ô này, tránh đếm trùng lượt truy cập.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("googleAnalyticsId")]
+		public virtual string GoogleAnalyticsId => this.Value<string>(_publishedValueFallback, "googleAnalyticsId");
+
+		///<summary>
+		/// Google Tag Manager: mã vùng chứa: Dạng GTM-XXXXXXX.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("googleTagManagerId")]
+		public virtual string GoogleTagManagerId => this.Value<string>(_publishedValueFallback, "googleTagManagerId");
+
+		///<summary>
 		/// Website tập đoàn
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("groupUrl")]
 		public virtual string GroupUrl => this.Value<string>(_publishedValueFallback, "groupUrl");
+
+		///<summary>
+		/// Mã khác, đặt trong thẻ head: Dán nguyên đoạn mã do công cụ khác cấp (Meta Pixel, Microsoft Clarity, thẻ xác minh Google Search Console…). Mã chạy trên mọi trang của website, chỉ dán mã từ nguồn tin cậy.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("headCode")]
+		public virtual string HeadCode => this.Value<string>(_publishedValueFallback, "headCode");
 
 		///<summary>
 		/// Hotline

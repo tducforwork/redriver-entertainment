@@ -21,75 +21,82 @@
 }
 @if (Model.About is not null)
 {
-    <section class="home-intro" aria-labelledby="gioi-thieu-ngan">
-        <div class="wrap box split split--5-7">
-            @if (Model.About.Image is not null)
+    string? introKind = Model.About.Image is null ? "home-intro--text" : null;
+    <section class="home-intro @introKind" aria-labelledby="gioi-thieu-ngan">
+        @if (Model.About.Image is not null)
+        {
+            <figure class="media home-intro__media" style="--ratio: 4 / 3">
+                <img
+                    src="@Model.About.Image.Url"
+                    srcset="@Model.About.Image.SrcSet"
+                    sizes="@(Model.About.Image.SrcSet is null ? null : "(min-width: 64rem) 50vw, 100vw")"
+                    width="@Model.About.Image.Width"
+                    height="@Model.About.Image.Height"
+                    alt=""
+                    loading="lazy" />
+            </figure>
+        }
+        <div class="home-intro__body">
+            <h2 id="gioi-thieu-ngan">@Umbraco.GetDictionaryValue("Nav.About")</h2>
+            @if (Model.About.Text is not null)
             {
-                <figure class="media" style="--ratio: 4 / 3">
-                    <img src="@Model.About.Image.Url" alt="" loading="lazy" />
-                </figure>
+                <div class="home-intro__text">@Html.Raw(Model.About.Text.ToHtmlString())</div>
             }
-            <div>
-                <h2 id="gioi-thieu-ngan">@Umbraco.GetDictionaryValue("Nav.About")</h2>
-                @if (Model.About.Text is not null)
-                {
-                    <div class="lead">@Html.Raw(Model.About.Text.ToHtmlString())</div>
-                }
-                @if (Model.About.Stats.Count > 0)
-                {
-                    <partial name="Partials/Components/Stats" model="Model.About.Stats" />
-                }
-                @if (Model.About.Url is not null)
-                {
-                    <a class="link" href="@Model.About.Url">@Umbraco.GetDictionaryValue("Button.AboutUs")</a>
-                }
-            </div>
+            @if (Model.About.Stats.Count > 0)
+            {
+                <partial name="Partials/Components/Figures" model="Model.About.Stats" />
+            }
+            @if (Model.About.Url is not null)
+            {
+                <a class="btn btn--secondary" href="@Model.About.Url">@Umbraco.GetDictionaryValue("Button.AboutUs")</a>
+            }
         </div>
     </section>
 }
 @if (Model.Spaces.Count > 0)
 {
-    <section class="home-section" aria-labelledby="khong-gian-dich-vu">
-        <h2 class="wrap home-heading" id="khong-gian-dich-vu">@Umbraco.GetDictionaryValue("Nav.Spaces")</h2>
-        <ul class="wrap box mosaic mosaic--four">
+    <section class="venues" aria-labelledby="khong-gian-dich-vu">
+        <div class="venues__head">
+            <h2 id="khong-gian-dich-vu">@Umbraco.GetDictionaryValue("Nav.Spaces")</h2>
+            @if (Model.SpacesUrl is not null)
+            {
+                <a href="@Model.SpacesUrl">@Umbraco.GetDictionaryValue("Button.AllSpaces")</a>
+            }
+        </div>
+        <ul class="venues__list">
             @foreach (LinkTileView space in Model.Spaces)
             {
-                <li>
-                    <a class="tile" href="@space.Url">
+                <li class="@(space == Model.Spaces[0] ? "is-active" : null)">
+                    <a class="venue" href="@space.Url">
                         @if (space.Image is not null)
                         {
-                            <figure class="media" style="--ratio: 0.75">
-                                <img src="@space.Image.Url" alt="" loading="lazy" />
+                            <figure class="media venue__media" style="--ratio: 1.5">
+                                <img
+                                    src="@space.Image.Url"
+                                    srcset="@space.Image.SrcSet"
+                                    sizes="@(space.Image.SrcSet is null ? null : "100vw")"
+                                    width="@space.Image.Width"
+                                    height="@space.Image.Height"
+                                    alt=""
+                                    loading="lazy" />
                             </figure>
                         }
                         @if (space.Image is null)
                         {
-                            <figure class="media media--empty" style="--ratio: 0.75"></figure>
+                            <figure class="media media--empty venue__media" style="--ratio: 1.5"></figure>
                         }
-                        <span class="tile__body">
-                            <span class="tile__name">@space.Title</span>
-                            <span class="tile__more">
-                                <span>
-                                    <span>
-                                        @if (space.Text is not null)
-                                        {
-                                            <span class="tile__text">@space.Text</span>
-                                        }
-                                        <span class="tile__go">@Umbraco.GetDictionaryValue("Button.ViewSpace")</span>
-                                    </span>
-                                </span>
-                            </span>
+                        <span class="venue__body">
+                            <span class="venue__name">@space.Title</span>
+                            @if (space.Text is not null)
+                            {
+                                <span class="venue__text">@space.Text</span>
+                            }
+                            <span class="venue__go">@Umbraco.GetDictionaryValue("Button.ViewSpace")</span>
                         </span>
                     </a>
                 </li>
             }
         </ul>
-        @if (Model.SpacesUrl is not null)
-        {
-            <p class="wrap more">
-                <a href="@Model.SpacesUrl">@Umbraco.GetDictionaryValue("Button.AllSpaces")</a>
-            </p>
-        }
     </section>
 }
 @if (Model.Past.Count > 0)

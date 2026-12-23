@@ -58,7 +58,7 @@ public sealed record RecipientsView(string? General, IReadOnlyDictionary<string,
 
 public sealed record RecipientsChange(string? General, Dictionary<string, string?>? Needs);
 
-public sealed record RecipientsRejected(IReadOnlyList<string> Invalid);
+public sealed record RecipientsRejected(IReadOnlyList<string> Invalid) : InputRejected;
 
 /// <summary>
 /// API của mục "Tư vấn", nằm dưới Management API nên dùng token đăng nhập Backoffice. Không có thao tác xóa.

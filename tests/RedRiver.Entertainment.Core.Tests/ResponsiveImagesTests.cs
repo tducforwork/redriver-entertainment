@@ -18,6 +18,12 @@ public class ResponsiveImagesTests
             "/m.jpg?width=480 480w, /m.jpg?width=768 768w, /m.jpg?width=1600 1600w",
             ResponsiveImages.SrcSet(1600, 1000, Url));
 
+    [Fact]
+    public void A_full_bleed_image_offers_a_width_for_common_desktop_screens() =>
+        Assert.EndsWith(
+            "/m.jpg?width=1200 1200w, /m.jpg?width=1440 1440w, /m.jpg?width=1920 1920w, /m.jpg?width=2560 2560w",
+            ResponsiveImages.SrcSet(2560, 2560, Url));
+
     [Theory]
     [InlineData(480)]
     [InlineData(300)]

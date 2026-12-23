@@ -1,0 +1,8 @@
+@inherits UmbracoViewPage<NewsCardView>
+<p class="meta news-meta">
+    @if (Model.Category is not null)
+    {
+        <span class="news-meta__category">@Model.Category</span>
+    }
+    <span>@ViewDates.Short(Model.Date)</span>
+</p>

@@ -8,6 +8,7 @@ namespace RedRiver.Entertainment.Web.Site;
 /// <summary>Dữ liệu trang không gian; phần rỗng thì view không dựng (thiết kế Phase 5 mục 6).</summary>
 public sealed record SpacePageView(
     BannerView Banner,
+    string? Summary,
     IHtmlEncodedString? Description,
     IReadOnlyList<string> EventTypes,
     IReadOnlyList<FactView> Specs,
@@ -15,6 +16,7 @@ public sealed record SpacePageView(
     IReadOnlyList<GalleryItemView> Gallery,
     IReadOnlyList<EventCardView> Held,
     IReadOnlyList<FaqView> Faq,
+    IReadOnlyList<LinkTileView> Others,
     CtaView? Cta);
 
 public static class SpacePageViewFactory
@@ -33,6 +35,7 @@ public static class SpacePageViewFactory
 
         return new SpacePageView(
             BannerView.For(page, site),
+            ContentViews.FirstText(page.Summary),
             ContentViews.NonEmpty(page.Description),
             ContentViews.EventTypeNames(page.EventTypes, culture),
             ContentViews.Facts(page.Specs),
@@ -46,6 +49,7 @@ public static class SpacePageViewFactory
                 .Select(item => EventPageViewFactory.ToCard(item, culture, now, phases))
                 .OfType<EventCardView>()],
             ContentViews.Faq(page.Faq),
+            [.. ContentViews.SpaceTiles(site).Where(tile => tile.Url != page.Url(culture))],
             ContentViews.Cta(page, site, ctaTitle, ctaLabel, slug));
     }
 }

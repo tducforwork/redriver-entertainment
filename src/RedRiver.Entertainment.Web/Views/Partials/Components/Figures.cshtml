@@ -1,0 +1,18 @@
+@using RedRiver.Entertainment.Core.Content
+@inherits UmbracoViewPage<IReadOnlyList<FactView>>
+<dl class="home-stats">
+    @foreach (FactView fact in Model)
+    {
+        (string number, string? unit) = SectionRules.SplitFigure(fact.Value);
+        <div>
+            <dt>@fact.Label</dt>
+            <dd>
+                <span data-count>@number</span>
+                @if (unit is not null)
+                {
+                    <span class="home-stats__unit">@unit</span>
+                }
+            </dd>
+        </div>
+    }
+</dl>

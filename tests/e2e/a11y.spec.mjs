@@ -1,7 +1,9 @@
 // P10-T02: axe-core WCAG 2.2 AA trên các trạng thái tương tác (menu mở, lightbox, form lỗi, bước đặt chỗ, trang tiếng Anh).
 // Quét tĩnh toàn bộ sitemap do scripts/check-a11y.mjs làm. Chỉ chạy trên Chromium; không gửi form.
 import { expect, test } from "@playwright/test";
+import { BOOKING_OFF, bookingOff } from "./booking-switch.mjs";
 import { scanPage, summarizeViolations } from "../../scripts/check-a11y.mjs";
+import { heroContrastFailures } from "./hero-contrast.mjs";
 
 test.beforeEach(({}, testInfo) => {
   test.skip(testInfo.project.name !== "chromium", "axe-core chạy trên Chromium");
@@ -37,8 +39,17 @@ test("form tư vấn đang hiện lỗi", async ({ page }) => {
   await expectNoBlocking(page, "form tư vấn lỗi");
 });
 
+test("form liên hệ ở trang sự kiện đang hiện lỗi", async ({ page }) => {
+  await page.goto("/vi/events/new-year-gala/");
+  test.skip(!(await bookingOff(page)), "Website đang mở đặt vé: trang sự kiện không có form liên hệ");
+  await page.locator(".contact-submit").click();
+  await expect(page.locator("#contact-name-error")).not.toBeEmpty();
+  await expectNoBlocking(page, "form ở trang sự kiện lỗi");
+});
+
 test("bước đặt chỗ: chọn vé và báo lỗi thiếu thông tin", async ({ page }) => {
   await page.goto("/vi/events/new-year-gala/");
+  test.skip(await bookingOff(page), BOOKING_OFF);
   await page.locator(".booking-qty").first().fill("1");
   await page.locator(".booking-form button[type=submit]").click();
   await expectNoBlocking(page, "đặt chỗ lỗi");
@@ -51,15 +62,20 @@ test("trang tiếng Anh: trang chủ, sự kiện, liên hệ", async ({ page })
   }
 });
 
-// axe-core không đo được chữ nằm trên ảnh nền (đánh dấu "chưa xác định"), nên đo trực tiếp: ẩn chữ, chụp ảnh nền sau từng dòng
-// chữ và tính tỉ lệ tương phản (WCAG 1.4.3) trên từng điểm ảnh; lấy phân vị thứ 5 thấp nhất để loại vài điểm sáng nhỏ.
+// Đo trên cảnh đầu (?motion=off); các cảnh sau của Trang chủ do slides.spec.mjs đo.
 const HERO_PAGES = [
   "/vi/",
   "/vi/events/",
   "/vi/events/new-year-gala/",
+  "/vi/about/",
+  "/vi/spaces/",
   "/vi/spaces/grand-hall/",
   "/vi/news/",
+  "/vi/news/banquet-checklist/",
+  "/vi/news/winter-drinks/",
   "/vi/gallery/",
+  "/vi/gallery/quay-tiec-tra/",
+  "/vi/gallery/tiec-cuoi-hoa-trang-2026/",
 ];
 
 for (const width of [390, 1440]) {
@@ -69,58 +85,39 @@ for (const width of [390, 1440]) {
     const page = await context.newPage();
     const failures = [];
     for (const path of HERO_PAGES) {
-      await page.goto(path);
-      const items = await page.evaluate(() =>
-        [...document.querySelectorAll(".hero__text, .page-hero__text")].flatMap((root) =>
-          [...root.querySelectorAll("*")]
-            .filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))
-            .map((el) => {
-              const r = el.getBoundingClientRect();
-              const s = getComputedStyle(el);
-              const m = s.color.match(/[\d.]+/g).map(Number);
-              return {
-                text: el.textContent.trim().slice(0, 30),
-                rect: { x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: r.height },
-                rgb: m.slice(0, 3),
-                alpha: m[3] ?? 1,
-                large: parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.66 && Number(s.fontWeight) >= 700),
-              };
-            })
-            .filter((i) => i.rect.width > 4 && i.rect.height > 4),
-        ),
-      );
-      await page.addStyleTag({
-        content:
-          ".hero__text *, .page-hero__text * { color: transparent !important; text-shadow: none !important; border-color: transparent !important; text-decoration-color: transparent !important; }",
+      await page.goto(`${path}?motion=off`);
+      failures.push(...(await heroContrastFailures(page, `${path} @${width}`)));
+    }
+    // Trang Liên hệ: chữ nằm trên ảnh nửa trái; đo cả với ảnh trắng để thay ảnh nào cũng đọc được.
+    await page.goto("/vi/contact/?motion=off");
+    failures.push(...(await heroContrastFailures(page, `/vi/contact/ @${width}`, [".contact-page__text"])));
+    await page.reload();
+    await page.addStyleTag({ content: ".contact-page__photo { filter: brightness(0) invert(1); }" });
+    failures.push(...(await heroContrastFailures(page, `/vi/contact/ ảnh trắng @${width}`, [".contact-page__text"])));
+    await context.close();
+    expect(failures).toEqual([]);
+  });
+}
+
+for (const width of [390, 1440]) {
+  test(`chữ trên tường ảnh đủ tương phản @${width}`, async ({ browser }) => {
+    test.setTimeout(120_000);
+    const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+    const page = await context.newPage();
+    const failures = [];
+    // Danh sách album và hai album có ảnh sáng nhất.
+    for (const path of ["/vi/gallery/", "/vi/gallery/quay-tiec-tra/", "/vi/gallery/tiec-cuoi-hoa-trang-2026/"]) {
+      const response = await page.goto(`${path}?motion=off`);
+      if (response.status() === 404) continue; // album chỉ có trong database development
+      await page.evaluate(async () => {
+        // Nút gọi nổi là lớp cố định, có thể nằm đè lên chú thích đúng lúc đo; bỏ ra để đo chữ trên ảnh.
+        document.querySelector(".contact-dock")?.remove();
+        for (const image of document.querySelectorAll(".photo-wall img")) {
+          image.loading = "eager";
+          await image.decode();
+        }
       });
-      for (const item of items) {
-        const png = await page.screenshot({ clip: item.rect, fullPage: true });
-        const ratio = await page.evaluate(
-          async ({ b64, rgb, alpha }) => {
-            const img = new Image();
-            img.src = `data:image/png;base64,${b64}`;
-            await img.decode();
-            const canvas = new OffscreenCanvas(img.width, img.height);
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0);
-            const data = ctx.getImageData(0, 0, img.width, img.height).data;
-            const lin = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-            const lum = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
-            const ratios = [];
-            for (let i = 0; i < data.length; i += 4) {
-              const bg = [data[i], data[i + 1], data[i + 2]];
-              const fg = rgb.map((c, k) => alpha * c + (1 - alpha) * bg[k]);
-              const [a, b] = [lum(...fg), lum(...bg)];
-              ratios.push((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05));
-            }
-            ratios.sort((x, y) => x - y);
-            return ratios[Math.floor(ratios.length * 0.05)];
-          },
-          { b64: png.toString("base64"), rgb: item.rgb, alpha: item.alpha },
-        );
-        const need = item.large ? 3 : 4.5;
-        if (ratio < need) failures.push(`${path} @${width} "${item.text}": ${ratio.toFixed(2)} < ${need}`);
-      }
+      failures.push(...(await heroContrastFailures(page, `${path} @${width}`, [".photo-tile", ".gallery__item"])));
     }
     await context.close();
     expect(failures).toEqual([]);

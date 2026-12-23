@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
+import { BOOKING_OFF, bookingOff } from "./booking-switch.mjs";
 import { pagesFor } from "../../scripts/run-lighthouse.mjs";
 
 const SIZES = [
@@ -82,23 +83,35 @@ for (const [width, height] of [...SIZES, ZOOM, REFLOW]) {
       await page.locator("a[data-lightbox]").first().click();
       const dialog = page.locator("dialog.lightbox");
       await expect(dialog).toBeVisible();
-      const box = await dialog.locator("img").boundingBox();
-      expect(box && box.width > 0 && box.width <= width, "ảnh lightbox nằm trong màn hình").toBeTruthy();
+      const image = dialog.locator("img");
+      // Ảnh lớn chỉ tải khi mở; đo trước khi tải xong thì khung là 0×0.
+      await expect.poll(() => image.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
+      const box = await image.boundingBox();
+      expect(box.width, "ảnh lightbox có bề rộng").toBeGreaterThan(0);
+      expect(box.x, "ảnh lightbox lệch trái").toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width, "ảnh lightbox tràn phải").toBeLessThanOrEqual(width);
       await page.keyboard.press("Escape");
       await expect(dialog).toBeHidden();
     });
 
     test("form tư vấn và ô đặt chỗ: hiển thị đủ, nút gửi tới được", async ({ page }) => {
+      const expectForm = async () => {
+        for (const id of ["#contact-name", "#contact-message", "#contact-consent", ".contact-submit"]) {
+          const element = page.locator(id).first();
+          await element.scrollIntoViewIfNeeded();
+          await expect(element, `${id} @${width}`).toBeVisible();
+          const box = await element.boundingBox();
+          expect(box.x, `${id} lệch trái`).toBeGreaterThanOrEqual(0);
+          expect(box.x + box.width, `${id} tràn phải`).toBeLessThanOrEqual(width + 1);
+        }
+      };
       await page.goto("/vi/contact/");
-      for (const id of ["#contact-name", "#contact-message", "#contact-consent", ".contact-submit"]) {
-        const element = page.locator(id).first();
-        await element.scrollIntoViewIfNeeded();
-        await expect(element, `${id} @${width}`).toBeVisible();
-        const box = await element.boundingBox();
-        expect(box.x, `${id} lệch trái`).toBeGreaterThanOrEqual(0);
-        expect(box.x + box.width, `${id} tràn phải`).toBeLessThanOrEqual(width + 1);
-      }
+      await expectForm();
       await page.goto("/vi/events/new-year-gala/");
+      if (await bookingOff(page)) {
+        await expectForm();
+        return;
+      }
       const qty = page.locator(".booking-qty").first();
       await qty.scrollIntoViewIfNeeded();
       await expect(qty).toBeVisible();

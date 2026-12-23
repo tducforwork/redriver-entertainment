@@ -49,6 +49,7 @@ export async function buildPlugin({
     entryPoints: [
       { in: path.join(plugin, "dashboard.element.ts"), out: "consult" },
       { in: path.join(plugin, "recipients.element.ts"), out: "recipients" },
+      { in: path.join(plugin, "mail-settings.element.ts"), out: "mail-settings" },
     ],
     outdir,
   });

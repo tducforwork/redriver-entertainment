@@ -16,4 +16,14 @@ public static class SectionRules
         [.. items
             .Where(item => !string.IsNullOrWhiteSpace(item.Label) && !string.IsNullOrWhiteSpace(item.Value))
             .Select(item => (item.Label!.Trim(), item.Value!.Trim()))];
+
+    /// <summary>Tách "700 khách" thành số và đơn vị để đơn vị in nhỏ hơn; giá trị không mở đầu bằng chữ số thì giữ nguyên.</summary>
+    public static (string Number, string? Unit) SplitFigure(string value)
+    {
+        string[] words = value.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        int digits = words.TakeWhile(word => char.IsAsciiDigit(word[0])).Count();
+        return digits == 0 || digits == words.Length
+            ? (value, null)
+            : (string.Join(' ', words[..digits]), string.Join(' ', words[digits..]));
+    }
 }

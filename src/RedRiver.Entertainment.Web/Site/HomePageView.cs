@@ -6,12 +6,16 @@ using Umbraco.Extensions;
 
 namespace RedRiver.Entertainment.Web.Site;
 
-/// <summary>Phần mở đầu: thương hiệu, ảnh hoặc video, sự kiện nổi bật.</summary>
+/// <summary>Một cảnh nền chạy sau ảnh đầu của hero; điện thoại dùng bản cắt dọc.</summary>
+public sealed record HeroSlideView(ImageView Image, ImageView? MobileImage);
+
+/// <summary>Phần mở đầu: thương hiệu, ảnh (có thể kèm các cảnh chạy tiếp) hoặc video, sự kiện nổi bật.</summary>
 public sealed record HeroView(
     string Title,
     string? Subtitle,
     ImageView? Image,
     ImageView? MobileImage,
+    IReadOnlyList<HeroSlideView> Slides,
     string? VideoUrl,
     EventCardView? Featured,
     DateTimeOffset? CountdownTo,
@@ -38,6 +42,8 @@ public sealed record HomePageView(
 
 public static class HomePageViewFactory
 {
+    private const int _maxSlides = 5;
+
     public static HomePageView Create(
         HomePage page,
         SiteContext site,
@@ -55,7 +61,7 @@ public static class HomePageViewFactory
                 .Select(item => EventPageViewFactory.ToCard(item, culture, now, phases))
                 .OfType<EventCardView>()],
             About(page, site),
-            ContentViews.SpaceTiles(site),
+            ContentViews.SpaceTiles(site, 2560),
             ContentViews.SectionUrl<SpacesPage>(site),
             [.. ContentViews.Stories(page.PastItems, culture).Take(3)],
             ContentViews.Partners(page.Partners, culture),
@@ -81,21 +87,37 @@ public static class HomePageViewFactory
             ? null
             : EventPageViewFactory.Evaluate(featured, Start(featured), now)?.CountdownTo;
 
+        string? video = page.HeroVideo?.MediaUrl();
         return new HeroView(
             ContentViews.FirstText(page.BrandTitle) ?? site.Brand,
             ContentViews.FirstText(page.BrandSubtitle),
             ImageView.From(page.HeroImage, 1600),
             ImageView.From(page.HeroImageMobile, 768),
-            page.HeroVideo?.MediaUrl(),
+            Slides(page, video),
+            video,
             card,
             countdown,
             ContentViews.SectionUrl<EventListPage>(site));
     }
 
+    // Có video, hoặc chưa có ảnh đầu, thì không chạy slide.
+    private static IReadOnlyList<HeroSlideView> Slides(HomePage page, string? video) =>
+        !string.IsNullOrEmpty(video) || page.HeroImage is null
+            ? []
+            :
+            [
+                .. (page.HeroSlides ?? [])
+                    .Select(media => ImageView.From(media, 1600) is { } image
+                        ? new HeroSlideView(image, ImageView.Crop(media, 768, 1346))
+                        : null)
+                    .OfType<HeroSlideView>()
+                    .Take(_maxSlides),
+            ];
+
     private static AboutTeaserView? About(HomePage page, SiteContext site)
     {
         IHtmlEncodedString? text = ContentViews.NonEmpty(page.AboutText);
-        ImageView? image = ImageView.From(page.AboutImage, 768);
+        ImageView? image = ImageView.From(page.AboutImage, 1200);
         IReadOnlyList<FactView> stats = ContentViews.Facts(page.Stats);
         return text is null && image is null && stats.Count == 0
             ? null

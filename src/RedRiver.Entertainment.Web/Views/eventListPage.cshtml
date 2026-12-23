@@ -15,46 +15,45 @@
     now,
     Umbraco.GetDictionaryValue("Pager.Label") ?? string.Empty,
     await CardPhases.LoadAsync(ContentViews.Events(site), now, Context.RequestAborted));
+    banner = banner with { Lead = view.Lead };
     bool noneUpcoming = !view.Query.Past && view.Query.Type is null;
     string? upcomingCurrent = view.Query.Past ? null : "page";
     string? pastCurrent = view.Query.Past ? "page" : null;
     string? allTypesCurrent = view.Query.Type is null ? "true" : null;
 }
 <partial name="Partials/Components/PageBanner" model="banner" />
-<section class="section events-page">
-    <div class="wrap">
-        @if (view.Lead is not null)
+<nav class="event-tabs is-dark" aria-label="@Umbraco.GetDictionaryValue("Event.Filter")">
+    <div class="wrap event-tabs__bar">
+        <ul class="event-tabs__list">
+            <li>
+                <a href="@view.UpcomingUrl" aria-current="@upcomingCurrent">
+                    @Umbraco.GetDictionaryValue("Event.Upcoming")
+                </a>
+            </li>
+            <li>
+                <a href="@view.PastUrl" aria-current="@pastCurrent">@Umbraco.GetDictionaryValue("Event.Past")</a>
+            </li>
+        </ul>
+        @if (view.AllTypesUrl is not null && (view.Types.Count > 1 || view.Query.Type is not null))
         {
-            <p class="lead">@view.Lead</p>
-        }
-        <nav class="event-tabs" aria-label="@Umbraco.GetDictionaryValue("Event.Filter")">
-            <ul class="event-tabs__list">
+            <ul class="event-tabs__types">
                 <li>
-                    <a href="@view.UpcomingUrl" aria-current="@upcomingCurrent">
-                        @Umbraco.GetDictionaryValue("Event.Upcoming")
+                    <a href="@view.AllTypesUrl" aria-current="@allTypesCurrent">
+                        @Umbraco.GetDictionaryValue("Event.All")
                     </a>
                 </li>
-                <li>
-                    <a href="@view.PastUrl" aria-current="@pastCurrent">@Umbraco.GetDictionaryValue("Event.Past")</a>
-                </li>
-            </ul>
-            @if (view.AllTypesUrl is not null)
-            {
-                <ul class="event-tabs__types">
+                @foreach (FilterLink filter in view.Types)
+                {
                     <li>
-                        <a href="@view.AllTypesUrl" aria-current="@allTypesCurrent">
-                            @Umbraco.GetDictionaryValue("Event.All")
-                        </a>
+                        <a href="@filter.Url" aria-current="@filter.AriaCurrent">@filter.Label</a>
                     </li>
-                    @foreach (FilterLink filter in view.Types)
-                    {
-                        <li>
-                            <a href="@filter.Url" aria-current="@filter.AriaCurrent">@filter.Label</a>
-                        </li>
-                    }
-                </ul>
-            }
-        </nav>
+                }
+            </ul>
+        }
+    </div>
+</nav>
+<section class="section events-page">
+    <div class="wrap">
         @if (view.Cards.Count > 0)
         {
             <ul class="event-grid">

@@ -15,11 +15,12 @@
     await CardPhases.LoadAsync(ContentViews.Events(site), now, Context.RequestAborted));
 }
 <partial name="Partials/Components/PageBanner" model="view.Banner" />
-@if (view.Description is not null || view.EventTypes.Count > 0)
+@if (view.Summary is not null || view.Description is not null || view.Specs.Count > 0)
 {
-    <section class="section">
-        <div class="wrap split split--7-5 split--top">
+    <section class="section" aria-labelledby="gioi-thieu-khong-gian">
+        <div class="wrap space-intro">
             <div>
+                <h2 id="gioi-thieu-khong-gian">@(view.Summary ?? view.Banner.Title)</h2>
                 @if (view.Description is not null)
                 {
                     <div class="prose">@Html.Raw(view.Description.ToHtmlString())</div>
@@ -33,74 +34,68 @@
                         }
                     </ul>
                 }
+                @if (view.Cta is not null)
+                {
+                    <div class="actions">
+                        <a class="btn" href="@view.Cta.Url">@view.Cta.ButtonLabel</a>
+                    </div>
+                }
             </div>
-            @if (view.Cta is not null)
+            @if (view.Specs.Count > 0)
             {
-                <div class="actions">
-                    <a class="btn" href="@view.Cta.Url">@view.Cta.ButtonLabel</a>
-                </div>
+                <dl class="space-specs" id="thong-so" aria-label="@Umbraco.GetDictionaryValue("Space.Specifications")">
+                    @foreach (FactView fact in view.Specs)
+                    {
+                        <div>
+                            <dt>@fact.Label</dt>
+                            <dd>@fact.Value</dd>
+                        </div>
+                    }
+                </dl>
             }
         </div>
     </section>
 }
-@if (view.Specs.Count > 0)
+@if (view.Gallery.Count > 0 || view.Amenities.Count > 0)
 {
-    <section class="section section--warm" aria-labelledby="thong-so">
+    <section class="section is-dark" aria-labelledby="tien-ich">
         <div class="wrap">
             <div class="section__head">
-                <h2 id="thong-so">@Umbraco.GetDictionaryValue("Space.Specifications")</h2>
+                <h2 id="tien-ich">
+                    @Umbraco.GetDictionaryValue(view.Amenities.Count > 0 ? "Space.Highlights" : "Space.Photos")
+                </h2>
             </div>
-            <dl class="facts">
-                @foreach (FactView fact in view.Specs)
-                {
-                    <div>
-                        <dt>@fact.Label</dt>
-                        <dd>@fact.Value</dd>
-                    </div>
-                }
-            </dl>
-        </div>
-    </section>
-}
-@if (view.Amenities.Count > 0)
-{
-    <section class="section" aria-labelledby="tien-ich">
-        <div class="wrap">
-            <div class="section__head">
-                <h2 id="tien-ich">@Umbraco.GetDictionaryValue("Space.Highlights")</h2>
-            </div>
-            <ul class="amenities">
-                @foreach (ServiceView amenity in view.Amenities)
-                {
-                    <li>
-                        <div>
-                            <strong>@amenity.Title</strong>
+            @if (view.Gallery.Count > 0)
+            {
+                <div class="space-photos">
+                    <partial
+                        name="Partials/Components/GalleryGrid"
+                        model="view.Gallery"
+                        view-data="@(new ViewDataDictionary(ViewData) { ["Mosaic"] = true })" />
+                </div>
+            }
+            @if (view.Amenities.Count > 0)
+            {
+                <ul class="space-highlights">
+                    @foreach (ServiceView amenity in view.Amenities)
+                    {
+                        <li>
+                            <h3>@amenity.Title</h3>
                             @if (amenity.Text is not null)
                             {
                                 <p>@amenity.Text</p>
                             }
-                        </div>
-                    </li>
-                }
-            </ul>
-        </div>
-    </section>
-}
-@if (view.Gallery.Count > 0)
-{
-    <section class="section is-dark" aria-labelledby="anh-khong-gian">
-        <div class="wrap">
-            <div class="section__head">
-                <h2 id="anh-khong-gian">@Umbraco.GetDictionaryValue("Space.Photos")</h2>
-            </div>
-            <partial name="Partials/Components/GalleryGrid" model="view.Gallery" />
+                        </li>
+                    }
+                </ul>
+            }
         </div>
     </section>
 }
 @if (view.Held.Count > 0)
 {
     <section class="section" aria-labelledby="da-to-chuc-tai-day">
-        <div class="wrap">
+        <div class="wrap space-held">
             <div class="section__head">
                 <h2 id="da-to-chuc-tai-day">@Umbraco.GetDictionaryValue("Space.HeldHere")</h2>
             </div>
@@ -131,6 +126,39 @@
                     </details>
                 }
             </div>
+        </div>
+    </section>
+}
+@if (view.Others.Count > 0)
+{
+    <section class="section" aria-labelledby="khong-gian-khac">
+        <div class="wrap">
+            <div class="section__head">
+                <h2 id="khong-gian-khac">@Umbraco.GetDictionaryValue("Space.Others")</h2>
+            </div>
+            <ul class="space-others">
+                @foreach (LinkTileView other in view.Others)
+                {
+                    <li>
+                        <a href="@other.Url">
+                            <figure class="media @(other.Image is null ? "media--empty" : null)">
+                                @if (other.Image is not null)
+                                {
+                                    <img
+                                        src="@other.Image.Url"
+                                        srcset="@other.Image.SrcSet"
+                                        sizes="@(other.Image.SrcSet is null ? null : "(min-width: 48rem) 33vw, 40vw")"
+                                        width="@other.Image.Width"
+                                        height="@other.Image.Height"
+                                        alt=""
+                                        loading="lazy" />
+                                }
+                            </figure>
+                            <h3>@other.Title</h3>
+                        </a>
+                    </li>
+                }
+            </ul>
         </div>
     </section>
 }

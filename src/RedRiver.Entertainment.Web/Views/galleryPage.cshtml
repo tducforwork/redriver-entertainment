@@ -6,54 +6,18 @@
     SiteContext site = SiteFactory.Create(Model);
     BannerView banner = BannerView.For(Model, site);
     GalleryPageView view = GalleryPageView.Create(Model, site);
+    banner = banner with { Lead = view.Lead };
 }
 <partial name="Partials/Components/PageBanner" model="banner" />
 <section class="section is-dark gallery-page">
     <div class="wrap">
-        @if (view.Lead is not null)
-        {
-            <p class="lead">@view.Lead</p>
-        }
         @if (view.Albums.Count > 0)
         {
-            <ul class="event-grid">
+            <ul class="photo-wall photo-wall--albums">
                 @foreach (AlbumTileView album in view.Albums)
                 {
                     <li>
-                        <a class="event-card" href="@album.Url">
-                            <div class="event-card__media">
-                                @if (album.Cover is not null)
-                                {
-                                    <figure class="media" style="--ratio: 3 / 2">
-                                        <img
-                                            src="@album.Cover.Url"
-                                            width="@album.Cover.Width"
-                                            height="@album.Cover.Height"
-                                            alt=""
-                                            loading="lazy" />
-                                    </figure>
-                                }
-                                @if (album.Cover is null)
-                                {
-                                    <figure class="media media--empty" style="--ratio: 3 / 2"></figure>
-                                }
-                            </div>
-                            <div class="event-card__body">
-                                <h2 class="event-card__title">@album.Title</h2>
-                                <p class="event-card__meta">
-                                    @if (album.Date != default)
-                                    {
-                                        <span>
-                                            @ViewDates.Short(album.Date)
-                                        </span>
-                                    }
-                                    @if (album.EventName is not null)
-                                    {
-                                        <span>· @album.EventName</span>
-                                    }
-                                </p>
-                            </div>
-                        </a>
+                        <partial name="Partials/Components/AlbumTile" model="album" />
                     </li>
                 }
             </ul>

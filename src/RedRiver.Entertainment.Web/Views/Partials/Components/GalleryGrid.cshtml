@@ -4,9 +4,14 @@
     string previous = Umbraco.GetDictionaryValue("Gallery.Previous") ?? string.Empty;
     string next = Umbraco.GetDictionaryValue("Gallery.Next") ?? string.Empty;
     string label = Umbraco.GetDictionaryValue("Nav.Gallery") ?? string.Empty;
+    // Trang không gian xếp cụm: ảnh đầu chiếm nửa hàng nên cần bản lớn hơn.
+    bool mosaic = ViewData["Mosaic"] is true;
+    // Trang album xếp tường ảnh, ô lớn chiếm hai phần ba hàng (vị trí 1 và 8 trong mỗi 12 ảnh).
+    bool wall = ViewData["Wall"] is true;
+    int index = 0;
 }
 <div
-    class="grid gallery"
+    class="grid gallery @(wall ? "photo-wall" : null)"
     data-gallery
     data-label="@label"
     data-close="@close"
@@ -15,6 +20,9 @@
     @foreach (GalleryItemView item in Model)
     {
         string? video = WebLinks.YouTubeId(item.VideoUrl);
+        bool lead = (mosaic && index == 0) || (wall && index % 12 is 0 or 7);
+        index++;
+        string sizes = lead ? "(min-width: 64rem) 50vw, 100vw" : "(min-width: 64rem) 33vw, 50vw";
         @if (video is not null)
         {
             <a
@@ -36,12 +44,16 @@
                     <img
                         src="@item.Image.Url"
                         srcset="@item.Image.SrcSet"
-                        sizes="@(item.Image.SrcSet is null ? null : "(min-width: 64rem) 25vw, 50vw")"
+                        sizes="@(item.Image.SrcSet is null ? null : sizes)"
                         width="@item.Image.Width"
                         height="@item.Image.Height"
                         alt="@item.Image.Alt"
                         loading="lazy" />
                 </figure>
+                @if (item.Caption.Length > 0)
+                {
+                    <span class="caption">@item.Caption</span>
+                }
             </a>
         }
     }

@@ -55,6 +55,13 @@
   margin-bottom: 0;
 }
 
+.page-hero__lead {
+  max-width: 36rem;
+  margin: var(--rr-space-3) 0 0;
+  font-size: var(--rr-size-lead);
+  text-wrap: pretty;
+}
+
 .page-hero .crumbs ol {
   padding-top: 0;
 }
@@ -148,11 +155,28 @@
   padding-top: var(--rr-space-6);
 }
 
+/* Banner có câu giới thiệu: khối chữ cao hơn, đường dẫn bị đẩy lên vùng ảnh sáng nên lớp phủ rộng và đậm hơn;
+   phía trên cũng phủ để menu đọc rõ trên ảnh album sáng. */
+@media (min-width: 48rem) {
+  .page-hero:has(.page-hero__lead)::after {
+    background:
+      linear-gradient(rgb(10 11 10 / 66%), transparent 36%), linear-gradient(transparent 10%, rgb(10 11 10 / 78%)),
+      linear-gradient(90deg, rgb(10 11 10 / 68%), rgb(10 11 10 / 45%) 45%, transparent 85%);
+  }
+}
+
 /* Điện thoại: chữ nằm khắp ảnh nên phủ thêm một lớp tối đều để dòng chữ nhỏ đạt 4,5:1 (WCAG 1.4.3). */
 @media (max-width: 47.99rem) {
   .page-hero::after {
     background:
       linear-gradient(rgb(10 11 10 / 28%), rgb(10 11 10 / 28%)), linear-gradient(transparent 30%, rgb(10 11 10 / 72%)),
       linear-gradient(90deg, rgb(10 11 10 / 45%), transparent 70%);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .page-hero:has(.page-hero__lead)::after {
+    background:
+      linear-gradient(rgb(10 11 10 / 50%), rgb(10 11 10 / 50%)), linear-gradient(transparent 20%, rgb(10 11 10 / 72%));
   }
 }

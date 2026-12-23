@@ -5,83 +5,143 @@
 @{
     Layout = "layout.cshtml";
     SiteContext site = SiteFactory.Create(Model);
-    ArticlePageView view = ArticlePageView.Create(Model, site);
+    ArticlePageView view = ArticlePageView.Create(
+    Model,
+    site,
+    key => Umbraco.GetDictionaryValue(key) ?? string.Empty);
     RedRiver.Entertainment.Web.Site.Seo.SeoStructuredData.ForArticle(Context, Seo, Model, site, view);
     string date = ViewDates.Short(view.Date);
     string isoDate = view.Date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+    string? listUrl = site.Breadcrumbs.LastOrDefault(crumb => !crumb.IsCurrent)?.Url;
 }
-<article class="section article-page">
-    <div class="wrap article">
-        <partial name="Partials/Layout/Breadcrumb" model="site" />
-        <header>
-            <p class="meta">
-                @if (view.CategoryKey is not null)
+<article class="article-page">
+    <header class="page-hero article-hero is-dark">
+        <div class="page-hero__media">
+            <partial name="Partials/Components/Media" model="view.Cover" />
+        </div>
+        <div class="wrap page-hero__text">
+            <partial name="Partials/Layout/Breadcrumb" model="site" />
+            <h1>@view.Title</h1>
+            @if (view.Summary is not null)
+            {
+                <p class="page-hero__lead">@view.Summary</p>
+            }
+            <p class="article-hero__meta">
+                @if (view.Category is not null)
                 {
-                    <span class="article__category">@Umbraco.GetDictionaryValue(view.CategoryKey) ·</span>
+                    <span class="article-hero__category">@view.Category</span>
                 }
                 @if (view.Date != default)
                 {
                     <time datetime="@isoDate">@date</time>
                 }
             </p>
-            <h1>@view.Title</h1>
-            @if (view.Summary is not null)
-            {
-                <p class="lead">@view.Summary</p>
-            }
-        </header>
-        @if (view.Cover is not null)
-        {
-            <div class="article__cover">
-                <figure class="media" style="--ratio: 16 / 9">
-                    <img
-                        src="@view.Cover.Url"
-                        srcset="@view.Cover.SrcSet"
-                        sizes="@(view.Cover.SrcSet is null ? null : "(min-width: 64rem) 60rem, 100vw")"
-                        width="@view.Cover.Width"
-                        height="@view.Cover.Height"
-                        alt="@view.Cover.Alt" />
-                </figure>
+        </div>
+    </header>
+    <div class="section">
+        <div class="wrap article-layout">
+            <div class="article">
+                @if (view.Body.ShowContents)
+                {
+                    <nav class="toc" aria-labelledby="toc-title">
+                        <h2 class="toc__title" id="toc-title">@Umbraco.GetDictionaryValue("News.Contents")</h2>
+                        <ol>
+                            @foreach (Heading heading in view.Body.Headings)
+                            {
+                                <li class="toc__level-@heading.Level"><a href="#@heading.Id">@heading.Text</a></li>
+                            }
+                        </ol>
+                    </nav>
+                }
+                <div class="prose">@Html.Raw(view.Body.Html)</div>
+                @if (view.Images.Count > 0)
+                {
+                    <partial name="Partials/Components/GalleryGrid" model="view.Images" />
+                }
+                <div class="article__end">
+                    <button type="button" class="btn btn--secondary" data-copy="@view.ShareUrl" hidden>
+                        @Umbraco.GetDictionaryValue("Button.CopyLink")
+                    </button>
+                    @if (listUrl is not null)
+                    {
+                        <a class="link" href="@listUrl">@Umbraco.GetDictionaryValue("Button.AllNews")</a>
+                    }
+                    <span role="status" data-done="@Umbraco.GetDictionaryValue("News.Copied")"></span>
+                </div>
             </div>
-        }
-        @if (view.Body.ShowContents)
-        {
-            <nav class="toc" aria-labelledby="toc-title">
-                <h2 class="toc__title" id="toc-title">@Umbraco.GetDictionaryValue("News.Contents")</h2>
-                <ol>
-                    @foreach (Heading heading in view.Body.Headings)
-                    {
-                        <li class="toc__level-@heading.Level"><a href="#@heading.Id">@heading.Text</a></li>
-                    }
-                </ol>
-            </nav>
-        }
-        <div class="prose">@Html.Raw(view.Body.Html)</div>
-        @if (view.Images.Count > 0)
-        {
-            <partial name="Partials/Components/GalleryGrid" model="view.Images" />
-        }
-        <p class="copy">
-            <button type="button" class="btn btn--secondary" data-copy="@view.ShareUrl" hidden>
-                @Umbraco.GetDictionaryValue("Button.CopyLink")
-            </button>
-            <span role="status" data-done="@Umbraco.GetDictionaryValue("News.Copied")"></span>
-        </p>
-        @if (view.Event is not null || view.Space is not null)
-        {
-            <section class="article__sectors">
-                <ul>
-                    @if (view.Event is not null)
-                    {
-                        <li><a class="link" href="@view.Event.Url">@view.Event.Title</a></li>
-                    }
-                    @if (view.Space is not null)
-                    {
-                        <li><a class="link" href="@view.Space.Url">@view.Space.Title</a></li>
-                    }
-                </ul>
-            </section>
-        }
+            <aside class="article-side">
+                @if (view.Event is not null)
+                {
+                    <section class="article-side__block">
+                        <h2>@Umbraco.GetDictionaryValue("Nav.Events")</h2>
+                        <a class="article-tile" href="@view.Event.Url">
+                            @if (view.Event.Image is not null)
+                            {
+                                <figure class="media" style="--ratio: 3 / 2">
+                                    <img
+                                        src="@view.Event.Image.Url"
+                                        width="@view.Event.Image.Width"
+                                        height="@view.Event.Image.Height"
+                                        alt=""
+                                        loading="lazy" />
+                                </figure>
+                            }
+                            <span>@view.Event.Title</span>
+                        </a>
+                    </section>
+                }
+                @if (view.Space is not null)
+                {
+                    <section class="article-side__block">
+                        <h2>@Umbraco.GetDictionaryValue("Nav.Spaces")</h2>
+                        <a class="article-tile" href="@view.Space.Url">
+                            @if (view.Space.Image is not null)
+                            {
+                                <figure class="media" style="--ratio: 3 / 2">
+                                    <img
+                                        src="@view.Space.Image.Url"
+                                        width="@view.Space.Image.Width"
+                                        height="@view.Space.Image.Height"
+                                        alt=""
+                                        loading="lazy" />
+                                </figure>
+                            }
+                            <span>@view.Space.Title</span>
+                        </a>
+                    </section>
+                }
+                @if (view.Latest.Count > 0)
+                {
+                    <section class="article-side__block">
+                        <h2>@Umbraco.GetDictionaryValue("News.Latest")</h2>
+                        <ul class="article-latest">
+                            @foreach (NewsCardView card in view.Latest)
+                            {
+                                <li>
+                                    <a href="@card.Url">
+                                        @if (card.Image is not null)
+                                        {
+                                            <figure class="media" style="--ratio: 1">
+                                                <img
+                                                    src="@card.Image.Url"
+                                                    width="@card.Image.Width"
+                                                    height="@card.Image.Height"
+                                                    alt=""
+                                                    loading="lazy" />
+                                            </figure>
+                                        }
+                                        <span>
+                                            <span class="article-latest__title">@card.Title</span>
+                                            <span class="article-latest__date">@ViewDates.Short(card.Date)</span>
+                                        </span>
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </section>
+                }
+            </aside>
+        </div>
     </div>
 </article>
 @if (view.Related.Count > 0)
@@ -91,7 +151,7 @@
             <div class="section__head">
                 <h2>@Umbraco.GetDictionaryValue("News.Related")</h2>
             </div>
-            <div class="grid grid--3">
+            <div class="grid grid--3 news-grid">
                 @foreach (NewsCardView card in view.Related)
                 {
                     <partial name="Partials/Components/NewsCard" model="card" />

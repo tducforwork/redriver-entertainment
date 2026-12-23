@@ -111,6 +111,10 @@ chạy một lần trên mỗi database; bảng đã có thì giữ nguyên.
 
 ## 6. Cấu hình SMTP và người nhận
 
+> **Thay đổi 23/12/2026, người dùng yêu cầu:** SMTP nhập được trong Backoffice, mục Tư vấn, tab “Gửi thư (SMTP)”, chỉ quản
+> trị viên. Lưu ở bảng `rrMailSettings`, mật khẩu mã hóa, API không trả mật khẩu. Chưa lưu thì vẫn dùng cấu hình máy chủ. Hai
+> gạch đầu dòng dưới đây là quyết định cũ; phần người nhận vẫn đúng.
+
 - SMTP (máy chủ, cổng, tài khoản, mật khẩu, người gửi) nằm ở cấu hình máy chủ (`Umbraco:CMS:Global:Smtp`), không lưu trong
   database, không nhập qua Backoffice, không ghi vào repo. Đây là khác biệt cố ý so với redriverco (có màn hình
   `MailSettings`). **Lựa chọn của người thực hiện**: người dùng có thể yêu cầu thêm màn hình này.

@@ -118,8 +118,7 @@ export class RreConsultRecipients extends UmbElementMixin(LitElement) {
       ${this.mailConfigured
         ? nothing
         : html`<uui-box class="warning" role="status"
-            >Máy chủ chưa cấu hình gửi email (SMTP). Người nhận vẫn lưu được; email gửi khi máy chủ được cấu
-            hình.</uui-box
+            >Chưa cấu hình máy chủ gửi thư. Người nhận vẫn lưu được; quản trị viên nhập ở tab “Gửi thư (SMTP)”.</uui-box
           >`}
       <uui-box headline="Người nhận email tư vấn">
         <form @submit=${(e: Event) => void this.save(e)}>

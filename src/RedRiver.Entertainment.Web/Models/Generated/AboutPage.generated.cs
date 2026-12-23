@@ -74,6 +74,22 @@ namespace RedRiver.Entertainment.Web.Models
 		public virtual global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.PublishedContent.IPublishedContent> FeaturedItems => this.Value<global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.PublishedContent.IPublishedContent>>(_publishedValueFallback, "featuredItems");
 
 		///<summary>
+		/// Ảnh phần định vị: Hai ảnh ngang: ảnh đầu lớn, ảnh sau nhỏ gối lên góc dưới.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("introImages")]
+		public virtual global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.MediaWithCrops> IntroImages => this.Value<global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.MediaWithCrops>>(_publishedValueFallback, "introImages");
+
+		///<summary>
+		/// Loại sự kiện (ảnh và mô tả): Nên có số chẵn, mỗi mục một ảnh ngang. Có mục ở đây thì thay cho danh sách Loại sự kiện phục vụ.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("occasions")]
+		public virtual global::Umbraco.Cms.Core.Models.Blocks.BlockListModel Occasions => this.Value<global::Umbraco.Cms.Core.Models.Blocks.BlockListModel>(_publishedValueFallback, "occasions");
+
+		///<summary>
 		/// Đối tác
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
@@ -96,6 +112,14 @@ namespace RedRiver.Entertainment.Web.Models
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("stats")]
 		public virtual global::Umbraco.Cms.Core.Models.Blocks.BlockListModel Stats => this.Value<global::Umbraco.Cms.Core.Models.Blocks.BlockListModel>(_publishedValueFallback, "stats");
+
+		///<summary>
+		/// Hạng mục năng lực: Sân khấu, ánh sáng, âm thanh… mỗi mục một ảnh ngang và một đến hai câu.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("strengths")]
+		public virtual global::Umbraco.Cms.Core.Models.Blocks.BlockListModel Strengths => this.Value<global::Umbraco.Cms.Core.Models.Blocks.BlockListModel>(_publishedValueFallback, "strengths");
 
 		///<summary>
 		/// Ảnh

@@ -8,3 +8,37 @@
   padding-inline: 0.5rem;
   color: var(--rr-text-muted);
 }
+
+.strip .strip__note {
+  gap: 0.375rem;
+  color: var(--rr-text);
+  white-space: nowrap;
+}
+
+.strip__note svg {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  fill: var(--rr-red-strong);
+}
+
+.strip .strip__note:hover {
+  color: var(--rr-red-strong);
+}
+
+/* Số điện thoại, Facebook trong menu điện thoại: chữ trắng, đủ lớn để bấm. */
+.drawer-contact {
+  margin: 0;
+}
+
+.btn + .drawer-contact {
+  margin-top: var(--rr-space-4);
+}
+
+.drawer-contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--rr-touch);
+  color: #fff;
+  font-size: 1.125rem;
+}

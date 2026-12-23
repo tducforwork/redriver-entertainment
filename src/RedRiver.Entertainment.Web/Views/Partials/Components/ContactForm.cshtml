@@ -1,15 +1,15 @@
-@inherits UmbracoViewPage<ContactPageView>
+@inherits UmbracoViewPage<ContactFormView>
 @using RedRiver.Entertainment.Core.Consult
 @using RedRiver.Entertainment.Web.Consult
 @{
-    ContactFormView form = Model.Form!;
+    ContactFormView form = Model;
     ConsultInput input = form.Input;
     string? need = form.Error("need");
     string? message = form.Error("message");
     string? consent = form.Error("consent");
 }
 <div class="contact-form" data-contact data-messages="@form.Messages" data-count="@form.Count">
-    <h2>@Umbraco.GetDictionaryValue("Contact.SendEnquiry")</h2>
+    <h2 id="contact-heading">@Umbraco.GetDictionaryValue("Contact.SendEnquiry")</h2>
     <p class="muted">@Umbraco.GetDictionaryValue("Contact.RequiredHint")</p>
     <div
         class="contact-status @form.StatusClass"
@@ -25,10 +25,10 @@
             }
         </ul>
     </div>
-    @if (Model.HotlineUrl is not null)
+    @if (form.HotlineUrl is not null)
     {
         <p class="contact-hotline" data-hotline hidden="@(!form.ShowHotline)">
-            <a class="btn btn--secondary" href="@Model.HotlineUrl">@Model.Hotline</a>
+            <a class="btn btn--secondary" href="@form.HotlineUrl">@form.Hotline</a>
         </p>
     }
     @using (Html.BeginUmbracoForm<ContactSurfaceController>("Submit", null, new { @class = "contact-fields" }))

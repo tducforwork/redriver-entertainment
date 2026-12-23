@@ -6,25 +6,35 @@
     SiteContext site = SiteFactory.Create(Model);
     BannerView banner = BannerView.For(Model, site);
     AlbumPageView view = AlbumPageView.Create(Model, site);
+    string photoCount = string.Format(Umbraco.GetDictionaryValue("Gallery.PhotoCount") ?? "{0}", view.Items.Count);
+    var photoWall = new Microsoft.AspNetCore.Mvc.ViewFeatures.ViewDataDictionary(ViewData) { ["Wall"] = true };
+    banner = banner with { Lead = view.Lead };
 }
 <partial name="Partials/Components/PageBanner" model="banner" />
-<section class="section is-dark gallery-page">
-    <div class="wrap">
-        <div class="album-head">
+<div class="album-bar is-dark">
+    <div class="wrap album-bar__row">
+        <p class="album-bar__meta">
             @if (view.Date != default)
             {
-                <p class="meta">
-                    @ViewDates.Short(view.Date)
-                </p>
+                <span>@ViewDates.Short(view.Date)</span>
             }
+            <span>@photoCount</span>
             @if (view.Event is not null)
             {
-                <p><a class="link" href="@view.Event.Url">@view.Event.Title</a></p>
+                <a href="@view.Event.Url">@view.Event.Title</a>
             }
-        </div>
+        </p>
+        @if (view.GalleryUrl is not null)
+        {
+            <a class="album-bar__back" href="@view.GalleryUrl">@Umbraco.GetDictionaryValue("Button.BackToGallery")</a>
+        }
+    </div>
+</div>
+<section class="section is-dark gallery-page">
+    <div class="wrap">
         @if (view.Items.Count > 0)
         {
-            <partial name="Partials/Components/GalleryGrid" model="view.Items" />
+            <partial name="Partials/Components/GalleryGrid" model="view.Items" view-data="@photoWall" />
         }
         @if (view.Items.Count == 0)
         {
@@ -32,11 +42,21 @@
                 <h2>@Umbraco.GetDictionaryValue("Gallery.EmptyAlbum")</h2>
             </div>
         }
-        @if (view.GalleryUrl is not null)
-        {
-            <p class="more">
-                <a class="link" href="@view.GalleryUrl">@Umbraco.GetDictionaryValue("Button.BackToGallery")</a>
-            </p>
-        }
     </div>
 </section>
+@if (view.Others.Count > 0)
+{
+    <section class="section is-dark album-others">
+        <div class="wrap">
+            <h2>@Umbraco.GetDictionaryValue("Nav.Gallery")</h2>
+            <ul class="photo-wall photo-wall--albums photo-wall--row">
+                @foreach (AlbumTileView album in view.Others)
+                {
+                    <li>
+                        <partial name="Partials/Components/AlbumTile" model="album" />
+                    </li>
+                }
+            </ul>
+        </div>
+    </section>
+}

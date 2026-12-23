@@ -19,4 +19,14 @@ public class SectionRulesTests
             SectionRules.Facts([("Sức chứa", " 500 "), ("Diện tích", ""), (null, "3")]);
         Assert.Equal([("Sức chứa", "500")], facts);
     }
+
+    [Theory]
+    [InlineData("700 khách", "700", "khách")]
+    [InlineData("1 200 m²", "1 200", "m²")]
+    [InlineData("60+", "60+", null)]
+    [InlineData("Tầng 6", "Tầng 6", null)]
+    public void Figure_splits_into_number_and_unit(string value, string number, string? unit)
+    {
+        Assert.Equal((number, unit), SectionRules.SplitFigure(value));
+    }
 }

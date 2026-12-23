@@ -6,7 +6,7 @@ namespace RedRiver.Entertainment.Web.Site;
 public sealed record SpacesPageView(
     BannerView Banner,
     string? Lead,
-    IReadOnlyList<LinkTileView> Spaces,
+    IReadOnlyList<SpaceCardView> Spaces,
     IReadOnlyList<ServiceView> Services,
     CtaView? Cta);
 
@@ -16,7 +16,7 @@ public static class SpacesPageViewFactory
         new(
             BannerView.For(page, site),
             ContentViews.FirstText(page.Lead),
-            ContentViews.SpaceTiles(site),
-            ContentViews.Services(page.Services),
+            ContentViews.SpaceCards(site, 1280),
+            ContentViews.Services(page.Services, options: ImageView.WebP),
             ContentViews.Cta(page, site, ctaTitle, ctaLabel));
 }

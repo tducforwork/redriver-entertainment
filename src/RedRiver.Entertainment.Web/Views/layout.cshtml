@@ -1,14 +1,21 @@
 @inherits UmbracoViewPage<IPublishedContent>
 @inject SiteContextFactory SiteFactory
+@inject IWebHostEnvironment Environment
 @{
     Layout = null;
     SiteContext site = SiteFactory.Create(Model);
     bool notFound = Context.Items.ContainsKey(NotFoundContentFinder.Flag);
-    // Header trong suốt phủ lên ảnh chỉ dành cho trang có banner/hero. Trang không có banner (Liên hệ, bài tin,
-    // xác nhận đơn, 404) dùng header trắng, nếu không header che breadcrumb và tiêu đề (WCAG 2.4.11).
-    bool solidHeader = notFound
-    || Model is ArticlePage or ContactPage
-    || Context.Items.ContainsKey(RedRiver.Entertainment.Web.Ticketing.BookingConfirmationController.ItemKey);
+    // Header trong suốt phủ lên ảnh chỉ dành cho trang có banner/hero. Trang không có banner (Liên hệ, xác nhận
+    // đơn, 404) dùng header trắng, nếu không header che breadcrumb và tiêu đề (WCAG 2.4.11).
+    bool bookingConfirmation =
+    Context.Items.ContainsKey(RedRiver.Entertainment.Web.Ticketing.BookingConfirmationController.ItemKey);
+    bool solidHeader = notFound || Model is ContactPage || bookingConfirmation;
+    // Trang xác nhận đơn có mã truy cập trong địa chỉ: không gửi cho công cụ phân tích.
+    AnalyticsCodes analytics = AnalyticsCodes.From(
+    !Environment.IsDevelopment() && !bookingConfirmation && UmbracoContext is not { InPreviewMode: true },
+    site.Settings?.GoogleAnalyticsId,
+    site.Settings?.GoogleTagManagerId,
+    site.Settings?.HeadCode);
     string bodyClass = solidHeader
     ? string.Empty
     : Model switch
@@ -28,8 +35,20 @@
         <link rel="preload" href="/assets/fonts/plusjakartasans.ttf" as="font" type="font/ttf" crossorigin />
         <link rel="stylesheet" href="~/assets/site.css" asp-append-version="true" />
         <script src="~/assets/site.js" asp-append-version="true" defer></script>
+        <partial name="Partials/Layout/AnalyticsHead" model="analytics" />
     </head>
     <body class="@bodyClass">
+        @if (analytics.TagManagerId is not null)
+        {
+            <noscript>
+                <iframe
+                    src="https://www.googletagmanager.com/ns.html?id=@analytics.TagManagerId"
+                    height="0"
+                    width="0"
+                    hidden
+                    title="Google Tag Manager"></iframe>
+            </noscript>
+        }
         <a class="skip" href="#main">@Umbraco.GetDictionaryValue("Header.SkipToContent")</a>
         <partial name="Partials/Layout/Header" model="site" />
         <main id="main" tabindex="-1">

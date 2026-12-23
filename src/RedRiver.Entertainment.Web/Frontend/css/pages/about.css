@@ -1,0 +1,202 @@
+/* Giới thiệu (kế hoạch website 3.2): lời giới thiệu kèm hai ảnh, tường ảnh các loại sự kiện trên cùng sân khấu,
+   năng lực trên nền tối. Thẻ sự kiện, khối liên hệ dùng chung. */
+.about-intro {
+  display: grid;
+  gap: var(--rr-space-7) clamp(2.5rem, 6vw, 6rem);
+}
+
+.about-intro__text {
+  max-width: var(--rr-measure);
+  margin-bottom: var(--rr-space-6);
+  text-wrap: pretty;
+}
+
+.about-intro__text > p:first-child {
+  font-size: var(--rr-size-lead);
+  line-height: 1.55;
+}
+
+/* Ảnh đầu lớn, ảnh sau nhỏ hơn và lùi vào, gối lên góc dưới của ảnh đầu. */
+.about-intro__photos {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-self: start;
+}
+
+.about-intro__photos .media {
+  --ratio: 5 / 4;
+
+  grid-column: 1 / -1;
+  border-radius: var(--rr-radius);
+}
+
+.about-intro__photos .media:nth-child(2) {
+  --ratio: 3 / 2;
+
+  z-index: 1;
+  grid-column: 1 / span 7;
+  margin-top: -18%;
+  outline: 0.5rem solid var(--rr-surface);
+}
+
+@media (min-width: 64rem) {
+  .about-intro {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    align-items: center;
+  }
+
+  .about-intro__photos .media:first-child {
+    grid-column: 2 / -1;
+  }
+}
+
+/* Tường ảnh tràn hai mép màn hình: các ảnh chụp cùng một hội trường đặt sát nhau để thấy nơi này đổi diện mạo ra sao. */
+.occasions {
+  background: var(--rr-dark-surface);
+}
+
+.occasions > h2 {
+  margin-bottom: 0;
+  padding-block: clamp(2.5rem, 1.5rem + 3vw, 4.5rem) var(--rr-space-6);
+  color: var(--rr-surface);
+}
+
+.occasions__wall {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.occasion {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 21rem;
+  overflow: hidden;
+  color: var(--rr-surface);
+  isolation: isolate;
+}
+
+.occasion > .media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  aspect-ratio: auto;
+  background: var(--rr-dark-surface-raised);
+}
+
+.occasion::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgb(10 11 10 / 90%), rgb(10 11 10 / 74%) 32%, transparent 70%);
+}
+
+.occasion__body {
+  padding: var(--rr-space-7) var(--rr-gutter) var(--rr-space-5);
+}
+
+.occasion h3 {
+  margin-bottom: var(--rr-space-2);
+  font-size: calc(var(--rr-size-h3) * 1.15);
+}
+
+.occasion p {
+  max-width: 34rem;
+  margin: 0;
+}
+
+@media (min-width: 48rem) {
+  .occasions__wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .occasion {
+    min-height: clamp(24rem, 33vw, 42rem);
+  }
+
+  /* Chữ ở cột trái thẳng hàng với mép trái của .wrap. */
+  .occasion__body {
+    padding-bottom: var(--rr-space-6);
+  }
+
+  .occasion:nth-child(odd) .occasion__body {
+    padding-left: max(var(--rr-gutter), (100vw - var(--rr-container)) / 2);
+  }
+
+  .occasion:nth-child(even) .occasion__body {
+    padding-left: var(--rr-space-6);
+  }
+}
+
+.about-strengths {
+  display: grid;
+  gap: var(--rr-space-7) clamp(2.5rem, 6vw, 6rem);
+}
+
+.about-strengths .home-stats {
+  margin-bottom: 0;
+  border-top-color: var(--line);
+}
+
+.about-strengths .home-stats dt {
+  color: var(--text-muted);
+}
+
+.about-strengths__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-strengths__list > li {
+  display: grid;
+  gap: var(--rr-space-4) var(--rr-space-6);
+  padding-block: var(--rr-space-5);
+  border-top: 1px solid var(--line);
+}
+
+.about-strengths__list > li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.about-strengths__list > li:last-child {
+  padding-bottom: 0;
+}
+
+.about-strengths__list .media {
+  border-radius: var(--rr-radius);
+}
+
+.about-strengths__list h3 {
+  margin-bottom: var(--rr-space-2);
+}
+
+.about-strengths__list p {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--text-muted);
+}
+
+@media (min-width: 48rem) {
+  .about-strengths__list > li {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+@media (min-width: 64rem) {
+  .about-strengths {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .about-strengths__lead {
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+  }
+}

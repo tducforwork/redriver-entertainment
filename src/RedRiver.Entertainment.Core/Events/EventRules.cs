@@ -30,6 +30,7 @@ public enum TicketBadge
 {
     Past,
     NoTicket,
+    Enquiry,
     Soon,
     External,
     Open,
@@ -125,7 +126,8 @@ public static class EventRules
 
         if (mode == TicketMode.Website)
         {
-            return new EventState(false, TicketBadge.Soon, TicketBlock.Contact, null, countdown);
+            // Chưa có cấu hình bán hoặc website đang tắt nhận đơn: khách liên hệ, không hứa "sắp mở bán".
+            return new EventState(false, TicketBadge.Enquiry, TicketBlock.Contact, null, countdown);
         }
 
         NoTicketDisplay display = input.NoTicketDisplay switch

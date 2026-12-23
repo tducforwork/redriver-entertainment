@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Authorization;
 using RedRiver.Entertainment.Core.Consult;
 using RedRiver.Entertainment.Core.Mail;
 using Umbraco.Cms.Core.Composing;
+using Umbraco.Cms.Core.Mail;
+using Umbraco.Extensions;
 
 namespace RedRiver.Entertainment.Web.Consult;
 
@@ -14,7 +16,10 @@ public sealed class ConsultComposer : IComposer
         builder.Services.AddSingleton<IConsultStore>(provider => provider.GetRequiredService<SqlConsultStore>());
         builder.Services.AddSingleton<IConsultAdmin>(provider => provider.GetRequiredService<SqlConsultStore>());
         builder.Services.AddSingleton<IEmailOutbox, SqlEmailOutbox>();
+        builder.Services.AddSingleton<MailSecrets>();
+        builder.Services.AddSingleton<MailSettingsService>();
         builder.Services.AddSingleton<IMailSender, SmtpMailSender>();
+        builder.Services.AddUnique<IEmailSender, BackofficeEmailSender>();
         builder.Services.AddSingleton<ConsultSettingsStore>();
         builder.Services.AddSingleton<ConsultRecipientsProvider>();
         builder.Services.AddSingleton(provider =>

@@ -27,8 +27,8 @@ public sealed record NewsListPageView(
     string BaseUrl,
     string? Lead,
     NewsCardView? Featured,
-    string? FeaturedCategory,
     IReadOnlyList<FilterLink> Categories,
+    IReadOnlyList<NewsCardView> Latest,
     IReadOnlyList<NewsCardView> Cards,
     PagerView? Pager,
     bool SearchDown,
@@ -66,22 +66,31 @@ public sealed record NewsListPageView(
             featured = null;
         }
 
-        NewsCardView? Card(int id) => ContentViews.Story(byId[id], culture);
+        NewsCardView? Card(ArticleFacts item) => ContentViews.Story(byId[item.Id], culture) is { } card
+            ? card with { Category = ArticleViews.CategoryKey(item.Category) is { } key ? label(key) : null }
+            : null;
+        List<NewsCardView> cards = [.. paged.Items.Select(Card).OfType<NewsCardView>()];
+
+        // Cạnh bài nổi bật đặt hai hoặc ba bài mới nhất, chọn số để lưới ba cột bên dưới đầy hàng khi có thể.
+        int beside = featured is null ? 0 : cards.Count % 3 == 2 ? 2 : Math.Min(3, cards.Count);
 
         return new NewsListPageView(
             query,
             baseUrl,
             ContentViews.FirstText(page.Lead),
-            featured is null ? null : Card(featured.Id),
-            ArticleViews.CategoryKey(featured?.Category) is { } key ? label(key) : null,
+            featured is null ? null : Card(featured),
             [
                 new FilterLink(label("News.All"), (query with { Category = null }).Url(baseUrl), query.Category is null),
-                .. NewsList.CategoryCodes.Select(code => new FilterLink(
-                    label(ArticleViews.CategoryKey(code)!),
-                    (query with { Category = code }).Url(baseUrl),
-                    query.Category == code)),
+                // Nhóm chưa có bài nào thì ẩn, trừ nhóm đang chọn.
+                .. NewsList.CategoryCodes
+                    .Where(code => query.Category == code || facts.Any(article => article.Category == code))
+                    .Select(code => new FilterLink(
+                        label(ArticleViews.CategoryKey(code)!),
+                        (query with { Category = code }).Url(baseUrl),
+                        query.Category == code)),
             ],
-            [.. paged.Items.Select(item => Card(item.Id)).OfType<NewsCardView>()],
+            cards[..beside],
+            cards[beside..],
             PagerView.From(paged, number => query.Url(baseUrl, number), label("Pager.Label")),
             searchDown,
             facts.Count > 0);

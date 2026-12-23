@@ -28,8 +28,3 @@
   font-size: var(--rr-size-caption);
   opacity: 0.85;
 }
-
-.hero .countdown {
-  justify-content: center;
-  margin-inline: auto;
-}

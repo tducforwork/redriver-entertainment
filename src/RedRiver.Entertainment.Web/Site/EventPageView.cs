@@ -23,12 +23,16 @@ public sealed record BookingPanelView(
     string LanguageCode,
     string? ResultCode);
 
-/// <summary>Khối vé. Chỉ dựng khi có gì để hiện. <see cref="Booking"/> khác null khi khối là Đặt vé.</summary>
+/// <summary>
+/// Khối vé. Chỉ dựng khi có gì để hiện. <see cref="Booking"/> khác null khi khối là Đặt vé; <see cref="Enquiry"/> là form
+/// liên hệ thay chỗ bảng giá khi website không bán vé cho sự kiện này.
+/// </summary>
 public sealed record TicketPanelView(
     EventState State,
     string? ContactUrl,
     string? EventListUrl,
-    BookingPanelView? Booking = null);
+    BookingPanelView? Booking = null,
+    ContactFormView? Enquiry = null);
 
 /// <summary>Toàn bộ dữ liệu trang Chi tiết sự kiện, đã lọc theo trạng thái xuất bản và thời điểm hiện tại.</summary>
 public sealed record EventPageView(
@@ -52,15 +56,20 @@ public sealed record EventPageView(
 /// <summary>Dựng <see cref="EventPageView"/> (thiết kế Phase 4 mục 6).</summary>
 public static class EventPageViewFactory
 {
+    /// <summary>Mã neo của khối bên phải (đặt vé hoặc form liên hệ).</summary>
+    public const string PanelId = "dat-ve";
+
     /// <param name="sales">Cấu hình bán vé (null khi tắt nhận đơn hoặc sự kiện chưa cấu hình): khi đó giữ hành vi Phase 5.</param>
     /// <param name="resultCode">Mã kết quả của lượt gửi không script, từ chuỗi truy vấn.</param>
+    /// <param name="enquiry">Dựng form liên hệ; null khi website không nhận yêu cầu tư vấn, khi đó chỉ có nút sang trang Liên hệ.</param>
     public static EventPageView Create(
         EventPage page,
         SiteContext site,
         DateTimeOffset now,
         TicketCatalogView? sales = null,
         string? resultCode = null,
-        IReadOnlyDictionary<int, BookingPhase>? cardPhases = null)
+        IReadOnlyDictionary<int, BookingPhase>? cardPhases = null,
+        Func<ContactFormView>? enquiry = null)
     {
         string culture = site.Culture;
         DateTimeOffset? start = EventRules.Local(page.StartAt);
@@ -94,7 +103,7 @@ public static class EventPageViewFactory
             ContentViews.Faq(page.Faq),
             items,
             items.Count > 0 && SiteContextFactory.IsRoutable(album!, culture) ? album!.Url(culture) : null,
-            ToTickets(page, state, site, state?.Block == TicketBlock.Booking ? sales : null, resultCode),
+            ToTickets(page, state, site, state?.Block == TicketBlock.Booking ? sales : null, resultCode, enquiry),
             Others(page, culture, now, cardPhases));
     }
 
@@ -150,7 +159,12 @@ public static class EventPageViewFactory
     };
 
     private static TicketPanelView? ToTickets(
-        EventPage page, EventState? state, SiteContext site, TicketCatalogView? sales, string? resultCode)
+        EventPage page,
+        EventState? state,
+        SiteContext site,
+        TicketCatalogView? sales,
+        string? resultCode,
+        Func<ContactFormView>? enquiry)
     {
         if (state is null || state.Block == TicketBlock.Hidden)
         {
@@ -174,6 +188,11 @@ public static class EventPageViewFactory
                 contact,
                 listUrl,
                 new BookingPanelView(sales, $"/{language}/events/{slug}/booking", language, resultCode));
+        }
+
+        if (enquiry is not null && state.Block is TicketBlock.Contact or TicketBlock.FreeEntry)
+        {
+            return new TicketPanelView(state, contact, listUrl, Enquiry: enquiry());
         }
 
         // Khối liên hệ mà chưa có trang Liên hệ thì không còn gì để hiện.

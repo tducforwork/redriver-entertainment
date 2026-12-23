@@ -6,7 +6,21 @@
 @{
     TicketBlock block = Model.State.Block;
 }
-<aside class="event-body__aside event-aside" id="dat-ve" aria-labelledby="ve-tieu-de">
+@if (Model.Enquiry is not null)
+{
+    <aside
+        class="event-aside event-aside--enquiry"
+        id="@EventPageViewFactory.PanelId"
+        aria-labelledby="contact-heading">
+        @if (block == TicketBlock.FreeEntry)
+        {
+            <p class="ticket-block__note">@Umbraco.GetDictionaryValue("Ticket.FreeEntry")</p>
+        }
+        <partial name="Partials/Components/ContactForm" model="Model.Enquiry" />
+    </aside>
+    return;
+}
+<aside class="event-body__aside event-aside" id="@EventPageViewFactory.PanelId" aria-labelledby="ve-tieu-de">
     <h2 id="ve-tieu-de">@Umbraco.GetDictionaryValue("Ticket.Heading")</h2>
     <div class="ticket-block">
         @if (block == TicketBlock.Ended)

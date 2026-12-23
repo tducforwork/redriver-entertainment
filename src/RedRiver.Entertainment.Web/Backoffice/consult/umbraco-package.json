@@ -53,6 +53,27 @@
           "match": "RedRiver.Entertainment.Section.Consult"
         }
       ]
+    },
+    {
+      "type": "dashboard",
+      "alias": "RedRiver.Entertainment.Dashboard.MailSettings",
+      "name": "Máy chủ gửi thư (SMTP)",
+      "element": "/App_Plugins/RedRiverEntertainmentConsult/mail-settings.js",
+      "elementName": "rre-mail-settings",
+      "weight": 1,
+      "meta": {
+        "label": "Gửi thư (SMTP)",
+        "pathname": "smtp"
+      },
+      "conditions": [
+        {
+          "alias": "Umb.Condition.SectionAlias",
+          "match": "RedRiver.Entertainment.Section.Consult"
+        },
+        {
+          "alias": "Umb.Condition.CurrentUser.IsAdmin"
+        }
+      ]
     }
   ]
 }

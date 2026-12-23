@@ -24,12 +24,21 @@ public static class ContentViews
     public static IReadOnlyList<ArticlePage> Articles(SiteContext site) =>
         Routable<ArticlePage>(Section<NewsListPage>(site), site.Culture);
 
-    public static IReadOnlyList<LinkTileView> SpaceTiles(SiteContext site) =>
+    public static IReadOnlyList<LinkTileView> SpaceTiles(SiteContext site, int width = 768) =>
         [.. Routable<SpacePage>(Section<SpacesPage>(site), site.Culture).Select(space => new LinkTileView(
             space.Name(site.Culture),
             space.Url(site.Culture),
             FirstText(space.Summary),
-            ImageView.From(space.TileImage ?? space.HeroImage, 768)))];
+            ImageView.From(space.TileImage ?? space.HeroImage, width, options: ImageView.WebP)))];
+
+    /// <summary>Không gian kèm thông số, cho trang tổng quan Không gian &amp; Dịch vụ.</summary>
+    public static IReadOnlyList<SpaceCardView> SpaceCards(SiteContext site, int width) =>
+        [.. Routable<SpacePage>(Section<SpacesPage>(site), site.Culture).Select(space => new SpaceCardView(
+            space.Name(site.Culture),
+            space.Url(site.Culture),
+            FirstText(space.Summary),
+            ImageView.From(space.TileImage ?? space.HeroImage, width, options: ImageView.WebP),
+            Facts(space.Specs)))];
 
     /// <summary>Bài viết hoặc album được chọn vào một section; null khi chưa truy cập được.</summary>
     public static NewsCardView? Story(IPublishedContent item, string culture)
@@ -84,10 +93,13 @@ public static class ContentViews
             }))
             .Select(fact => new FactView(fact.Label, fact.Value))];
 
-    public static IReadOnlyList<ServiceView> Services(BlockListModel? blocks) =>
+    public static IReadOnlyList<ServiceView> Services(BlockListModel? blocks, int width = 768, string? options = null) =>
         [.. Elements(blocks).OfType<BlockServiceCard>()
             .Where(card => !string.IsNullOrWhiteSpace(card.Title))
-            .Select(card => new ServiceView(card.Title!, FirstText(card.Text), ImageView.From(card.Image, 768)))];
+            .Select(card => new ServiceView(
+                card.Title!,
+                FirstText(card.Text),
+                ImageView.From(card.Image, width, options: options)))];
 
     public static IReadOnlyList<GalleryItemView> Gallery(BlockListModel? blocks) =>
         [.. Elements(blocks).Select(ToGalleryItem).OfType<GalleryItemView>()];
@@ -144,8 +156,9 @@ public static class ContentViews
     {
         if (block is BlockGalleryItem photo)
         {
+            // Chú thích hiện thành chữ dưới ảnh; alt là phần mô tả riêng của ảnh, không lặp lại chú thích.
             string caption = photo.Caption ?? string.Empty;
-            return ImageView.From(photo.Image, 1600, caption) is { } image
+            return ImageView.From(photo.Image, 1600, options: ImageView.WebP) is { } image
                 ? new GalleryItemView(image, caption, null)
                 : null;
         }

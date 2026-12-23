@@ -55,28 +55,34 @@ public sealed record EventListPageView(
             filterable ? [.. types.Select(type => type.Code)] : []);
 
         Dictionary<int, EventPage> byId = events.ToDictionary(item => item.Id);
-        IReadOnlyList<EventFacts> matched = EventList.Filter(
-            events.Select(item => new EventFacts(
+        List<EventFacts> facts =
+        [
+            .. events.Select(item => new EventFacts(
                 item.Id,
                 EventRules.Local(item.StartAt),
                 EventRules.Local(item.EndAt),
                 item.EventType is EventType type ? Code(type) : null)),
-            query,
-            now);
+        ];
+        IReadOnlyList<EventFacts> matched = EventList.Filter(facts, query, now);
         Paged<EventFacts> paged = Paged<EventFacts>.Slice(matched, query.Page, _pageSize);
 
         return new EventListPageView(
             query,
-            ContentViews.FirstText(page.Lead),
+            // Lời dẫn nói về sự kiện sắp diễn ra nên không hiện ở tab Đã tổ chức.
+            query.Past ? null : ContentViews.FirstText(page.Lead),
             ContentViews.FirstText(page.EmptyMessage),
             (query with { Past = false }).Url(baseUrl),
             (query with { Past = true }).Url(baseUrl),
             filterable ? (query with { Type = null }).Url(baseUrl) : null,
             filterable
-                ? [.. types.Select(type => new FilterLink(
-                    type.Name,
-                    (query with { Type = type.Code }).Url(baseUrl),
-                    query.Type == type.Code))]
+                // Loại không có sự kiện nào ở tab này thì ẩn, trừ loại đang chọn.
+                ? [.. types
+                    .Where(type => query.Type == type.Code
+                        || EventList.Filter(facts, query with { Type = type.Code }, now).Count > 0)
+                    .Select(type => new FilterLink(
+                        type.Name,
+                        (query with { Type = type.Code }).Url(baseUrl),
+                        query.Type == type.Code))]
                 : [],
             [.. paged.Items
                 .Select(item => EventPageViewFactory.ToCard(byId[item.Id], culture, now, phases))

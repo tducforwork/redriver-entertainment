@@ -22,7 +22,8 @@ public sealed class EntertainmentMigrationPlan : PackageMigrationPlan
     protected override void DefinePlan() =>
         To<CreateEditorialUserGroups>("rre-user-groups-1")
             .To<CreateConsultTables>("rre-consult-1")
-            .To<CreateConsultAccess>("rre-consult-2");
+            .To<CreateConsultAccess>("rre-consult-2")
+            .To<CreateMailSettingsTable>("rre-mail-1");
 }
 
 // Tạo các nhóm biên tập và vé theo EditorialRoles; nhóm đã có thì giữ nguyên.
@@ -90,6 +91,20 @@ public sealed class CreateConsultTables(IMigrationContext context) : AsyncMigrat
         if (!TableExists(ConsultSettingsRow.Name))
         {
             Create.Table<ConsultSettingsRow>().Do();
+        }
+
+        return Task.CompletedTask;
+    }
+}
+
+// Bảng máy chủ gửi thư nhập trong Backoffice. Chưa có dòng thì website dùng cấu hình máy chủ như trước.
+public sealed class CreateMailSettingsTable(IMigrationContext context) : AsyncMigrationBase(context)
+{
+    protected override Task MigrateAsync()
+    {
+        if (!TableExists(MailSettingsRow.Name))
+        {
+            Create.Table<MailSettingsRow>().Do();
         }
 
         return Task.CompletedTask;

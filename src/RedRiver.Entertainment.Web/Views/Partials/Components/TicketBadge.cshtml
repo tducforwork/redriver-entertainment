@@ -3,6 +3,7 @@
     (string kind, string key) = Model switch
     {
         TicketBadge.Past => ("past", "TicketStatus.Past"),
+        TicketBadge.Enquiry => ("free", "Button.EnquireNow"),
         TicketBadge.Soon => ("soon", "TicketStatus.Soon"),
         TicketBadge.External => ("open", "TicketStatus.External"),
         TicketBadge.Open => ("open", "TicketStatus.Open"),

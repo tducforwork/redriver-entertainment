@@ -3,6 +3,12 @@
   min-height: clamp(30rem, 72svh, 44rem);
 }
 
+/* Banner sự kiện nhiều dòng chữ hơn banner trang con nên lớp phủ bên trái đậm và rộng hơn. */
+.event-hero.page-hero::after {
+  background:
+    linear-gradient(transparent 20%, rgb(10 11 10 / 72%)), linear-gradient(90deg, rgb(10 11 10 / 55%), transparent 75%);
+}
+
 .event-hero .page-hero__text {
   display: grid;
   gap: var(--rr-space-3);
@@ -23,7 +29,7 @@
 }
 
 .event-hero .countdown {
-  margin-bottom: 0;
+  margin-bottom: var(--rr-space-3);
 }
 
 .event-page .section__head {
@@ -65,6 +71,30 @@
 
 .event-aside .ticket-tiers {
   border-top-color: var(--rr-line-control);
+}
+
+/* Website không bán vé: form liên hệ thay khối vé. Form cao hơn màn hình nên không dính theo cuộn. */
+.event-aside--enquiry {
+  min-width: 0;
+  border: var(--rr-rule) solid var(--rr-line);
+  border-top: var(--rr-accent-rule) solid var(--rr-brand-red);
+  background: var(--rr-surface);
+  box-shadow: 0 12px 32px rgb(32 35 32 / 8%);
+  container-type: inline-size;
+}
+
+.event-aside--enquiry .ticket-block__note {
+  margin-bottom: var(--rr-space-4);
+}
+
+.event-aside--enquiry .contact-fields {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 28rem) {
+  .event-aside--enquiry .contact-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .event-body > * + * {

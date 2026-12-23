@@ -30,7 +30,8 @@ thật** (Phase 11). Nơi lưu, thời hạn giữ và người chịu trách nh
    database đang chạy.
 3. Giải nén Media về đúng thư mục; kiểm số tệp.
 4. Khởi động website trỏ vào database phục hồi; kiểm `/vi/`, đăng nhập Backoffice, `/quan-ly-ve`, một đơn mẫu.
-5. Migration Umbraco và đặt vé tự chạy khi khởi động và không đổi dữ liệu đã có (đã kiểm ở
+5. Phục hồi sang máy khác: nhập lại mật khẩu SMTP ở mục Tư vấn, tab “Gửi thư (SMTP)” (khóa mã hóa gắn với máy cũ).
+6. Migration Umbraco và đặt vé tự chạy khi khởi động và không đổi dữ liệu đã có (đã kiểm ở
    [P10-T04](../phase-10/kiem-tra-chat-luong-ma-migration.md)).
 
 **Quay lại bản trước (rollback) sau triển khai lỗi:** triển khai lại bản mã trước; nếu migration đã chạy và bản mã cũ không

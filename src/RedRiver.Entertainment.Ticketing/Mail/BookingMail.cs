@@ -47,9 +47,9 @@ public static class BookingMail
         List<string?> text = vi
             ?
             [
-                $"Chào {booking.Name},",
+                $"Kính gửi Quý khách {booking.Name},",
                 string.Empty,
-                $"Red River Entertainment đã nhận yêu cầu giữ chỗ của bạn. Mã đơn: {booking.Code}",
+                $"Red River Entertainment trân trọng cảm ơn và đã nhận yêu cầu giữ chỗ của Quý khách. Mã đơn: {booking.Code}",
                 $"Sự kiện: {title}",
                 $"Thời gian: {when}",
                 string.Empty,
@@ -59,14 +59,14 @@ public static class BookingMail
                 "Thanh toán:",
                 payment,
                 string.Empty,
-                "Đây chưa phải vé điện tử. Đơn được xác nhận sau khi nhân viên liên hệ và nhận thanh toán.",
+                "Thư này chưa phải vé điện tử. Đơn được xác nhận sau khi nhân viên của chúng tôi liên hệ và nhận thanh toán.",
                 link is null ? null : $"Xem đơn: {link}",
             ]
             :
             [
-                $"Hello {booking.Name},",
+                $"Dear {booking.Name},",
                 string.Empty,
-                $"Red River Entertainment has received your booking request. Booking code: {booking.Code}",
+                $"Thank you. Red River Entertainment has received your booking request. Booking code: {booking.Code}",
                 $"Event: {title}",
                 $"Time: {when}",
                 string.Empty,
@@ -181,7 +181,7 @@ public static class BookingMail
         string? note = vi ? booking.PaymentNoteVi : booking.PaymentNoteEn;
         return string.IsNullOrWhiteSpace(note)
             ? vi
-                ? "Nhân viên sẽ liên hệ với bạn để xác nhận và hướng dẫn thanh toán."
+                ? "Nhân viên sẽ liên hệ với Quý khách để xác nhận và hướng dẫn thanh toán."
                 : "Our staff will contact you to confirm and explain how to pay."
             : note.Trim();
     }

@@ -2,12 +2,14 @@
 @inherits UmbracoViewPage<EventPage>
 @using Microsoft.Extensions.Options
 @using RedRiver.Entertainment.Ticketing.Services
+@using RedRiver.Entertainment.Web.Consult
 @using RedRiver.Entertainment.Web.Ticketing
 @inject SiteContextFactory SiteFactory
 @inject RedRiver.Entertainment.Web.Site.Seo.SeoHeadFactory Seo
 @inject ITicketCatalog Catalog
 @inject RedRiver.Entertainment.Web.Ticketing.EventCardPhases CardPhases
 @inject IOptionsMonitor<TicketingOptions> TicketingSettings
+@inject IOptionsMonitor<ConsultOptions> Consult
 @{
     Layout = "layout.cshtml";
     SiteContext site = SiteFactory.Create(Model);
@@ -28,13 +30,25 @@
     }
 
     string? resultCode = Context.Request.Query[BookingController.ResultParameter];
+    // Không bán vé trên website: thay bảng giá bằng form liên hệ như trang Liên hệ.
+    Func<ContactFormView>? enquiry = Consult.CurrentValue.AcceptSubmissions
+    ? () => ContactFormView.ForEvent(
+    site,
+    Model.Name(site.Culture),
+    Model.Url(site.Culture),
+    RedRiver.Entertainment.Core.Events.EventRules.Local(Model.StartAt),
+    ContactAttempt.Of(Context, TempData),
+    key => Umbraco.GetDictionaryValue(key),
+    DateOnly.FromDateTime(now.UtcDateTime.AddHours(7)))
+    : null;
     EventPageView view = EventPageViewFactory.Create(
     Model,
     site,
     now,
     sales,
     resultCode,
-    await CardPhases.LoadAsync(EventPageViewFactory.Siblings(Model), now, Context.RequestAborted));
+    await CardPhases.LoadAsync(EventPageViewFactory.Siblings(Model), now, Context.RequestAborted),
+    enquiry);
     RedRiver.Entertainment.Web.Site.Seo.SeoStructuredData.ForEvent(Context, Seo, Model, site, view);
     string culture = site.Culture;
     string When(DateTimeOffset value) => EventDates.Full(value, culture);
@@ -54,7 +68,7 @@
     </div>
     <div class="wrap page-hero__text">
         <partial name="Partials/Layout/Breadcrumb" model="site" />
-        @if (view.State is not null)
+        @if (view.State is not null && view.State.Badge != TicketBadge.Enquiry)
         {
             <partial name="Partials/Components/TicketBadge" model="view.State.Badge" />
         }
@@ -72,6 +86,10 @@
         @if (view.State?.CountdownTo is not null)
         {
             <partial name="Partials/Components/Countdown" model="view.State.CountdownTo.Value" />
+        }
+        @if (view.Tickets?.Enquiry is not null)
+        {
+            <a class="btn" href="#@EventPageViewFactory.PanelId">@Umbraco.GetDictionaryValue("Button.EnquireNow")</a>
         }
     </div>
 </section>

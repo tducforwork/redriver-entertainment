@@ -1,6 +1,7 @@
 // P10-T01: luồng đặt chỗ trên website. Ca "tạo đơn" GHI vào database development (dữ liệu giả, miền example.test)
 // nên chỉ chạy trên Chromium; các ca chặn đầu vào không ghi gì và chạy ở mọi trình duyệt.
 import { expect, test } from "@playwright/test";
+import { BOOKING_OFF, bookingOff } from "./booking-switch.mjs";
 
 const EVENT = "/vi/events/new-year-gala/";
 const fake = { name: "Kiem thu E2E", phone: "0900000000", email: "e2e@example.test" };
@@ -10,6 +11,11 @@ async function fill(page) {
   await page.locator("#booking-phone").fill(fake.phone);
   await page.locator("#booking-email").fill(fake.email);
 }
+
+test.beforeEach(async ({ page }) => {
+  await page.goto(EVENT);
+  test.skip(await bookingOff(page), BOOKING_OFF);
+});
 
 test("thiếu vé: bị chặn ở trình duyệt, không rời trang, không tạo đơn", async ({ page }) => {
   await page.goto(EVENT);

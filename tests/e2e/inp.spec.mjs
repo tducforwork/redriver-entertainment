@@ -1,6 +1,7 @@
 // P10-T03: đo INP bằng PerformanceObserver kiểu "event" trên các tương tác chính; chỉ đọc, không ghi dữ liệu.
 // Lighthouse không đo INP trực tiếp nên đây là số đo chính thức (ngưỡng 200 ms). Chạy trên Chromium, viewport điện thoại.
 import { expect, test } from "@playwright/test";
+import { BOOKING_OFF, bookingOff } from "./booking-switch.mjs";
 
 const LIMIT_MS = 200;
 
@@ -52,6 +53,7 @@ test("INP: mở ảnh trong lightbox", async ({ page }) => {
 
 test("INP: chọn số lượng hạng vé", async ({ page }) => {
   await page.goto("/vi/events/new-year-gala/");
+  test.skip(await bookingOff(page), BOOKING_OFF);
   const qty = page.locator(".booking-qty").first();
   await qty.scrollIntoViewIfNeeded();
   // Bấm vào ô rồi gõ phím: sự kiện chuột và bàn phím thật mới được tính là tương tác (fill() không tạo ra).

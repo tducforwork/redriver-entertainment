@@ -1,0 +1,32 @@
+@model AnalyticsCodes
+@if (Model.TagManagerId is not null)
+{
+    <script>
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+            var f = d.getElementsByTagName(s)[0];
+            var j = d.createElement(s);
+            j.async = true;
+            j.src = "https://www.googletagmanager.com/gtm.js?id=" + i;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, "script", "dataLayer", "@Model.TagManagerId");
+    </script>
+}
+@if (Model.AnalyticsId is not null)
+{
+    <script async src="https://www.googletagmanager.com/gtag/js?id=@Model.AnalyticsId"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag("js", new Date());
+        gtag("config", "@Model.AnalyticsId");
+    </script>
+}
+@if (Model.HeadCode is not null)
+{
+    @* Chỉ quản trị viên sửa được Cấu hình website (ProtectionGuard), nên in nguyên văn. *@
+    @Html.Raw(Model.HeadCode)
+}

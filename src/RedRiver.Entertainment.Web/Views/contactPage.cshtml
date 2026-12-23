@@ -17,13 +17,7 @@
     Context.Request.Query["topic"],
     Context.Request.Headers.Referer,
     Context.Request.Host.Value ?? string.Empty);
-    IntakeResult? outcome = Context.Items[ContactSurfaceController.ResultKey] as IntakeResult;
-    bool posted = outcome is not null && Context.Request.HasFormContentType;
-    // Cờ "đã nhận" của lượt trước có thể còn nếu trình duyệt không theo chuyển hướng; lượt đang lỗi thì bỏ qua.
-    ContactAttempt attempt = new(
-    TempData[ContactSurfaceController.SentKey] is true && outcome is null,
-    outcome,
-    posted ? ConsultIntake.Read(Context.Request.Form) : null);
+    ContactAttempt attempt = ContactAttempt.Of(Context, TempData);
     DateOnly today = DateOnly.FromDateTime(Clock.GetUtcNow().UtcDateTime.AddHours(7));
     ContactPageView view = new(
     Model,
@@ -34,30 +28,45 @@
     Consult.CurrentValue.AcceptSubmissions,
     attempt,
     today);
-    string layout = view.Form is not null && view.HasInfo ? "split split--4-8 split--top" : "contact-single";
 }
-<section class="section section--warm contact-page">
-    <div class="wrap">
-        <partial name="Partials/Layout/Breadcrumb" model="view.Site" />
-        <header class="contact-page__head">
-            <h1>@view.Title</h1>
-            @if (view.Intro is not null)
+<section class="contact-page">
+    <div class="contact-page__grid">
+        <div class="contact-page__intro is-dark">
+            @if (view.Image is not null)
             {
-                <p class="lead">@view.Intro</p>
+                <img
+                    class="contact-page__photo"
+                    src="@view.Image.Url"
+                    srcset="@view.Image.SrcSet"
+                    sizes="@(view.Image.SrcSet is null ? null : "(min-width: 48rem) 75rem, 45rem")"
+                    width="@view.Image.Width"
+                    height="@view.Image.Height"
+                    alt=""
+                    fetchpriority="high" />
             }
-        </header>
-        @if (view.ClosedNotice is not null)
-        {
-            <p class="contact-status contact-status--error" role="alert">@view.ClosedNotice</p>
-        }
-        <div class="@layout">
-            @if (view.HasInfo)
+            <div class="contact-page__text">
+                <header class="contact-page__head">
+                    <partial name="Partials/Layout/Breadcrumb" model="view.Site" />
+                    <h1>@view.Title</h1>
+                    @if (view.Intro is not null)
+                    {
+                        <p class="lead">@view.Intro</p>
+                    }
+                </header>
+                @if (view.HasInfo)
+                {
+                    <partial name="Partials/Components/ContactInfo" model="view" />
+                }
+            </div>
+        </div>
+        <div class="contact-page__form">
+            @if (view.ClosedNotice is not null)
             {
-                <partial name="Partials/Components/ContactInfo" model="view" />
+                <p class="contact-status contact-status--error" role="alert">@view.ClosedNotice</p>
             }
             @if (view.Form is not null)
             {
-                <partial name="Partials/Components/ContactForm" model="view" />
+                <partial name="Partials/Components/ContactForm" model="view.Form" />
             }
         </div>
     </div>

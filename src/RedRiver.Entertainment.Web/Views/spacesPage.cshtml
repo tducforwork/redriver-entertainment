@@ -8,41 +8,51 @@
 <partial name="Partials/Components/PageBanner" model="view.Banner" />
 @if (view.Lead is not null || view.Spaces.Count > 0)
 {
-    <section class="section">
+    <section class="section" aria-label="@Umbraco.GetDictionaryValue("Nav.Spaces")">
         <div class="wrap">
             @if (view.Lead is not null)
             {
-                <p class="lead">@view.Lead</p>
+                <p class="lead spaces-lead">@view.Lead</p>
             }
-            <ul class="sector-cards">
-                @foreach (LinkTileView space in view.Spaces)
+            <ul class="spaces-list">
+                @foreach (SpaceCardView space in view.Spaces)
                 {
-                    <li>
-                        <a class="card card--link" href="@space.Url">
+                    <li class="space-card">
+                        <figure class="media @(space.Image is null ? "media--empty" : null)">
                             @if (space.Image is not null)
                             {
-                                <figure class="media" style="--ratio: 3 / 2">
-                                    <img
-                                        src="@space.Image.Url"
-                                        width="@space.Image.Width"
-                                        height="@space.Image.Height"
-                                        alt=""
-                                        loading="lazy" />
-                                </figure>
+                                <img
+                                    src="@space.Image.Url"
+                                    srcset="@space.Image.SrcSet"
+                                    sizes="@(space.Image.SrcSet is null ? null : "(min-width: 64rem) 60vw, 100vw")"
+                                    width="@space.Image.Width"
+                                    height="@space.Image.Height"
+                                    alt=""
+                                    loading="lazy" />
                             }
-                            @if (space.Image is null)
-                            {
-                                <figure class="media media--empty" style="--ratio: 3 / 2"></figure>
-                            }
-                            <h3>@space.Title</h3>
+                        </figure>
+                        <div class="space-card__body">
+                            <h2><a href="@space.Url">@space.Title</a></h2>
                             @if (space.Text is not null)
                             {
                                 <p>@space.Text</p>
                             }
-                            <span class="link sector-cards__more">
+                            @if (space.Facts.Count > 0)
+                            {
+                                <dl class="space-card__facts">
+                                    @foreach (FactView fact in space.Facts)
+                                    {
+                                        <div>
+                                            <dt>@fact.Label</dt>
+                                            <dd>@fact.Value</dd>
+                                        </div>
+                                    }
+                                </dl>
+                            }
+                            <span class="space-card__go" aria-hidden="true">
                                 @Umbraco.GetDictionaryValue("Button.ViewSpace")
                             </span>
-                        </a>
+                        </div>
                     </li>
                 }
             </ul>
@@ -51,19 +61,26 @@
 }
 @if (view.Services.Count > 0)
 {
-    <section class="section section--warm" aria-labelledby="dich-vu-di-kem">
+    <section class="section is-dark" aria-labelledby="dich-vu-di-kem">
         <div class="wrap">
             <div class="section__head">
                 <h2 id="dich-vu-di-kem">@Umbraco.GetDictionaryValue("Space.Services")</h2>
             </div>
-            <ul class="service-list">
+            <ul class="space-services">
                 @foreach (ServiceView service in view.Services)
                 {
                     <li>
                         @if (service.Image is not null)
                         {
-                            <figure class="media" style="--ratio: 3 / 2">
-                                <img src="@service.Image.Url" alt="" loading="lazy" />
+                            <figure class="media">
+                                <img
+                                    src="@service.Image.Url"
+                                    srcset="@service.Image.SrcSet"
+                                    sizes="@(service.Image.SrcSet is null ? null : "(min-width: 48rem) 33vw, 100vw")"
+                                    width="@service.Image.Width"
+                                    height="@service.Image.Height"
+                                    alt="@service.Image.Alt"
+                                    loading="lazy" />
                             </figure>
                         }
                         <h3>@service.Title</h3>

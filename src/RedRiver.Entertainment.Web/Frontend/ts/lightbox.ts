@@ -39,7 +39,7 @@ function setUp(gallery: HTMLElement, items: HTMLAnchorElement[]): void {
     if (!item) return;
     const text = item.dataset.caption ?? "";
     image.src = item.href;
-    image.alt = item.querySelector("img")?.alt ?? text;
+    image.alt = item.querySelector("img")?.alt || text;
     caption.textContent = `${text} (${index + 1}/${items.length})`.trim();
   };
 

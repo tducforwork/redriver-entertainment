@@ -1,6 +1,8 @@
 @inherits UmbracoViewPage<HomePageView>
 @{
     HeroView hero = Model.Hero;
+    string? pauseLabel = Umbraco.GetDictionaryValue("Home.SlidesPause");
+    string? playLabel = Umbraco.GetDictionaryValue("Home.SlidesPlay");
 }
 <div class="first">
     <section class="hero is-dark">
@@ -25,6 +27,32 @@
                         </picture>
                     </figure>
                 </div>
+            }
+            @* Các cảnh sau nằm trong template nên chưa tải gì; home.ts lấy ra từng cảnh khi đến lượt. *@
+            @if (hero.Slides.Count > 0)
+            {
+                <template data-hero-slides>
+                    @foreach (HeroSlideView slide in hero.Slides)
+                    {
+                        <div class="hero__slide">
+                            <figure class="media" style="--ratio: 1.5">
+                                <picture>
+                                    @if (slide.MobileImage is not null)
+                                    {
+                                        <source media="(max-width: 47.99rem)" srcset="@slide.MobileImage.Url" />
+                                    }
+                                    <img
+                                        src="@slide.Image.Url"
+                                        srcset="@slide.Image.SrcSet"
+                                        sizes="@(slide.Image.SrcSet is null ? null : "100vw")"
+                                        width="@slide.Image.Width"
+                                        height="@slide.Image.Height"
+                                        alt="" />
+                                </picture>
+                            </figure>
+                        </div>
+                    }
+                </template>
             }
         </div>
         <div class="hero__text">
@@ -62,6 +90,15 @@
                         @Umbraco.GetDictionaryValue("Button.AllEvents")
                     </a>
                 </div>
+            }
+            @if (hero.Slides.Count > 0)
+            {
+                <button
+                    class="hero__toggle"
+                    type="button"
+                    aria-label="@pauseLabel"
+                    data-play-label="@playLabel"
+                    hidden></button>
             }
         </div>
     </section>

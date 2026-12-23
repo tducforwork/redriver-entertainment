@@ -1,0 +1,36 @@
+@inherits UmbracoViewPage<AlbumTileView>
+@{
+    string photoCount = string.Format(Umbraco.GetDictionaryValue("Gallery.PhotoCount") ?? "{0}", Model.Count);
+}
+<a class="photo-tile" href="@Model.Url">
+    <figure class="media @(Model.Cover is null ? "media--empty" : null)">
+        @if (Model.Cover is not null)
+        {
+            <img
+                src="@Model.Cover.Url"
+                srcset="@Model.Cover.SrcSet"
+                sizes="@(Model.Cover.SrcSet is null ? null : "(min-width: 64rem) 50vw, 100vw")"
+                width="@Model.Cover.Width"
+                height="@Model.Cover.Height"
+                alt=""
+                loading="lazy" />
+        }
+    </figure>
+    <span class="photo-tile__text">
+        <span class="photo-tile__title">@Model.Title</span>
+        <span class="photo-tile__meta">
+            @if (Model.Date != default)
+            {
+                <span>@ViewDates.Short(Model.Date)</span>
+            }
+            @if (Model.Count > 0)
+            {
+                <span>@photoCount</span>
+            }
+        </span>
+        @if (Model.Lead is not null)
+        {
+            <span class="photo-tile__lead">@Model.Lead</span>
+        }
+    </span>
+</a>

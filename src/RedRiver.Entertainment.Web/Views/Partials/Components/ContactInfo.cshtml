@@ -1,4 +1,8 @@
 @inherits UmbracoViewPage<ContactPageView>
+@{
+    // Tách ở dấu gạch chéo để màn hình hẹp xuống dòng đúng chỗ, không cắt giữa tên trang.
+    string[] facebook = Model.FacebookName?.Split('/', 2) ?? [];
+}
 <div class="contact-info">
     <h2>@Umbraco.GetDictionaryValue("Contact.Heading")</h2>
     <dl>
@@ -23,6 +27,13 @@
             <div>
                 <dt>@Umbraco.GetDictionaryValue("Contact.Email")</dt>
                 <dd><a href="mailto:@Model.Email">@Model.Email</a></dd>
+            </div>
+        }
+        @if (Model.FacebookUrl is not null)
+        {
+            <div>
+                <dt>Facebook</dt>
+                <dd><a href="@Model.FacebookUrl">@facebook[0]/<wbr />@facebook.ElementAtOrDefault(1)</a></dd>
             </div>
         }
         @if (Model.Address is not null)

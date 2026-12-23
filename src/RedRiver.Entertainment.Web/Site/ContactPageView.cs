@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using RedRiver.Entertainment.Core.Consult;
 using RedRiver.Entertainment.Core.Site;
 using RedRiver.Entertainment.Web.Consult;
@@ -13,7 +14,21 @@ namespace RedRiver.Entertainment.Web.Site;
 public sealed record ContactQuery(string? Need, string? Topic, string? Referrer, string Host);
 
 /// <summary>Lượt gửi vừa xong (đường không script): đã nhận, hoặc kết quả lỗi kèm dữ liệu khách đã nhập.</summary>
-public sealed record ContactAttempt(bool Sent, IntakeResult? Result, ConsultInput? Posted);
+public sealed record ContactAttempt(bool Sent, IntakeResult? Result, ConsultInput? Posted)
+{
+    /// <summary>Đọc lượt gửi của yêu cầu hiện tại; dùng chung cho mọi trang có form.</summary>
+    public static ContactAttempt Of(HttpContext context, ITempDataDictionary tempData)
+    {
+        IntakeResult? outcome = context.Items[ContactSurfaceController.ResultKey] as IntakeResult;
+        bool posted = outcome is not null && context.Request.HasFormContentType;
+
+        // Cờ "đã nhận" của lượt trước có thể còn nếu trình duyệt không theo chuyển hướng; lượt đang lỗi thì bỏ qua.
+        return new ContactAttempt(
+            tempData[ContactSurfaceController.SentKey] is true && outcome is null,
+            outcome,
+            posted ? ConsultIntake.Read(context.Request.Form) : null);
+    }
+}
 
 public sealed record ContactPlace(string Name, string? Address, string? MapLink);
 
@@ -43,9 +58,11 @@ public sealed class ContactPageView
         Site = site;
         Title = ContentViews.FirstText((page as ICompHero)?.HeroTitle) ?? page.Name(culture);
         Intro = ContentViews.FirstText(page.Invitation);
+        Image = ImageView.From(page.HeroImage, 1600, options: ImageView.WebP);
         Hotline = ContentViews.FirstText(site.Settings?.Hotline);
         HotlineUrl = WebLinks.Phone(Hotline);
         Email = ContentViews.FirstText(site.Settings?.Email);
+        FacebookUrl = WebLinks.Http(site.Settings?.FacebookUrl);
         Address = ContentViews.FirstText(site.Settings?.Address);
         Places =
         [
@@ -53,7 +70,8 @@ public sealed class ContactPageView
                 .OfType<Location>()
                 .Where(place => SiteContextFactory.IsRoutable(place, culture) || place.IsPublished(culture))
                 .Select(place => new ContactPlace(
-                    place.Name(culture), ContentViews.FirstText(place.Address), WebLinks.Http(place.MapUrl))),
+                    place.Name(culture), ContentViews.FirstText(place.Address), WebLinks.Http(place.MapUrl)))
+                .Where(AddsInfo),
         ];
         MapEmbed = Places.Select(place => Embeddable(place.MapLink)).FirstOrDefault(url => url is not null);
         MapLabel = Label("Button.ShowMap");
@@ -75,7 +93,7 @@ public sealed class ContactPageView
                 WebLinks.LocalPath(query.Referrer, query.Host),
                 null,
                 null);
-            Form = new ContactFormView(culture, input, PrivacyUrl(site), attempt, Label, today);
+            Form = new ContactFormView(site, input, attempt, Label, today);
         }
 
         // Công tắc tắt thì không có form: luôn nói rõ lý do và để lại hotline, email ở khối thông tin.
@@ -88,15 +106,28 @@ public sealed class ContactPageView
 
     public string? Intro { get; }
 
+    public ImageView? Image { get; }
+
     public string? Hotline { get; }
 
     public string? HotlineUrl { get; }
 
     public string? Email { get; }
 
+    public string? FacebookUrl { get; }
+
+    /// <summary>Địa chỉ gọn để khách đọc và nhớ được, ví dụ facebook.com/ten-trang.</summary>
+    public string? FacebookName =>
+        FacebookUrl is null
+            ? null
+            : FacebookUrl[(FacebookUrl.IndexOf("//", StringComparison.Ordinal) + 2)..]
+                .Replace("www.", string.Empty, StringComparison.OrdinalIgnoreCase)
+                .Split('?')[0]
+                .TrimEnd('/');
+
     public string? Address { get; }
 
-    public bool HasInfo => Hotline is not null || Email is not null || Address is not null;
+    public bool HasInfo => Hotline is not null || Email is not null || FacebookUrl is not null || Address is not null;
 
     public IReadOnlyList<ContactPlace> Places { get; }
 
@@ -109,6 +140,11 @@ public sealed class ContactPageView
     public ContactFormView? Form { get; }
 
     public string? ClosedNotice { get; }
+
+    // Địa điểm không có bản đồ mà trùng địa chỉ chung thì khối thông tin đã nói đủ, không lặp lại thành một mục riêng.
+    private bool AddsInfo(ContactPlace place) =>
+        place.MapLink is not null
+        || (place.Address is not null && !string.Equals(place.Address, Address, StringComparison.OrdinalIgnoreCase));
 
     // Chỉ nhận địa chỉ nhúng của Google Maps; địa chỉ khác không được đặt vào iframe.
     private static string? Embeddable(string? url) =>
@@ -135,7 +171,7 @@ public sealed class ContactPageView
             .FirstOrDefault();
     }
 
-    private static string? PrivacyUrl(SiteContext site) =>
+    internal static string? PrivacyUrl(SiteContext site) =>
         (site.Policies.FirstOrDefault(link =>
             link.Url.Contains("privacy", StringComparison.OrdinalIgnoreCase)
             || link.Url.Contains("bao-mat", StringComparison.OrdinalIgnoreCase)) ?? site.Policies.FirstOrDefault())?.Url;
@@ -154,16 +190,17 @@ public sealed class ContactFormView
     private readonly Dictionary<string, string> _messages = [];
 
     public ContactFormView(
-        string culture,
+        SiteContext site,
         ConsultInput input,
-        string? privacyUrl,
         ContactAttempt attempt,
         Func<string, string> label,
         DateOnly today)
     {
-        Culture = culture;
+        Culture = site.Culture;
         Input = input;
-        PrivacyUrl = privacyUrl;
+        PrivacyUrl = ContactPageView.PrivacyUrl(site);
+        Hotline = ContentViews.FirstText(site.Settings?.Hotline);
+        HotlineUrl = WebLinks.Phone(Hotline);
         Today = today;
         Source = input.Source;
         Key = Guid.NewGuid().ToString();
@@ -237,6 +274,41 @@ public sealed class ContactFormView
             InputMode = "numeric",
         };
     }
+
+    /// <summary>Form ở trang sự kiện: điền sẵn nhu cầu, tên sự kiện và ngày diễn ra; khách vẫn sửa được.</summary>
+    public static ContactFormView ForEvent(
+        SiteContext site,
+        string title,
+        string url,
+        DateTimeOffset? start,
+        ContactAttempt attempt,
+        Func<string, string?> dictionary,
+        DateOnly today)
+    {
+        ConsultInput input = attempt.Posted ?? new ConsultInput(
+            null,
+            null,
+            null,
+            null,
+            "ticket-support",
+            title,
+            start is { } from && DateOnly.FromDateTime(from.DateTime) is var day && day >= today
+                && day <= today.AddYears(ConsultForm.DateYears)
+                ? day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
+                : null,
+            null,
+            null,
+            false,
+            site.Culture,
+            url,
+            null,
+            null);
+        return new ContactFormView(site, input, attempt, key => dictionary(key) ?? string.Empty, today);
+    }
+
+    public string? Hotline { get; }
+
+    public string? HotlineUrl { get; }
 
     public ContactFieldView Name { get; }
 

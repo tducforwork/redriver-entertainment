@@ -1,12 +1,11 @@
-/* Hero Trang chủ: ảnh tràn viền, chữ giữa, lớp phủ tối để giữ tương phản. */
+/* Hero Trang chủ: ảnh tràn viền, chữ gom ở mép dưới bên trái để lộ sân khấu; nền tối dần từ dưới lên giữ tương phản. */
 .hero {
   position: relative;
   display: grid;
-  place-items: center;
+  align-items: end;
   min-height: calc(100svh - 2.25rem);
   overflow: hidden;
   color: var(--rr-surface);
-  text-align: center;
   isolation: isolate;
 }
 
@@ -58,27 +57,31 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(rgb(10 11 10 / 35%), transparent 35%),
-    radial-gradient(60% 55% at 50% 52%, rgb(10 11 10 / 55%), rgb(10 11 10 / 20%));
+    linear-gradient(rgb(10 11 10 / 45%), transparent 25%),
+    linear-gradient(to top, rgb(10 11 10 / 92%), rgb(10 11 10 / 72%) 30%, transparent 75%);
 }
 
 .hero__text {
-  padding: 7rem var(--rr-gutter) var(--rr-space-7);
+  position: relative;
+  width: min(100% - 2 * var(--rr-gutter), 90rem); /* thẳng hàng với logo ở .bar__row */
+  margin-inline: auto;
+  padding-block: 7rem var(--rr-space-6);
   animation: shell-fade 700ms var(--rr-easing);
 }
 
 /* Riêng tên thương hiệu và slogan ở hero dùng Cormorant (serif); tiêu đề khác giữ font display chung.
-   Cormorant có mắt chữ nhỏ nên cần lớn hơn cỡ hero chung một chút. */
+   Nhỏ hơn cỡ hero chung để không lấn át ảnh. */
 .hero h1 {
   margin-bottom: 0;
+  padding-right: calc(var(--rr-touch) + var(--rr-space-3)); /* chừa chỗ cho nút tạm dừng */
   font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 700;
-  font-size: calc(var(--rr-size-hero) * 1.15 * var(--rr-display-scale));
+  font-size: calc(clamp(2.5rem, 1.4rem + 2.7vw, 4.25rem) * var(--rr-display-scale));
   line-height: 1.05;
 }
 
 .hero p {
-  margin-inline: auto;
+  margin-inline: 0;
   font-size: var(--rr-size-lead);
 }
 
@@ -95,12 +98,11 @@
 .hero .hero__message {
   max-width: 40rem;
   font-size: var(--rr-size-body);
-  font-weight: 300;
-  opacity: 0.9;
+  font-weight: 400;
 }
 
 .hero h1 + .hero__message {
-  margin-top: var(--rr-space-4);
+  margin-block: var(--rr-space-3) 0;
 }
 
 .hero__slogan + .hero__message::before {
@@ -108,8 +110,46 @@
   display: block;
   width: 3.5rem;
   height: 2px;
-  margin: var(--rr-space-5) auto var(--rr-space-4);
+  margin: var(--rr-space-5) 0 var(--rr-space-4);
   background: var(--rr-brand-red);
+}
+
+/* Nút tạm dừng cảnh nền (WCAG 2.2.2): ngang dòng đầu tiêu đề, sát mép phải. */
+.hero__toggle {
+  position: absolute;
+  top: 7rem;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: var(--rr-touch);
+  height: var(--rr-touch);
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 60%);
+  border-radius: 50%;
+  background: rgb(10 11 10 / 55%);
+  color: var(--rr-surface);
+  cursor: pointer;
+}
+
+.hero__toggle:hover {
+  border-color: var(--rr-surface);
+  background: rgb(10 11 10 / 80%);
+}
+
+.hero__toggle::before {
+  content: "";
+  width: 0.75rem;
+  height: 0.875rem;
+  border-inline: 0.25rem solid currentcolor;
+}
+
+.hero__toggle.is-paused::before {
+  width: 0;
+  height: 0;
+  margin-left: 0.2rem;
+  border-block: 0.45rem solid transparent;
+  border-inline: 0.75rem solid currentcolor;
+  border-right: 0;
 }
 
 @media (max-width: 47.99rem) {
@@ -118,11 +158,11 @@
   }
 }
 
-/* Điện thoại: thêm lớp tối đều để chữ nhỏ (ngày giờ, địa điểm, nhãn đếm ngược) đạt 4,5:1 (WCAG 1.4.3). */
+/* Điện thoại: khối chữ xếp dọc nên cao hơn, nền tối phải lên cao hơn để chữ nhỏ đạt 4,5:1 (WCAG 1.4.3). */
 @media (max-width: 47.99rem) {
   .hero::after {
     background:
-      linear-gradient(rgb(10 11 10 / 25%), rgb(10 11 10 / 25%)), linear-gradient(rgb(10 11 10 / 35%), transparent 35%),
-      radial-gradient(60% 55% at 50% 52%, rgb(10 11 10 / 55%), rgb(10 11 10 / 20%));
+      linear-gradient(rgb(10 11 10 / 45%), transparent 25%),
+      linear-gradient(to top, rgb(10 11 10 / 92%), rgb(10 11 10 / 72%) 55%, transparent 90%);
   }
 }

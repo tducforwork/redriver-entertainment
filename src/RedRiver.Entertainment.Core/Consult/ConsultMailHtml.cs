@@ -65,7 +65,7 @@ public static class ConsultMailHtml
         StringBuilder actions = new();
         if (draft.Email is not null)
         {
-            Button(actions, $"mailto:{draft.Email}?subject={Uri.EscapeDataString("Red River phản hồi yêu cầu tư vấn")}", "Trả lời khách", primary: true);
+            Button(actions, $"mailto:{draft.Email}?subject={Uri.EscapeDataString("Red River Entertainment phản hồi yêu cầu tư vấn của Quý khách")}", "Trả lời khách", primary: true);
         }
 
         if (draft.Phone is not null)

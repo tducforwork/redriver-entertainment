@@ -98,6 +98,14 @@ namespace RedRiver.Entertainment.Web.Models
 		public virtual global::Umbraco.Cms.Core.Models.MediaWithCrops HeroImageMobile => this.Value<global::Umbraco.Cms.Core.Models.MediaWithCrops>(_publishedValueFallback, "heroImageMobile");
 
 		///<summary>
+		/// Ảnh slide (chạy sau Ảnh ngang): Tối đa 5 ảnh ngang. Điện thoại tự cắt dọc quanh điểm lấy nét của ảnh. Không dùng khi đã có Video.
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("heroSlides")]
+		public virtual global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.MediaWithCrops> HeroSlides => this.Value<global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.MediaWithCrops>>(_publishedValueFallback, "heroSlides");
+
+		///<summary>
 		/// Video không tiếng
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]

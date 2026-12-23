@@ -1,33 +1,250 @@
-/* Thư viện ảnh và album trên nền tối (kế hoạch website 3.7). Lưới và lightbox dùng lại gallery redriverco. */
+/* Thư viện ảnh và album trên nền tối (kế hoạch website 3.7): tường ảnh ô to ô nhỏ xếp khít, chữ nằm trên ảnh. */
 .gallery-page {
-  min-height: 60svh;
+  min-height: 40svh;
+  padding-top: clamp(1.5rem, 1rem + 2vw, 3rem);
 }
 
-.gallery-page .crumbs a,
-.gallery-page .crumbs li + li::before {
-  color: var(--text-muted);
-}
-
-.gallery-page .crumbs [aria-current] {
-  color: var(--text);
-}
-
-.album-head {
+/* Nhóm ba ô: một ô lớn và hai ô nhỏ. Mọi ô nhỏ tỉ lệ 3:2 nên ô lớn cũng đúng 3:2, ảnh không bị cắt nhiều. */
+.photo-wall {
   display: grid;
   gap: var(--rr-space-3);
-  margin-bottom: var(--rr-space-6);
+  grid-auto-flow: dense;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.album-head > * {
+.photo-wall.gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.photo-wall > * {
+  min-width: 0;
+  aspect-ratio: 3 / 2;
+}
+
+@media (max-width: 47.99rem) {
+  .photo-wall.gallery > :nth-child(3n + 1),
+  .photo-wall.gallery > :last-child:nth-child(3n + 2) {
+    grid-column: 1 / -1;
+  }
+}
+
+.photo-tile,
+.photo-wall .gallery__item,
+.photo-wall a.video {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--rr-radius);
+  background: var(--rr-dark-surface-raised);
+  color: var(--rr-surface);
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.photo-tile:is(:hover, :focus-visible),
+.photo-wall :is(.gallery__item, a.video):is(:hover, :focus-visible) {
+  color: var(--rr-surface);
+}
+
+.photo-tile > .media,
+.photo-wall .gallery__item > .media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: none;
+  aspect-ratio: auto;
+}
+
+.photo-tile img,
+.photo-wall :is(.gallery__item, a.video) img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--rr-motion-slow) var(--rr-easing);
+}
+
+.photo-wall a.video > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.photo-tile:hover img,
+.photo-wall :is(.gallery__item, a.video):hover img {
+  transform: scale(1.04);
+}
+
+/* Nền tối đi theo khối chữ, cao thấp theo số dòng, nên ô nhỏ hay ảnh sáng đều đọc được. */
+.photo-tile .photo-tile__text,
+.photo-wall .gallery__item .caption,
+.photo-wall .video__label {
+  position: relative;
+  width: 100%;
+  padding-top: 0;
+}
+
+.photo-tile__text::before,
+.photo-wall .gallery__item .caption::before,
+.photo-wall .video__label::before {
+  content: "";
+  position: absolute;
+  inset: -2.5rem 0 0;
+  z-index: -1;
+  background: linear-gradient(transparent, rgb(10 11 10 / 66%) 2.25rem, rgb(10 11 10 / 88%));
+}
+
+.photo-tile__text {
+  display: grid;
+  gap: var(--rr-space-1);
+  padding: var(--rr-space-4);
+}
+
+.photo-tile__title {
+  font-family: var(--rr-font-display);
+  font-size: var(--rr-size-h3);
+  font-weight: var(--rr-weight-display);
+  line-height: 1.25;
+}
+
+.photo-tile__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--rr-space-4);
+  font-size: var(--rr-size-caption);
+}
+
+.photo-tile__lead {
+  display: none;
+  max-width: 34rem;
+}
+
+.photo-wall .gallery__item .caption,
+.photo-wall .video__label {
+  min-height: 0;
+  padding-inline: var(--rr-space-3);
+  padding-bottom: var(--rr-space-3);
+  color: var(--rr-surface);
+  font-size: var(--rr-size-caption);
+  line-height: 1.4;
+}
+
+@media (min-width: 48rem) {
+  .photo-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .photo-wall .gallery__item .caption,
+  .photo-wall .video__label {
+    padding-inline: var(--rr-space-4);
+    padding-bottom: var(--rr-space-4);
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .photo-wall > :nth-child(3n + 1),
+  .photo-wall > :last-child:nth-child(3n + 2) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .photo-wall,
+  .photo-wall.gallery {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .photo-wall > :nth-child(n) {
+    grid-column: span 2;
+  }
+
+  /* Cứ sáu ô lại có một nhóm ba với ô lớn, lần lượt nằm bên trái rồi bên phải. */
+  .photo-wall:not(.photo-wall--row) > :nth-child(12n + 1) {
+    grid-row: span 2;
+    grid-column: span 4;
+    aspect-ratio: auto;
+  }
+
+  .photo-wall:not(.photo-wall--row) > :nth-child(12n + 8) {
+    grid-row: span 2;
+    grid-column: 3 / span 4;
+    aspect-ratio: auto;
+  }
+
+  /* Hàng cuối không đủ ba ô: hai ô thì chia đôi, còn dư một thì bốn ô cuối xếp hai hàng hai. */
+  .photo-wall > :nth-child(3n + 1):nth-last-child(2):nth-child(n),
+  .photo-wall > :nth-child(3n + 2):last-child:nth-child(n),
+  .photo-wall > :nth-child(3n + 1):nth-last-child(4):nth-child(n),
+  .photo-wall > :nth-child(3n + 1):nth-last-child(4):nth-child(n) ~ * {
+    grid-row: auto;
+    grid-column: span 3;
+    aspect-ratio: 3 / 2;
+  }
+
+  .photo-wall > :only-child:nth-child(n) {
+    grid-column: 1 / -1;
+    aspect-ratio: 2 / 1;
+  }
+
+  .photo-wall--albums:not(.photo-wall--row) > :nth-child(12n + 1) .photo-tile__text,
+  .photo-wall--albums:not(.photo-wall--row) > :nth-child(12n + 8) .photo-tile__text {
+    padding-inline: var(--rr-space-6);
+    padding-bottom: var(--rr-space-6);
+  }
+
+  .photo-wall--albums:not(.photo-wall--row) > :nth-child(12n + 1) .photo-tile__title,
+  .photo-wall--albums:not(.photo-wall--row) > :nth-child(12n + 8) .photo-tile__title {
+    font-size: var(--rr-size-h2);
+  }
+
+  .photo-wall--albums:not(.photo-wall--row) > :nth-child(12n + 1) .photo-tile__lead,
+  .photo-wall--albums:not(.photo-wall--row) > :nth-child(12n + 8) .photo-tile__lead {
+    display: block;
+  }
+}
+
+/* Thanh thông tin album ngay dưới banner, cùng kiểu thanh lọc của trang Sự kiện và Tin tức. */
+.album-bar {
+  border-bottom: 1px solid var(--line);
+}
+
+.album-bar__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--rr-space-6);
+  min-height: 4rem;
+}
+
+.album-bar__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--rr-space-5);
   margin: 0;
 }
 
-.is-dark .gallery__item {
+.album-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--rr-touch);
   color: var(--text);
 }
 
-.is-dark .gallery__item .caption {
-  color: var(--text-muted);
+.album-bar__back {
+  font-weight: 600;
+  text-decoration-color: var(--rr-brand-red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+
+.section.album-others {
+  padding-top: 0;
 }
 
 /* Trạng thái tải: khung xám nhấp nháy nhẹ, không quay vòng vô hạn ở giữa trang. */

@@ -16,15 +16,15 @@
 | Trang chủ 7 — Tin tức mới                  | `newsItems`, trống thì tự động                                                                                                                    |
 | Trang chủ 8 — Liên hệ                      | `compCta`                                                                                                                                         |
 | Giới thiệu 1 — Banner                      | `compHero`                                                                                                                                        |
-| Giới thiệu 2 — Định vị                     | `positioning`                                                                                                                                     |
-| Giới thiệu 3 — Loại sự kiện phục vụ        | `eventTypes`                                                                                                                                      |
-| Giới thiệu 4 — Năng lực                    | `capability`, `stats`                                                                                                                             |
+| Giới thiệu 2 — Định vị                     | `positioning`, `introImages`                                                                                                                      |
+| Giới thiệu 3 — Loại sự kiện phục vụ        | `occasions` (ảnh, mô tả); trống thì dùng `eventTypes`                                                                                             |
+| Giới thiệu 4 — Năng lực                    | `capability`, `stats`, `strengths`                                                                                                                |
 | Giới thiệu 5 — Sự kiện tiêu biểu           | `featuredItems`                                                                                                                                   |
 | Giới thiệu 6 — Đối tác                     | `partners`                                                                                                                                        |
 | Giới thiệu 7 — Liên hệ cuối trang          | `compCta`                                                                                                                                         |
-| Tổng quan không gian                       | `compHero`, `lead`, lưới tự động, `services`, `compCta`                                                                                           |
-| Trang không gian 1–4                       | `compHero`, `description`, `eventTypes`, `specs`, `amenities`                                                                                     |
-| Trang không gian 5–8                       | `gallery`, sự kiện tại đây tự động, `faq`, `compCta`                                                                                              |
+| Tổng quan không gian                       | `compHero`, `lead`, lưới tự động (`tileImage`, `summary`, `specs`), `services`, `compCta`                                                         |
+| Trang không gian 1–4                       | `compHero`, `summary`, `description`, `eventTypes`, `specs`, `gallery` (cụm 5 ảnh), `amenities`                                                   |
+| Trang không gian 5–8                       | sự kiện tại đây tự động, `faq`, các không gian khác tự động, `compCta`                                                                            |
 | Danh sách sự kiện                          | `compHero`, `lead`, `emptyMessage`; tab, lọc, lưới tự động                                                                                        |
 | Chi tiết sự kiện 1 — Banner                | `compHero`, `posterImage`, `bannerImage`, `startAt`, `venue`, `showCountdown`                                                                     |
 | Chi tiết sự kiện 2 — Thông tin nhanh       | `doorsAt`, `startAt`, `venue`, `ageLimit`                                                                                                         |

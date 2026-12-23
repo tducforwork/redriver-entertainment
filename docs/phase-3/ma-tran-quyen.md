@@ -61,4 +61,5 @@ SMTP thật thuộc Phase 7.
 ## 4. Chưa kiểm tra
 
 - Chưa xem bằng mắt các nút trong Backoffice; chưa thử xem trước bản nháp (chưa có template, Phase 4).
+- Tab “Gửi thư (SMTP)” trong mục Tư vấn: chỉ nhóm quản trị; nhóm Tiếp nhận tư vấn bị từ chối (403), đã kiểm 23/12/2026.
 - “Biên tập viên không thấy dữ liệu tư vấn, đơn vé” kiểm đủ ở Phase 7, 8 khi có dữ liệu.

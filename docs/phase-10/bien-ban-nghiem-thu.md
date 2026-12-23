@@ -60,5 +60,5 @@ Băm SHA-256 ghi trong [nhật ký](../../NHAT-KY-TRIEN-KHAI.md). Tag `rc-1` t�
 | Nghiệm thu **bản kỹ thuật** (dev, nội dung demo) hay chờ nội dung thật rồi nghiệm thu lại |                                       |
 | Tạo tag `rc-1` trên commit nào (và đẩy lên GitHub hay chỉ giữ cục bộ)                     |                                       |
 | Tồn đọng nào chuyển sang Phase 11 (mặc định: TD-01 đến TD-07, TD-11, TD-13)               |                                       |
-| Quyết định WCAG 2.2.2 (TD-08): nút tạm dừng, tôn trọng giảm chuyển động, hay giữ nguyên   |                                       |
+| Quyết định WCAG 2.2.2 (TD-08) cho nút hotline lắc; hero đã có nút tạm dừng (22/12/2026)   |                                       |
 | Người duyệt                                                                               | Họ tên, ngày:                         |

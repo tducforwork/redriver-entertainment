@@ -70,6 +70,18 @@ test("video mở đầu không tải được thì gỡ, còn lại ảnh chờ"
   }
 });
 
+test("countText: chỉ chạy phần số, giữ phần đi kèm và dấu phân nhóm", async () => {
+  const { countText } = await load("count-up");
+  assert.equal(countText("60+", 0), "0+");
+  assert.equal(countText("60+", 0.5), "30+");
+  assert.equal(countText("60+", 1), "60+");
+  assert.equal(countText("2.400", 0.5), "1.200");
+  assert.equal(countText("2.400", 0.1), "240");
+  assert.equal(countText("4,5", 0.5), "4,5");
+  assert.equal(countText("Tầng 6", 0.5), "Tầng 6");
+  assert.equal(countText("Miễn phí", 0.5), "Miễn phí");
+});
+
 test("swipeStep: vuốt trái sang ảnh sau, vuốt phải về ảnh trước, vuốt ngắn hoặc dọc thì bỏ qua", async () => {
   const { swipeStep } = await load("swipe");
   assert.equal(swipeStep(-60, 5), 1);

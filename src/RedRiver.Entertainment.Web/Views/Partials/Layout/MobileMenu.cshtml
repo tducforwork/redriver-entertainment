@@ -2,6 +2,7 @@
 @{
     string? hotline = Model.Settings?.Hotline;
     string? phoneLink = WebLinks.Phone(hotline);
+    string? facebook = WebLinks.Http(Model.Settings?.FacebookUrl);
 }
 <dialog class="drawer" aria-label="@Umbraco.GetDictionaryValue("Header.Menu")">
     <div class="drawer__top">
@@ -22,7 +23,11 @@
     }
     @if (phoneLink is not null)
     {
-        <p class="caption"><a href="@phoneLink">@hotline</a></p>
+        <p class="drawer-contact"><a href="@phoneLink">@hotline</a></p>
+    }
+    @if (facebook is not null)
+    {
+        <p class="drawer-contact"><a href="@facebook">Facebook</a></p>
     }
     <partial name="Partials/Layout/LanguageSwitch" model="Model" />
 </dialog>

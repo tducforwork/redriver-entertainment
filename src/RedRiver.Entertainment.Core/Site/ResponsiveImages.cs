@@ -8,13 +8,16 @@ public static class ResponsiveImages
 {
     private static readonly int[] _steps = [480, 768, 1200];
 
+    /// <summary>Thêm mốc cho màn hình máy tính phổ biến; chỉ dùng cho ảnh rộng hơn 1600 để HTML của ảnh khác không dài thêm.</summary>
+    private static readonly int[] _wideSteps = [.. _steps, 1440, 1920];
+
     /// <summary>
     /// Danh sách ứng viên tăng dần theo bề rộng; bề rộng đích luôn là ứng viên cuối. Bỏ các mốc nhỏ hơn đích nhưng không nhỏ hơn
     /// bề rộng ảnh gốc (không phóng to). Null khi không có mốc nào nhỏ hơn đích, tức không cần <c>srcset</c>.
     /// </summary>
     public static string? SrcSet(int targetWidth, int sourceWidth, Func<int, string> urlFor)
     {
-        List<int> widths = [.. _steps.Where(step => step < targetWidth && (sourceWidth <= 0 || step < sourceWidth))];
+        List<int> widths = [.. (targetWidth > 1600 ? _wideSteps : _steps).Where(step => step < targetWidth && (sourceWidth <= 0 || step < sourceWidth))];
         if (widths.Count == 0)
         {
             return null;

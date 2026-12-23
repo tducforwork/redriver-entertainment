@@ -40,6 +40,8 @@ export function summarizeViolations(results) {
 
 /** Chạy axe trên trang Playwright đang mở; trả kết quả rút gọn theo trang. */
 export async function scanPage(page, url) {
+  // Tắt chuyển động để đo trạng thái cuối: khối chưa cuộn tới còn trong suốt nên axe bỏ qua, khối đang hiện dần thì mờ.
+  await page.evaluate(() => document.documentElement.classList.remove("motion"));
   await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
   const result = await page.evaluate(
     (tags) => window.axe.run(document, { runOnly: { type: "tag", values: tags } }),

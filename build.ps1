@@ -95,6 +95,8 @@ try {
     Invoke-Step "Test" { dotnet test $solution --configuration $Configuration --no-build }
 
     if (-not $SkipPublish) {
+        # Bo file cua lan publish truoc de goi khong lan file da xoa khoi ma nguon.
+        if (Test-Path $publishDir) { Remove-Item $publishDir -Recurse -Force }
         Invoke-Step "Publish" {
             dotnet publish $webProject --configuration $Configuration --no-build --output $publishDir
         }

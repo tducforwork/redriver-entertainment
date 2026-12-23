@@ -2,7 +2,7 @@
 
 ## 1. Tổng quan mới nhất
 
-- **Cập nhật:** 22/12/2026 (Asia/Bangkok, UTC+07:00). Phase 10 xong phần kỹ thuật, chờ người dùng duyệt nghiệm thu (nhánh `phase-10`, chưa đẩy); Phase 9 xong phần kỹ thuật, chờ công ty giao nội dung thật.
+- **Cập nhật:** 23/12/2026 (Asia/Bangkok, UTC+07:00). Phase 10 xong phần kỹ thuật, chờ người dùng duyệt nghiệm thu (nhánh `phase-10`, chưa đẩy); Phase 9 xong phần kỹ thuật, chờ công ty giao nội dung thật.
 - **Phase đang thực hiện:** Phase 10 Hoàn thành kỹ thuật — chờ nội dung/duyệt (22/12/2026; T01 đến T06 hoàn thành kỹ thuật). Phase 9 Hoàn thành kỹ thuật — chờ nội dung/duyệt (nhánh `phase-9`, chưa đẩy). Phase 8 đã duyệt, đã đẩy `phase-8`. Phase 7 Hoàn thành kỹ thuật — chờ nội dung/duyệt. Phase 5 và 6 đã duyệt (pull request 3 chưa gộp). Phase 1–4 Hoàn thành; Phase 0 giữ Bị chặn chờ đầu mối duyệt (P00-T06) và công ty xác nhận dữ liệu (P00-T04, T05).
 - **Task đang làm:** Không có task đang chạy; P10-T01 đến T06 hoàn thành kỹ thuật — chờ nội dung/duyệt (ô duyệt nghiệm thu để trống).
 - **Kết quả mới nhất:** Ma trận chức năng, e2e 4 trình duyệt, responsive, WCAG 2.2 AA tự động, Lighthouse 12/12 trang đạt, migration và sao lưu diễn tập đạt ở dev; sổ tồn đọng, biên bản nghiệm thu và gói RC dựng xong, **1 dòng Không đạt (nội dung mẫu, chờ công ty)**; xem [báo cáo Phase 10](#bao-cao-phase-10). Trước đó: [báo cáo Phase 9](#bao-cao-phase-9).
@@ -1634,6 +1634,343 @@ Người dùng đồng ý trong chat chạy các ca ghi vào database dev (đơn
 
 Theo yêu cầu của người dùng trong chat: tạo tag chú thích `rc-1` trên commit `dd0cace` và đẩy lên `origin` cùng nhánh `phase-10` (nhánh kéo theo các commit Phase 9 chưa đẩy). Đính chính: các chỗ ghi "chưa tạo tag `rc-1`, chưa đẩy" ở mục P10-T06, báo cáo Phase 10 và biên bản nghiệm thu là đúng tại thời điểm viết; từ lúc này tag đã có. Gói RC ngoài Git dựng từ `da711e0`, chỉ khác `dd0cace` ở tài liệu. Chưa tạo pull request, chưa gộp vào `main`.
 
+### 22/12/2026 10:44 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Gọn lại banner Trang chủ
+
+Người dùng rà bản kỹ thuật trước production và phản hồi trong chat: banner Trang chủ nhìn lộn xộn.
+
+- **Công việc thực hiện:** chuyển khối chữ từ giữa ảnh xuống mép dưới bên trái, thẳng hàng với logo; giảm cỡ tên (tối đa 110 px → 68 px); gom sự kiện nổi bật thành một dải ngang (tên và ngày | đếm ngược | nút) từ 1024 px, xếp dọc ở màn hình nhỏ hơn; bỏ gạch đỏ của đếm ngược trong hero; lớp phủ tối dần từ dưới lên thay cho vùng tối giữa ảnh. Không đổi HTML, nội dung hay CMS.
+- **File thay đổi:** [`hero.css`](src/RedRiver.Entertainment.Web/Frontend/css/components/hero.css), [`countdown.css`](src/RedRiver.Entertainment.Web/Frontend/css/components/countdown.css), [`home-entertainment.css`](src/RedRiver.Entertainment.Web/Frontend/css/pages/home-entertainment.css).
+- **Kiểm tra đã chạy:** Playwright Chromium 51 ca đạt (a11y 11, responsive 32, pages và language 8; gồm tương phản chữ trên ảnh ở 390 và 1440 px); `npm run check` đạt (có format); xem ảnh chụp ở 320–1900 px, hai ngôn ngữ.
+- **Kiểm tra chưa chạy:** Edge, Firefox, WebKit, Lighthouse, test .NET (chỉ đổi CSS).
+- **Tồn đọng:** ảnh hero mẫu (`sample-hero.jpg`) có ba mảng mờ hình chữ nhật trên phông sân khấu, cần ảnh thật để thay. Tag `rc-1` và gói RC không có thay đổi này.
+- **Tiếp theo:** người dùng xem lại banner; nếu duyệt thì commit và dựng lại gói RC.
+
+### 22/12/2026 11:08 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Ảnh thật cho banner Trang chủ (development)
+
+Người dùng cho phép đọc ba thư mục trong `Z:\6. TRUYỀN THÔNG GMD` và chọn ảnh show Mạnh Quỳnh (04/2026).
+
+- **Công việc thực hiện:** lọc ảnh (chỉ đọc ổ Z:), gửi người dùng bộ đề xuất theo vị trí trên website; cắt ảnh `LJ9A7908_1.JPG` thành bản máy tính 2560×1280 và bản điện thoại 768×1346, làm tối và mềm sẵn nửa dưới cho nhẹ (đã bỏ siêu dữ liệu máy ảnh); tạo hai media mới, gắn vào `heroImage`, `heroImageMobile` của Trang chủ và xuất bản hai ngôn ngữ qua Management API. Media mẫu cũ `MẪU sample-hero` giữ nguyên. Giải quyết tồn đọng ảnh hero mẫu ở mục trước.
+- **Phạm vi:** chỉ database và Media development trên máy này, không nằm trong Git; Production phải nhập lại hai ảnh.
+- **Kiểm tra đã chạy:** Playwright Chromium a11y, responsive, pages, language (51 ca); xem ảnh chụp ở 390–1900 px; Lighthouse mobile 3 lần: `/vi/` 98, LCP 2329 ms, `/en/` 97, LCP 2329 ms (đạt ngưỡng 2500 ms; Phase 10 là 1804 ms với ảnh mẫu nhẹ hơn). Bản điện thoại đầu tiên cho LCP khoảng 3000 ms nên đã giảm dung lượng ảnh từ 131 KB xuống 61 KB.
+- **Kiểm tra chưa chạy:** Edge, Firefox, WebKit.
+- **Tồn đọng:** quyền dùng ảnh có nghệ sĩ (DL-23) chưa xác nhận; chưa có ảnh Phòng VIP và Quầy bar; các vị trí khác vẫn dùng ảnh mẫu/demo.
+- **Tiếp theo:** người dùng xem banner; duyệt ảnh cho các vị trí còn lại.
+
+### 22/12/2026 11:24 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Slide 4 cảnh cho banner Trang chủ
+
+Người dùng hỏi vì sao banner không có slide và chọn làm slide 4 cảnh theo đề xuất trong chat. Đây là thay đổi phạm vi (mục 6).
+
+- **Nguyên nhân trước đó:** `home.ts` có mã đổi cảnh chép từ redriverco, nhưng CMS chỉ có một ô ảnh và view chỉ in một ảnh nên mã chưa từng chạy. TD-08 ghi "hero tự đổi cảnh" là sai thực tế, đã đính chính.
+- **Cấu trúc CMS (đổi qua Management API, uSync tự ghi, model sinh lại):** thêm trường `heroSlides` "Ảnh slide (chạy sau Ảnh ngang)" ở Trang chủ, hai nhãn Dictionary `Home.SlidesPause`, `Home.SlidesPlay`. `Image.generated.cs` đổi theo vì model trước đó chưa sinh lại sau khi thêm mô tả ô alt.
+- **Giao diện:** ảnh đầu là `heroImage`; tối đa 5 cảnh sau nằm trong `<template>`, chỉ tải khi đến lượt, tải xong mới đổi, ảnh lỗi thì bỏ qua; đổi mỗi 6 giây, dừng khi tab ẩn; nút tạm dừng/chạy tiếp. Điện thoại dùng bản cắt 768×1346 quanh điểm lấy nét. Có video thì không chạy slide.
+- **Dữ liệu development (không nằm trong Git):** ba media mới 2560×1280 cắt từ ảnh ổ Z: (chỉ đọc): "Đêm nhạc 12/2025 - song ca", "Tiệc cưới 03/2026 - sân khấu", "Year End Party 2026 - tiết mục múa"; gắn vào `heroSlides` và xuất bản hai ngôn ngữ. Trường này trước đó trống.
+- **File thay đổi:** [`Hero.cshtml`](src/RedRiver.Entertainment.Web/Views/Partials/Home/Hero.cshtml), [`HomePageView.cs`](src/RedRiver.Entertainment.Web/Site/HomePageView.cs), [`ComponentViews.cs`](src/RedRiver.Entertainment.Web/Site/ComponentViews.cs), [`home.ts`](src/RedRiver.Entertainment.Web/Frontend/ts/home.ts), [`hero.css`](src/RedRiver.Entertainment.Web/Frontend/css/components/hero.css), `uSync/v17` (homepage, hai Dictionary), `Models/Generated`, [`slides.spec.mjs`](tests/e2e/slides.spec.mjs), [`hero-contrast.mjs`](tests/e2e/hero-contrast.mjs) (tách từ `a11y.spec.mjs`).
+- **Kiểm tra đã chạy:** Playwright Chromium 57 ca đạt (a11y 11, responsive 32, pages và language 8, slides 6; gồm tương phản chữ trên cả 4 cảnh ở 390 và 1440 px); slides trên Edge và WebKit 8 ca đạt, 4 ca đo tương phản chỉ chạy ở Chromium; test .NET 460 đạt; `npm run check` đạt; Lighthouse mobile 3 lần: `/vi/` 98, LCP 2327 ms, `/en/` 97, LCP 2402 ms, CLS 0; xem ảnh chụp 4 cảnh ở 390, 1366, 1900 px.
+- **Kiểm tra chưa chạy:** Firefox (bản Firefox của Playwright trên máy không khởi động được, `spawn UNKNOWN`); booking, consult, lists, access, inp (không đụng tới).
+- **Tồn đọng:** quyền dùng ảnh nghệ sĩ (DL-23), ảnh tiệc cưới và tiết mục múa chưa xác nhận; Production phải nhập cấu trúc uSync (Report rồi Import) và nhập lại năm ảnh hero; tag `rc-1` không có thay đổi này.
+- **Tiếp theo:** người dùng xem slide; nếu duyệt thì commit và dựng lại gói RC.
+
+### 22/12/2026 11:35 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Bỏ nhãn trạng thái thừa trên thẻ sự kiện
+
+Người dùng yêu cầu trong chat: bỏ nhãn trạng thái trên thẻ sự kiện hoặc đổi kiểu cho đẹp hơn. Đây là thay đổi phạm vi (mục 6).
+
+- **Công việc thực hiện:** thẻ sự kiện không còn nhãn Đang mở đặt chỗ, Đang mở bán tại đơn vị phân phối, Không bán vé, Đã diễn ra; chỉ Sắp mở bán, Hết vé, Đã đóng đặt vé hiện thành miếng nền trắng ở góc dưới ảnh. Thu khoảng trống giữa ngày và địa điểm. Áp dụng mọi nơi dùng thẻ (Trang chủ, danh sách, không gian, sự kiện liên quan). Trang chi tiết sự kiện giữ nhãn như cũ.
+- **File thay đổi:** [`EventCard.cshtml`](src/RedRiver.Entertainment.Web/Views/Partials/Components/EventCard.cshtml), [`event-card.css`](src/RedRiver.Entertainment.Web/Frontend/css/components/event-card.css), [`_Components.cshtml`](src/RedRiver.Entertainment.Web/Views/_Components.cshtml) (thêm mẫu hết vé), [`lists.spec.mjs`](tests/e2e/lists.spec.mjs), [`design-system.md`](docs/phase-1/design-system.md).
+- **Kiểm tra đã chạy:** Playwright Chromium 65 ca đạt (a11y 11, responsive 32, pages, language, slides, lists, access 22); test .NET 460 đạt; `npm run check` đạt; xem ảnh chụp Trang chủ 1440 px và trang mẫu thành phần.
+- **Kiểm tra chưa chạy:** Edge, Firefox, WebKit; booking, consult, inp.
+- **Tiếp theo:** người dùng xem thẻ sự kiện; nếu duyệt thì commit cùng phần banner.
+
+### 22/12/2026 11:45 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Dựng lại phần Giới thiệu trên Trang chủ
+
+Người dùng yêu cầu trong chat: phần Giới thiệu xấu, làm đẹp hơn.
+
+- **Công việc thực hiện:** ảnh tràn ra mép trái, chiếm nửa màn hình từ 1024 px; khối chữ nền `surface-warm` dừng ở mép phải của các lưới thẻ; các con số đứng một hàng, số lớn và đơn vị nhỏ (tách bằng `SectionRules.SplitFigure`), bỏ gạch đỏ; liên kết thành nút viền. Ảnh lấy bề rộng 1200 kèm `srcset`. Chữ và số liệu không đổi. Trang Giới thiệu không đổi.
+- **File thay đổi:** [`Sections.cshtml`](src/RedRiver.Entertainment.Web/Views/Partials/Home/Sections.cshtml), [`home-entertainment.css`](src/RedRiver.Entertainment.Web/Frontend/css/pages/home-entertainment.css), [`HomePageView.cs`](src/RedRiver.Entertainment.Web/Site/HomePageView.cs), [`SectionRules.cs`](src/RedRiver.Entertainment.Core/Content/SectionRules.cs), [`SectionRulesTests.cs`](tests/RedRiver.Entertainment.Core.Tests/SectionRulesTests.cs).
+- **Kiểm tra đã chạy:** Playwright Chromium 62 ca đạt (a11y 11, responsive 32, pages, language, slides, lists 19); test .NET 464 đạt (thêm 4); `npm run check` đạt; Lighthouse mobile `/vi/` 3 lần: 98, LCP 2331 ms, CLS 0; xem ảnh chụp ở 320, 390, 768, 1366, 1905 px.
+- **Kiểm tra chưa chạy:** Edge, Firefox, WebKit; booking, consult, access, inp.
+- **Tồn đọng:** ảnh đang dùng (`sample-about`) có ba mảng mờ, nay hiện lớn nên thấy rõ. Đã chuẩn bị ảnh thật hội trường (tiệc cưới 29/3/2026) và xem thử bằng ảnh chụp, chưa đưa vào CMS, chờ người dùng đồng ý.
+- **Tiếp theo:** người dùng chọn ảnh; nếu duyệt thì commit cùng các thay đổi trên.
+
+### 22/12/2026 13:21 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Số đếm, khung Không gian & Dịch vụ, ảnh nền Liên hệ (Trang chủ)
+
+Người dùng yêu cầu trong chat: cho các con số chạy, đổi thiết kế phần Không gian & Dịch vụ, thêm ảnh nền cho phần Liên hệ tư vấn.
+
+- **Công việc thực hiện:**
+  - Con số ở phần Giới thiệu đếm từ 0 lên trong 1,6 giây khi cuộn tới, một lần; trình đọc màn hình luôn nhận giá trị thật; `?motion=off` hoặc không có script thì số hiện sẵn.
+  - Không gian & Dịch vụ: từ 1024 px là một khung ảnh lớn tràn màn hình, mỗi không gian là một cột chữ, rê chuột hoặc focus vào cột nào thì khung hiện ảnh không gian đó (chỉ đổi opacity, không xô lệch trang); nhỏ hơn thì mỗi không gian là một thẻ ảnh có sẵn mô tả. Bỏ kiểu `mosaic--four`.
+  - Khối Liên hệ cuối trang: ảnh có thêm `srcset`.
+- **Dữ liệu development (không nằm trong Git):** media mới "Đêm nhạc 12/2025 - ánh sáng sân khấu" (cắt từ ảnh ổ Z:, chỉ đọc) gắn vào `ctaImage` của Trang chủ, trường này trước đó trống; đã xuất bản hai ngôn ngữ.
+- **File thay đổi:** [`Sections.cshtml`](src/RedRiver.Entertainment.Web/Views/Partials/Home/Sections.cshtml), [`CtaBand.cshtml`](src/RedRiver.Entertainment.Web/Views/Partials/Components/CtaBand.cshtml), [`home-entertainment.css`](src/RedRiver.Entertainment.Web/Frontend/css/pages/home-entertainment.css), [`count-up.ts`](src/RedRiver.Entertainment.Web/Frontend/ts/count-up.ts), [`home.ts`](src/RedRiver.Entertainment.Web/Frontend/ts/home.ts), [`ContentViews.cs`](src/RedRiver.Entertainment.Web/Site/ContentViews.cs), [`HomePageView.cs`](src/RedRiver.Entertainment.Web/Site/HomePageView.cs), [`home-sections.spec.mjs`](tests/e2e/home-sections.spec.mjs), [`hero-contrast.mjs`](tests/e2e/hero-contrast.mjs), [`frontend-logic.test.mjs`](scripts/frontend-logic.test.mjs).
+- **Kiểm tra đã chạy:** Playwright Chromium 67 ca đạt (a11y 11, responsive 32, pages, language, slides, lists, home-sections 24; gồm tương phản chữ trên cả 4 ảnh không gian và ảnh liên hệ ở 390 và 1440 px); Edge và WebKit 24 ca đạt (home-sections, slides, lists; 8 ca đo tương phản chỉ chạy ở Chromium); test .NET 464 đạt; `npm run check` đạt; Lighthouse mobile `/vi/` 3 lần: 97, LCP 2403 ms, CLS 0; xem ảnh chụp ở 390, 768, 1366, 1905 px.
+- **Kiểm tra chưa chạy:** Firefox (bản Playwright không khởi động được); booking, consult, access, inp.
+- **Tồn đọng:** ảnh bốn không gian vẫn là ảnh demo (Phòng VIP và Quầy bar chưa có ảnh thật); quyền dùng ảnh nghệ sĩ (DL-23); tiêu đề và nút của khối Liên hệ đang trùng chữ vì CMS chưa nhập tiêu đề, lời mời; Production phải nhập lại ảnh.
+- **Tiếp theo:** người dùng xem Trang chủ; nếu duyệt thì commit cùng các thay đổi trên.
+
+### 22/12/2026 13:33 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Thay ảnh Không gian & Dịch vụ bằng ảnh gốc nét
+
+Người dùng báo ảnh phần này bị vỡ và yêu cầu chọn ảnh khác trong kho ảnh (ổ Z:, chỉ đọc).
+
+- **Nguyên nhân:** ảnh demo vốn mềm; trang chỉ có bản rộng tối đa 1600 px nên màn hình 1905 px phải kéo giãn.
+- **Công việc thực hiện:**
+  - Bốn ảnh mới cắt 2560×1280 từ ảnh gốc rộng 5010–8192 px: hội trường với đèn chùm, bàn tiệc, quầy đồ uống, dàn đèn. Tránh ảnh có mặt khách, tên cô dâu chú rể hoặc nhãn hàng khác.
+  - `srcset` của ảnh rộng trên 1600 px có thêm mốc 1440 và 1920; ảnh không gian xuất tới 2560 px, dạng WebP (nhẹ hơn JPEG).
+  - Lớp phủ phía trên khung ảnh đậm hơn để tiêu đề và liên kết đủ tương phản trên ảnh đèn chùm.
+- **Dữ liệu development (không nằm trong Git):** bốn media mới gắn vào `tileImage` của bốn không gian, đã xuất bản hai ngôn ngữ; đã chạy xem trước. Giá trị cũ lưu ở `artifacts/anh-gmd/spaces-cu.json` (gitignore). Ảnh banner của từng trang không gian (`heroImage`) giữ nguyên.
+- **File thay đổi:** [`ResponsiveImages.cs`](src/RedRiver.Entertainment.Core/Site/ResponsiveImages.cs), [`ResponsiveImagesTests.cs`](tests/RedRiver.Entertainment.Core.Tests/ResponsiveImagesTests.cs), [`ComponentViews.cs`](src/RedRiver.Entertainment.Web/Site/ComponentViews.cs), [`ContentViews.cs`](src/RedRiver.Entertainment.Web/Site/ContentViews.cs), [`HomePageView.cs`](src/RedRiver.Entertainment.Web/Site/HomePageView.cs), [`home-entertainment.css`](src/RedRiver.Entertainment.Web/Frontend/css/pages/home-entertainment.css).
+- **Kiểm tra đã chạy:** lần đầu không đạt hai mục (tương phản liên kết 3,37 < 4,5; LCP 2554 ms > 2500 ms), sửa bằng lớp phủ và WebP rồi chạy lại: Playwright Chromium 67 ca đạt (a11y 11, responsive 32, pages, language, slides, lists, home-sections 24); Edge và WebKit home-sections 6 ca đạt (4 ca tương phản chỉ chạy ở Chromium); test .NET 465 đạt; `npm run check` đạt; Lighthouse mobile 3 lần: `/vi/` 98, LCP 2329 ms; `/vi/spaces/` 99, LCP 1879 ms. Màn hình 1905 px nhận bản 1920 px, 1366 px nhận bản 1440 px.
+- **Kiểm tra chưa chạy:** Firefox; booking, consult, access, inp.
+- **Tồn đọng:** kho không có ảnh phòng VIP thật, đang dùng ảnh bàn tiệc trong hội trường; banner demo của `/vi/spaces/` có tên người và ngày sinh nhật trên màn hình sân khấu, nên thay trước khi lên production; Production phải nhập lại ảnh.
+- **Tiếp theo:** người dùng xem lại phần Không gian & Dịch vụ.
+
+### 22/12/2026 13:58 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Thêm album ảnh, tạm thay phần vé bằng form liên hệ
+
+Người dùng yêu cầu trong chat: Thư viện ảnh cần nhiều ảnh hơn; trang sự kiện tạm không hiện giá, thay bằng form liên hệ gửi vào hệ thống như trang Liên hệ; điền đủ mô tả ảnh.
+
+**Phân loại:** thay đổi phạm vi tạm thời theo yêu cầu người dùng: tắt đặt vé ở development. Baseline giữ 74 task; mã đặt vé (P08) giữ nguyên, bật lại bằng `Ticketing:AcceptBookings=true`.
+
+- **Công việc thực hiện:**
+  - Trang sự kiện sắp tới: khi website không nhận đặt vé, cột phải là form của trang Liên hệ, điền sẵn nhu cầu, tên sự kiện và ngày; lưu cùng bảng yêu cầu tư vấn, có ghi trang gửi. Có nút "Liên hệ tư vấn" ở đầu trang. Chạy cả khi tắt JavaScript (quay lại đúng trang sự kiện). Khi `Consult:AcceptSubmissions=false` thì chỉ còn nút sang trang Liên hệ.
+  - Sự kiện chưa bán vé không còn nhãn "Sắp mở bán" (trạng thái mới `TicketBadge.Enquiry`). Nút ở banner Trang chủ đổi thành "Xem sự kiện".
+  - Thư viện: thẻ album có số ảnh và đoạn mô tả; trong album mỗi ảnh có chú thích bên dưới, `alt` là phần mô tả riêng của ảnh. Ảnh album và banner trang con xuất WebP.
+  - Cấu trúc CMS (qua Management API, uSync tự ghi): thêm ô `lead` "Mô tả album" ở loại Album, thêm Dictionary `Gallery.PhotoCount`, đổi chữ `Button.EventDetails`.
+- **Dữ liệu development (không nằm trong Git):** 6 album mới, 66 ảnh từ ổ Z: (chỉ đọc), chú thích và mô tả vi/en; ảnh nhạc cụ cho 3 nghệ sĩ mẫu; mô tả cho 4 ảnh không gian và 3 album cũ; chương trình cho 5 sự kiện mẫu và bỏ chữ nhắc vé ở 3 sự kiện; "Hòa nhạc mùa xuân" chuyển từ liên kết bán vé ngoài (example.com) sang website. Đã chạy xem trước; giá trị cũ ở `artifacts/anh-gmd/noi-dung-cu.json` (gitignore).
+- **File thay đổi:** [`eventPage.cshtml`](src/RedRiver.Entertainment.Web/Views/eventPage.cshtml), [`contactPage.cshtml`](src/RedRiver.Entertainment.Web/Views/contactPage.cshtml), [`galleryPage.cshtml`](src/RedRiver.Entertainment.Web/Views/galleryPage.cshtml), [`albumPage.cshtml`](src/RedRiver.Entertainment.Web/Views/albumPage.cshtml), [`TicketPanel.cshtml`](src/RedRiver.Entertainment.Web/Views/Partials/Components/TicketPanel.cshtml), [`ContactForm.cshtml`](src/RedRiver.Entertainment.Web/Views/Partials/Components/ContactForm.cshtml), [`GalleryGrid.cshtml`](src/RedRiver.Entertainment.Web/Views/Partials/Components/GalleryGrid.cshtml), [`TicketBadge.cshtml`](src/RedRiver.Entertainment.Web/Views/Partials/Components/TicketBadge.cshtml), [`EventPageView.cs`](src/RedRiver.Entertainment.Web/Site/EventPageView.cs), [`ContactPageView.cs`](src/RedRiver.Entertainment.Web/Site/ContactPageView.cs), [`GalleryPageView.cs`](src/RedRiver.Entertainment.Web/Site/GalleryPageView.cs), [`ContentViews.cs`](src/RedRiver.Entertainment.Web/Site/ContentViews.cs), [`ComponentViews.cs`](src/RedRiver.Entertainment.Web/Site/ComponentViews.cs), [`ContactSurfaceController.cs`](src/RedRiver.Entertainment.Web/Consult/ContactSurfaceController.cs), [`event.css`](src/RedRiver.Entertainment.Web/Frontend/css/pages/event.css), [`gallery.css`](src/RedRiver.Entertainment.Web/Frontend/css/pages/gallery.css), [`lightbox.ts`](src/RedRiver.Entertainment.Web/Frontend/ts/lightbox.ts), [`appsettings.Development.json`](src/RedRiver.Entertainment.Web/appsettings.Development.json), [`albumpage.config`](src/RedRiver.Entertainment.Web/uSync/v17/ContentTypes/albumpage.config), [`gallery.photocount.config`](src/RedRiver.Entertainment.Web/uSync/v17/Dictionary/gallery.photocount.config), [`button.eventdetails.config`](src/RedRiver.Entertainment.Web/uSync/v17/Dictionary/button.eventdetails.config), [`EventRules.cs`](src/RedRiver.Entertainment.Core/Events/EventRules.cs), [`EventRulesTests.cs`](tests/RedRiver.Entertainment.Core.Tests/EventRulesTests.cs), [`event-enquiry.spec.mjs`](tests/e2e/event-enquiry.spec.mjs), [`booking-switch.mjs`](tests/e2e/booking-switch.mjs), [`nodes.mjs`](scripts/demo-content/nodes.mjs) và các file e2e booking, a11y, inp, responsive.
+- **Kiểm tra đã chạy:** Playwright Chromium: event-enquiry 6, a11y 11, responsive 32, slides, home-sections và consult 16, lists, pages, language và access 16, đều đạt; Edge và WebKit event-enquiry 8 ca đạt. Bật tạm đặt vé rồi chạy 6 ca đặt vé: đạt, đã tắt lại. Test .NET 465 đạt; `npm run check` đạt. Lighthouse mobile: `/vi/gallery/` 99, LCP 1883 ms (1 lần); trang sự kiện 99, LCP 1881 ms (1 lần); hai album 99, LCP 1804 và 2032 ms (3 lần). Lần đầu không đạt hai mục, đã sửa: tương phản banner Gala 4,47 < 4,5 và LCP album 2707 ms.
+- **Kiểm tra chưa chạy:** Firefox (bản Playwright không khởi động được).
+- **Tồn đọng:** banner Thư viện, Sự kiện và Không gian là ảnh demo có tên người và ngày sinh nhật; quyền dùng ảnh nghệ sĩ và khách (DL-23); 3 album cũ chỉ có 3–4 ảnh demo; test ghi thêm yêu cầu tư vấn và 1 đơn giả `@example.test` vào database dev (TD-17); Production phải nhập uSync, nhập lại ảnh và bật `Consult:AcceptSubmissions` thì form ở trang sự kiện mới hiện.
+- **Tiếp theo:** người dùng xem Thư viện và trang sự kiện; nếu duyệt thì commit cùng các thay đổi trên.
+
+### 22/12/2026 14:05 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Thay banner Thư viện, Sự kiện, Không gian & Dịch vụ
+
+Người dùng đồng ý trong chat thay ba banner demo có tên khách và ngày sinh nhật trên màn hình sân khấu.
+
+- **Dữ liệu development (không nằm trong Git):** ba media mới cắt từ ảnh gốc ổ Z: (chỉ đọc), rộng 2560 px, có mô tả vi/en, gắn vào `heroImage` của ba trang và xuất bản hai ngôn ngữ; đổi `heroCaption` của Không gian & Dịch vụ cho khớp ảnh. Khung cắt đặt biển Red River Entertainment nằm dưới menu. Đã chạy xem trước; giá trị cũ ở `artifacts/anh-gmd/banners-cu.json` (gitignore).
+- **File thay đổi:** [`a11y.spec.mjs`](tests/e2e/a11y.spec.mjs) (đo thêm tương phản ở `/vi/spaces/`).
+- **Kiểm tra đã chạy:** Playwright Chromium: a11y 11, responsive 32, pages, lists và language 13, đều đạt; Lighthouse mobile 1 lần mỗi trang: 100, LCP 1578–1654 ms; `npm run check` đạt; xem ảnh chụp ở 390, 1440, 1905 px.
+- **Kiểm tra chưa chạy:** Edge, Firefox, WebKit; test .NET (không đổi mã .NET).
+- **Tồn đọng:** ảnh demo có tên khách còn ở Giới thiệu, Hòa nhạc mùa xuân, Ngày hội mở cửa tham quan, Đêm nhạc mùa thu (sự kiện, album, bài tin); Production phải nhập lại ảnh.
+- **Tiếp theo:** chờ người dùng quyết định thay các ảnh còn lại.
+
+### 22/12/2026 15:31 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Làm lại trang Giới thiệu
+
+Người dùng xem trang Giới thiệu và yêu cầu làm lại cho đủ nội dung, đẹp hơn. Nguyên nhân trang sơ sài: `eventTypes` và `featuredItems` trỏ tới mục không còn hiện được nên hai phần tự ẩn; bản tiếng Anh của `capability` chứa đoạn tiếng Việt do dữ liệu demo truyền sai tham số.
+
+- **Công việc:** bố cục mới gồm lời giới thiệu kèm hai ảnh; tường ảnh bốn loại sự kiện; sân khấu và kỹ thuật (bốn hạng mục, ba con số) trên nền tối; bốn bước làm việc; ba album tiêu biểu; khối liên hệ có ảnh. Đủ hai ngôn ngữ.
+- **Cấu trúc CMS** (qua Management API, uSync tự ghi): `aboutPage` thêm `introImages`, `occasions`, `strengths`, `steps`; Dictionary sửa `About.Who`, `About.EventTypes`, `About.Capability`, thêm `About.Process`; sinh lại model.
+- **Dữ liệu development (không nằm trong Git):** nội dung và ảnh trang Giới thiệu, đã chạy xem trước. Dùng lại ảnh của các album, thêm một media banner. Bản cũ ở `artifacts/anh-gmd/about-cu.json` (gitignore). Banner cũ có tên khách không còn dùng ở trang này. Lời văn dựa trên bản biên tập redriverco `docs/noi-dung/bien-tap-van-phong-2026-12.md` và nội dung các trang không gian; phần bốn bước làm việc là bản đề xuất.
+- **File chính:** `aboutPage.cshtml`, `Figures.cshtml` (khối con số dùng chung với Trang chủ), `AboutPageView.cs`, `ContentViews.cs`, `pages/about.css`, `count-up.ts`, `main.ts`, `home.ts`, `scripts/demo-content/fixed.mjs`, `tests/e2e/about.spec.mjs`, `a11y.spec.mjs`, `docs/phase-3/doi-chieu-section.md`.
+- **Lỗi gặp và đã sửa:** hiệu ứng đếm số chạy trên mọi trang làm mất ruột form liên hệ (trùng thuộc tính `data-count`), test bắt được, đã giới hạn trong khối con số; LCP 2628 ms do ảnh banner nặng, cắt lại và dùng ảnh riêng cho điện thoại, còn 2402 ms.
+- **Kiểm tra đã chạy** (máy chủ tạm cổng 5181/44398, bản Release build riêng): toàn bộ bộ Playwright trên Chromium đạt, các ca đặt vé bỏ qua vì đang tắt đặt vé; .NET 303 và 162 test đạt; `npm run check` đạt; Lighthouse mobile `/vi/about/` 3 lần: 97, LCP 2402 ms, CLS 0,0002; xem ảnh chụp ở 390, 1024, 1440, 1905 px.
+- **Kiểm tra chưa chạy:** Edge, Firefox, WebKit.
+- **Tồn đọng:** ba con số (5+ năm, 700 khách, 40+ đêm diễn) là số demo, phải xác nhận trước Production (DL-11); công ty duyệt lời văn, bốn bước làm việc và địa điểm (DL-04); Production phải nhập uSync, nội dung và ảnh. Ảnh có tên khách còn ở Hòa nhạc mùa xuân, Ngày hội mở cửa tham quan, Đêm nhạc mùa thu. Máy chủ cổng 5180 còn chạy bản build cũ nên Trang chủ và Giới thiệu báo lỗi 500 cho đến khi build và khởi động lại.
+- **Tiếp theo:** khởi động lại cổng 5180 khi người dùng đồng ý.
+
+### 22/12/2026 15:35 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Khởi động lại máy chủ development
+
+Người dùng đồng ý trong chat. Đã dừng máy chủ cổng 5180 (bản build cũ) và máy chủ tạm cổng 5181, build Release cả solution (0 lỗi, 0 cảnh báo), mở lại cổng 5180. Trang chủ và Giới thiệu hết lỗi 500.
+
+- **Kiểm tra đã chạy** trên máy chủ mới: Playwright Chromium `about`, `home-sections`, `pages` (mọi URL trong sitemap) đạt.
+- **Tồn đọng và tiếp theo:** như mục 15:31, trừ phần cổng 5180.
+
+### 22/12/2026 15:38 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Bỏ phần bốn bước ở trang Giới thiệu
+
+Người dùng yêu cầu bỏ phần “Từ lần trao đổi đầu đến giờ đón khách”.
+
+- **Công việc:** gỡ phần này khỏi view, CSS và test; xóa trường `steps` của `aboutPage` và mục Dictionary `About.Process` (cả hai tạo cùng ngày, chưa commit), sinh lại model. Nội dung cũ ở `artifacts/anh-gmd/about-buoc-cu.json` (gitignore). Build Release và mở lại cổng 5180.
+- **Kiểm tra đã chạy:** Playwright Chromium `about`, `a11y`, `pages` và `responsive` đạt; `npm run check` đạt; xem ảnh chụp ở 1440 px.
+- **Kiểm tra chưa chạy:** Edge, Firefox, WebKit; test .NET (chỉ bớt một trường ở view).
+- **Tồn đọng:** như mục 15:31, trừ việc duyệt bốn bước làm việc.
+
+### 22/12/2026 15:49 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Làm lại các trang Không gian & Dịch vụ
+
+Người dùng yêu cầu làm lại trang tổng quan và bốn trang không gian: đẹp, đủ ý, không quá dài, dùng ảnh trong kho.
+
+- **Trang tổng quan:** Hội trường lớn chiếm một hàng, ba không gian còn lại chia đều hàng dưới, thẻ nào cũng có thông số; ba dịch vụ đi kèm; khối liên hệ có ảnh.
+- **Bốn trang không gian:** lời giới thiệu cạnh thông số; cụm 5 ảnh mở lớn được, liền ba tiện ích; sự kiện đã tổ chức (tự động); câu hỏi thường gặp; các không gian khác; khối liên hệ có ảnh. Đủ hai ngôn ngữ.
+- **Cấu trúc CMS:** không thêm trường; Dictionary thêm `Space.Others` (qua Management API, uSync tự ghi).
+- **Dữ liệu development (không nằm trong Git):** nội dung, ảnh của năm trang, đã chạy xem trước, người dùng cho phép trong yêu cầu. Dùng lại ảnh của các album, thêm 3 media cắt từ ảnh một buổi tiệc riêng. Bản cũ ở `artifacts/anh-gmd/sp-cu.json` (gitignore). Sửa thông số tiếng Anh còn lẫn chữ “cụm”.
+- **File chính:** `spacesPage.cshtml`, `spacePage.cshtml`, `GalleryGrid.cshtml`, `SpacesPageView.cs`, `SpacePageView.cs`, `ContentViews.cs`, `ComponentViews.cs`, `pages/spaces.css`, `tests/e2e/spaces.spec.mjs` (mới), `docs/phase-3/doi-chieu-section.md`.
+- **Lỗi gặp và đã sửa:** ảnh khăn trắng ở Phòng VIP làm chữ khối liên hệ chỉ đạt tương phản 4,02 (cần 4,5) và làm chìm menu, đã đổi ảnh tối hơn. Test lightbox trong `responsive.spec.mjs` thỉnh thoảng hỏng vì đo khung trước khi ảnh lớn tải xong (0×0); trang không lỗi, đã sửa test chờ ảnh tải xong và kiểm cả hai mép.
+- **Kiểm tra đã chạy** (Chromium, cổng 5180, build Release 0 lỗi): `spaces`, `a11y`, `pages`, `home-sections`, `responsive`, `language`, `lists` đạt; .NET Core và Ticketing đạt; `npm run check` đạt; Lighthouse mobile `/vi/spaces/` 3 lần: 100, LCP 1653 ms, CLS 0; không cuộn ngang ở 390, 1024, 1440 px; xem ảnh chụp.
+- **Kiểm tra chưa chạy:** Edge, Firefox, WebKit; Lighthouse cho bốn trang con.
+- **Tồn đọng:** kho không có ảnh chụp Phòng VIP, đang dùng ảnh bàn tiệc của sự kiện khác; ảnh Quầy bar là quầy tiệc nhẹ. Thông số (700 khách, 900 m², 12 m × 8 m, 12–20 khách, 4 phòng, 3 cụm LED, 120 đèn) vẫn là số demo; lời văn và câu trả lời thường gặp chờ công ty duyệt. Production phải nhập uSync, nội dung và ảnh.
+- **Tiếp theo:** nhận ảnh Phòng VIP và số liệu thật.
+
+### 22/12/2026 16:01 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Làm lại phần lọc của trang Sự kiện
+
+Người dùng yêu cầu làm lại phần mở đầu trang Sự kiện (lời dẫn, tab, loại sự kiện).
+
+- **Công việc:** hai tab thành tiêu đề lớn kèm số sự kiện, lời dẫn nằm bên phải; loại sự kiện thành hàng chữ có gạch đỏ ở mục đang chọn, kèm số lượng; giảm khoảng trống dưới banner. Lời dẫn nói về sự kiện sắp tới nên không hiện ở tab Đã tổ chức. Loại không có sự kiện ở tab đang xem thì ẩn; chỉ còn một loại thì ẩn cả hàng lọc.
+- **File:** `eventListPage.cshtml`, `EventListPageView.cs`, `components/event-tabs.css`, `pages/events-list.css`, `tests/e2e/lists.spec.mjs` (thêm ca đối chiếu số trên bộ lọc với số thẻ). Không đổi cấu trúc CMS hay nội dung.
+- **Kiểm tra đã chạy** (Chromium, cổng 5180, build Release 0 lỗi): `lists`, `a11y`, `pages`, `language`, `responsive` đạt; .NET 303 và 162 test đạt; `npm run check` đạt; xem ảnh chụp ở 390, 1024, 1440, 1905 px.
+- **Kiểm tra chưa chạy:** Edge, Firefox, WebKit.
+- **Tồn đọng và tiếp theo:** như mục trước.
+
+### 22/12/2026 16:07 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Thanh lọc trang Sự kiện, bản thứ hai
+
+Người dùng xem bản tab chữ lớn kèm số lượng ở mục trước và không chấp nhận. Bản này thay thế.
+
+- **Công việc:** thanh nền tối gắn liền dưới banner, tab đang xem là khối đỏ, loại sự kiện nằm bên phải; bỏ mọi con số; lời dẫn chuyển lên banner dưới tiêu đề (chỉ ở tab Sắp diễn ra). Điện thoại: hai tab chia đôi bề ngang, loại sự kiện xuống hàng. Giữ quy tắc ẩn loại không có sự kiện.
+- **File:** `eventListPage.cshtml`, `EventListPageView.cs`, `PageBanner.cshtml` và `BannerView` (thêm `Lead` tùy chọn, trang khác không đổi), `components/event-tabs.css`, `components/banner.css`, `pages/events-list.css`, `tests/e2e/lists.spec.mjs` (ca mới: các loại cộng lại đủ danh sách, không loại nào mở ra trang trống).
+- **Kiểm tra đã chạy** (Chromium, cổng 5180, build Release 0 lỗi): `lists`, `language`, `pages`, `a11y` (có tương phản chữ trên banner), `responsive`, `spaces`, `about` đạt; .NET 303 và 162 test đạt; `npm run check` đạt; xem ảnh chụp ở 390, 1024, 1440, 1905 px.
+- **Kiểm tra chưa chạy:** Edge, Firefox, WebKit.
+- **Tồn đọng và tiếp theo:** như mục trước.
+
+### 22/12/2026 16:13 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Làm lại trang Tin tức
+
+Người dùng yêu cầu làm lại giao diện trang Tin tức cho đẹp hơn.
+
+- **Công việc:** lời dẫn chuyển lên banner; nhóm tin và ô tìm kiếm thành thanh nền tối gắn liền dưới banner, cùng kiểu trang Sự kiện; bài nổi bật là ảnh lớn có chữ trên ảnh, bên cạnh là hai hoặc ba bài mới nhất, các bài còn lại xếp lưới ba cột; mỗi thẻ có tên nhóm tin. Nhóm chưa có bài thì ẩn. Lọc còn một bài thì thẻ nằm ngang.
+- **File:** `newsListPage.cshtml`, `NewsCard.cshtml`, `NewsMeta.cshtml` (mới), `NewsListPageView.cs`, `ComponentViews.cs` (`NewsCardView.Category`), `pages/news.css`, `motion.ts`, `tests/e2e/lists.spec.mjs` (ca mới: bài nổi bật không lặp, mọi thẻ có nhóm tin, chữ không tràn thẻ). Không đổi cấu trúc CMS hay nội dung.
+- **Kiểm tra đã chạy** (Chromium, cổng 5180, build Release 0 lỗi): `lists`, `language`, `pages`, `home-sections`, `a11y`, `responsive` đạt; .NET 303 và 162 test đạt; `npm run check` đạt; xem ảnh chụp ở 390, 1024 (tiếng Anh), 1440 px.
+- **Kiểm tra chưa chạy:** Edge, Firefox, WebKit, Lighthouse cho trang này.
+- **Tồn đọng và tiếp theo:** như mục trước.
+
+### 22/12/2026 16:21 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Làm lại trang đọc bài viết
+
+Người dùng yêu cầu làm lại giao diện trang đọc bài, sau trang danh sách Tin tức.
+
+- **Công việc:** ảnh bìa thành banner có tiêu đề, tóm tắt, nhóm tin và ngày đăng (menu trong suốt như các trang có banner); thân bài hai cột, chữ tối đa 46rem, cột bên có sự kiện hoặc không gian liên quan kèm ảnh và ba tin mới nhất; ảnh kèm bài trải hết cột chữ thay cho ảnh nhỏ; mục lục, trích dẫn, danh sách và ảnh trong bài có kiểu mới; cuối bài có nút sao chép liên kết và liên kết về danh sách tin; bài liên quan một hoặc hai bài thì thẻ nằm ngang, không hở ô.
+- **File:** `articlePage.cshtml`, `layout.cshtml`, `ArticlePageView.cs`, `pages/news.css`, `tests/e2e/lists.spec.mjs` (ca mới: mục lục trỏ đúng tiêu đề, bài gợi ý không lặp), `tests/e2e/a11y.spec.mjs` (đo thêm tương phản chữ trên banner của hai bài có ảnh sáng). Không đổi cấu trúc CMS hay nội dung.
+- **Kiểm tra đã chạy** (Chromium, cổng 5180, build Release 0 lỗi): `lists`, `language`, `pages`, `home-sections`, `a11y`, `responsive` đạt; .NET 303 và 162 test đạt; `npm run check` đạt; xem ảnh chụp ở 390, 1024 (tiếng Anh), 1440 px.
+- **Kiểm tra chưa chạy:** Edge, Firefox, WebKit, Lighthouse cho trang này. Kiểu trích dẫn, danh sách và ảnh chèn trong bài chưa xem trên bài thật vì bài mẫu chưa có.
+- **Tồn đọng và tiếp theo:** thân của sáu bài mẫu vẫn là câu giữ chỗ, cần nội dung thật trước khi công bố; còn lại như mục trước.
+
+### 22/12/2026 16:25 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Nội dung mẫu cho sáu bài viết
+
+Người dùng đồng ý trong chat cho viết nội dung và ghi đè phần thân bài trong database development.
+
+- **Công việc:** viết thân sáu bài bằng tiếng Việt và tiếng Anh (mỗi bài ba mục, một ảnh có chú thích, danh sách, câu trích), thay câu giữ chỗ. Chỉ đổi trường `body`, dùng ảnh đã có trong Media. Chạy xem trước, sao lưu rồi mới ghi.
+- **File:** `pages/news.css` (khoảng cách gạch đầu dòng trong bài). Script nhập `artifacts/anh-gmd/bai-content.mjs` và bản sao lưu `artifacts/anh-gmd/bai-cu.json` nằm ngoài Git. Bộ nội dung demo trong `scripts/demo-content` chưa đổi nên dựng lại database từ đầu vẫn ra câu giữ chỗ.
+- **Kiểm tra đã chạy** (Chromium, cổng 5180): cả 12 trang bài viết không còn câu giữ chỗ; `lists`, `language`, `pages`, `home-sections`, `a11y`, `responsive` đạt; `npm run check` đạt; xem ảnh chụp bốn bài ở 390, 1024 (tiếng Anh), 1440 px. Kiểu trích dẫn, danh sách và ảnh chèn trong bài, trước đây chưa xem được, nay đã xem.
+- **Kiểm tra chưa chạy:** Edge, Firefox, WebKit, Lighthouse.
+- **Tồn đọng và tiếp theo:** lời văn là bài mẫu, công ty cần duyệt trước khi công bố, nhất là các món trong thực đơn mùa lạnh, phần mô tả dàn đèn và diễn biến đêm nhạc mùa thu. Production phải nhập nội dung riêng. Còn lại như mục trước.
+
+### 22/12/2026 16:36 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Mục lục bài viết và trang Thư viện ảnh
+
+Người dùng yêu cầu làm lại khung mục lục trong bài viết và trang Thư viện ảnh.
+
+- **Mục lục:** bỏ khung nền; tên khối bên trái, các mục xếp dòng có đường kẻ, cả dòng bấm được, mũi tên đỏ chỉ xuống.
+- **Thư viện ảnh:** danh sách album thành tường ảnh ô to ô nhỏ xếp khít, tên, ngày và số ảnh nằm trên ảnh; lời dẫn lên banner. Trang album dùng cùng kiểu tường ảnh, chú thích nằm trên ảnh, thêm thanh thông tin dưới banner và ba album khác ở cuối trang. Bố cục tự lấp kín hàng với mọi số ảnh.
+- **Sửa kèm:** test tương phản phát hiện đường dẫn trên banner Thư viện chỉ đạt 3,62 (cần 4,5) sau khi có lời dẫn; đã phủ tối thêm cho mọi banner có lời dẫn (Sự kiện, Tin tức, Thư viện, album).
+- **File:** `galleryPage.cshtml`, `albumPage.cshtml`, `AlbumTile.cshtml` (mới), `GalleryGrid.cshtml`, `GalleryPageView.cs`, `pages/gallery.css`, `pages/news.css`, `components/banner.css`, `lists.spec.mjs` (ca mới: tường ảnh kín hàng ở 390, 800, 1440 px), `a11y.spec.mjs` (ca mới: tương phản chữ trên ảnh). Không đổi cấu trúc CMS hay nội dung.
+- **Kiểm tra đã chạy** (Chromium, cổng 5180, build Release 0 lỗi): `lists`, `language`, `pages`, `spaces`, `about`, `home-sections`, `a11y`, `responsive` đạt; .NET 303 và 162 test đạt; `npm run check` đạt; xem ảnh chụp ở 390, 1024, 1440 px.
+- **Kiểm tra chưa chạy:** Edge, Firefox, WebKit, Lighthouse cho các trang này.
+- **Tồn đọng và tiếp theo:** như mục trước.
+
+### 22/12/2026 16:44 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Trang Liên hệ
+
+Người dùng yêu cầu làm lại giao diện trang Liên hệ.
+
+- **Bố cục:** chia đôi màn hình. Nửa trái là ảnh của trang (trường ảnh đầu trang có sẵn trong CMS) mang tiêu đề, lời mời và thông tin liên hệ, đứng yên khi cuộn form; nửa phải là form, hiện ngay màn hình đầu. Điện thoại xếp dọc, ảnh ở trên. Trường, luật kiểm tra và đường gửi form không đổi.
+- **Mục Địa điểm:** chỉ hiện địa điểm có bản đồ hoặc có địa chỉ khác địa chỉ chung; hiện tại chỉ có một địa điểm trùng địa chỉ nên mục này ẩn.
+- **File:** `contactPage.cshtml`, `ContactPageView.cs`, `pages/contact.css`, `a11y.spec.mjs` (đo thêm tương phản chữ trên ảnh trang Liên hệ, cả với ảnh trắng). Không đổi CMS hay nội dung.
+- **Kiểm tra đã chạy** (Chromium, build Release 0 lỗi): `lists`, `language`, `pages`, `spaces`, `home-sections`, `about`, `consult`, `event-enquiry`, `a11y`, `responsive` đạt; .NET 303 và 162 test đạt; `npm run check` đạt; xem ảnh chụp ở 390, 800, 1024, 1440 px. `consult` và `event-enquiry` ghi thêm yêu cầu giả (miền `example.test`) vào database development.
+- **Kiểm tra chưa chạy:** Edge, Firefox, WebKit, Lighthouse cho trang này.
+- **Tồn đọng:** ảnh đầu trang hiện tại có tên khách trên màn hình sân khấu. Trang đã canh ảnh về bên phải để tránh, nhưng ảnh chia sẻ mạng xã hội vẫn lộ; đề xuất thay bằng `khong-gian-ban-tiec.jpg`, chờ người dùng đồng ý vì là ghi đè nội dung.
+
+### 22/12/2026 16:58 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Chuyển động khi cuộn trên mọi trang
+
+Người dùng báo hầu hết các trang chưa có hiệu ứng khi cuộn tới từng mục và yêu cầu làm cho tất cả.
+
+- **Nguyên nhân:** `motion.ts` chép từ redriverco có đánh dấu khối nhưng phần CSS (`showcase.css` bên redriverco, xem ở commit `9a80ed4`) chưa được mang sang, danh sách khối cũng là của redriverco. Trước lần này chỉ dải mời liên hệ và các con số có chuyển động.
+- **Đã làm:** chữ và thẻ trồi lên, hiện dần lần lượt (0,8 giây); ảnh mở từ dưới lên như kéo màn sân khấu (1 giây); ảnh banner lùi nhẹ khi mở trang (2 giây). Thời lượng dài hơn mức 200–400 ms trong kế hoạch website vì đây là hiệu ứng vào khung, gần với bản redriverco đang chạy (0,9 giây). Vẫn chạy khi máy bật giảm chuyển động, đúng yêu cầu kế hoạch.
+- **Giữ khả năng dùng:** tắt script, in trang hoặc `?motion=off` thì mọi thứ hiện sẵn; đi bằng phím Tab thì hiện sẵn mọi khối; trang đã vẽ xong mới tới script thì không giấu phần đang nhìn. Bỏ phần "vạch nhiên liệu" và mặt số cột bơm của redriverco vì website này không dùng.
+- **Lỗi gặp khi làm, đã sửa:** bấm nút Gửi lúc nút đang trượt bị mất cú bấm; focus bàn phím rơi vào khối còn mờ. Cả hai có test riêng.
+- **File:** `motion.ts`, `components/motion.css`, `tests/e2e/motion.spec.mjs` (mới, báo khi có mục bị bỏ sót chuyển động), `scripts/check-a11y.mjs` (tắt chuyển động trước khi quét để đo cả phần chưa cuộn tới).
+- **Kiểm tra đã chạy** (Chromium, cổng 5180): `motion`, `lists`, `language`, `pages`, `spaces`, `about`, `home-sections`, `slides`, `consult`, `event-enquiry`, `a11y`, `responsive`, `access`, `inp` đạt; `npm run check` đạt; xem chuỗi khung hình ở 1440 px. Không đổi mã .NET nên không chạy lại test .NET.
+- **Kiểm tra chưa chạy:** Edge, Firefox, WebKit, Lighthouse. Các ca `booking` cần mở đặt vé nên bị bỏ qua.
+
+### 23/12/2026 08:30 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Rà soát toàn bộ câu chữ theo giọng trang trọng
+
+Người dùng yêu cầu rà lại mọi nội dung cho trang trọng, lịch sự vì khách phần lớn là khách cao cấp, cán bộ và người lớn tuổi; bỏ lối tả “tông đỏ đen”. Người dùng xem bảng đối chiếu và đồng ý ghi đè trong chat trước khi chạy.
+
+- **Quy ước giọng văn từ nay:** xưng “Quý khách” và “chúng tôi”, không dùng “bạn”; câu mời dùng “Kính mời”, “Quý khách vui lòng”; không tả màu khăn, nơ, đèn khi không cần; không dùng câu khẩu ngữ. Tên album tiếng Việt không để tiếng Anh.
+- **Đã làm (database development):** 408 câu tiếng Việt, 164 câu tiếng Anh ở 38 trang/mục, mô tả ảnh và 84 khóa từ điển (nút, biểu mẫu, thông báo). Album “Hội trường tông đỏ đen” thành “Hội trường tiệc bàn tròn”, đường dẫn cũ tự chuyển 301 sang `/gallery/hoi-truong-tiec-ban-tron/`; “Year End Party 2026” thành “Tiệc tất niên 2026”; “Mini show Chờ Đông” thành “Đêm nhạc Chờ Đông”; “Đêm acoustic tháng Giêng” thành “Đêm nhạc acoustic tháng Giêng”.
+- **Trong mã:** thư xác nhận giữ chỗ gửi khách (`BookingMail.cs`), tiêu đề thư phản hồi tư vấn (`ConsultMailHtml.cs`), bộ dựng nội dung mẫu (`scripts/demo-content`), test `event-enquiry` theo tên sự kiện mới, từ điển uSync.
+- **Giữ nguyên:** số liệu, ngày giờ, chương trình và các ô `[chờ công ty: …]`. Hai trang pháp lý đổi xưng hô và lời văn, vẫn là bản nháp chờ pháp chế.
+- **Sao lưu nội dung cũ:** `artifacts/cau-chu/sao-luu.json` (ngoài Git).
+- **Kiểm tra đã chạy** (Chromium, cổng 5180): quét 68 trang hai ngôn ngữ không còn “bạn”, “đỏ đen”; xem ảnh chụp ở 390 và 1440 px, không tràn chữ; `motion`, `lists`, `language`, `consult`, `event-enquiry`, `slides`, `home-sections`, `a11y`, `responsive`, `pages`, `spaces`, `about`, `access` đạt; .NET 303 + 162 đạt; `npm run check` đạt.
+- **Kiểm tra chưa chạy:** Edge, Firefox, WebKit, Lighthouse, `inp` (không đổi script giao diện). Các ca `booking` cần mở đặt vé.
+- **Tồn đọng:** lời văn cần công ty duyệt; bản Production phải nhập lại nội dung và từ điển.
+
+### 23/12/2026 09:10 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Số điện thoại và Facebook ở trang Liên hệ, thanh trên cùng
+
+Người dùng yêu cầu thêm số liên hệ và trang Facebook `facebook.com/trungtamsukiensonghong` vào trang Liên hệ và thanh trên cùng.
+
+- **Đã làm:** điền hai ô còn trống Hotline và Facebook ở Cấu hình website (database development); số lấy từ phần thông tin công khai của chính trang Facebook đó. Thanh trên cùng có số điện thoại và Facebook; trang Liên hệ có thêm dòng Facebook; menu điện thoại, chân trang và dữ liệu có cấu trúc (`sameAs`) cũng nhận.
+- **Nút gọi nổi:** tự hiện khi có số. Thu về biểu tượng tròn và bỏ hiệu ứng lắc vì bản cũ che ô “Thiết bị & nhạc cụ” ở Trang chủ và che form trên điện thoại. Phần còn lại của TD-08 vì vậy đã xong.
+- **Lỗi chuyển động phát hiện khi test, đã sửa:** vuốt nhanh nhảy qua một khối thì khối đó vẫn bị giấu ở phía trên; nay khối bị nhảy qua hiện sẵn (`motion.ts`, có test hồi quy trong `motion.spec.mjs`). Test tương phản ảnh trong `a11y.spec.mjs` bỏ nút gọi nổi ra trước khi đo.
+- **File:** `Header.cshtml`, `MobileMenu.cshtml`, `HotlineButton.cshtml`, `ContactInfo.cshtml`, `ContactPageView.cs`, `entertainment-brand.css`, `hotline.css`.
+- **Kiểm tra đã chạy** (Chromium, cổng 5180): `a11y`, `responsive`, `pages`, `access`, `consult`, `event-enquiry`, `language`, `motion`, `home-sections`, `lists`, `slides`, `spaces`, `about` đạt; .NET 303 + 162 đạt; `npm run check` đạt; xem ảnh chụp 390, 1440 px.
+- **Kiểm tra chưa chạy:** Edge, Firefox, WebKit, Lighthouse.
+- **Tồn đọng:** DL-05 chờ công ty xác nhận dùng số này hay hotline tập đoàn mà website cũ đang ghi.
+- **Bổ sung cùng ngày:** người dùng yêu cầu thay email mẫu ở Cấu hình website bằng email công khai trên trang Facebook của trung tâm. Địa chỉ giữ nguyên. Người nhận yêu cầu tư vấn là cấu hình riêng, không đổi.
+
+### 23/12/2026 09:15 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Cấu hình máy chủ gửi thư trong Backoffice
+
+Người dùng yêu cầu có chỗ cấu hình email (người nhận, SMTP) trong trang quản trị. Thay đổi so với mục 6 đặc tả Phase 7, vốn
+để SMTP ở cấu hình máy chủ.
+
+- **Đã làm:** mục Tư vấn có thêm tab “Gửi thư (SMTP)”, chỉ quản trị viên: máy chủ, cổng, mã hóa, tài khoản, mật khẩu, địa chỉ
+  và tên người gửi, nút gửi thư thử. Tab “Người nhận” giữ nguyên. Thư tư vấn, đặt chỗ và thư hệ thống Umbraco dùng chung cấu
+  hình này; chưa lưu thì vẫn dùng cấu hình máy chủ.
+- **Bảo mật:** mật khẩu mã hóa trong bảng `rrMailSettings`, API không trả ra; đổi máy chủ hoặc tài khoản thì phải nhập lại
+  mật khẩu; tối đa 5 thư thử mỗi phút.
+- **Lỗi có sẵn, đã sửa:** tab “Người nhận” không liệt kê được địa chỉ sai, vì giao diện Umbraco che phản hồi 400 thiếu
+  `type`, `title`, `status` (`InputRejected.cs`).
+- **Nguồn:** redriverco commit 9a80ed4: `RedRiver.Core/Consult/MailSettings.cs`; `RedRiver.Web/Consult/MailSettingsService.cs`,
+  `MailSettingsController.cs`, `MailSettingsRow.cs`, `RedRiverEmailSender.cs`; `Backoffice/consult/mail-settings.element.ts`.
+- **File:** `Core/Mail/SmtpSettings.cs`; `Web/Consult/` (`MailSettings*.cs`, `MailSecrets.cs`, `MailSmtp.cs`,
+  `BackofficeEmailSender.cs`, `SmtpMailSender.cs`, `InputRejected.cs`, `ConsultComposer.cs`); bước migration `rre-mail-1`;
+  `Backoffice/consult/`; `SmtpSettingsTests.cs`; `build-assets.mjs`.
+- **Kiểm tra đã chạy:** .NET 321 + 162 đạt. Với máy chủ thư giả trên máy: lưu sai báo lỗi từng ô, sai mật khẩu báo đúng lỗi, lưu
+  và gửi thử được, thư tư vấn trong hàng đợi gửi được, khởi động lại vẫn đọc được mật khẩu, chưa đăng nhập nhận 401, nhóm Tiếp
+  nhận tư vấn nhận 403. Xem tab bằng Chromium. E2E Chromium 66 ca đạt (mọi spec trừ `a11y`, `responsive`, `booking`, `inp`); `npm run check` đạt.
+- **Kiểm tra chưa chạy:** gửi qua SMTP thật; Edge, Firefox, WebKit.
+- **Tồn đọng:** người nhận đơn đặt chỗ vẫn là khóa cấu hình. Database development còn một tài khoản thử `@example.test` đã
+  khóa, vì Umbraco không cho xóa tài khoản từng đăng nhập.
+
+### 23/12/2026 09:35 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Bộ script đóng gói, cài đặt, cập nhật máy chủ
+
+Người dùng yêu cầu bộ script như dự án redriverco để đưa lên máy chủ chạy thử. Chuẩn bị cho Phase 11, **chưa** đụng máy chủ
+nào; Phase 11 chưa bắt đầu. Người dùng giữ và tự trỏ tên miền (DL-09).
+
+- **Đã làm:** `scripts/xuat-ban-giao.ps1` (đóng gói code, database, ảnh), `scripts/cai-ban-giao.ps1` (cài, sao lưu, khôi phục),
+  `scripts/cap-nhat.ps1` (chỉ cập nhật code từ GitHub Release), bước đặt gói vào Release `ban-moi-nhat` trong
+  `.github/workflows/build.yml` (chỉ chạy trên `main`), hướng dẫn `docs/van-hanh/deploy.md`. `build.ps1` dọn thư mục publish cũ.
+- **Nguồn:** redriverco commit 9a80ed4, các file cùng tên, `.github/workflows/build.yml`, `docs/van-hanh/deploy.md`.
+- **Khác bản gốc:** gói bỏ đơn vé, yêu cầu tư vấn, hàng đợi thư, cấu hình SMTP, phiên đăng nhập, khóa tài khoản thử; tự tạo
+  `web.config` lần đầu, mặc định `Staging` (không lập chỉ mục); từ chối thư mục hoặc database của website khác.
+- **Lỗi của script gốc, đã sửa ở đây:** khôi phục luôn lỗi vì SqlPackage Import không nhận `AllowIncompatiblePlatform`; cài đè
+  xóa mất nội dung `umbraco/Data` (có khóa mật khẩu SMTP) và `umbraco/Logs`. redriverco nhiều khả năng còn hai lỗi này, chưa
+  sửa bên đó.
+- **Kiểm tra đã chạy:** .NET 321 + 162 đạt, build 0 lỗi 0 cảnh báo, `npm run check` đạt. Tạo gói thật; diễn tập trên LocalDB với
+  thư mục và database riêng: chạy thử, cài lần đầu, cài đè, khôi phục, chặn nhầm thư mục và database; bản cài mở được 15 địa
+  chỉ, ảnh tải được, đăng nhập Backoffice được, 0 yêu cầu tư vấn, chỉ còn một tài khoản mở. Đã xóa bản diễn tập.
+- **Kiểm tra chưa chạy:** cài trên IIS và SQL Server thật; SQL login có mật khẩu; tải gói từ GitHub Release (chưa có Release);
+  `xuat-ban-giao.ps1` không kèm `-SkipBuild` (các bước build, test, publish đã chạy riêng).
+- **Bằng chứng:** gói ở `artifacts/ban-giao/RedRiverEnt-20261223-0923` (ngoài Git, có `TAI-KHOAN.txt`). Gói tạo từ mã chưa commit.
+- **Tiếp theo:** cần cổng, thư mục, database trống trên máy chủ, rồi làm theo `deploy.md` mục 2.
+
+### 23/12/2026 09:45 (Asia/Bangkok, UTC+07:00) — Sau Phase 10 — Cấu hình mã phân tích, đóng gói lại
+
+Người dùng yêu cầu một chỗ cấu hình GA4, Google Tag Manager và mã phân tích khác. Thêm ngoài phạm vi Phase 10.
+
+- **Đã làm:** Cấu hình website có tab “Mã phân tích” với ba ô: mã GA4, mã Google Tag Manager, đoạn mã khác đặt trong head. Chỉ
+  quản trị viên sửa được (`ProtectionGuard` có sẵn). Mã sai dạng bị chặn khi xuất bản và không bao giờ in ra trang. Không gửi
+  ở máy phát triển, trang xem trước và trang xác nhận đơn.
+- **Nguồn:** redriverco commit 9a80ed4, `Views/Partials/Layout/Analytics.cshtml`; ở đây nhập trong Backoffice thay cho file cấu hình.
+- **File:** `Core/Site/AnalyticsCodes.cs`, `AnalyticsCodesTests.cs`, `Views/Partials/Layout/AnalyticsHead.cshtml`,
+  `Views/layout.cshtml`, uSync `sitesettings.config`, `SiteSettings.generated.cs`, `ghi-chu-phat-hanh.md`, `deploy.md`.
+- **Kiểm tra đã chạy:** `xuat-ban-giao.ps1` chạy trọn (đủ bước `build.ps1`, .NET 333 + 162 đạt). Cài gói mới vào database tạm, môi
+  trường Staging: mã sai bị từ chối; mã đúng có trên trang tiếng Việt, tiếng Anh, không có ở trang xác nhận đơn; Chromium gọi đúng
+  hai địa chỉ của Google (đã chặn, không gửi thật), không lỗi JavaScript; xóa mã thì hết. Đã xóa bản cài thử. E2E Chromium 66 ca đạt.
+- **Kiểm tra chưa chạy:** mã thật trên GA4 và Google Tag Manager; trang xem trước; e2e `a11y`, `responsive`, `booking`, `inp`.
+- **Bằng chứng:** gói `artifacts/ban-giao/RedRiverEnt-20261223-0937`, thay cho gói 0923. Gói tạo từ mã chưa commit.
+- **Tồn đọng:** Chính sách bảo mật đang ghi không dùng công cụ phân tích của bên thứ ba: phải sửa trước khi nhập mã. Khi làm tiêu
+  đề bảo mật (TD-05), CSP phải cho phép địa chỉ của công cụ phân tích.
+
 ## 5. Mẫu nhật ký và báo cáo (chưa phải kết quả thực tế)
 
 ### Mẫu phiên làm việc
@@ -1676,9 +2013,11 @@ Task: [mã và tên].
 
 ## 6. Lịch sử thay đổi phạm vi và kết luận
 
-| Thời điểm                                     | Thay đổi                                                                                      | Ảnh hưởng baseline              | Lý do/nguồn                                  |
-| --------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------- | -------------------------------------------- |
-| 18/12/2026 (Asia/Bangkok, UTC+07:00)          | Khởi tạo theo dõi                                                                             | 74 task, 12 phase; 0 hoàn thành | Người dùng yêu cầu làm theo khuôn redriverco |
-| 18/12/2026 11:48:12 (Asia/Bangkok, UTC+07:00) | Thêm tiếng Anh từ bản đầu (CR-001): URL `/vi`, `/en`, nội dung và email hai ngôn ngữ          | Không đổi baseline 74 task      | Yêu cầu người dùng trong chat 18/12/2026     |
-| 19/12/2026 (Asia/Bangkok, UTC+07:00)          | Câu hỏi thường gặp thành khối trong trang; nhóm “Tiếp nhận tư vấn” tạo ở Phase 7              | Không đổi baseline 74 task      | Người dùng duyệt thiết kế Phase 3            |
-| 21/12/2026 04:08 (Asia/Bangkok, UTC+07:00)    | Phase 9 có bước chuẩn bị: nội dung demo giống thật ở development (P09-T01/T02), xóa ở P09-T06 | Không đổi baseline 74 task      | Yêu cầu người dùng trong chat 21/12/2026     |
+| Thời điểm                                     | Thay đổi                                                                                             | Ảnh hưởng baseline              | Lý do/nguồn                                  |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------- | -------------------------------------------- |
+| 18/12/2026 (Asia/Bangkok, UTC+07:00)          | Khởi tạo theo dõi                                                                                    | 74 task, 12 phase; 0 hoàn thành | Người dùng yêu cầu làm theo khuôn redriverco |
+| 18/12/2026 11:48:12 (Asia/Bangkok, UTC+07:00) | Thêm tiếng Anh từ bản đầu (CR-001): URL `/vi`, `/en`, nội dung và email hai ngôn ngữ                 | Không đổi baseline 74 task      | Yêu cầu người dùng trong chat 18/12/2026     |
+| 19/12/2026 (Asia/Bangkok, UTC+07:00)          | Câu hỏi thường gặp thành khối trong trang; nhóm “Tiếp nhận tư vấn” tạo ở Phase 7                     | Không đổi baseline 74 task      | Người dùng duyệt thiết kế Phase 3            |
+| 21/12/2026 04:08 (Asia/Bangkok, UTC+07:00)    | Phase 9 có bước chuẩn bị: nội dung demo giống thật ở development (P09-T01/T02), xóa ở P09-T06        | Không đổi baseline 74 task      | Yêu cầu người dùng trong chat 21/12/2026     |
+| 22/12/2026 11:24 (Asia/Bangkok, UTC+07:00)    | Hero Trang chủ có slide: trường CMS `heroSlides`, nút tạm dừng                                       | Không đổi baseline 74 task      | Yêu cầu người dùng trong chat 22/12/2026     |
+| 22/12/2026 11:35 (Asia/Bangkok, UTC+07:00)    | Thẻ sự kiện chỉ hiện nhãn Sắp mở bán, Hết vé, Đã đóng đặt vé (kế hoạch website 2.5 ghi luôn có nhãn) | Không đổi baseline 74 task      | Yêu cầu người dùng trong chat 22/12/2026     |

@@ -1,32 +1,30 @@
-using Microsoft.Extensions.Options;
+using MimeKit;
 using RedRiver.Entertainment.Core.Mail;
-using Umbraco.Cms.Core.Configuration.Models;
-using Umbraco.Cms.Core.Mail;
-using Umbraco.Cms.Core.Models.Email;
 
 namespace RedRiver.Entertainment.Web.Consult;
 
-/// <summary>Gửi thư bằng SMTP của Umbraco (<c>Umbraco:CMS:Global:Smtp</c>); thông tin đăng nhập chỉ ở cấu hình máy chủ.</summary>
-public sealed class SmtpMailSender(IEmailSender sender, IOptionsMonitor<GlobalSettings> global) : IMailSender
+/// <summary>Gửi thư trong hàng đợi (HTML kèm bản chữ thường) bằng máy chủ gửi thư đang hiệu lực.</summary>
+public sealed class SmtpMailSender(MailSettingsService settings) : IMailSender
 {
-    public bool IsConfigured => global.CurrentValue.IsSmtpServerConfigured;
+    public bool IsConfigured => settings.Current.CanSend;
 
-    [Obsolete]
     public async Task SendAsync(OutboxMessage message, CancellationToken cancellationToken)
     {
-        string from = global.CurrentValue.Smtp?.From
-            ?? throw new InvalidOperationException("Chưa cấu hình người gửi.");
+        SmtpAccount account = settings.Account() ?? throw new InvalidOperationException("Chưa cấu hình gửi email.");
+        using MimeMessage mime = new() { Subject = message.Subject };
         // Địa chỉ khách chỉ làm Reply-To; người gửi luôn là hộp thư của hệ thống.
-        EmailMessage mail = new(
-            from,
-            [.. message.To],
-            null,
-            null,
-            message.ReplyTo is null ? null : [message.ReplyTo],
-            message.Subject,
-            message.Html ?? message.Body,
-            message.Html is not null,
-            null);
-        await sender.SendAsync(mail, "ConsultNotification");
+        mime.From.Add(account.From);
+        foreach (string to in message.To)
+        {
+            mime.To.Add(MailboxAddress.Parse(to));
+        }
+
+        if (message.ReplyTo is not null)
+        {
+            mime.ReplyTo.Add(MailboxAddress.Parse(message.ReplyTo));
+        }
+
+        mime.Body = new BodyBuilder { TextBody = message.Body, HtmlBody = message.Html }.ToMessageBody();
+        await MailSmtp.SendAsync(account, mime, cancellationToken);
     }
 }

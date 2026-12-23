@@ -25,5 +25,9 @@
     <div class="wrap page-hero__text">
         <partial name="Partials/Layout/Breadcrumb" model="Model.Site" />
         <h1>@Model.Title</h1>
+        @if (Model.Lead is not null)
+        {
+            <p class="page-hero__lead">@Model.Lead</p>
+        }
     </div>
 </section>

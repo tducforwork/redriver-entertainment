@@ -83,7 +83,7 @@ public class EventRulesTests
     public void Website_booking_shows_soon_and_contact_until_phase_8()
     {
         EventState state = At(_start.AddDays(-1), "Đặt chỗ trên website");
-        Assert.Equal(TicketBadge.Soon, state.Badge);
+        Assert.Equal(TicketBadge.Enquiry, state.Badge);
         Assert.Equal(TicketBlock.Contact, state.Block);
     }
 

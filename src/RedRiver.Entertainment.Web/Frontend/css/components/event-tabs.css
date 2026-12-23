@@ -1,65 +1,98 @@
-/* Tab Sắp diễn ra / Đã tổ chức và bộ lọc loại sự kiện. Tab là liên kết có URL riêng (?tab=, ?type=), như bộ lọc tin redriverco. */
-.event-tabs {
-  display: grid;
-  gap: var(--rr-space-4);
-  margin-block: 0 var(--rr-space-6);
-  padding-bottom: var(--rr-space-4);
-  border-bottom: var(--rr-rule) solid var(--line);
+/* Thanh lọc sự kiện gắn liền dưới banner: tab Sắp diễn ra / Đã tổ chức bên trái, loại sự kiện bên phải.
+   Tab là liên kết có URL riêng (?tab=, ?type=), như bộ lọc tin redriverco. */
+.event-tabs__bar {
+  display: flex;
+  flex-direction: column;
 }
 
 .event-tabs__list,
 .event-tabs__types {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--rr-space-5);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.event-tabs__list a {
-  display: inline-flex;
+.event-tabs a {
+  display: flex;
   align-items: center;
-  min-height: var(--rr-touch);
-  border-bottom: var(--rr-accent-rule) solid transparent;
+  justify-content: center;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.event-tabs a:hover {
   color: var(--text);
+}
+
+/* Điện thoại: hai tab chia đôi bề ngang màn hình. */
+.event-tabs__list {
+  margin-inline: calc(-1 * var(--rr-gutter));
+}
+
+.event-tabs__list li {
+  flex: 1;
+}
+
+.event-tabs__list a {
+  min-height: 3.75rem;
+  padding-inline: var(--rr-space-5);
   font-family: var(--rr-font-display);
   font-size: var(--rr-size-h3);
   font-weight: var(--rr-weight-display);
-  text-decoration: none;
+  white-space: nowrap;
 }
 
 .event-tabs__list a:hover {
-  border-bottom-color: var(--line);
+  background: rgb(255 255 255 / 8%);
 }
 
 .event-tabs__list a[aria-current="page"] {
-  border-bottom-color: var(--rr-brand-red);
+  background: var(--rr-red-strong);
+  color: var(--rr-surface);
 }
 
 .event-tabs__types {
-  gap: var(--rr-space-2);
+  flex-wrap: wrap;
+  gap: 0 var(--rr-space-5);
+  padding-block: var(--rr-space-2);
 }
 
 .event-tabs__types a {
-  display: inline-flex;
-  align-items: center;
   min-height: var(--rr-touch);
-  padding-inline: var(--rr-space-4);
-  border: var(--rr-rule) solid var(--line);
-  border-radius: 999px;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.event-tabs__types a:hover {
-  border-color: var(--text);
+  white-space: nowrap;
 }
 
 .event-tabs__types a[aria-current="true"] {
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--rr-brand-red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.5em;
+}
+
+@media (min-width: 64rem) {
+  .event-tabs__bar {
+    flex-direction: row;
+    gap: var(--rr-space-6);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .event-tabs__list {
+    margin-inline: 0;
+  }
+
+  .event-tabs__list a {
+    min-height: 4.5rem;
+    padding-inline: var(--rr-space-6);
+  }
+
+  .event-tabs__types {
+    gap: 0 var(--rr-space-6);
+    padding-block: 0;
+  }
 }
 
 .empty-state {

@@ -85,17 +85,17 @@ báo lỗi nếu cặp nào dưới mức tối thiểu. Tất cả đạt.
 
 Xem tất cả trên một trang: [components.html](prototype/components.html) (M16).
 
-| Thành phần         | File CSS                                                                                    | Ghi chú                                                                                      |
-| ------------------ | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Thẻ sự kiện        | `components/event-card.css`                                                                 | Sáng, tối, nổi bật, đã diễn ra (ảnh xám), thiếu ảnh (khung "Cần ảnh")                        |
-| Ô ngày             | `components/date-block.css`                                                                 | Ngày lớn, tháng nhỏ, đè góc ảnh; dạng khoảng ngày `20–22`                                    |
-| Nhãn trạng thái vé | `components/ticket-badge.css`                                                               | Sắp mở bán, Đang mở đặt chỗ, Hết vé, Đã diễn ra, Không bán vé; có chấm và chữ, không chỉ màu |
-| Đếm ngược          | `components/countdown.css`, `ts/countdown.ts`                                               | Ngày, giờ, phút; cập nhật mỗi phút; quá giờ thì ẩn                                           |
-| Thông tin nhanh    | `components/quick-facts.css`                                                                | Dòng không có giá trị tự ẩn                                                                  |
-| Khối vé            | `components/ticket-block.css`                                                               | Bảng hạng vé, giá, còn/hết; cột phải dính khi cuộn ở desktop                                 |
-| Form giữ chỗ       | `components/booking-form.css`, `ts/booking.ts`                                              | Nút −/+, tổng tạm tính, giới hạn 10 vé, mã đơn, tóm tắt đơn                                  |
-| Tab và lọc sự kiện | `components/event-tabs.css`                                                                 | Tab Sắp diễn ra/Đã tổ chức, lọc loại, trạng thái rỗng                                        |
-| Trang              | `pages/home-entertainment.css`, `event.css`, `spaces.css`, `events-list.css`, `gallery.css` | Bố cục riêng từng trang                                                                      |
+| Thành phần         | File CSS                                                                                    | Ghi chú                                                                                                                                                                    |
+| ------------------ | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Thẻ sự kiện        | `components/event-card.css`                                                                 | Sáng, tối, nổi bật, đã diễn ra (ảnh xám), thiếu ảnh (khung "Cần ảnh")                                                                                                      |
+| Ô ngày             | `components/date-block.css`                                                                 | Ngày lớn, tháng nhỏ, đè góc ảnh; dạng khoảng ngày `20–22`                                                                                                                  |
+| Nhãn trạng thái vé | `components/ticket-badge.css`                                                               | Sắp mở bán, Đang mở đặt chỗ, Hết vé, Đã diễn ra, Không bán vé; có chấm và chữ, không chỉ màu. Trên thẻ sự kiện chỉ hiện Sắp mở bán, Hết vé, Đã đóng đặt vé (từ 22/12/2026) |
+| Đếm ngược          | `components/countdown.css`, `ts/countdown.ts`                                               | Ngày, giờ, phút; cập nhật mỗi phút; quá giờ thì ẩn                                                                                                                         |
+| Thông tin nhanh    | `components/quick-facts.css`                                                                | Dòng không có giá trị tự ẩn                                                                                                                                                |
+| Khối vé            | `components/ticket-block.css`                                                               | Bảng hạng vé, giá, còn/hết; cột phải dính khi cuộn ở desktop                                                                                                               |
+| Form giữ chỗ       | `components/booking-form.css`, `ts/booking.ts`                                              | Nút −/+, tổng tạm tính, giới hạn 10 vé, mã đơn, tóm tắt đơn                                                                                                                |
+| Tab và lọc sự kiện | `components/event-tabs.css`                                                                 | Tab Sắp diễn ra/Đã tổ chức, lọc loại, trạng thái rỗng                                                                                                                      |
+| Trang              | `pages/home-entertainment.css`, `event.css`, `spaces.css`, `events-list.css`, `gallery.css` | Bố cục riêng từng trang                                                                                                                                                    |
 
 ## 6. Nội dung trong mẫu
 

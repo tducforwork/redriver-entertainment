@@ -4,7 +4,8 @@ on:
   pull_request:
   workflow_dispatch:
 permissions:
-  contents: read
+  # write: bước cuối đặt gói deploy vào GitHub Release (chỉ chạy trên main).
+  contents: write
 jobs:
   verify:
     runs-on: windows-latest
@@ -23,3 +24,28 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: ./build.ps1
         shell: pwsh
+      # Gói deploy cho scripts/cap-nhat.ps1: không có wwwroot/media (nằm trên server) và web.config (server giữ biến môi
+      # trường, mật khẩu), để chép đè không mất cấu hình. Đặt vào GitHub Release "ban-moi-nhat" (ghi đè mỗi lần) thay vì
+      # artifact: file của Release không tính vào hạn mức lưu trữ artifact và không hết hạn. Chỉ làm trên main.
+      - if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        name: Publish deploy package to release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT_TITLE: ${{ github.event.head_commit.message }}
+        run: |
+          Remove-Item artifacts/publish/web.config -ErrorAction SilentlyContinue
+          Remove-Item artifacts/publish/wwwroot/media -Recurse -ErrorAction SilentlyContinue
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          [IO.Compression.ZipFile]::CreateFromDirectory("$PWD/artifacts/publish", "$PWD/redriver-entertainment-publish.zip", 'Optimal', $false)
+          $title = ($env:COMMIT_TITLE -split "`n")[0]
+          if (-not $title) { $title = (git log -1 --format=%s) }
+          [ordered]@{ commit = "${{ github.sha }}"; title = $title; runId = "${{ github.run_id }}"; builtAt = (Get-Date).ToUniversalTime().ToString('o') } |
+            ConvertTo-Json | Set-Content ban.json -Encoding utf8
+          gh release view ban-moi-nhat *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create ban-moi-nhat --title "Bản build mới nhất của main" --notes "Gói cho scripts/cap-nhat.ps1, ghi đè sau mỗi lần build main." --target "${{ github.sha }}" --prerelease
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+          gh release upload ban-moi-nhat redriver-entertainment-publish.zip ban.json --clobber
+          if ($LASTEXITCODE -ne 0) { exit 1 }

@@ -50,16 +50,18 @@ namespace RedRiver.Entertainment.Web.Models
 		// properties
 
 		///<summary>
-		/// Alt text (English)
+		/// Alt text (English): Mô tả ngắn nội dung ảnh cho người dùng đọc màn hình và công cụ tìm kiếm. Để trống nếu ảnh chỉ để trang trí.
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("altTextEn")]
 		public virtual string AltTextEn => this.Value<string>(_publishedValueFallback, "altTextEn");
 
 		///<summary>
-		/// Văn bản thay thế (Tiếng Việt)
+		/// Văn bản thay thế (Tiếng Việt): Mô tả ngắn nội dung ảnh cho người dùng đọc màn hình và công cụ tìm kiếm. Để trống nếu ảnh chỉ để trang trí.
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "17.8.2+6085291")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("altTextVi")]
 		public virtual string AltTextVi => this.Value<string>(_publishedValueFallback, "altTextVi");
 

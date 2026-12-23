@@ -59,6 +59,21 @@
   z-index: 1;
 }
 
+/* Nhãn chỉ có khi sắp mở bán, hết vé hoặc đã đóng: miếng nền trắng ở góc dưới ảnh, màu cố định vì nằm trên ảnh. */
+.event-card__media .ticket-badge {
+  position: absolute;
+  bottom: var(--rr-space-3);
+  left: var(--rr-space-3);
+  z-index: 1;
+  border: 0;
+  background: var(--rr-surface);
+  color: var(--rr-text);
+}
+
+.event-card__media .ticket-badge--soldout {
+  color: var(--rr-red-strong);
+}
+
 .event-card__body {
   display: grid;
   gap: var(--rr-space-2);
@@ -79,7 +94,7 @@
 .event-card__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--rr-space-4);
+  gap: 0 0.35em;
   margin: 0;
   color: var(--text-muted);
   font-size: var(--rr-size-caption);

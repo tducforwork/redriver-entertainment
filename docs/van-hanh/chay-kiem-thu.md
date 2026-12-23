@@ -35,6 +35,7 @@
 - **Ca ghi vào database dev:** `booking.spec` (một đơn đặt chỗ) và `consult.spec` (hai yêu cầu tư vấn, một trong đó là ca bẫy
   spam lưu ở trạng thái Spam, và một ca tắt script) chỉ chạy trên Chromium, dùng dữ liệu giả (`@example.test`). Mỗi lần chạy đầy
   đủ để lại khoảng 1 đơn, 3 yêu cầu tư vấn, vài thư trong hàng đợi; SMTP dev không có máy chủ nên không có thư nào gửi ra ngoài.
+  **Nếu đã lưu SMTP thật trong Backoffice của máy dev, các ca này sẽ gửi thư thật tới người nhận đang cấu hình.**
   Dọn bằng công cụ dọn dữ liệu thử khi công ty giao nội dung thật.
 - **Giới hạn tốc độ:** máy chủ chặn quá 10 lượt gửi mỗi 10 phút cho mỗi IP (đặt chỗ và tư vấn tính riêng). Chạy lại cả hai
   spec ngay sau nhau sẽ gặp `?booking=rate` hoặc "Bạn gửi quá nhanh"; đó là hành vi đúng, đợi 10 phút rồi chạy lại.

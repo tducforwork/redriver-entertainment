@@ -15,7 +15,9 @@
     {
         <figure class="media media--empty" style="--ratio: 3 / 2"></figure>
     }
-    <p class="meta">@Model.Date.ToString("dd'/'MM'/'yyyy", System.Globalization.CultureInfo.InvariantCulture)</p>
-    <h3 class="news-card__title">@Model.Title</h3>
-    <p>@Model.Summary</p>
+    <div class="news-card__body">
+        <partial name="Partials/Components/NewsMeta" model="Model" />
+        <h3 class="news-card__title">@Model.Title</h3>
+        <p>@Model.Summary</p>
+    </div>
 </a>

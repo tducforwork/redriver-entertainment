@@ -7,42 +7,42 @@ const list = (...items) => `<ul>${items.map((item) => `<li>${item}</li>`).join("
 const p = (...texts) => texts.map((text) => `<p>${text}</p>`).join("");
 
 const privacyVi = [
-  `<h2>1. Ai chịu trách nhiệm về dữ liệu của bạn</h2>`,
+  `<h2>1. Đơn vị chịu trách nhiệm về dữ liệu</h2>`,
   p(
     "Website này do [chờ công ty: tên pháp nhân vận hành Red River Entertainment, địa chỉ, mã số thuế] (sau đây gọi là “chúng tôi”) quản lý. Mọi yêu cầu liên quan đến dữ liệu cá nhân xin gửi tới [chờ công ty: email hoặc địa chỉ tiếp nhận yêu cầu về dữ liệu cá nhân].",
   ),
-  `<h2>2. Chúng tôi thu thập những gì</h2>`,
-  p("Chúng tôi chỉ thu thập thông tin bạn tự nhập vào hai biểu mẫu trên website:"),
+  `<h2>2. Thông tin được thu thập</h2>`,
+  p("Chúng tôi chỉ thu thập thông tin do Quý khách cung cấp qua hai biểu mẫu trên website:"),
   list(
-    "<strong>Biểu mẫu tư vấn:</strong> họ tên, tổ chức (nếu có), email, số điện thoại, nhu cầu, nội dung lời nhắn và trang bạn đang xem khi gửi.",
-    "<strong>Đặt chỗ vé:</strong> họ tên, số điện thoại, email, ghi chú (nếu có), sự kiện, hạng vé và số lượng, tổng tiền, ngôn ngữ trang khi đặt. Hệ thống tạo mã đặt chỗ và một đường dẫn tra cứu riêng cho bạn. Nhân viên có thể bổ sung trạng thái thanh toán và hình thức thanh toán trong quá trình xử lý.",
+    "<strong>Biểu mẫu tư vấn:</strong> họ tên, tổ chức (nếu có), email, số điện thoại, nhu cầu, nội dung lời nhắn và trang Quý khách đang xem khi gửi.",
+    "<strong>Đặt chỗ vé:</strong> họ tên, số điện thoại, email, ghi chú (nếu có), sự kiện, hạng vé và số lượng, tổng tiền, ngôn ngữ trang khi đặt. Hệ thống tạo mã đặt chỗ và một đường dẫn tra cứu riêng cho Quý khách. Nhân viên có thể bổ sung trạng thái thanh toán và hình thức thanh toán trong quá trình xử lý.",
   ),
   p(
     "Website không yêu cầu số thẻ ngân hàng hay mật khẩu. Chúng tôi không đặt cookie quảng cáo và không dùng công cụ phân tích hành vi bên thứ ba [chờ công ty: xác nhận lại nếu về sau bổ sung công cụ phân tích hoặc quảng cáo].",
   ),
-  `<h2>3. Dùng để làm gì</h2>`,
+  `<h2>3. Mục đích sử dụng</h2>`,
   list(
-    "Trả lời yêu cầu tư vấn của bạn.",
+    "Phản hồi yêu cầu tư vấn của Quý khách.",
     "Giữ chỗ, xác nhận và hỗ trợ đơn đặt vé; gửi email xác nhận và các thông báo liên quan đến đơn.",
     "Đối soát thanh toán và giải quyết khiếu nại.",
     "Bảo vệ website khỏi gửi biểu mẫu lặp hoặc lạm dụng (giới hạn số lần gửi theo địa chỉ mạng).",
   ),
-  p("Chúng tôi không bán dữ liệu của bạn và không dùng nó cho quảng cáo của bên thứ ba."),
-  `<h2>4. Ai nhìn thấy dữ liệu</h2>`,
+  p("Chúng tôi không bán dữ liệu của Quý khách và không sử dụng dữ liệu này cho quảng cáo của bên thứ ba."),
+  `<h2>4. Phạm vi tiếp cận dữ liệu</h2>`,
   p(
     "Chỉ nhân viên được phân quyền của chúng tôi (người nhận tư vấn, bộ phận bán vé) xem được yêu cầu và đơn đặt vé. Email được gửi qua dịch vụ thư [chờ công ty: tên nhà cung cấp dịch vụ gửi thư]. Dữ liệu được lưu trên máy chủ [chờ công ty: nơi đặt máy chủ và đơn vị vận hành]. Chúng tôi chỉ chuyển dữ liệu cho cơ quan nhà nước khi pháp luật yêu cầu.",
   ),
-  `<h2>5. Lưu trong bao lâu</h2>`,
+  `<h2>5. Thời hạn lưu trữ</h2>`,
   p(
     "Yêu cầu tư vấn được lưu [chờ công ty: thời hạn lưu yêu cầu tư vấn]. Đơn đặt vé được lưu [chờ công ty: thời hạn lưu đơn đặt vé, theo yêu cầu kế toán và hoàn tiền]. Sau thời hạn này dữ liệu được xóa hoặc ẩn danh.",
   ),
-  `<h2>6. Quyền của bạn</h2>`,
+  `<h2>6. Quyền của Quý khách</h2>`,
   p(
-    "Theo quy định pháp luật Việt Nam về bảo vệ dữ liệu cá nhân [chờ công ty: pháp chế xác nhận căn cứ pháp lý áp dụng], bạn có quyền biết, truy cập, chỉnh sửa, yêu cầu xóa, hạn chế hoặc rút lại sự đồng ý đối với dữ liệu của mình. Xin gửi yêu cầu tới địa chỉ ở mục 1; chúng tôi sẽ trả lời trong [chờ công ty: thời hạn phản hồi].",
+    "Theo quy định pháp luật Việt Nam về bảo vệ dữ liệu cá nhân [chờ công ty: pháp chế xác nhận căn cứ pháp lý áp dụng], Quý khách có quyền biết, truy cập, chỉnh sửa, yêu cầu xóa, hạn chế hoặc rút lại sự đồng ý đối với dữ liệu của mình. Xin gửi yêu cầu tới địa chỉ ở mục 1; chúng tôi sẽ trả lời trong [chờ công ty: thời hạn phản hồi].",
   ),
-  `<h2>7. Liên kết sang trang khác</h2>`,
+  `<h2>7. Liên kết đến website khác</h2>`,
   p(
-    "Website có liên kết tới trang bên ngoài như YouTube, Facebook hoặc đối tác bán vé. Các trang đó có chính sách riêng; chúng tôi không chịu trách nhiệm về dữ liệu bạn đưa cho họ.",
+    "Website có liên kết tới các trang bên ngoài như YouTube, Facebook hoặc đối tác phân phối vé. Các trang này có chính sách riêng; chúng tôi không chịu trách nhiệm về dữ liệu Quý khách cung cấp tại đó.",
   ),
   `<h2>8. Thay đổi chính sách</h2>`,
   p(
@@ -95,40 +95,40 @@ const privacyEn = [
 ].join("");
 
 const termsVi = [
-  `<h2>1. Phạm vi</h2>`,
+  `<h2>1. Phạm vi áp dụng</h2>`,
   p(
-    "Điều khoản này áp dụng khi bạn dùng website Red River Entertainment, gửi yêu cầu tư vấn hoặc đặt chỗ vé sự kiện. Khi dùng website, bạn đồng ý với điều khoản này. Đơn vị cung cấp: [chờ công ty: tên pháp nhân, địa chỉ, mã số thuế].",
+    "Điều khoản này áp dụng khi Quý khách dùng website Red River Entertainment, gửi yêu cầu tư vấn hoặc đặt chỗ vé sự kiện. Khi dùng website, Quý khách đồng ý với điều khoản này. Đơn vị cung cấp: [chờ công ty: tên pháp nhân, địa chỉ, mã số thuế].",
   ),
   `<h2>2. Thông tin trên website</h2>`,
   p(
-    "Chúng tôi cố gắng giữ thông tin về sự kiện, không gian và giá luôn chính xác, nhưng thông tin có thể thay đổi. Lịch, chương trình, nghệ sĩ và giá vé chính thức là thông tin hiển thị trên trang sự kiện vào lúc bạn đặt chỗ. Hình ảnh chỉ mang tính minh họa.",
+    "Chúng tôi nỗ lực bảo đảm thông tin về sự kiện, không gian và giá luôn chính xác; tuy nhiên thông tin có thể thay đổi. Lịch, chương trình, nghệ sĩ và giá vé chính thức là thông tin hiển thị trên trang sự kiện tại thời điểm Quý khách đặt chỗ. Hình ảnh chỉ mang tính minh họa.",
   ),
   `<h2>3. Yêu cầu tư vấn</h2>`,
   p(
-    "Gửi biểu mẫu tư vấn không tạo ra hợp đồng. Báo giá và hợp đồng thuê không gian được lập riêng bằng văn bản giữa hai bên.",
+    "Việc gửi biểu mẫu tư vấn không làm phát sinh hợp đồng. Báo giá và hợp đồng thuê không gian được lập riêng bằng văn bản giữa hai bên.",
   ),
   `<h2>4. Đặt chỗ vé</h2>`,
   list(
     "Đặt chỗ trên website là giữ chỗ cho tới khi chúng tôi xác nhận thanh toán. Hạn giữ chỗ: [chờ công ty: hạn giữ chỗ và cách thanh toán].",
     "Số vé mỗi lần đặt bị giới hạn theo từng sự kiện và hiển thị trên trang sự kiện.",
     "Chúng tôi có thể từ chối hoặc hủy đơn khi vé hết, thông tin không hợp lệ hoặc nghi ngờ lạm dụng; khi đó khoản đã thanh toán (nếu có) được hoàn lại.",
-    "Bạn chịu trách nhiệm cung cấp đúng email và số điện thoại để nhận xác nhận.",
+    "Quý khách chịu trách nhiệm cung cấp đúng email và số điện thoại để nhận xác nhận.",
   ),
   `<h2>5. Hủy, đổi vé và hoàn tiền</h2>`,
   p(
-    "Hạn hủy hoặc đổi vé: [chờ công ty: hạn hủy/đổi vé trước giờ diễn]. Phí hủy hoặc đổi: [chờ công ty: mức phí]. Hoàn tiền thực hiện trong [chờ công ty: thời hạn hoàn tiền] bằng cùng hình thức đã thanh toán. Nếu sự kiện bị hủy hoặc dời lịch do chúng tôi, bạn được đổi sang buổi mới hoặc hoàn tiền đầy đủ.",
+    "Hạn hủy hoặc đổi vé: [chờ công ty: hạn hủy/đổi vé trước giờ diễn]. Phí hủy hoặc đổi: [chờ công ty: mức phí]. Hoàn tiền thực hiện trong [chờ công ty: thời hạn hoàn tiền] bằng cùng hình thức đã thanh toán. Nếu sự kiện bị hủy hoặc dời lịch do chúng tôi, Quý khách được đổi sang buổi mới hoặc hoàn tiền đầy đủ.",
   ),
   `<h2>6. Quy định khi tham dự</h2>`,
   p(
-    "Mỗi sự kiện có thể có quy định riêng (độ tuổi, trang phục, đồ mang vào) hiển thị trên trang sự kiện. Chúng tôi có quyền từ chối vào cửa hoặc mời ra ngoài người vi phạm quy định hoặc gây mất an toàn.",
+    "Mỗi sự kiện có thể có quy định riêng (độ tuổi, trang phục, vật dụng mang theo) hiển thị trên trang sự kiện. Để bảo đảm an toàn chung, chúng tôi có quyền từ chối tiếp đón hoặc đề nghị rời khỏi khu vực đối với người vi phạm quy định hoặc gây mất an toàn.",
   ),
   `<h2>7. Quyền sở hữu nội dung</h2>`,
   p(
-    "Hình ảnh, văn bản và biểu tượng trên website thuộc về chúng tôi hoặc bên cấp phép cho chúng tôi. Bạn không được sao chép cho mục đích thương mại khi chưa có sự đồng ý bằng văn bản.",
+    "Hình ảnh, văn bản và biểu tượng trên website thuộc về chúng tôi hoặc bên cấp phép cho chúng tôi. Quý khách không được sao chép cho mục đích thương mại khi chưa có sự đồng ý bằng văn bản.",
   ),
   `<h2>8. Giới hạn trách nhiệm</h2>`,
   p(
-    "Trong phạm vi pháp luật cho phép, chúng tôi không chịu trách nhiệm về thiệt hại gián tiếp phát sinh do website tạm ngừng hoạt động hoặc do bạn nhập sai thông tin. [chờ công ty: pháp chế xác nhận nội dung mục này].",
+    "Trong phạm vi pháp luật cho phép, chúng tôi không chịu trách nhiệm về thiệt hại gián tiếp phát sinh do website tạm ngừng hoạt động hoặc do Quý khách nhập sai thông tin. [chờ công ty: pháp chế xác nhận nội dung mục này].",
   ),
   `<h2>9. Luật áp dụng và liên hệ</h2>`,
   p(
